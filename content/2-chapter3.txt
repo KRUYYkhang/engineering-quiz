@@ -52,39 +52,39 @@ X At $x=1$ m the particle is at the top. | $x=-1$ would need $t<0$. | The start 
 D $x(2-x)=0\ \Rightarrow\ x=0\ \text{or}\ x=2\ \text{m}$
 
 # 3.4 | 1 | Raindrops on a train window
-S A train goes east at 12.0 m/s. For an observer on the ground the rain falls vertically. On the window of the train, the drops leave traces at 30.0° to the vertical. $\R$: ground, $\Rp$: train, $M$: a drop.
-F Z 3;r -6 0 4.6 5 window;v 4 5 0 -5 ground: $\VA{M}$;@2+ vb 4 5 -2.89 -5 train: $\VR{M}$;@2+ vg 1.11 5 2.89 0 $\vec V_e$;e 4 5 240 270 30°;t -3.7 -.8 window of the train;t 5.6 0 
-Q Horizontal velocity of a drop in the frame $\R$ of the ground? ;; 0 | 12.0 m/s east | 12.0 m/s west | 6.0 m/s west ;; For the ground the drops fall vertically: $\VA{M}$ has no horizontal component.
+S A train goes east at 12.0 m/s. For an observer on the ground the rain falls vertically. On the window of the train, the drops leave traces at 30.0° to the vertical. Fixed frame $\R$: ground. Moving frame $\Rp$: train. $\vec V_a$, $\vec V_r$: velocities of a drop in $\R$ and in $\Rp$.
+F Z 3;r -6 0 4.6 5 window;v 4 5 0 -5 ground: $\vec V_a$;@2+ vb 4 5 -2.89 -5 train: $\vec V_r$;@2+ vg 1.11 5 2.89 0 $\vec V_e$;e 4 5 240 270 30°;t -3.7 -.8 window of the train;t 5.6 0 
+Q Horizontal velocity of a drop in the frame $\R$ of the ground? ;; 0 | 12.0 m/s east | 12.0 m/s west | 6.0 m/s west ;; For the ground the drops fall vertically: $\vec V_a$ has no horizontal component.
 X This is the velocity of the train, not of the drop. | This is what a passenger sees. | The angle of 30° is seen from the train only.
-D Frames: $\R$ (ground), $\Rp$ (train, in translation). $\VA{M}=-v\,\uz$ (vertical), $\vec V_e=12.0\,\ux$ (east).
-Q And in the frame $\Rp$ of the train? ;; 12.0 m/s west | 12.0 m/s east | 0 | 24.0 m/s west ;; $\VR{M}=\VA{M}-\vec V_e$. The horizontal part is $0-12.0$: 12.0 m/s towards the west.
-X The entrainment velocity must be subtracted, not added. | The traces are inclined, so there is a horizontal part. | $\VA{M}$ has no horizontal part to add.
-D $\VR{M}=\VA{M}-\vec V_e$: horizontal part $-12.0\,\ux$, vertical part $-v\,\uz$.
+D Frames: $\R$ (ground), $\Rp$ (train, in translation). $\vec V_a=-v\,\uz$ (vertical), $\vec V_e=12.0\,\ux$ (east).
+Q And in the frame $\Rp$ of the train? ;; 12.0 m/s west | 12.0 m/s east | 0 | 24.0 m/s west ;; $\vec V_r=\vec V_a-\vec V_e$. The horizontal part is $0-12.0$: 12.0 m/s towards the west.
+X The entrainment velocity must be subtracted, not added. | The traces are inclined, so there is a horizontal part. | $\vec V_a$ has no horizontal part to add.
+D $\vec V_r=\vec V_a-\vec V_e$: horizontal part $-12.0\,\ux$, vertical part $-v\,\uz$.
 Q In the triangle, 12.0 m/s is opposite to the angle of 30°. So the speed on the ground is… ;; $\dfrac{12.0}{\tan30°}=20.8$ m/s | $12.0\tan30°=6.9$ m/s | $12.0\cos30°=10.4$ m/s | $\dfrac{12.0}{\cos30°}=13.9$ m/s ;; The angle is measured from the vertical: $\tan30°=\dfrac{12.0}{v}$. The trace is steep, so $v>12.0$ m/s.
-X The fraction is upside down. | $\cos$ needs the hypotenuse, which is $|\VR{M}|$, not 12.0. | Same error: 12.0 is not a side next to the angle.
-D $\tan30.0°=\dfrac{V_e}{v}\ \Rightarrow\ |\VA{M}|=v=\dfrac{12.0}{\tan30.0°}=20.8\ \text{m/s}$
-Q Speed of the drops relative to the train? ;; $\dfrac{12.0}{\sin30°}=24.0$ m/s | $20.8$ m/s | $\dfrac{12.0}{\cos30°}=13.9$ m/s | $20.8+12.0=32.8$ m/s ;; 12.0 is the side opposite to 30° and $|\VR{M}|$ is the hypotenuse. Check: $\sqrt{20.8^2+12.0^2}=24.0$ m/s.
+X The fraction is upside down. | $\cos$ needs the hypotenuse, which is $|\vec V_r|$, not 12.0. | Same error: 12.0 is not a side next to the angle.
+D $\tan30.0°=\dfrac{V_e}{v}\ \Rightarrow\ |\vec V_a|=v=\dfrac{12.0}{\tan30.0°}=20.8\ \text{m/s}$
+Q Speed of the drops relative to the train? ;; $\dfrac{12.0}{\sin30°}=24.0$ m/s | $20.8$ m/s | $\dfrac{12.0}{\cos30°}=13.9$ m/s | $20.8+12.0=32.8$ m/s ;; 12.0 is the side opposite to 30° and $|\vec V_r|$ is the hypotenuse. Check: $\sqrt{20.8^2+12.0^2}=24.0$ m/s.
 X This is the speed on the ground. | The opposite side goes with the sine. | The two velocities are perpendicular: they do not add as numbers.
-D $|\VR{M}|=\dfrac{12.0}{\sin30.0°}=24.0\ \text{m/s}$
+D $|\vec V_r|=\dfrac{12.0}{\sin30.0°}=24.0\ \text{m/s}$
 
 # 3.5 | 1 | Airplane in a crosswind
-S An airplane flies at 240 km/h relative to the air. The wind blows from west to east at 100 km/h. $\R$: ground, $\Rp$: air, $M$: airplane.
-F Z 4;vb 0 0 0 5 ~$\VR{M}$, 240;vg 0 5 2.08 0 $\vec V_e$, 100;@1+ v 0 0 2.08 5 ~$\VA{M}$;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
-Q The nose points north. Speed relative to the ground? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; $\VA{M}=\VR{M}+\vec V_e$. The two vectors are perpendicular: $\sqrt{240^2+100^2}=260$ km/h.
+S An airplane flies at 240 km/h relative to the air. The wind blows from west to east at 100 km/h. Fixed frame $\R$: ground. Moving frame $\Rp$: air. $\vec V_a$, $\vec V_r$: velocities of the airplane in $\R$ and in $\Rp$.
+F Z 4;vb 0 0 0 5 ~$\vec V_r$, 240;vg 0 5 2.08 0 $\vec V_e$, 100;@1+ v 0 0 2.08 5 ~$\vec V_a$;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
+Q The nose points north. Speed relative to the ground? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; $\vec V_a=\vec V_r+\vec V_e$. The two vectors are perpendicular: $\sqrt{240^2+100^2}=260$ km/h.
 X The two speeds have been added, but they are not parallel. | $\sqrt{240^2-100^2}$ is for a triangle where 240 is the hypotenuse. | This would be a flight straight against the wind.
-D $\VA{M}=\VR{M}+\vec V_e,\quad|\VA{M}|=\sqrt{240^2+100^2}=260\ \text{km/h}$
+D $\vec V_a=\vec V_r+\vec V_e,\quad|\vec V_a|=\sqrt{240^2+100^2}=260\ \text{km/h}$
 Q Direction of the motion over the ground? ;; 22.6° east of north | 22.6° west of north | 24.6° east of north | 67.4° east of north ;; $\tan\varphi=\dfrac{100}{240}$ gives 22.6°. The wind pushes to the east.
 X The wind blows towards the east, not from it. | $\sin\varphi=100/240$ is wrong: 240 is not the hypotenuse here. | This is the angle measured from the east.
 D $\tan\varphi=\dfrac{100}{240}\ \Rightarrow\ \varphi=22.6°$ east of north
-Q Now the pilot wants to travel exactly north over the ground. The nose must point… ;; West of north, to cancel the wind | East of north | North | Into the south ;; $\VA{M}$ must have no east component. So $\VR{M}$ needs a west component of 100 km/h.
+Q Now the pilot wants to travel exactly north over the ground. The nose must point… ;; West of north, to cancel the wind | East of north | North | Into the south ;; $\vec V_a$ must have no east component. So $\vec V_r$ needs a west component of 100 km/h.
 X Then the wind and the nose would both carry it east. | This is the first case: the plane drifts east. | It would fly away from its goal.
-D $\VA{M}$ along the north: the west part of $\VR{M}$ cancels $\vec V_e$.
-Q By what angle $\beta$ from the north? ;; $\sin\beta=\frac{100}{240}$, 24.6° | $\tan\beta=\frac{100}{240}$, 22.6° | $\cos\beta=\frac{100}{240}$, 65.4° | $\sin\beta=\frac{100}{260}$, 22.6° ;; $|\VR{M}|=240$ km/h is now the hypotenuse, and 100 km/h is opposite to $\beta$.
+D $\vec V_a$ along the north: the west part of $\vec V_r$ cancels $\vec V_e$.
+Q By what angle $\beta$ from the north? ;; $\sin\beta=\frac{100}{240}$, 24.6° | $\tan\beta=\frac{100}{240}$, 22.6° | $\cos\beta=\frac{100}{240}$, 65.4° | $\sin\beta=\frac{100}{260}$, 22.6° ;; $|\vec V_r|=240$ km/h is now the hypotenuse, and 100 km/h is opposite to $\beta$.
 X This was the first case. Here the right angle is between the wind and the ground velocity. | The side next to $\beta$ is the ground speed, not the wind. | 260 km/h was the ground speed of the first case.
 D $\sin\beta=\dfrac{100}{240}\ \Rightarrow\ \beta=24.6°$ west of north
 Q Ground speed in this case? ;; $\sqrt{240^2-100^2}=218$ km/h | $\sqrt{240^2+100^2}=260$ km/h | $240$ km/h | $240-100=140$ km/h ;; Side of a right triangle with hypotenuse 240: $240\cos24.6°=218$ km/h. Part of the airspeed is used against the wind.
 X This is the first case. | This is the speed relative to the air. | This would be a wind straight from the front.
-D $|\VA{M}|=\sqrt{240^2-100^2}=218\ \text{km/h}$
+D $|\vec V_a|=\sqrt{240^2-100^2}=218\ \text{km/h}$
 
 # 3.6 | 1 | Batted baseball
 S A baseball is hit at $v_0=37.0$ m/s, at $\alpha=53.1°$ above the horizontal ($\sin\alpha=0.800$, $\cos\alpha=0.600$). It lands at its launch height. Air resistance is neglected, $g=9.80$ m/s².
@@ -278,36 +278,36 @@ X The motion along $x$ is not uniform: $a_x\neq0$. | $a_y=2ct$ is missing, and $
 D $\vec a=\tfrac34\sqrt{\dfrac{c}{3b}}\;t^{-1/2}\,\ux+2ct\,\uy$
 
 # 3.17 | 2 | Crossing a river
-S A river 800 m wide flows south at 2.0 m/s. A boat keeps its nose to the east and moves at 4.2 m/s relative to the water. $\R$: the banks, $\Rp$: the water, $M$: the boat.
-F Z 5;r 0 -5 12 10 canal -90;T boat;i boat {1.2+10.8*T} {1.8-5.13*T} 0;vb 1.2 1.8 4.2 0 $\VR{M}$, 4.2;vg 5.4 1.8 0 -2 $\vec V_e$, 2.0;@2+ v 1.2 1.8 4.2 -2 ~$\VA{M}$;m 0 -5.9 12 -5.9 ~800 m;vk 14 -1 0 2 N
-Q Which law links the three velocities? ;; $\VA{M}=\VR{M}+\vec V_e$ | $\VA{M}=\VR{M}-\vec V_e$ | $\VA{M}=\VR{M}$ | $V_a=4.2+2.0$ ;; Absolute = relative + entrainment. The entrainment velocity is the velocity of the water, which carries the boat.
+S A river 800 m wide flows south at 2.0 m/s. A boat keeps its nose to the east and moves at 4.2 m/s relative to the water. Fixed frame $\R$: banks. Moving frame $\Rp$: water. $\vec V_a$, $\vec V_r$: velocities of the boat in $\R$ and in $\Rp$.
+F Z 5;r 0 -5 12 10 canal -90;T boat;i boat {1.2+10.8*T} {1.8-5.13*T} 0;vb 1.2 1.8 4.2 0 $\vec V_r$, 4.2;vg 5.4 1.8 0 -2 $\vec V_e$, 2.0;@2+ v 1.2 1.8 4.2 -2 ~$\vec V_a$;m 0 -5.9 12 -5.9 ~800 m;vk 14 -1 0 2 N
+Q Which law links the three velocities? ;; $\vec V_a=\vec V_r+\vec V_e$ | $\vec V_a=\vec V_r-\vec V_e$ | $\vec V_a=\vec V_r$ | $V_a=4.2+2.0$ ;; Absolute = relative + entrainment. The entrainment velocity is the velocity of the water, which carries the boat.
 X The water carries the boat with it: add. | This would be true in still water. | Vectors add, not their magnitudes. These two are perpendicular.
-D $\VA{M}=\VR{M}+\vec V_e$, with $\VR{M}=4.2$ m/s east and $\vec V_e=2.0$ m/s south.
+D $\vec V_a=\vec V_r+\vec V_e$, with $\vec V_r=4.2$ m/s east and $\vec V_e=2.0$ m/s south.
 Q Velocity of the boat relative to the banks? ;; 4.7 m/s, 25° south of east | 6.2 m/s, east | 3.7 m/s, 25° south of east | 4.7 m/s, 65° south of east ;; Perpendicular vectors: $\sqrt{4.2^2+2.0^2}=4.7$ m/s and $\tan\varphi=2.0/4.2$, so $\varphi=25°$ to the south.
 X This adds the magnitudes. | $\sqrt{4.2^2-2.0^2}$ is for a boat that heads upstream to go straight across. | This angle is measured from the south.
-D $|\VA{M}|=\sqrt{4.2^2+2.0^2}=4.7\ \text{m/s},\quad\varphi=\arctan\dfrac{2.0}{4.2}=25°$ south of east
-Q Which velocity decides the crossing time? ;; 4.2 m/s | 4.7 m/s | 2.0 m/s | 6.2 m/s ;; The width is measured to the east. Only the east component of $\VA{M}$ counts, and it is 4.2 m/s.
+D $|\vec V_a|=\sqrt{4.2^2+2.0^2}=4.7\ \text{m/s},\quad\varphi=\arctan\dfrac{2.0}{4.2}=25°$ south of east
+Q Which velocity decides the crossing time? ;; 4.2 m/s | 4.7 m/s | 2.0 m/s | 6.2 m/s ;; The width is measured to the east. Only the east component of $\vec V_a$ counts, and it is 4.2 m/s.
 X This speed follows an inclined path, longer than 800 m. | The current is parallel to the banks: it does not help to cross. | This is not a velocity of anything.
-D East component of $\VA{M}$: 4.2 m/s. The current has no component across the river.
+D East component of $\vec V_a$: 4.2 m/s. The current has no component across the river.
 Q Crossing time, and drift to the south? ;; 190 s and 381 m | 170 s and 340 m | 190 s and 800 m | 400 s and 800 m ;; $t=800/4.2=190$ s. Meanwhile the water carries the boat $2.0\times190=381$ m.
 X This divides 800 m by 4.7 m/s: the wrong path for this speed. | The drift is the current times the time, not the width. | This divides the width by the speed of the current.
 D $t=\dfrac{800}{4.2}=190\ \text{s},\quad d=2.0\times190=381\ \text{m}$
 
 # 3.18 | 2 | Bolt falling in an elevator
-S An elevator rises at a constant 2.50 m/s. A bolt comes loose from its ceiling, 3.00 m above its floor. $\R$: ground, $\Rp$: elevator, $M$: bolt. $g=9.80$ m/s².
+S An elevator rises at a constant 2.50 m/s. A bolt comes loose from its ceiling, 3.00 m above its floor. Fixed frame $\R$: ground. Moving frame $\Rp$: elevator. $\vec V_a$, $\vec V_r$: velocities of the bolt in $\R$ and in $\Rp$. $g=9.80$ m/s².
 F =t .782*T;Z 4;r 0 {5*t} 5 6 cabin;h 8 0 14 0;p • 2.5 {6+5*t-9.8*t*t};v 6 {1.5+5*t} 0 2.6 2.50 m/s;m -.9 {5*t} -.9 {6+5*t} ~3.00 m;i stand 1.2 {.2+5*t};i stand 10 0;vp 12.5 6 0 -1.8 $\vec g$;t 10 4.6 landing
-Q In the frame of the elevator, the bolt starts… ;; At rest, with $a=g$ downward | At 2.5 m/s up | At 2.5 m/s down | At rest, with $a=0$ ;; The bolt had the velocity of the elevator, so it is at rest in $\Rp$. $\Rp$ moves at constant velocity, so $\vec a_e=\vec0$ and $\aR{M}=\aA{M}=\vec g$.
+Q In the frame of the elevator, the bolt starts… ;; At rest, with $a=g$ downward | At 2.5 m/s up | At 2.5 m/s down | At rest, with $a=0$ ;; The bolt had the velocity of the elevator, so it is at rest in $\Rp$. $\Rp$ moves at constant velocity, so $\vec a_e=\vec0$ and $\vec a_r=\vec a_a=\vec g$.
 X This is its velocity relative to the ground. | It does not go down faster than the elevator at the start. | A constant velocity of the frame does not remove $\vec g$.
-D $\VR{M}=\vec0$ at $t=0$, and $\aR{M}=\aA{M}-\vec a_e=\vec g$ since $\vec a_e=\vec0$.
+D $\vec V_r=\vec0$ at $t=0$, and $\vec a_r=\vec a_a-\vec a_e=\vec g$ since $\vec a_e=\vec0$.
 Q Time to reach the floor of the elevator? ;; $\sqrt{\dfrac{2\times3.00}g}=0.782$ s | $\dfrac{2\times3.00}g=0.612$ s | $\dfrac{3.00}{2.50}=1.20$ s | $\sqrt{\dfrac{3.00}g}=0.553$ s ;; In $\Rp$ the floor is at rest: free fall of 3.00 m from rest.
 X The square root is missing. | This is a uniform motion at the speed of the elevator. | The factor 2 is missing.
 D In $\Rp$: $3.00=\tfrac12gt^2\ \Rightarrow\ t=0.782\ \text{s}$
 Q Speed of the bolt at the floor, for the passenger? ;; $gt=7.67$ m/s | $gt-2.50=5.17$ m/s | $gt+2.50=10.2$ m/s | $2.50$ m/s ;; In $\Rp$ the bolt starts from rest: $9.80\times0.782=7.67$ m/s, downwards.
 X This is what the observer on the ground sees. | The velocity of the elevator does not count for the passenger. | This is the speed of the elevator.
-D $|\VR{M}|=gt=7.67\ \text{m/s}$ (downwards)
-Q And for the observer on the landing, who is at rest in $\R$? ;; 5.17 m/s down | 10.2 m/s down | 7.67 m/s down | 2.50 m/s up ;; $\VA{M}=\VR{M}+\vec V_e$: 7.67 down and 2.50 up, so 5.17 m/s down.
+D $|\vec V_r|=gt=7.67\ \text{m/s}$ (downwards)
+Q And for the observer on the landing, who is at rest in $\R$? ;; 5.17 m/s down | 10.2 m/s down | 7.67 m/s down | 2.50 m/s up ;; $\vec V_a=\vec V_r+\vec V_e$: 7.67 down and 2.50 up, so 5.17 m/s down.
 X The elevator goes up, so its velocity is subtracted from the fall. | This is the relative velocity. | The bolt has reversed since the start.
-D $\VA{M}=\VR{M}+\vec V_e=(-7.67+2.50)\,\uz=-5.17\,\uz\ \text{m/s}$
+D $\vec V_a=\vec V_r+\vec V_e=(-7.67+2.50)\,\uz=-5.17\,\uz\ \text{m/s}$
 Q Displacement of the bolt for the observer on the landing? ;; $3.00-1.96=1.04$ m down | $3.00$ m down | $3.00+1.96=4.96$ m down | $1.96$ m down ;; The floor has risen $2.50\times0.782=1.96$ m to meet the bolt. Check: $2.50t-\frac12gt^2=-1.04$ m.
 X This is the displacement in the elevator. | The floor comes up, it does not go down. | This is the displacement of the elevator, upwards.
 D $\Delta z=2.50t-\tfrac12gt^2=1.96-3.00=-1.04\ \text{m}$
@@ -316,16 +316,16 @@ X This is the displacement. | This is the distance in the elevator. | This is on
 D Top: $\dfrac{2.50^2}{2g}=0.32\ \text{m}$. Distance: $0.32+(0.32+1.04)=1.68\ \text{m}$
 
 # 3.19 | 2 | Crossing a moving walkway
-S A moving walkway of width $a$ advances at $V_t$. A player runs across it at the constant speed $V$ relative to the walkway, with $V>V_t$. $\R$: ground, $\Rp$: walkway, $M$: player.
+S A moving walkway of width $a$ advances at $V_t$. A player runs across it at the constant speed $V$ relative to the walkway, with $V>V_t$. Fixed frame $\R$: ground. Moving frame $\Rp$: walkway. $\vec V_a$, $\vec V_r$: velocities of the player in $\R$ and in $\Rp$.
 F Z 4;r -1 0 12 4 walkway;p A 1 0;T person;i person {1+4*T} {4*T};vb 1 0 0 2.6 ~$\vec V$;vg 6 2 2.6 0 $\vec V_t$;m 11.6 0 11.6 4 $a$
-Q First attempt: $\VR{M}$ is perpendicular to the edges. Crossing time $t_1$? ;; $a/V$ | $a/V_t$ | $a/(V+V_t)$ | $a/\sqrt{V^2+V_t^2}$ ;; Only the component of the velocity across the walkway counts. $\vec V_e$ is parallel to the edges, so this component is $V$.
+Q First attempt: $\vec V_r$ is perpendicular to the edges. Crossing time $t_1$? ;; $a/V$ | $a/V_t$ | $a/(V+V_t)$ | $a/\sqrt{V^2+V_t^2}$ ;; Only the component of the velocity across the walkway counts. $\vec V_e$ is parallel to the edges, so this component is $V$.
 X The walkway moves parallel to its edges: it does not carry the player across. | Perpendicular velocities do not add as numbers. | This is the speed on the ground, along an inclined path longer than $a$.
-D $\VA{M}=\VR{M}+\vec V_e$. Across: $V$. Along: $V_t$. So $t_1=\dfrac aV$.
+D $\vec V_a=\vec V_r+\vec V_e$. Across: $V$. Along: $V_t$. So $t_1=\dfrac aV$.
 Q Where does he arrive on the other side? ;; $aV_t/V$ downstream | $aV/V_t$ downstream | Directly opposite | $a$ downstream ;; During $t_1$ the walkway has carried him $V_tt_1=\dfrac{aV_t}V$ in its own direction.
 X The faster the player, the smaller the drift. $V$ must divide. | This would need $V_t=0$. | This is true only if $V=V_t$.
 D Drift: $V_tt_1=\dfrac{aV_t}V$ in the direction of $\vec V_e$.
-Q Second attempt: he wants to arrive directly opposite. The angle $\theta$ between $\VR{M}$ and $\vec V_e$ satisfies… ;; $\cos\theta=-V_t/V$ | $\cos\theta=V_t/V$ | $\sin\theta=V_t/V$ | $\tan\theta=-V_t/V$ ;; The component of $\VA{M}$ along the walkway must be zero: $V\cos\theta+V_t=0$. The cosine is negative, so he runs partly backwards.
-X With this angle he runs partly forwards and drifts even more. | The component along the walkway uses the cosine of $\theta$. | The two components of $\VR{M}$ are $V\cos\theta$ and $V\sin\theta$. The hypotenuse is $V$.
+Q Second attempt: he wants to arrive directly opposite. The angle $\theta$ between $\vec V_r$ and $\vec V_e$ satisfies… ;; $\cos\theta=-V_t/V$ | $\cos\theta=V_t/V$ | $\sin\theta=V_t/V$ | $\tan\theta=-V_t/V$ ;; The component of $\vec V_a$ along the walkway must be zero: $V\cos\theta+V_t=0$. The cosine is negative, so he runs partly backwards.
+X With this angle he runs partly forwards and drifts even more. | The component along the walkway uses the cosine of $\theta$. | The two components of $\vec V_r$ are $V\cos\theta$ and $V\sin\theta$. The hypotenuse is $V$.
 D Along the walkway: $V\cos\theta+V_t=0\ \Rightarrow\ \cos\theta=-\dfrac{V_t}V$ (possible since $V>V_t$).
 Q Crossing time $t_2$ in this case? ;; $\dfrac{a}{\sqrt{V^2-V_t^2}}$ | $\dfrac{a}{\sqrt{V^2+V_t^2}}$ | $\dfrac{a}{V-V_t}$ | $\dfrac aV$ ;; Across: $V\sin\theta=V\sqrt{1-\cos^2\theta}=\sqrt{V^2-V_t^2}$.
 X Part of $V$ is used against the walkway: the crossing component is smaller than $V$, not larger. | The speeds are not on the same line. | This is the first attempt.
@@ -335,34 +335,34 @@ X Then he runs along the walkway and never crosses. | $\sin45°=0.71$: the time 
 D $\sin\theta\le1\ \Rightarrow\ t\ge\dfrac aV=t_1$, reached for $\theta=90°$.
 
 # 3.20 | 2 | Crossing a river, second attempt
-S A river 800 m wide flows south at 2.0 m/s. A boat moves at 4.2 m/s relative to the water. It must arrive exactly east of its starting point. $\R$: banks, $\Rp$: water, $M$: boat.
-F Z 5;r 0 -4 12 8 canal -90;d 0 0 12 0;i boat {.8+11.2*T} 0 28;p • 12 0;t 12.6 .9 target;vg 6.5 2.8 0 -2 $\vec V_e$, 2.0;@1+ vb 1.4 0 3.7 2 ~$\VR{M}$, 4.2;@3+ v 1.4 0 3.7 0 $\VA{M}$;m 0 -4.9 12 -4.9 ~800 m;vk 14.5 -1 0 2 N
-Q Which way must the boat point? ;; North of east | South of east | East | North ;; $\VA{M}=\VR{M}+\vec V_e$ must be due east. So $\VR{M}$ needs a component to the north that cancels the current.
+S A river 800 m wide flows south at 2.0 m/s. A boat moves at 4.2 m/s relative to the water. It must arrive exactly east of its starting point. Fixed frame $\R$: banks. Moving frame $\Rp$: water. $\vec V_a$, $\vec V_r$: velocities of the boat in $\R$ and in $\Rp$.
+F Z 5;r 0 -4 12 8 canal -90;d 0 0 12 0;i boat {.8+11.2*T} 0 28;p • 12 0;t 12.6 .9 target;vg 6.5 2.8 0 -2 $\vec V_e$, 2.0;@1+ vb 1.4 0 3.7 2 ~$\vec V_r$, 4.2;@3+ v 1.4 0 3.7 0 $\vec V_a$;m 0 -4.9 12 -4.9 ~800 m;vk 14.5 -1 0 2 N
+Q Which way must the boat point? ;; North of east | South of east | East | North ;; $\vec V_a=\vec V_r+\vec V_e$ must be due east. So $\vec V_r$ needs a component to the north that cancels the current.
 X The current would then carry it south even faster. | This was the case with a drift of 381 m. | It would not cross at all.
-D $\VA{M}$ due east $\Rightarrow$ north component of $\VR{M}$ = 2.0 m/s.
-Q Angle $\theta$ between the boat and the east? ;; $\sin\theta=2.0/4.2$, 28° | $\tan\theta=2.0/4.2$, 25° | $\cos\theta=2.0/4.2$, 62° | 45° ;; 4.2 m/s is the hypotenuse, because $\VR{M}$ is inclined. The side opposite to $\theta$ is 2.0 m/s.
+D $\vec V_a$ due east $\Rightarrow$ north component of $\vec V_r$ = 2.0 m/s.
+Q Angle $\theta$ between the boat and the east? ;; $\sin\theta=2.0/4.2$, 28° | $\tan\theta=2.0/4.2$, 25° | $\cos\theta=2.0/4.2$, 62° | 45° ;; 4.2 m/s is the hypotenuse, because $\vec V_r$ is inclined. The side opposite to $\theta$ is 2.0 m/s.
 X The tangent was for the first crossing, with 4.2 m/s due east. | This is the angle with the north. | 45° would need two equal components.
 D $4.2\sin\theta=2.0\ \Rightarrow\ \theta=28°$ north of east
 Q Speed relative to the banks? ;; $\sqrt{4.2^2-2.0^2}=3.7$ m/s east | $\sqrt{4.2^2+2.0^2}=4.7$ m/s east | $4.2$ m/s east | $4.2-2.0=2.2$ m/s east ;; The remaining side of the triangle: $4.2\cos28°=3.7$ m/s.
 X 4.2 is the hypotenuse here: subtract the squares. | Part of the 4.2 m/s is used against the current. | The two vectors are not on the same line.
-D $|\VA{M}|=\sqrt{4.2^2-2.0^2}=3.7\ \text{m/s}$, due east
+D $|\vec V_a|=\sqrt{4.2^2-2.0^2}=3.7\ \text{m/s}$, due east
 Q Crossing time? ;; $\dfrac{800}{3.69}=217$ s | $\dfrac{800}{4.2}=190$ s | $\dfrac{800}{4.7}=171$ s | $\dfrac{800}{2.0}=400$ s ;; Along the straight line of 800 m the speed is 3.69 m/s. It is longer than the 190 s with the nose due east: no drift costs time.
 X This is the crossing with a drift. | This uses the speed of the other crossing. | The current does not move the boat across.
 D $t=\dfrac{800}{3.69}=217\ \text{s}$
 
 # 3.21 | 2 | Airplane blown off course
-S A pilot keeps the nose due west. The speed relative to the air is 220 km/h. After 0.500 h the plane is 120 km west and 20 km south of its start. $\R$: ground, $\Rp$: air, $M$: plane.
-F Z 5;p start 0 0;p town -12 -2;d 0 0 -12 -2;vb -2 0 -8 0 ~$\VR{M}$, 220 km/h;@2+ vg -10 0 -.7 -1.5 $\vec V_e$;m -12 -4 0 -4 ~120 km;m -13.4 -2 -13.4 0 20 km;i plane {-12*T} {-2*T} 180;vk 3 -2 0 2 N
-Q Velocity $\VA{M}$ relative to the ground? ;; 240 km/h west, 40 km/h south | 120 km/h west, 20 km/h south | 60 km/h west, 10 km/h south | 220 km/h west, 40 km/h south ;; Displacement over duration, component by component: $120/0.500$ and $20/0.500$.
+S A pilot keeps the nose due west. The speed relative to the air is 220 km/h. After 0.500 h the plane is 120 km west and 20 km south of its start. Fixed frame $\R$: ground. Moving frame $\Rp$: air. $\vec V_a$, $\vec V_r$: velocities of the plane in $\R$ and in $\Rp$.
+F Z 5;p start 0 0;p town -12 -2;d 0 0 -12 -2;vb -2 0 -8 0 ~$\vec V_r$, 220 km/h;@2+ vg -10 0 -.7 -1.5 $\vec V_e$;m -12 -4 0 -4 ~120 km;m -13.4 -2 -13.4 0 20 km;i plane {-12*T} {-2*T} 180;vk 3 -2 0 2 N
+Q Velocity $\vec V_a$ relative to the ground? ;; 240 km/h west, 40 km/h south | 120 km/h west, 20 km/h south | 60 km/h west, 10 km/h south | 220 km/h west, 40 km/h south ;; Displacement over duration, component by component: $120/0.500$ and $20/0.500$.
 X These are the displacements in km. Divide by 0.500 h. | Divided by 2 h instead of 0.500 h. | 220 km/h is the speed relative to the air.
-D $\VA{M}=\dfrac{\Delta\vec r}{\Delta t}$: 240 km/h west and 40 km/h south.
-Q The velocity of the wind is the entrainment velocity $\vec V_e$. It is… ;; 20 km/h west, 40 km/h south | 460 km/h west, 40 km/h south | 20 km/h east, 40 km/h south | 240 km/h west, 40 km/h south ;; $\vec V_e=\VA{M}-\VR{M}$. West: $240-220=20$ km/h. South: $40-0=40$ km/h.
+D $\vec V_a=\dfrac{\Delta\vec r}{\Delta t}$: 240 km/h west and 40 km/h south.
+Q The velocity of the wind is the entrainment velocity $\vec V_e$. It is… ;; 20 km/h west, 40 km/h south | 460 km/h west, 40 km/h south | 20 km/h east, 40 km/h south | 240 km/h west, 40 km/h south ;; $\vec V_e=\vec V_a-\vec V_r$. West: $240-220=20$ km/h. South: $40-0=40$ km/h.
 X The relative velocity must be subtracted, not added. | The plane goes west faster than its airspeed: the wind helps, it blows to the west. | The airspeed of 220 km/h has not been subtracted.
-D $\vec V_e=\VA{M}-\VR{M}$: $(240-220)$ west and 40 south, in km/h.
+D $\vec V_e=\vec V_a-\vec V_r$: $(240-220)$ west and 40 south, in km/h.
 Q Magnitude and direction of the wind? ;; 45 km/h, 63° south of west | 60 km/h, 63° south of west | 45 km/h, 27° south of west | 45 km/h, 45° south of west ;; $\sqrt{20^2+40^2}=45$ km/h, $\tan\varphi=40/20=2$, so 63° south of west.
 X $20+40=60$: components do not add as numbers. | This angle is measured from the south. | 45° needs equal components.
 D $|\vec V_e|=\sqrt{20^2+40^2}=45\ \text{km/h},\quad\varphi=\arctan2=63°$ south of west
-Q Now the wind is 40 km/h due south. To travel due west over the ground, the nose must point… ;; $\arcsin\frac{40}{220}=10.5°$ north of west | $\arctan\frac{40}{220}=10.3°$ south of west | $10.5°$ south of west | $63°$ north of west ;; The north component of $\VR{M}$ must cancel 40 km/h, and 220 km/h is the hypotenuse.
+Q Now the wind is 40 km/h due south. To travel due west over the ground, the nose must point… ;; $\arcsin\frac{40}{220}=10.5°$ north of west | $\arctan\frac{40}{220}=10.3°$ south of west | $10.5°$ south of west | $63°$ north of west ;; The north component of $\vec V_r$ must cancel 40 km/h, and 220 km/h is the hypotenuse.
 X The tangent is wrong: 220 is the hypotenuse. And pointing south adds to the wind. | The wind already pushes to the south. | 63° was the direction of the first wind.
 D $220\sin\theta=40\ \Rightarrow\ \theta=10.5°$ north of west
 
@@ -572,11 +572,11 @@ D $x=D\ \Rightarrow\ t_1=\dfrac{D}{v_0\cos\alpha}$
 Q Its height at that moment? ;; $H-\frac12gt^2$, exactly the bird's height | $H$, above the bird | $\frac12gt^2$ | $0$ ;; $v_0\sin\alpha\,t_1=D\tan\alpha=H$. So $y=H-\frac12gt_1^2$, which is also the height of the bird.
 X Both have fallen by $\frac12gt_1^2$. | $\frac12gt^2$ is the fall, not the height. | This would need a slower bullet.
 D $y(t_1)=D\tan\alpha-\tfrac12gt_1^2=H-\tfrac12gt_1^2=y_{bird}(t_1)$
-Q Second method: the frame $\Rp$ of the falling bird. Acceleration of the bullet in $\Rp$? ;; $\vec0$ | $\vec g$ | $2\vec g$ | $-\vec g$ ;; $\Rp$ is in translation with $\vec a_e=\vec g$. So $\aR{M}=\aA{M}-\vec a_e=\vec g-\vec g=\vec0$.
+Q Second method: the frame $\Rp$ of the falling bird. Acceleration of the bullet in $\Rp$? ;; $\vec0$ | $\vec g$ | $2\vec g$ | $-\vec g$ ;; $\Rp$ is in translation with $\vec a_e=\vec g$. So $\vec a_r=\vec a_a-\vec a_e=\vec g-\vec g=\vec0$.
 X This is the acceleration in the frame of the ground. | $\vec a_e$ is subtracted, not added. | Both accelerations are $\vec g$, their difference is zero.
-D $\Rp$: bird, in translation, $\vec a_e=\vec g$. $\aR{M}=\vec g-\vec g=\vec0$.
+D $\Rp$: bird, in translation, $\vec a_e=\vec g$. $\vec a_r=\vec g-\vec g=\vec0$.
 Q So in $\Rp$ the bullet… ;; Goes in a straight line to the bird | Follows a parabola below it | Follows a parabola above it | Falls vertically ;; Zero acceleration means a straight line at constant velocity, in the direction of $\vec v_0$, so towards the bird. It hits, if this happens before the bird reaches the ground.
-X A parabola needs an acceleration in this frame. | Same: $\aR{M}=\vec0$. | Its velocity points towards the bird.
+X A parabola needs an acceleration in this frame. | Same: $\vec a_r=\vec0$. | Its velocity points towards the bird.
 D In $\Rp$: straight line towards the bird, so it hits for any $v_0$ large enough to arrive before the ground.
 
 # 3.34 | 3 | Boy on a rotating platform
@@ -612,20 +612,20 @@ X The factor 2 is missing. It comes from two places: $\dot r$ turns with $\ur$, 
 D $a_\theta=r\ddot\theta+2\dot r\dot\theta=0+2(32)(4)=256\ \text{ft/s}^2$
 
 # 3.36 | 3 | Child crossing a merry-go-round
-S A merry-go-round of radius $R$ turns at the constant angular velocity $\omega$. A child walks along a diameter from $A$ to $B$ at the constant speed $v_0$ relative to it. $\R$: ground, $\Rp$: merry-go-round, $M$: child.
+S A merry-go-round of radius $R$ turns at the constant angular velocity $\omega$. A child walks along a diameter from $A$ to $B$ at the constant speed $v_0$ relative to it. Fixed frame $\R$: ground. Moving frame $\Rp$: merry-go-round. $\vec V_a$, $\vec V_r$: velocities of the child in $\R$ and in $\Rp$.
 F =a 25+360*T;=s -5+10*T;Z 7;c 0 0 5 {a};p O 0 0;p A {-5*cd(a)} {-5*sd(a)};p B {5*cd(a)} {5*sd(a)};l A B;@2+ T person;i person {s*cd(a)} {s*sd(a)};w 0 0 ccw ;vk 6.4 -4 2.4 0 $X$;vk 6.4 -4 0 2.4 $Y$
-Q Path of the child in the frame $\Rp$ of the merry-go-round? ;; The diameter $AB$, a straight line | A spiral | A circle | A cycloid ;; In $\Rp$ the diameter is at rest and the child follows it with $\VR{M}$ constant.
+Q Path of the child in the frame $\Rp$ of the merry-go-round? ;; The diameter $AB$, a straight line | A spiral | A circle | A cycloid ;; In $\Rp$ the diameter is at rest and the child follows it with $\vec V_r$ constant.
 X This is what the ground sees. | He passes through the centre: it is not a circle around $O$. | Nothing rolls here.
-D In $\Rp$: straight line $AB$, $\VR{M}=v_0\,\ur$.
+D In $\Rp$: straight line $AB$, $\vec V_r=v_0\,\ur$.
 Q Now the ground $\R$. After the centre, $r=v_0t$ and $\theta=\omega t$. The path is… ;; $r=\dfrac{v_0}\omega\theta$, a spiral | $r=v_0\omega\theta$, a spiral | $r=\dfrac{v_0}\omega$, a circle | $\theta=0$, a straight line ;; Eliminate $t=\theta/\omega$. The distance grows regularly with the angle: a spiral of Archimedes.
 X Check the units: $v_0\omega$ is an acceleration. | $r$ is not constant: he walks. | The diameter turns for the ground.
 D $t=\dfrac\theta\omega\ \Rightarrow\ r=\dfrac{v_0}\omega\,\theta$
-Q Velocity $\VA{M}$? ;; $v_0\ur+r\omega\uth$ | $v_0\ur$ | $v_0\ur-r\omega\uth$ | $(v_0+r\omega)\ur$ ;; $\VA{M}=\VR{M}+\vec V_e$, with $\VR{M}=v_0\,\ur$ and $\vec V_e=r\omega\,\uth$ (circular motion of the point of the platform under his feet).
+Q Velocity $\vec V_a$? ;; $v_0\ur+r\omega\uth$ | $v_0\ur$ | $v_0\ur-r\omega\uth$ | $(v_0+r\omega)\ur$ ;; $\vec V_a=\vec V_r+\vec V_e$, with $\vec V_r=v_0\,\ur$ and $\vec V_e=r\omega\,\uth$ (circular motion of the point of the platform under his feet).
 X The entrainment velocity is missing. | $\omega>0$ carries him towards $+\uth$. | The two velocities are perpendicular.
-D $\VA{M}=\dot r\,\ur+r\dot\theta\,\uth=v_0\,\ur+r\omega\,\uth$
-Q Acceleration $\aA{M}$? ;; $-r\omega^2\ur+2v_0\omega\uth$ | $-r\omega^2\ur$ | $2v_0\omega\uth$ | $r\omega^2\ur+2v_0\omega\uth$ ;; $\ddot r=0$ and $\ddot\theta=0$, so $\vec a_r=\vec0$. What remains: $\vec a_e=-r\omega^2\,\ur$ and $\vec a_c=2v_0\omega\,\uth$.
+D $\vec V_a=\dot r\,\ur+r\dot\theta\,\uth=v_0\,\ur+r\omega\,\uth$
+Q Acceleration $\vec a_a$? ;; $-r\omega^2\ur+2v_0\omega\uth$ | $-r\omega^2\ur$ | $2v_0\omega\uth$ | $r\omega^2\ur+2v_0\omega\uth$ ;; $\ddot r=0$ and $\ddot\theta=0$, so $\vec a_r=\vec0$. What remains: $\vec a_e=-r\omega^2\,\ur$ and $\vec a_c=2v_0\omega\,\uth$.
 X The Coriolis acceleration is missing: he moves in a turning frame. | The entrainment acceleration is missing: $r\neq0$. | The entrainment acceleration is centripetal: minus sign.
-D $\aA{M}=(\ddot r-r\dot\theta^2)\,\ur+(r\ddot\theta+2\dot r\dot\theta)\,\uth=-r\omega^2\,\ur+2v_0\omega\,\uth$
+D $\vec a_a=(\ddot r-r\dot\theta^2)\,\ur+(r\ddot\theta+2\dot r\dot\theta)\,\uth=-r\omega^2\,\ur+2v_0\omega\,\uth$
 Q The crossing $AB=2R$ lasts exactly one turn of the merry-go-round. Then… ;; $v_0=\dfrac{R\omega}{\pi}$ | $v_0=R\omega$ | $v_0=2R\omega$ | $v_0=\dfrac{R\omega}{2\pi}$ ;; One turn lasts $\dfrac{2\pi}\omega$, and $2R=v_0\cdot\dfrac{2\pi}\omega$.
 X $\pi$ is missing: this compares him with a point of the rim. | Same, with a factor 2. | The child covers the diameter $2R$, not the radius.
 D $2R=v_0\,\dfrac{2\pi}\omega\ \Rightarrow\ v_0=\dfrac{R\omega}\pi$
@@ -829,40 +829,40 @@ D $AB=|\vec v_{A/B}|\,t=800\ \Rightarrow\ t=36.9\ \text{s}$
 # 3.47 | 3 | Three landings across a river
 S A river 400 m wide flows east at 30 m/min. A boat moves at 100 m/min relative to the water and leaves $A$ on the south bank. $B$ is exactly opposite $A$, and $C$ is 75 m downstream of $B$.
 F Z 5;r -2 0 11 8 river 0;p A 0 0;p B 0 8;p C 1.5 8;vg 4.6 4 2.4 0 30 m/min;T boat;i boat {2.4*T} {.4+7*T} 90;m -1.2 0 -1.2 8 ~400 m;m 0 9.4 1.5 9.4 75 m;vk 10.6 3 0 2 N
-Q Case 1: the boat points north. Crossing time? ;; $\dfrac{400}{100}=4.0$ min | $\dfrac{400}{104}=3.8$ min | $\dfrac{400}{30}=13.3$ min | $\dfrac{400}{75}=5.3$ min ;; Only the north component of $\VA{M}$ counts: 100 m/min, since the current is due east.
+Q Case 1: the boat points north. Crossing time? ;; $\dfrac{400}{100}=4.0$ min | $\dfrac{400}{104}=3.8$ min | $\dfrac{400}{30}=13.3$ min | $\dfrac{400}{75}=5.3$ min ;; Only the north component of $\vec V_a$ counts: 100 m/min, since the current is due east.
 X 104 m/min is the speed along the inclined path, longer than 400 m. | The current does not carry it north. | 75 m is a distance, not a speed.
-D $\VA{M}=\VR{M}+\vec V_e=100\,\uy+30\,\ux\ \Rightarrow\ t=\dfrac{400}{100}=4.0\ \text{min}$
+D $\vec V_a=\vec V_r+\vec V_e=100\,\uy+30\,\ux\ \Rightarrow\ t=\dfrac{400}{100}=4.0\ \text{min}$
 Q Landing point, and distance covered over the ground? ;; 120 m east of $B$, 418 m | 75 m east of $B$, 407 m | 120 m east of $B$, 520 m | 30 m east of $B$, 401 m ;; Drift: $30\times4.0=120$ m. Path: $\sqrt{400^2+120^2}=418$ m.
 X 75 m would need a shorter time. | $400+120$: the path is the hypotenuse. | 30 m is the drift in one minute.
 D $x=30\times4.0=120\ \text{m},\quad d=\sqrt{400^2+120^2}=418\ \text{m}$
-Q Case 2: the boat points straight at $C$ (75 m east for 400 m north). Crossing time? ;; $\dfrac{407}{100}=4.07$ min | $4.00$ min | $3.13$ min | $5.40$ min ;; $AC=407$ m, so the north component of $\VR{M}$ is $100\times\dfrac{400}{407}=98.3$ m/min.
+Q Case 2: the boat points straight at $C$ (75 m east for 400 m north). Crossing time? ;; $\dfrac{407}{100}=4.07$ min | $4.00$ min | $3.13$ min | $5.40$ min ;; $AC=407$ m, so the north component of $\vec V_r$ is $100\times\dfrac{400}{407}=98.3$ m/min.
 X Now the boat is a little inclined: its north component is smaller than 100. | The current does not help to cross. | The current does not slow down the crossing.
 D $V_{north}=100\times\dfrac{400}{407}=98.3\ \text{m/min},\quad t=\dfrac{400}{98.3}=4.07\ \text{min}$
 Q Where does it land? ;; 197 m east of $B$ | 75 m east of $B$ | 122 m east of $B$ | 47 m east of $B$ ;; The boat itself brings 75 m, and the current $30\times4.07=122$ m more. Pointing at the goal is not enough.
 X This would be right in still water. | The 75 m of the boat have been forgotten. | The current adds, it does not subtract.
 D $x=75+30\times4.07=197\ \text{m}$ east of $B$: it misses $C$.
-Q Case 3: to really arrive at $C$, the east component of $\VR{M}$ must be… ;; Negative: to the west | Positive: to the east | Zero | Equal to the current ;; With the nose due north the boat already drifts 120 m, and only 75 m are wanted.
+Q Case 3: to really arrive at $C$, the east component of $\vec V_r$ must be… ;; Negative: to the west | Positive: to the east | Zero | Equal to the current ;; With the nose due north the boat already drifts 120 m, and only 75 m are wanted.
 X Then it lands even farther than 120 m. | This is case 1: 120 m. | Then the drift would be twice as large.
-D Wanted: $75\ \text{m}<120\ \text{m}$, so $\VR{M}$ must have a component to the west.
+D Wanted: $75\ \text{m}<120\ \text{m}$, so $\vec V_r$ must have a component to the west.
 Q With the nose 6.5° west of north it crosses in 4.03 min. Speed relative to the ground? ;; $\dfrac{407}{4.03}=101$ m/min | $100$ m/min | $\sqrt{100^2+30^2}=104$ m/min | $100-30=70$ m/min ;; On the ground it goes straight from $A$ to $C$, 407 m.
 X This is the speed relative to the water. | This is case 1. | The two velocities are not on the same line.
-D $|\VA{M}|=\dfrac{AC}{t}=\dfrac{407}{4.03}=101\ \text{m/min}$
+D $|\vec V_a|=\dfrac{AC}{t}=\dfrac{407}{4.03}=101\ \text{m/min}$
 
 # 3.48 | 3 | Bolt in an accelerating elevator
-S An elevator starts from rest and accelerates upwards at 4.00 m/s². At the same moment a bolt falls from its ceiling, 3.00 m above its floor. $\R$: ground, $\Rp$: elevator, $M$: bolt. $g=9.80$ m/s².
+S An elevator starts from rest and accelerates upwards at 4.00 m/s². At the same moment a bolt falls from its ceiling, 3.00 m above its floor. Fixed frame $\R$: ground. Moving frame $\Rp$: elevator. Indices $a$ and $r$: motion of the bolt in $\R$ and in $\Rp$. $g=9.80$ m/s².
 F =t .659*T;Z 4;r 0 {4*t*t} 5 6 cabin;h 8 0 14 0;p • 2.5 {6-9.8*t*t};va 6 {1.5+4*t*t} 0 2.6 4.00 m/s²;m -.9 {4*t*t} -.9 {6+4*t*t} ~3.00 m;i stand 1.2 {.2+4*t*t};i stand 10 0;vp 12.5 6 0 -1.8 $\vec g$;t 10 4.6 landing
-Q Acceleration of the bolt relative to the elevator? ;; 13.8 m/s² down | 5.8 m/s² down | 9.8 m/s² down | 4.0 m/s² down ;; $\Rp$ is in translation: $\aR{M}=\aA{M}-\vec a_e=-9.80\,\uz-4.00\,\uz=-13.8\,\uz$. The floor comes up faster and faster.
-X This would be an elevator accelerating downwards. | This is $\aA{M}$, in the frame of the ground. | This is $\vec a_e$.
-D $\aR{M}=\aA{M}-\vec a_e=(-9.80-4.00)\,\uz=-13.8\,\uz\ \text{m/s}^2$
+Q Acceleration of the bolt relative to the elevator? ;; 13.8 m/s² down | 5.8 m/s² down | 9.8 m/s² down | 4.0 m/s² down ;; $\Rp$ is in translation: $\vec a_r=\vec a_a-\vec a_e=-9.80\,\uz-4.00\,\uz=-13.8\,\uz$. The floor comes up faster and faster.
+X This would be an elevator accelerating downwards. | This is $\vec a_a$, in the frame of the ground. | This is $\vec a_e$.
+D $\vec a_r=\vec a_a-\vec a_e=(-9.80-4.00)\,\uz=-13.8\,\uz\ \text{m/s}^2$
 Q Time to reach the floor? ;; $\sqrt{\dfrac{2\times3.00}{13.8}}=0.659$ s | $\sqrt{\dfrac{2\times3.00}{9.80}}=0.782$ s | $\sqrt{\dfrac{2\times3.00}{5.80}}=1.02$ s | $\dfrac{2\times3.00}{13.8}=0.435$ s ;; In $\Rp$: from rest, 3.00 m with 13.8 m/s².
 X This is for an elevator at constant velocity. | This is for an elevator that accelerates downwards. | The square root is missing.
 D In $\Rp$: $3.00=\tfrac12(13.8)t^2\ \Rightarrow\ t=0.659\ \text{s}$
 Q Speed at the floor, relative to the elevator? ;; $13.8\,t=9.10$ m/s | $9.80\,t=6.46$ m/s | $7.67$ m/s | $5.80\,t=3.82$ m/s ;; In $\Rp$ the acceleration is 13.8 m/s²: $13.8\times0.659=9.10$ m/s.
 X This is the speed relative to the ground. | This is for an elevator at constant velocity. | This uses 5.80 m/s².
-D $|\VR{M}|=13.8\times0.659=9.10\ \text{m/s}$
+D $|\vec V_r|=13.8\times0.659=9.10\ \text{m/s}$
 Q And relative to the ground? ;; 6.46 m/s | 9.10 m/s | 2.64 m/s | 11.7 m/s ;; In $\R$ it is a free fall from rest: $gt=6.46$ m/s. Check: the elevator goes up at 2.64 m/s, and $9.10-2.64=6.46$.
 X This is the relative speed. | This is the speed of the elevator, $4.00\,t$. | The two velocities have opposite directions.
-D $\VA{M}=-gt\,\uz=-6.46\,\uz\ \text{m/s}$, and $\VR{M}+\vec V_e=-9.10+2.64=-6.46$: check.
+D $\vec V_a=-gt\,\uz=-6.46\,\uz\ \text{m/s}$, and $\vec V_r+\vec V_e=-9.10+2.64=-6.46$: check.
 Q Distance fallen by the bolt, inside the elevator and for the ground? ;; 3.00 m inside, 2.13 m outside | 3.00 m for both | 2.13 m inside, 3.00 m outside | 3.00 m inside, 3.87 m outside ;; Inside: 3.00 m by definition. On the ground: $\frac12gt^2=2.13$ m. The floor has risen the other 0.87 m.
 X The distance depends on the frame. | The two have been exchanged. | The floor comes up, so the bolt needs less than 3.00 m on the ground.
 D In $\Rp$: 3.00 m. In $\R$: $\tfrac12gt^2=2.13$ m, and the floor rises $\tfrac12(4.00)t^2=0.87$ m.
@@ -891,7 +891,7 @@ X For the post, the windsurfer moves at $\vec v$. | For the boat, the windsurfer
 D $\Rp$: attached to the windsurfer, in uniform translation at $\vec V_e=\vec v$. The target is at rest at $N$.
 Q In $\Rp$ the boat has the constant velocity $\vec u-\vec v$. It reaches $N$ if this velocity is… ;; Along $PN$ | Perpendicular to $PN$ | Along $\vec v$ | Zero ;; A constant velocity gives a straight line. To go from $P$ to the fixed point $N$, it must point along $\overrightarrow{PN}$.
 X Then the boat passes beside the target. | This is the direction of the windsurfer over the sea. | Then the distance would not change.
-D $\VR{M}=\vec u-\vec v$ must be parallel to $\overrightarrow{PN}$.
+D $\vec V_r=\vec u-\vec v$ must be parallel to $\overrightarrow{PN}$.
 Q So the components perpendicular to $PN$ satisfy… ;; $u\sin\beta=v\sin\alpha$ | $u\cos\beta=v\cos\alpha$ | $u\sin\beta=v\cos\alpha$ | $u\beta=v\alpha$ ;; $\vec u$ and $\vec v$ must have the same component perpendicular to $PN$, so that the difference has none.
 X These are the components along $PN$. | Both angles are measured from the line $PN$: same function for both. | Angles are not components.
 D Perpendicular to $PN$: $u\sin\beta-v\sin\alpha=0\ \Rightarrow\ \sin\beta=\dfrac vu\sin\alpha$

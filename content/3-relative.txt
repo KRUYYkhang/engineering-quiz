@@ -1,33 +1,33 @@
 @ Chapter 3 | Relative motion
 
 # R1 | 1 | Rain seen from a moving car
-S A car drives at 60 km/h. For the ground, the rain falls vertically. The driver sees it fall at 30° to the horizontal. $\R$: ground, $\Rp$: car, $M$: a drop. Find the speed of the rain in each frame.
-F Z 4;r -13 -1 11.4 7.8 rain;h -13 -1 6 -1;i car {-10.6+5*T} -1;v 3 5.8 0 -5.8 $\VA{M}$;@1+ vg 3 5.8 -10 0 ~$-\vec V_e$;@2 vb 3 5.8 -10 -5.8 ~$\VR{M}$;p • {3-10*T} {5.8-5.8*T};?@2+ e -7 0 0 30 30°
-Q The entrainment velocity $\vec V_e$ is… ;; The velocity of the car relative to the ground, 60 km/h | The velocity of the rain relative to the ground | $\vec0$ | $60\cos30°$ km/h ;; $\Rp$ is attached to the car and in translation. $\vec V_e$ is the velocity, relative to $\R$, of the point of $\Rp$ that coincides with $M$: the same as the car.
-X This is the absolute velocity $\VA{M}$. | It is zero only if $\Rp$ does not move relative to $\R$. | The angle does not change the velocity of the car.
+S A car drives at 60 km/h. For the ground, the rain falls vertically. The driver sees it fall at 30° to the horizontal. Fixed frame $\R$: ground. Moving frame $\Rp$: car. $\vec V_a$, $\vec V_r$: velocities of the rain in $\R$ and in $\Rp$. Find the speed of the rain in each frame.
+F Z 4;r -13 -1 11.4 7.8 rain;h -13 -1 6 -1;i car {-10.6+5*T} -1;v 3 5.8 0 -5.8 $\vec V_a$;@1+ vg 3 5.8 -10 0 ~$-\vec V_e$;@2 vb 3 5.8 -10 -5.8 ~$\vec V_r$;p • {3-10*T} {5.8-5.8*T};@2+ ?e -7 0 0 30 30°
+Q The entrainment velocity $\vec V_e$ is… ;; The velocity of the car relative to the ground, 60 km/h | The velocity of the rain relative to the ground | $\vec0$ | $60\cos30°$ km/h ;; $\Rp$ is attached to the car and in translation. $\vec V_e$ is the velocity, relative to $\R$, of the point of $\Rp$ that coincides with the drop: the same as the car.
+X This is the absolute velocity $\vec V_a$. | It is zero only if $\Rp$ does not move relative to $\R$. | The angle does not change the velocity of the car.
 D $\R$: ground, $\Rp$: car, in translation. $\vec V_e=\vec v(\text{car}/\R)$, horizontal, 60 km/h.
-Q $\VR{M}=\VA{M}-\vec V_e$: a vertical vector minus a horizontal one. In this triangle, the 30° angle is between… ;; $\VR{M}$ and the horizontal side, 60 km/h | $\VA{M}$ and $\vec V_e$ | $\VR{M}$ and $\VA{M}$ | $\VA{M}$ and the horizontal ;; The driver sees $\VR{M}$, and he measures the angle from the horizontal.
-X These two are perpendicular. | This angle is $90°-30°=60°$. | $\VA{M}$ is vertical.
-D Right triangle: horizontal side 60 km/h, vertical side $|\VA{M}|$, hypotenuse $|\VR{M}|$.
-Q Speed of the rain relative to the ground? ;; $60\tan30°=34.6$ km/h | $60/\tan30°=104$ km/h | $60\sin30°=30$ km/h | $60\cos30°=52$ km/h ;; $\tan30°=\dfrac{\text{opposite}}{\text{adjacent}}=\dfrac{|\VA{M}|}{60}$.
+Q $\vec V_r=\vec V_a-\vec V_e$: a vertical vector minus a horizontal one. In this triangle, the 30° angle is between… ;; $\vec V_r$ and the horizontal side, 60 km/h | $\vec V_a$ and $\vec V_e$ | $\vec V_r$ and $\vec V_a$ | $\vec V_a$ and the horizontal ;; The driver sees $\vec V_r$, and he measures the angle from the horizontal.
+X These two are perpendicular. | This angle is $90°-30°=60°$. | $\vec V_a$ is vertical.
+D Right triangle: horizontal side 60 km/h, vertical side $|\vec V_a|$, hypotenuse $|\vec V_r|$.
+Q Speed of the rain relative to the ground? ;; $60\tan30°=34.6$ km/h | $60/\tan30°=104$ km/h | $60\sin30°=30$ km/h | $60\cos30°=52$ km/h ;; $\tan30°=\dfrac{\text{opposite}}{\text{adjacent}}=\dfrac{|\vec V_a|}{60}$.
 X The vertical side is opposite to 30°: multiply by the tangent. | The sine needs the hypotenuse, not 60. | The cosine needs the hypotenuse too.
-D $|\VA{M}|=60\tan30°=34.6\ \text{km/h}$
-Q Speed relative to the car? ;; $\dfrac{60}{\cos30°}=69.3$ km/h | $60\cos30°=52$ km/h | $\dfrac{60}{\sin30°}=120$ km/h | $60+34.6=94.6$ km/h ;; $\cos30°=\dfrac{60}{|\VR{M}|}$. Check: $\sqrt{60^2+34.6^2}=69.3$ km/h. The hypotenuse is the longest side.
+D $|\vec V_a|=60\tan30°=34.6\ \text{km/h}$
+Q Speed relative to the car? ;; $\dfrac{60}{\cos30°}=69.3$ km/h | $60\cos30°=52$ km/h | $\dfrac{60}{\sin30°}=120$ km/h | $60+34.6=94.6$ km/h ;; $\cos30°=\dfrac{60}{|\vec V_r|}$. Check: $\sqrt{60^2+34.6^2}=69.3$ km/h. The hypotenuse is the longest side.
 X The hypotenuse cannot be shorter than a side. | 60 km/h is adjacent to the angle: cosine, not sine. | Perpendicular vectors do not add as numbers.
-D $|\VR{M}|=\dfrac{60}{\cos30°}=69.3\ \text{km/h}$
+D $|\vec V_r|=\dfrac{60}{\cos30°}=69.3\ \text{km/h}$
 
 # R2 | 1 | Wind seen from a moving car
-S A driver goes north. At 50 km/h, the wind seems to blow from the east. At 80 km/h, it seems to blow from the north-east. The real wind $\vec W$ is the same. $\ux$: east, $\uy$: north. $\R$: ground, $\Rp$: car. Find $\vec W$.
+S A driver goes north. At 50 km/h, the wind seems to blow from the east. At 80 km/h, it seems to blow from the north-east. The real wind $\vec W$ is the same. $\ux$: east, $\uy$: north. Fixed frame $\R$: ground. Moving frame $\Rp$: car. Find $\vec W$.
 F Z 4;R 0 -5 0 8;i cartop 0 {-3+5*T} 90;vg 0 {-1.6+5*T} 0 4 $\vec V_e$: car, north;@1..4+ t -6 3 $\vec W=?$;vk 8 0 0 2.6 N;vk 8 0 2.6 0 E;vk 8 0 -2.6 0 W;@4+ vk -1 -1 -1.8 3 $\vec W$
-Q What does the driver feel? ;; $\vec W-\vec v_{car}$ | $\vec W+\vec v_{car}$ | $\vec W$ | $\vec v_{car}-\vec W$ ;; The air is the moving object $M$: $\VA{M}=\vec W$ and $\vec V_e=\vec v_{car}$. He feels $\VR{M}$.
+Q What does the driver feel? ;; $\vec W-\vec v_{car}$ | $\vec W+\vec v_{car}$ | $\vec W$ | $\vec v_{car}-\vec W$ ;; The object studied is the air: $\vec V_a=\vec W$ and $\vec V_e=\vec v_{car}$. He feels $\vec V_r$.
 X The velocity of the car is subtracted. | This is the wind for somebody at rest on the ground. | This is the opposite vector.
-D $M$: the air. $\VR{M}=\VA{M}-\vec V_e=\vec W-\vec v_{car}$
-Q First reading, at 50 km/h: the apparent wind goes due west. So… ;; $W_y=50$ km/h | $W_y=0$ | $W_x=-50$ km/h | $W_x=0$ ;; $\VR{M}=W_x\,\ux+(W_y-50)\,\uy$ has no north component, so $W_y-50=0$.
+D Object studied: the air. $\vec V_r=\vec V_a-\vec V_e=\vec W-\vec v_{car}$
+Q First reading, at 50 km/h: the apparent wind goes due west. So… ;; $W_y=50$ km/h | $W_y=0$ | $W_x=-50$ km/h | $W_x=0$ ;; $\vec V_r=W_x\,\ux+(W_y-50)\,\uy$ has no north component, so $W_y-50=0$.
 X It is $W_y-50$ that is zero, not $W_y$. | This reading says nothing about the value of $W_x$, only its sign. | The apparent wind goes west: $W_x$ is not zero.
-D $\VR{M}=W_x\,\ux+(W_y-50)\,\uy\ \Rightarrow\ W_y=50\ \text{km/h}$
-Q Second reading, at 80 km/h: from the north-east means towards the south-west. So… ;; $W_x=W_y-80$ | $W_x=-(W_y-80)$ | $W_x=0$ | $W_x=-80$ ;; The two components of $\VR{M}$ are equal, and both negative: $W_x=W_y-80$.
+D $\vec V_r=W_x\,\ux+(W_y-50)\,\uy\ \Rightarrow\ W_y=50\ \text{km/h}$
+Q Second reading, at 80 km/h: from the north-east means towards the south-west. So… ;; $W_x=W_y-80$ | $W_x=-(W_y-80)$ | $W_x=0$ | $W_x=-80$ ;; The two components of $\vec V_r$ are equal, and both negative: $W_x=W_y-80$.
 X This is a wind from the north-west or the south-east. | Then the apparent wind would be along the north–south line. | The equality is between $W_x$ and $W_y-80$.
-D $\VR{M}=W_x\,\ux+(W_y-80)\,\uy$ towards the south-west: $W_x=W_y-80<0$
+D $\vec V_r=W_x\,\ux+(W_y-80)\,\uy$ towards the south-west: $W_x=W_y-80<0$
 Q So $\vec W$ is… ;; $-30\,\ux+50\,\uy$ km/h | $-50\,\ux+30\,\uy$ km/h | $30\,\ux+50\,\uy$ km/h | $-30\,\ux-30\,\uy$ km/h ;; $W_y=50$ and $W_x=50-80=-30$.
 X The two components have been exchanged. | The first reading says that $W_x<0$. | This is the apparent wind of the second reading.
 D $\vec W=-30\,\ux+50\,\uy\ \text{km/h}$
@@ -36,21 +36,21 @@ X 31° is measured from the north, not from the west. | $30+50$: components do n
 D $|\vec W|=58.3\ \text{km/h},\quad\varphi=\arctan\dfrac{30}{50}=31°$ west of north (the wind blows from the south-south-east)
 
 # R3 | 2 | Swimmer crossing a river
-S A river of width $L=0.25$ km flows at $V=1$ km/h along $\ux$. A swimmer swims at $v=2$ km/h relative to the water. $\R$: banks, $\Rp$: water, $M$: swimmer.
-F Z 5;r -1.6 0 11 5 river 0;p A 0 0;p A' 0 5;T •;p • {2.5*T} {5*T};vb 0 0 0 3.2 ~$\vec v$;@1+ vg 4.5 2.5 2.2 0 $\vec V$;m 8 0 8 5 $L$;vk 10.8 1 1.7 0 $\vec u_x$;vk 10.8 1 0 1.7 $\vec u_y$;@2+ v 0 0 1.6 3.2 $\VA{M}$
+S A river of width $L=0.25$ km flows at $V=1$ km/h along $\ux$. A swimmer swims at $v=2$ km/h relative to the water. Fixed frame $\R$: banks. Moving frame $\Rp$: water. $\vec V_a$, $\vec V_r$: velocities of the swimmer in $\R$ and in $\Rp$.
+F Z 5;r -1.6 0 11 5 river 0;p A 0 0;p A' 0 5;T •;p • {2.5*T} {5*T};vb 0 0 0 3.2 ~$\vec v$;@1+ vg 4.5 2.5 2.2 0 $\vec V$;m 8 0 8 5 $L$;vk 10.8 1 1.7 0 $\vec u_x$;vk 10.8 1 0 1.7 $\vec u_y$;@2+ v 0 0 1.6 3.2 $\vec V_a$
 Q Which frame moves, and what is the entrainment velocity? ;; The water, $V\ux$ | The swimmer, $v\uy$ | The banks, $\vec0$ | The water, $v\uy$ ;; The water is in uniform translation relative to the banks: every point of it has the velocity $V\,\ux$.
 X This is the relative velocity of the swimmer. | The banks are the fixed frame $\R$. | $v$ is the speed of the swimmer, not of the water.
 D $\Rp$: water, in uniform translation. $\vec V_e=V\,\ux$
-Q First attempt: he points straight across, $\VR{M}=v\,\uy$. $\VA{M}$ is… ;; $V\ux+v\uy$ | $v\uy$ | $(V+v)\ux$ | $v\uy-V\ux$ ;; $\VA{M}=\VR{M}+\vec V_e$. Its magnitude is $\sqrt{V^2+v^2}=\sqrt5=2.24$ km/h.
+Q First attempt: he points straight across, $\vec V_r=v\,\uy$. $\vec V_a$ is… ;; $V\ux+v\uy$ | $v\uy$ | $(V+v)\ux$ | $v\uy-V\ux$ ;; $\vec V_a=\vec V_r+\vec V_e$. Its magnitude is $\sqrt{V^2+v^2}=\sqrt5=2.24$ km/h.
 X The water carries him along $\ux$. | The two velocities are perpendicular. | The entrainment velocity is added.
-D $\VA{M}=\VR{M}+\vec V_e=V\,\ux+v\,\uy$
+D $\vec V_a=\vec V_r+\vec V_e=V\,\ux+v\,\uy$
 Q Crossing time? ;; $\dfrac Lv=7.5$ min | $\dfrac L{\sqrt{V^2+v^2}}=6.7$ min | $\dfrac LV=15$ min | $\dfrac L{V+v}=5.0$ min ;; Only the component along $\uy$ crosses the river: $0.25/2=0.125$ h.
 X This speed goes with the inclined path, longer than $L$. | The current does not cross the river. | The two velocities do not add as numbers.
 D $y=vt=L\ \Rightarrow\ t=\dfrac Lv=0.125\ \text{h}=7.5\ \text{min}$
 Q Drift, and path in $\R$? ;; 125 m, straight line $x=\frac Vv\,y$ | 250 m, straight line | 125 m, parabola | 62.5 m, straight line ;; $x=Vt=1\times0.125=0.125$ km. Both velocities are constant, so the path is straight: $x=\dfrac Vv\,y$.
 X The current is half of his speed, so the drift is $L/2$. | A curve would need an acceleration. | The drift is $\frac VvL=\frac L2=125$ m.
 D $x=Vt,\ y=vt\ \Rightarrow\ x=\dfrac Vv\,y$, drift $\dfrac{VL}v=125$ m
-Q Second attempt: he wants to arrive exactly opposite. Angle $\beta$ of $\VR{M}$ with $\uy$? ;; $\arcsin\frac Vv=30°$ upstream | $30°$ downstream | $\arctan\frac Vv=26.6°$ upstream | $\arccos\frac Vv=60°$ upstream ;; $\VA{M}$ must have no component along $\ux$: $V-v\sin\beta=0$.
+Q Second attempt: he wants to arrive exactly opposite. Angle $\beta$ of $\vec V_r$ with $\uy$? ;; $\arcsin\frac Vv=30°$ upstream | $30°$ downstream | $\arctan\frac Vv=26.6°$ upstream | $\arccos\frac Vv=60°$ upstream ;; $\vec V_a$ must have no component along $\ux$: $V-v\sin\beta=0$.
 X Then the current and his own motion add. | $v$ is the hypotenuse, so it is a sine. | 60° is the angle with the banks, not with $\uy$.
 D $V-v\sin\beta=0\ \Rightarrow\ \sin\beta=\dfrac Vv=\dfrac12\ \Rightarrow\ \beta=30°$
 Q Crossing time in this case? ;; $\dfrac L{v\cos\beta}=8.7$ min | $\dfrac Lv=7.5$ min | $\dfrac L{v\sin\beta}=15$ min | $\dfrac{L\cos\beta}v=6.5$ min ;; The component along $\uy$ is only $v\cos30°=1.73$ km/h.
@@ -66,9 +66,9 @@ F Z 5;h -3 0 28 0;i cannon -1 0;p • {6+6*T} .7;p • {11+6*T} .7;i target {20+
 Q In $\R$, distance between two successive projectiles? ;; $vT$ | $v_0T$ | $(v-v_0)T$ | $(v+v_0)T$ ;; When the second one leaves, the first one has already covered $vT$. They have the same speed, so this distance stays constant.
 X This is the distance covered by the target during $T$. | The target plays no role between two projectiles. | Same reason.
 D $\delta=vT$ (constant, same speed for all the projectiles)
-Q Speed of a projectile in the frame $\Rp$ of the target? ;; $v-v_0$ | $v+v_0$ | $v$ | $v_0$ ;; $\VR{M}=\VA{M}-\vec V_e$, and both go the same way: $v-v_0$.
+Q Speed of a projectile in the frame $\Rp$ of the target? ;; $v-v_0$ | $v+v_0$ | $v$ | $v_0$ ;; $\vec V_r=\vec V_a-\vec V_e$, and both go the same way: $v-v_0$.
 X This is for a target that comes towards the gun. | This is the speed in $\R$. | This is the speed of the target.
-D $\VR{M}=(v-v_0)\,\ux$, with $\vec V_e=v_0\,\ux$
+D $\vec V_r=(v-v_0)\,\ux$, with $\vec V_e=v_0\,\ux$
 Q At the first hit, the second projectile is still at the distance $vT$. In $\Rp$ the target is at rest, so… ;; $T'=\dfrac{vT}{v-v_0}$ | $T'=\dfrac{(v-v_0)T}{v}$ | $T'=T$ | $T'=\dfrac{vT}{v+v_0}$ ;; Distance over relative speed.
 X The fraction is upside down. | This would need a target at rest. | This is a target that comes closer.
 D $T'=\dfrac{vT}{v-v_0}$
@@ -77,7 +77,7 @@ X This happens when the target comes closer. | Only if $v_0=0$. | When $v_0\to v
 D $\dfrac{T'}T=\dfrac{v}{v-v_0}>1,\quad T'\to\infty\ \text{when}\ v_0\to v$
 
 # R5 | 2 | Falling ball seen from two cars
-S A ball $M$ is released from rest at the height $H$ above $O$ at $t=0$. Car 1 passes $O$ at $t=0$ with the constant velocity $v_0\,\ux$. Car 2 starts from $O$ at $t=0$, from rest, with the constant acceleration $a_0\,\ux$. $\uy$ points up. Describe the motion of $M$ for each driver.
+S A ball is released from rest at the height $H$ above $O$ at $t=0$. Car 1 passes $O$ at $t=0$ with the constant velocity $v_0\,\ux$. Car 2 starts from $O$ at $t=0$, from rest, with the constant acceleration $a_0\,\ux$. $\uy$ points up. Describe its motion for each driver.
 F Z 4;h -5 0 20 0;p O 0 0;T •;p • 0 {9-9*T*T};vp 0 9 0 -3.4 $\vec g$;i car {10*T} 0;vg {3.4+10*T} 1.6 5 0 $\vec v_0$ or $\vec a_0$;m -2.6 0 -2.6 9 $H$
 Q Is the frame of car 1 Galilean, like the ground? ;; Yes: it is in uniform translation | No, because it moves | No, because it rotates | Only at $t=0$ ;; A frame in uniform translation relative to a Galilean frame is Galilean. The frame of car 2 is not: it accelerates.
 X To move is not a problem. To accelerate or to turn is. | The car goes straight. | Its velocity stays constant.
@@ -104,37 +104,37 @@ F =a 60-45*T;=x 50*cd(a);=y 50*sd(a);=s -58+46*T;Z 5;O .4444;R -70 50 0 50;R 0 -
 Q Direction of the velocity of $A$? ;; $\sin40°\,\ux-\cos40°\,\uy$ | $\cos40°\,\ux+\sin40°\,\uy$ | $-\sin40°\,\ux+\cos40°\,\uy$ | $\cos40°\,\ux-\sin40°\,\uy$ ;; The velocity is perpendicular to the radius, in the clockwise sense: to the right and down.
 X This is the direction of the radius. | This is the anticlockwise sense. | It is not perpendicular to the radius: the dot product is not zero.
 D $\vec u_t=\sin40°\,\ux-\cos40°\,\uy$, perpendicular to $\vec{OA}$
-Q $\VA{A}=4.5\,\ux-5.4\,\uy$ m/s. So $\VR{A}$ is… ;; $-4.0\,\ux-5.4\,\uy$ m/s | $13.0\,\ux-5.4\,\uy$ m/s | $4.0\,\ux+5.4\,\uy$ m/s | $-4.0\,\ux$ m/s ;; $\Rp$ is in translation with $B$: $\vec V_e=8.5\,\ux$. Subtract it. Magnitude 6.7 m/s, 53° below $-\ux$.
+Q $\vec v_A=4.5\,\ux-5.4\,\uy$ m/s. So $\vec v_{A/B}$ is… ;; $-4.0\,\ux-5.4\,\uy$ m/s | $13.0\,\ux-5.4\,\uy$ m/s | $4.0\,\ux+5.4\,\uy$ m/s | $-4.0\,\ux$ m/s ;; $\Rp$ is in translation with $B$: $\vec V_e=8.5\,\ux$. Subtract it. Magnitude 6.7 m/s, 53° below $-\ux$.
 X The entrainment velocity has been added. | This is the velocity of $B$ relative to $A$. | The $\uy$ component has disappeared.
-D $\VR{A}=\VA{A}-\vec V_e=(4.5-8.5)\,\ux-5.4\,\uy=-4.0\,\ux-5.4\,\uy\ \text{m/s}$
+D $\vec v_{A/B}=\vec v_A-\vec V_e=(4.5-8.5)\,\ux-5.4\,\uy=-4.0\,\ux-5.4\,\uy\ \text{m/s}$
 Q Normal acceleration of $A$? ;; $\dfrac{v_A^2}R=0.98$ m/s² | $\dfrac{v_A}R=0.14$ m/s² | $0.50$ m/s² | $9.8$ m/s² ;; $49/50=0.98$ m/s², towards the centre.
 X The speed must be squared. | This is the tangential part. | This is $g$, or a power of ten lost.
 D $a_n=\dfrac{7^2}{50}=0.98\ \text{m/s}^2$, towards $O$
-Q $\aA{A}=0.5\,\vec u_t+0.98\,\vec u_n$ is… ;; $-0.43\,\ux-1.01\,\uy$ m/s² | $1.07\,\ux+0.25\,\uy$ m/s² | $0.32\,\ux-0.38\,\uy$ m/s² | $-0.75\,\ux-0.63\,\uy$ m/s² ;; $0.5(0.643,-0.766)+0.98(-0.766,-0.643)$. The centre is down to the left of $A$.
+Q $\vec a_A=0.5\,\vec u_t+0.98\,\vec u_n$ is… ;; $-0.43\,\ux-1.01\,\uy$ m/s² | $1.07\,\ux+0.25\,\uy$ m/s² | $0.32\,\ux-0.38\,\uy$ m/s² | $-0.75\,\ux-0.63\,\uy$ m/s² ;; $0.5(0.643,-0.766)+0.98(-0.766,-0.643)$. The centre is down to the left of $A$.
 X Here $\vec u_n$ points away from the centre. | This is the tangential part alone. | This is the normal part alone.
-D $\aA{A}=(0.32-0.75)\,\ux+(-0.38-0.63)\,\uy=-0.43\,\ux-1.01\,\uy\ \text{m/s}^2$
-Q $\aR{A}$? ;; $-1.13\,\ux-1.01\,\uy$: 1.52 m/s² | $0.27\,\ux-1.01\,\uy$: 1.05 m/s² | $-0.43\,\ux-1.01\,\uy$: 1.10 m/s² | $1.13\,\ux+1.01\,\uy$: 1.52 m/s² ;; $\vec a_e=0.7\,\ux$, the acceleration of $B$. Subtract it.
+D $\vec a_A=(0.32-0.75)\,\ux+(-0.38-0.63)\,\uy=-0.43\,\ux-1.01\,\uy\ \text{m/s}^2$
+Q $\vec a_{A/B}$? ;; $-1.13\,\ux-1.01\,\uy$: 1.52 m/s² | $0.27\,\ux-1.01\,\uy$: 1.05 m/s² | $-0.43\,\ux-1.01\,\uy$: 1.10 m/s² | $1.13\,\ux+1.01\,\uy$: 1.52 m/s² ;; $\vec a_e=0.7\,\ux$, the acceleration of $B$. Subtract it.
 X $\vec a_e$ has been added. | $\vec a_e$ has been forgotten: $B$ speeds up. | This is the opposite vector.
-D $\aR{A}=\aA{A}-\vec a_e=(-0.43-0.7)\,\ux-1.01\,\uy=-1.13\,\ux-1.01\,\uy\ \text{m/s}^2$
-Q Why is there no Coriolis acceleration? ;; $\Rp$ is in translation: $\Om=\vec0$ | There is one, because $A$ turns | There is one, because $B$ accelerates | $A$ is too slow ;; $\vec a_c=2\,\Om\wedge\VR{A}$. It needs a frame that rotates. Here $\Rp$ follows $B$ on a straight lane.
-X The rotation of the object is already in $\aA{A}$. | An accelerated translation gives $\vec a_e$, not $\vec a_c$. | The reason is $\Om=\vec0$, not the size of the velocity.
-D $B$ goes straight, so $\Om=\vec0$ and $\vec a_c=2\,\Om\wedge\VR{A}=\vec0$
+D $\vec a_{A/B}=\vec a_A-\vec a_e=(-0.43-0.7)\,\ux-1.01\,\uy=-1.13\,\ux-1.01\,\uy\ \text{m/s}^2$
+Q Why is there no Coriolis acceleration? ;; $\Rp$ is in translation: $\Om=\vec0$ | There is one, because $A$ turns | There is one, because $B$ accelerates | $A$ is too slow ;; $\vec a_c=2\,\Om\wedge\vec v_{A/B}$. It needs a frame that rotates. Here $\Rp$ follows $B$ on a straight lane.
+X The rotation of the object is already in $\vec a_A$. | An accelerated translation gives $\vec a_e$, not $\vec a_c$. | The reason is $\Om=\vec0$, not the size of the velocity.
+D $B$ goes straight, so $\Om=\vec0$ and $\vec a_c=2\,\Om\wedge\vec v_{A/B}=\vec0$
 
 # R7 | 3 | Circle and diameter
 S Two cyclists have the same constant speed $v$. $A$ rides clockwise on a circle. $B$ rides to the right along a diameter. $\theta$ is the angle between the left half of the diameter and the radius $OA$. $\Rp$: frame attached to $B$. Find the velocity of $A$ relative to $B$.
 F =a 12+75*T;=x -5*cd(a);=y 5*sd(a);=b -4+5.6*T;Z 5;O .3;C 0 0 5;l -5 0 5 0;p A {x} {y};d 0 0 {x} {y};p B {b} 0;@1+ v {x} {y} {2.4*sd(a)} {2.4*cd(a)} ~$\vec v_A$;v {b} 0 2.4 0 ~$\vec v_B$;e 0 0 {180-a} 180 $\theta$
-Q $\VA{A}$? ;; $v(\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\cos\theta\,\ux+\sin\theta\,\uy)$ | $v(-\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\sin\theta\,\ux-\cos\theta\,\uy)$ ;; $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)$, and the velocity is perpendicular to it. Check: at $\theta=0$, $A$ is on the left and goes straight up.
+Q $\vec v_A$? ;; $v(\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\cos\theta\,\ux+\sin\theta\,\uy)$ | $v(-\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\sin\theta\,\ux-\cos\theta\,\uy)$ ;; $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)$, and the velocity is perpendicular to it. Check: at $\theta=0$, $A$ is on the left and goes straight up.
 X At $\theta=0$ this points along the radius. | At the top this would go to the left: anticlockwise. | At $\theta=0$ this goes down.
-D $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)\ \Rightarrow\ \VA{A}=R\dot\theta(\sin\theta\,\ux+\cos\theta\,\uy),\quad R\dot\theta=v$
-Q $\VR{A}$, with $\vec V_e=v\,\ux$? ;; $v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$ | $v[(\sin\theta+1)\,\ux+\cos\theta\,\uy]$ | $v[\sin\theta\,\ux+(\cos\theta-1)\,\uy]$ | $v[(1-\sin\theta)\,\ux-\cos\theta\,\uy]$ ;; Subtract the velocity of $B$, which is along $\ux$ only.
+D $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)\ \Rightarrow\ \vec v_A=R\dot\theta(\sin\theta\,\ux+\cos\theta\,\uy),\quad R\dot\theta=v$
+Q $\vec v_{A/B}$, with $\vec V_e=v\,\ux$? ;; $v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$ | $v[(\sin\theta+1)\,\ux+\cos\theta\,\uy]$ | $v[\sin\theta\,\ux+(\cos\theta-1)\,\uy]$ | $v[(1-\sin\theta)\,\ux-\cos\theta\,\uy]$ ;; Subtract the velocity of $B$, which is along $\ux$ only.
 X $\vec V_e$ has been added. | $B$ moves along $\ux$, not $\uy$. | This is the velocity of $B$ relative to $A$.
-D $\VR{A}=\VA{A}-v\,\ux=v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$
+D $\vec v_{A/B}=\vec v_A-v\,\ux=v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$
 Q Its magnitude? ;; $v\sqrt{2(1-\sin\theta)}$ | $v\sqrt{2(1+\sin\theta)}$ | $v\sqrt2$ | $v(1-\sin\theta)$ ;; $(\sin\theta-1)^2+\cos^2\theta=2-2\sin\theta$, because $\sin^2\theta+\cos^2\theta=1$.
 X The double product is $-2\sin\theta$. | This is right only at $\theta=0$. | The $\uy$ component has been forgotten.
-D $|\VR{A}|=v\sqrt{2(1-\sin\theta)}$
+D $|\vec v_{A/B}|=v\sqrt{2(1-\sin\theta)}$
 Q For which $\theta$ is it zero? ;; $\theta=90°$, A at the top | $\theta=0$ | $\theta=45°$ | Never ;; $\sin\theta=1$: $A$ is at the top. Both go to the right at the speed $v$.
 X There $A$ goes up and $B$ to the right: $v\sqrt2$. | $1-\sin45°$ is not zero. | $\sin\theta$ can be equal to 1.
-D $|\VR{A}|=0\ \Leftrightarrow\ \sin\theta=1\ \Leftrightarrow\ \theta=90°$
+D $|\vec v_{A/B}|=0\ \Leftrightarrow\ \sin\theta=1\ \Leftrightarrow\ \theta=90°$
 
 # R8 | 3 | Two boats on circular arcs
 S Two boats move on circular arcs of radius 50 m. $A$: 15 m/s up, slowing down at 3 m/s², centre on its left. $B$: 10 m/s down, speeding up at 2 m/s², centre on its right. $\Rp$: frame in translation with $B$. Find the velocity and the acceleration of $A$ relative to $B$.
@@ -175,7 +175,7 @@ X $\vec a_C$ has been forgotten. | $\vec a_C$ has been added. | The normal part 
 D $\vec a_{B/C}=\vec a_B-\vec a_C=0.95\,\ux+(2.86-3)\,\uy=0.95\,\ux-0.14\,\uy\ \text{m/s}^2$
 
 # R10 | 3 | Catching a football
-S Player $A$ throws a ball $M$ at 20 m/s, at 60° above the horizontal. At the same moment $B$, 15 m ahead, runs away at a constant velocity and catches the ball at its launch height. $\R$: ground, $\Rp$: player $B$. $g=9.81$ m/s². Find the velocity of $B$, then the velocity and the acceleration of the ball relative to $B$.
+S Player $A$ throws a ball at 20 m/s, at 60° above the horizontal. At the same moment $B$, 15 m ahead, runs away at a constant velocity and catches the ball at its launch height. $\R$: ground, $\Rp$: player $B$. $g=9.81$ m/s². Find the velocity of $B$, then the velocity and the acceleration of the ball relative to $B$.
 F =s 15+20.3*T;Z 4;h -3 0 40 0;i person 0 0;i person {s} 0;q 0 1 35.3*t , 2+61.2*t*(1-t);v 0 2 4 6.9 20 m/s;vg {s+1.6} 3 5 0 $\vec v_B$;e 0 2 0 60 60°;m 0 -3 15 -3 ~15 m
 Q $v_{0y}=20\sin60°=17.3$ m/s. Time of flight? ;; $\dfrac{2(17.3)}{9.81}=3.53$ s | $\dfrac{17.3}{9.81}=1.77$ s | $\dfrac{2(20)}{9.81}=4.08$ s | $\dfrac{2(10)}{9.81}=2.04$ s ;; Same height at the end: $0=v_{0y}t-\frac12gt^2$, so $t=\dfrac{2v_{0y}}g$.
 X This is the time to reach the top. | Only the vertical component counts, not 20 m/s. | $20\cos60°=10$ is the horizontal component.
@@ -186,12 +186,12 @@ D In $\Rp$: $(v_{0x}-v_B)\,t=15\ \Rightarrow\ v_{0x}-v_B=4.25\ \text{m/s}$
 Q $v_{0x}=20\cos60°=10$ m/s. So $B$ runs at… ;; 5.75 m/s | 4.25 m/s | 10 m/s | 14.2 m/s ;; $10-v_B=4.25$. Check: $15+5.75\times3.53=35.3$ m $=10\times3.53$.
 X This is the relative velocity. | At 10 m/s the ball would never gain on him. | At this speed he would run away from the ball.
 D $v_B=10-4.25=5.75\ \text{m/s}$
-Q At the catch, $\VR{M}=4.25\,\ux-17.3\,\uy$. Magnitude and direction? ;; 17.8 m/s, 76° below the horizontal | 17.8 m/s, 14° below | 20 m/s, 60° below | 21.6 m/s, 76° below ;; $\sqrt{4.25^2+17.3^2}=17.8$ m/s and $\tan\varphi=\dfrac{17.3}{4.25}$: steep, 76°.
-X This angle is measured from the vertical. | This is $\VA{M}$, for an observer on the ground. | $4.25+17.3$: components do not add as numbers.
-D $|\VR{M}|=17.8\ \text{m/s},\quad\varphi=\arctan\dfrac{17.3}{4.25}=76°$ below the horizontal
-Q $\aR{M}=\aA{M}=\vec g$. Why is it the same in the two frames? ;; $\Rp$ is in uniform translation: $\vec a_e=\vec0$ and $\vec a_c=\vec0$ | The ball is light | $B$ runs slowly | An acceleration never depends on the frame ;; $\aR{M}=\aA{M}-\vec a_e-\vec a_c$. $B$ has a constant velocity, so $\vec a_e=\vec0$, and $\Rp$ does not turn, so $\vec a_c=\vec0$.
+Q At the catch, $\vec V_r=4.25\,\ux-17.3\,\uy$. Magnitude and direction? ;; 17.8 m/s, 76° below the horizontal | 17.8 m/s, 14° below | 20 m/s, 60° below | 21.6 m/s, 76° below ;; $\sqrt{4.25^2+17.3^2}=17.8$ m/s and $\tan\varphi=\dfrac{17.3}{4.25}$: steep, 76°.
+X This angle is measured from the vertical. | This is $\vec V_a$, for an observer on the ground. | $4.25+17.3$: components do not add as numbers.
+D $|\vec V_r|=17.8\ \text{m/s},\quad\varphi=\arctan\dfrac{17.3}{4.25}=76°$ below the horizontal
+Q $\vec a_r=\vec a_a=\vec g$. Why is it the same in the two frames? ;; $\Rp$ is in uniform translation: $\vec a_e=\vec0$ and $\vec a_c=\vec0$ | The ball is light | $B$ runs slowly | An acceleration never depends on the frame ;; $\vec a_r=\vec a_a-\vec a_e-\vec a_c$. $B$ has a constant velocity, so $\vec a_e=\vec0$, and $\Rp$ does not turn, so $\vec a_c=\vec0$.
 X The mass plays no role in kinematics. | The speed can be any value, if it is constant. | It does, if the frame accelerates or turns.
-D $\vec a_e=\dfrac{d\vec v_B}{dt}=\vec0,\ \Om=\vec0\ \Rightarrow\ \aR{M}=\aA{M}=-9.81\,\uy\ \text{m/s}^2$
+D $\vec a_e=\dfrac{d\vec v_B}{dt}=\vec0,\ \Om=\vec0\ \Rightarrow\ \vec a_r=\vec a_a=-9.81\,\uy\ \text{m/s}^2$
 
 # R11 | 3 | Ball in the groove of a rotating disc
 S A horizontal disc of centre $O$ turns about its fixed vertical axis $(O,\uz)$ with $\omega=6$ rad/s and $\alpha=3$ rad/s², both along $+\uz$. A straight groove is cut along the axis $Ox$ attached to the disc. The ball $B$ is in it at $OB=0.4$ m. Relative to the disc it moves away from $O$ at 0.6 m/s, gaining 0.15 m/s². Find $\VA B$ and $\aA B$ in the basis $(\ux,\uy,\uz)$ of the disc.
@@ -227,14 +227,14 @@ X This term gives $\omega\dot x\,\uy$ once only. | These give $\alpha x\,\uy$ an
 D Check: $\dd{\VA B}{\R}=\ddot x\,\ux+\dot x\omega\,\uy+(\dot x\omega+x\alpha)\,\uy-x\omega^2\,\ux$, the same result.
 
 # R12 | 3 | Free fall on a merry-go-round
-S A child sits on a merry-go-round that turns at the constant angular velocity $\omega=2\pi N$, with $N=\dfrac18$ Hz, at the distance $r_0=5$ m from the vertical axis $Oz$. He lets a marble $M$ fall from the height $h=1.50$ m above the floor. $g=10$ m/s². $\R$: ground, $\Rp$: merry-go-round. Compare what the child and his mother, outside, see.
+S A child sits on a merry-go-round that turns at the constant angular velocity $\omega=2\pi N$, with $N=\dfrac18$ Hz, at the distance $r_0=5$ m from the vertical axis $Oz$. He lets a marble fall from the height $h=1.50$ m above the floor. $g=10$ m/s². $\R$: ground, $\Rp$: merry-go-round. Compare what the child and his mother, outside, see.
 F =a 60*T;Z 4;3x 5.4;3c 0 0 0 4.4 0 0 1 {a};*14 3l {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} 0 {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} .6;3b 0 0 0 0 0 2.6;3d 0 0 2.4 {-3*sd(a)} {3*cd(a)} 2.4;3b {-3*sd(a)} {3*cd(a)} 0 {-3*sd(a)} {3*cd(a)} 1.2;3i stand {-3*sd(a)} {3*cd(a)} 1.2;T •;3p • {-3.14*T} 3 {2.4-2.4*T*T};3w 0 0 3.6 .6 0 0 1 ccw $\omega$;@1+ 3v 0 3 2.4 -1.8 0 0 $\vec v$;?3m 0 3.8 0 0 3.8 2.4 $h$
-Q For the mother, in $\R$, the marble starts with the velocity… ;; $r_0\omega$, tangent to the circle | $\vec0$ | $r_0\omega$, towards the axis | $r_0\omega$, outwards ;; Before the fall the marble moves with the seat: $\VR{M}=\vec0$, so $\VA{M}=\vec V_e=r_0\omega\,\uth$.
+Q For the mother, in $\R$, the marble starts with the velocity… ;; $r_0\omega$, tangent to the circle | $\vec0$ | $r_0\omega$, towards the axis | $r_0\omega$, outwards ;; Before the fall the marble moves with the seat: $\vec V_r=\vec0$, so $\vec V_a=\vec V_e=r_0\omega\,\uth$.
 X This is what the child sees. | The seat turns, so its velocity is tangent. | Same reason.
-D $t=0$: $\VR{M}=\vec0\ \Rightarrow\ \VA{M}=\vec V_e=r_0\omega\,\uth$, with $\omega=\dfrac{2\pi}8=0.785$ rad/s: 3.9 m/s
+D $t=0$: $\vec V_r=\vec0\ \Rightarrow\ \vec V_a=\vec V_e=r_0\omega\,\uth$, with $\omega=\dfrac{2\pi}8=0.785$ rad/s: 3.9 m/s
 Q So for her the path is… ;; A parabola, in a vertical plane | A vertical line | A spiral | A circle ;; In $\R$ (Galilean) only the weight acts: an ordinary projectile, launched horizontally.
 X The marble has a horizontal velocity. | Nothing turns the marble any more. | The seat no longer holds it.
-D In $\R$: $\aA{M}=\vec g$, horizontal launch, so a parabola in the plane tangent to the circle.
+D In $\R$: $\vec a_a=\vec g$, horizontal launch, so a parabola in the plane tangent to the circle.
 Q Time of fall? ;; $\sqrt{\dfrac{2h}g}=0.55$ s | $\sqrt{\dfrac hg}=0.39$ s | $\dfrac{2h}g=0.30$ s | It depends on $\omega$ ;; The vertical motion is a free fall from rest: $\sqrt{0.30}=0.55$ s.
 X The factor 2 is missing. | The square root is missing. | The rotation is horizontal: it changes nothing vertically.
 D $h=\tfrac12gt^2\ \Rightarrow\ t=\sqrt{\dfrac{2h}g}=0.55\ \text{s}$
@@ -246,20 +246,20 @@ X The two have been exchanged. | The marble goes along the tangent, not along th
 D $\alpha=\arctan(\omega t)=23.3°<\omega t=24.6°$
 Q So the child sees the marble go… ;; Outwards and backwards | Straight down | Outwards and forwards | Towards the axis ;; Farther from the axis (5.4 m) and behind him ($23°<25°$). In $\Rp$ this comes from $-\vec a_e$ (outwards) and $-\vec a_c$ (backwards). The two paths differ, but the point of impact is the same.
 X This would need a merry-go-round at rest. | The marble turns less than the child. | The distance to the axis increases.
-D In $\Rp$: $\aR{M}=\vec g-\vec a_e-\vec a_c$, so it goes outwards and backwards.
+D In $\Rp$: $\vec a_r=\vec g-\vec a_e-\vec a_c$, so it goes outwards and backwards.
 
 # R13 | 3 | Marble on a turntable
-S A horizontal plate turns at the constant angular velocity $\omega$. A marble $M$ is placed on it at the distance $r_0$ from the axis, at rest relative to the plate, then slides without friction. $\R$: laboratory, with $X=r_0$ and $Y=0$ at $t=0$. $\Rp$: plate, with the axes $x,y$ that coincide with $X,Y$ at $t=0$.
+S A horizontal plate turns at the constant angular velocity $\omega$. A marble is placed on it at the distance $r_0$ from the axis, at rest relative to the plate, then slides without friction. $\R$: laboratory, with $X=r_0$ and $Y=0$ at $t=0$. $\Rp$: plate, with the axes $x,y$ that coincide with $X,Y$ at $t=0$.
 F =a 110*T;Z 5;3x 5.4;3c 0 0 0 4 0 0 1 {a} .4;3d 0 0 0 {4*cd(a)} {4*sd(a)} 0;T •;3p • 2.4 {3.2*T} 0;@2+ 3v 2.4 {3.2*T} 0 0 1.6 0 $\vec v$;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;?3m 0 0 0 2.4 0 0 $r_0$
 Q Horizontal forces on the marble, in the laboratory $\R$ (Galilean)? ;; None | The centrifugal force | Friction | The Coriolis force ;; No friction. The weight and the reaction of the plate are vertical, and they balance.
 X This is an inertial force: it appears only in $\Rp$. | The statement excludes it. | This too appears only in the rotating frame.
-D In $\R$: $m\,\aA{M}=\vec P+\vec R=\vec0$, both vertical.
-Q Its initial velocity in $\R$? ;; $r_0\omega$ along $Y$ | $\vec0$ | $r_0\omega$ along $X$ | $\omega$ along $Y$ ;; $\VR{M}=\vec0$ at $t=0$, so $\VA{M}=\vec V_e=\Om\wedge\overrightarrow{OM}=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$.
+D In $\R$: $m\,\vec a_a=\vec P+\vec R=\vec0$, both vertical.
+Q Its initial velocity in $\R$? ;; $r_0\omega$ along $Y$ | $\vec0$ | $r_0\omega$ along $X$ | $\omega$ along $Y$ ;; $\vec V_r=\vec0$ at $t=0$, so $\vec V_a=\vec V_e=\Om\wedge\vec r=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$.
 X This is its velocity in $\Rp$. | The entrainment velocity is perpendicular to the radius. | $\omega$ is not a velocity: multiply by $r_0$.
-D $\VA{M}(0)=\vec V_e=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$
+D $\vec V_a(0)=\vec V_e=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$
 Q So the motion in $\R$ is… ;; $X=r_0,\ Y=r_0\omega t$ | $X=r_0\cos\omega t,\ Y=r_0\sin\omega t$ | $X=r_0,\ Y=0$ | $X=r_0+r_0\omega t,\ Y=0$ ;; No horizontal force: a straight line at constant velocity, along $Y$.
 X This is a point fixed to the plate. Without friction, nothing makes the marble turn. | Its initial velocity is not zero. | The initial velocity is along $Y$, not $X$.
-D $\aA{M}=\vec0\ \Rightarrow\ X=r_0,\quad Y=r_0\omega t$
+D $\vec a_a=\vec0\ \Rightarrow\ X=r_0,\quad Y=r_0\omega t$
 Q Pass to the plate with complex numbers. $x+iy$ is $X+iY$ multiplied by… ;; $e^{-i\omega t}$ | $e^{+i\omega t}$ | $i\omega$ | $e^{-\omega t}$ ;; The axes of the plate have turned by $+\omega t$. Seen from them, everything has turned by $-\omega t$.
 X This would turn the wrong way. | This is a derivative, not a rotation. | This changes the length. A rotation keeps it.
 D $x+iy=(X+iY)\,e^{-i\omega t}$
@@ -297,7 +297,7 @@ X $M$ still moves in $\Rp$: it goes up at $\dot z$. | The basis still turns: $\d
 D Particular case $r$ constant: $\VR M=\dot z\,\ez\parallel\Om$, so $\vec a_c=\vec0$ and $\aA M=-r\dot\theta^2\,\er+r\ddot\theta\,\eth+\ddot z\,\ez$.
 
 # R15 | 5 | Marksman on a merry-go-round
-S On a platform of radius $R$ that turns at the constant $\omega$ around $O$, a marksman $A$ aims at a target $B$ at the other end of the diameter. The bullet $M$ leaves $A$ with the speed $v_0\gg R\omega$ relative to the platform. With which small angle $\alpha$ from $AB$ must he shoot? $\R$: Earth, $\Rp$: platform. Keep only the first order in $\dfrac{R\omega}{v_0}$.
+S On a platform of radius $R$ that turns at the constant $\omega$ around $O$, a marksman $A$ aims at a target $B$ at the other end of the diameter. The bullet leaves $A$ with the speed $v_0\gg R\omega$ relative to the platform. With which small angle $\alpha$ from $AB$ must he shoot? $\R$: Earth, $\Rp$: platform. Keep only the first order in $\dfrac{R\omega}{v_0}$.
 F Z 4;c 0 0 5;p A -5 0;p B 5 0;p O 0 0;d A B;q 0 1 -5+10*t , 3.48*t*(1-t);v -5 0 3.6 1.25 $\vec v_0$;w 0 0 ccw $\omega$;@4 e -5 0 0 19 $\alpha$
 Q Time of flight, to first order? ;; $\dfrac{2R}{v_0}$ | $\dfrac R{v_0}$ | $\dfrac{2\pi}\omega$ | $\dfrac{R\omega}{v_0}$ ;; The bullet covers about the diameter $2R$ at about $v_0$. The corrections are of a higher order.
 X The bullet covers the whole diameter. | This is the period of the platform. | This is a ratio of velocities, without unit.
@@ -305,13 +305,13 @@ D $\tau\approx\dfrac{2R}{v_0}$
 Q Method 1, in $\R$. During $\tau$ the target $B$ moves sideways by… ;; $R\omega\tau=\dfrac{2R^2\omega}{v_0}$ | $\dfrac{4R^2\omega}{v_0}$ | $2R$ | $0$ ;; $B$ turns at the speed $R\omega$, perpendicular to $AB$.
 X The factor 2 is counted once, in $\tau$. | This is the distance to the target. | It turns with the platform.
 D $d_B=R\omega\,\tau=\dfrac{2R^2\omega}{v_0}$
-Q Sideways velocity of the bullet in $\R$, counted positive in the sense of the motion of $B$? ;; $v_0\alpha-R\omega$ | $v_0\alpha+R\omega$ | $v_0\alpha$ | $R\omega$ ;; $\VA{M}=\VR{M}+\vec V_e$. Sideways, $\VR{M}$ gives $v_0\sin\alpha\approx v_0\alpha$, and the marksman $A$ moves the opposite way to $B$: $-R\omega$.
+Q Sideways velocity of the bullet in $\R$, counted positive in the sense of the motion of $B$? ;; $v_0\alpha-R\omega$ | $v_0\alpha+R\omega$ | $v_0\alpha$ | $R\omega$ ;; $\vec V_a=\vec V_r+\vec V_e$. Sideways, $\vec V_r$ gives $v_0\sin\alpha\approx v_0\alpha$, and the marksman $A$ moves the opposite way to $B$: $-R\omega$.
 X $A$ and $B$ are at opposite ends: their velocities are opposite. | The velocity of the marksman has been forgotten. | The aiming has been forgotten.
 D Sideways: $v_0\sin\alpha-R\omega\approx v_0\alpha-R\omega$
 Q The bullet hits if the two sideways displacements are equal: ;; $\alpha=\dfrac{2R\omega}{v_0}$ | $\alpha=\dfrac{R\omega}{v_0}$ | $\alpha=0$ | $\alpha=\dfrac{4R\omega}{v_0}$ ;; $(v_0\alpha-R\omega)\tau=R\omega\tau$, so $v_0\alpha=2R\omega$.
 X This forgets the velocity of the marksman. | Then the bullet misses the target. | $R\omega+R\omega=2R\omega$.
 D $(v_0\alpha-R\omega)\,\tau=R\omega\,\tau\ \Rightarrow\ \alpha=\dfrac{2R\omega}{v_0}$
-Q Method 2, in $\Rp$, where the target is at rest. The main deviation comes from… ;; $-\vec a_c$, of size $2\omega v_0$, sideways | $-\vec a_e$, of size $\omega^2r$ | The weight | Nothing ;; $\aR{M}=\vec g-\vec a_e-\vec a_c$ with $\vec a_c=2\,\Om\wedge\VR{M}$. The entrainment term is smaller by the factor $\dfrac{R\omega}{v_0}$.
+Q Method 2, in $\Rp$, where the target is at rest. The main deviation comes from… ;; $-\vec a_c$, of size $2\omega v_0$, sideways | $-\vec a_e$, of size $\omega^2r$ | The weight | Nothing ;; $\vec a_r=\vec g-\vec a_e-\vec a_c$ with $\vec a_c=2\,\Om\wedge\vec V_r$. The entrainment term is smaller by the factor $\dfrac{R\omega}{v_0}$.
 X It is of the second order in $\frac{R\omega}{v_0}$. | It is vertical: no sideways deviation. | $\Rp$ rotates.
 D $|\vec a_c|=2\omega v_0,\quad|\vec a_e|\le R\omega^2\ll2\omega v_0$
 Q It deviates the bullet by $\frac12(2\omega v_0)\tau^2$: ;; $\dfrac{4R^2\omega}{v_0}$, so again $\alpha=\dfrac{2R\omega}{v_0}$ | $\dfrac{2R^2\omega}{v_0}$, so $\alpha=\dfrac{R\omega}{v_0}$ | $4R^2\omega$ | 0 ;; $\omega v_0\cdot\dfrac{4R^2}{v_0^2}=\dfrac{4R^2\omega}{v_0}$. Divide by the distance $2R$ to get the angle. The two methods agree.
@@ -322,251 +322,497 @@ X The formula gives radians. | A power of ten is wrong. | Then $R\omega$ would n
 D $\alpha=\dfrac{2\times5\times1}{500}=0.02\ \text{rad}=1.1°,\quad\delta=0.20\ \text{m}$
 
 # R16 | 4 | Ball in a circular groove
-S A horizontal plate turns about $Oz$ with $\omega=8$ rad/s and $\varepsilon=5$ rad/s². At this instant a ball $M$ is at $\overrightarrow{OM}=0.3\,\uy$ (m). It follows a circular groove of centre $O$ with 3 m/s relative to the plate, towards $+\ux$, and this speed increases at 1.5 m/s². $\R$: ground, $\Rp$: plate. Find $\VA{M}$ and $\aA{M}$.
+S A horizontal plate turns about $Oz$ with $\omega=8$ rad/s and $\varepsilon=5$ rad/s². At this instant a ball is at the point $M$, $\overrightarrow{OM}=0.3\,\uy$ (m). It follows a circular groove of centre $O$ with 3 m/s relative to the plate, towards $+\ux$, and this speed increases at 1.5 m/s². Fixed frame $\R$: ground. Moving frame $\Rp$: plate. Find the absolute velocity $\vec V_a$ and the absolute acceleration $\vec a_a$ of the ball.
 F =a 90-40*T;=g 160*T;Z 6;3x 5.4;3c 0 0 0 4 0 0 1 {g} .4;*24 3B {2.4*cd(g+J*15)} {2.4*sd(g+J*15)} 0 {2.4*cd(g+J*15+15.5)} {2.4*sd(g+J*15+15.5)} 0;3p M {2.4*cd(a)} {2.4*sd(a)} 0;3vb {2.4*cd(a)} {2.4*sd(a)} 0 {1.8*sd(a)} {-1.8*cd(a)} 0 $\vec V_r$;@1+ 3vg {2.4*cd(a)} {2.4*sd(a)} 0 {-1.44*sd(a)} {1.44*cd(a)} 0 $\vec V_e$;3w 0 0 3.4 .6 0 0 1 ccw $\omega,\varepsilon$;3p O 0 0 0
 Q Entrainment velocity $\vec V_e=\Om\wedge\overrightarrow{OM}$? ;; $-2.4\ux$ m/s | $+2.4\ux$ m/s | $+2.4\uy$ m/s | $-0.6\ux$ m/s ;; $8\,\uz\wedge0.3\,\uy=2.4(\uz\wedge\uy)=-2.4\,\ux$.
 X $\uz\wedge\uy=-\ux$: it is $\uy\wedge\uz$ that gives $+\ux$. | $\vec V_e$ is perpendicular to $\overrightarrow{OM}$. | $8\times0.3=2.4$, not 0.6.
 D $\Om=8\,\uz,\quad\vec V_e=8\,\uz\wedge0.3\,\uy=-2.4\,\ux\ \text{m/s}$
-Q $\VA{M}$? ;; $+0.6\ux$ m/s | $+5.4\ux$ m/s | $-0.6\ux$ m/s | $3.0\ux$ m/s ;; $\VR{M}=3\,\ux$, so $3-2.4=0.6$: the plate carries the ball backwards.
-X $\vec V_e$ points towards $-\ux$. | $3-2.4$ is positive. | This is $\VR{M}$.
-D $\VA{M}=\VR{M}+\vec V_e=3\,\ux-2.4\,\ux=+0.6\,\ux\ \text{m/s}$
-Q $\aR{M}$, on the curved groove? ;; $1.5\ux-30\uy$ | $1.5\ux$ | $1.5\ux+30\uy$ | $1.5\ux-10\uy$ ;; Tangential part $1.5\,\ux$. Normal part $\dfrac{3^2}{0.3}=30$ m/s², towards $O$, so $-\uy$.
+Q $\vec V_a$? ;; $+0.6\ux$ m/s | $+5.4\ux$ m/s | $-0.6\ux$ m/s | $3.0\ux$ m/s ;; $\vec V_r=3\,\ux$, so $3-2.4=0.6$: the plate carries the ball backwards.
+X $\vec V_e$ points towards $-\ux$. | $3-2.4$ is positive. | This is $\vec V_r$.
+D $\vec V_a=\vec V_r+\vec V_e=3\,\ux-2.4\,\ux=+0.6\,\ux\ \text{m/s}$
+Q $\vec a_r$, on the curved groove? ;; $1.5\ux-30\uy$ | $1.5\ux$ | $1.5\ux+30\uy$ | $1.5\ux-10\uy$ ;; Tangential part $1.5\,\ux$. Normal part $\dfrac{3^2}{0.3}=30$ m/s², towards $O$, so $-\uy$.
 X The groove is curved: there is a normal part. | The normal part points towards $O$. | $3^2/0.3=30$, not 10.
-D $\aR{M}=1.5\,\ux-\dfrac{3^2}{0.3}\,\uy=1.5\,\ux-30\,\uy\ \text{m/s}^2$
+D $\vec a_r=1.5\,\ux-\dfrac{3^2}{0.3}\,\uy=1.5\,\ux-30\,\uy\ \text{m/s}^2$
 Q $\vec a_e=\Ep\wedge\overrightarrow{OM}+\Om\wedge(\Om\wedge\overrightarrow{OM})$? ;; $-1.5\ux-19.2\uy$ | $+1.5\ux-19.2\uy$ | $-19.2\uy$ | $-1.5\ux+19.2\uy$ ;; $5\,\uz\wedge0.3\,\uy=-1.5\,\ux$, and $-\omega^2\,\overrightarrow{OM}=-64\times0.3\,\uy=-19.2\,\uy$.
 X $\uz\wedge\uy=-\ux$. | $\varepsilon$ is not zero: the rotation speeds up. | The second term points to the axis.
 D $\vec a_e=5\,\uz\wedge0.3\,\uy-8^2(0.3)\,\uy=-1.5\,\ux-19.2\,\uy\ \text{m/s}^2$
-Q $\vec a_c=2\,\Om\wedge\VR{M}$? ;; $+48\uy$ | $+24\uy$ | $-48\uy$ | $+48\ux$ ;; $2(8\,\uz)\wedge3\,\ux=48(\uz\wedge\ux)=48\,\uy$: here it points outwards.
-X The factor 2 is missing. | $\uz\wedge\ux=+\uy$. | $\vec a_c$ is perpendicular to $\VR{M}$.
+Q $\vec a_c=2\,\Om\wedge\vec V_r$? ;; $+48\uy$ | $+24\uy$ | $-48\uy$ | $+48\ux$ ;; $2(8\,\uz)\wedge3\,\ux=48(\uz\wedge\ux)=48\,\uy$: here it points outwards.
+X The factor 2 is missing. | $\uz\wedge\ux=+\uy$. | $\vec a_c$ is perpendicular to $\vec V_r$.
 D $\vec a_c=2(8\,\uz)\wedge3\,\ux=+48\,\uy\ \text{m/s}^2$
-Q $\aA{M}$? ;; $-1.2\uy$ m/s² | $-97.2\uy$ m/s² | $3\ux-1.2\uy$ m/s² | $+48\uy$ m/s² ;; $\ux$: $1.5-1.5=0$. $\uy$: $-30-19.2+48=-1.2$. Check: in $\R$ the ball turns on a circle at 0.6 m/s, and $\dfrac{0.6^2}{0.3}=1.2$ m/s².
+Q $\vec a_a$? ;; $-1.2\uy$ m/s² | $-97.2\uy$ m/s² | $3\ux-1.2\uy$ m/s² | $+48\uy$ m/s² ;; $\ux$: $1.5-1.5=0$. $\uy$: $-30-19.2+48=-1.2$. Check: in $\R$ the ball turns on a circle at 0.6 m/s, and $\dfrac{0.6^2}{0.3}=1.2$ m/s².
 X $\vec a_c$ has been subtracted. | The two parts along $\ux$ have opposite signs. | This is $\vec a_c$ alone.
-D $\aA{M}=\aR{M}+\vec a_e+\vec a_c=(1.5-1.5)\,\ux+(-30-19.2+48)\,\uy=-1.2\,\uy\ \text{m/s}^2$
+D $\vec a_a=\vec a_r+\vec a_e+\vec a_c=(1.5-1.5)\,\ux+(-30-19.2+48)\,\uy=-1.2\,\uy\ \text{m/s}^2$
 
 # R17 | 4 | Ball in a straight slot
-S A horizontal plate turns about $Oz$ at $\omega=6$ rad/s and slows down at 1.5 rad/s². A straight slot goes from $A(0,2)$ to $B(-2,0)$ (ft). At this instant the ball $M$ is at the middle, $(-1,1)$. It goes towards $B$ at 3 ft/s relative to the plate, and this speed increases at 1.5 ft/s². $\R$: ground, $\Rp$: plate. Find $\VA{M}$ and $\aA{M}$.
+S A horizontal plate turns about $Oz$ at $\omega=6$ rad/s and slows down at 1.5 rad/s². A straight slot goes from $A(0,2)$ to $B(-2,0)$ (ft). At this instant the ball is at the middle $M(-1,1)$. It goes towards $B$ at 3 ft/s relative to the plate, and this speed increases at 1.5 ft/s². Fixed frame $\R$: ground. Moving frame $\Rp$: plate. Find the absolute velocity $\vec V_a$ and the absolute acceleration $\vec a_a$ of the ball.
 F =a -10+200*T;=k .15+.7*T;=x (1-k)*4*cd(a)+k*4*cd(a+90);=y (1-k)*4*sd(a)+k*4*sd(a+90);Z 6;O .5;3x 5.6;3c 0 0 0 4.4 0 0 1 {a} .4;3B {4*cd(a)} {4*sd(a)} 0 {4*cd(a+90)} {4*sd(a+90)} 0;3p A {4*cd(a)} {4*sd(a)} 0;3p B {4*cd(a+90)} {4*sd(a+90)} 0;3p M {x} {y} 0;@1+ 3vb {x} {y} 0 {1.2*(cd(a+90)-cd(a))} {1.2*(sd(a+90)-sd(a))} 0 $\vec V_r$;@2+ 3vg {x} {y} .5 {-.8*y} {.8*x} 0 $\vec V_e$;3w 0 0 3.4 .6 0 0 1 ccw $\omega$
 Q Unit vector of the slot, from $A$ to $B$? ;; $\frac1{\sqrt2}(-\ux-\uy)$ | $\frac1{\sqrt2}(\ux+\uy)$ | $\frac1{\sqrt2}(-\ux+\uy)$ | $-\ux-\uy$ ;; $\overrightarrow{AB}=-2\,\ux-2\,\uy$, divided by its length $2\sqrt2$.
 X This goes from $B$ to $A$. | The slot goes down to the left. | Its length is $\sqrt2$, not 1.
-D $\vec u=\dfrac{\overrightarrow{AB}}{AB}=\dfrac{-\ux-\uy}{\sqrt2}\ \Rightarrow\ \VR{M}=3\vec u=-2.12\,\ux-2.12\,\uy\ \text{ft/s}$
+D $\vec u=\dfrac{\overrightarrow{AB}}{AB}=\dfrac{-\ux-\uy}{\sqrt2}\ \Rightarrow\ \vec V_r=3\vec u=-2.12\,\ux-2.12\,\uy\ \text{ft/s}$
 Q $\vec V_e=6\,\uz\wedge(-\ux+\uy)$? ;; $-6\,\ux-6\,\uy$ ft/s | $6\,\ux+6\,\uy$ ft/s | $-6\,\ux+6\,\uy$ ft/s | $6\,\ux-6\,\uy$ ft/s ;; $\uz\wedge\ux=\uy$ and $\uz\wedge\uy=-\ux$: so $6(-\uy-\ux)$.
 X Both signs are reversed. | This is parallel to $\overrightarrow{OM}$. $\vec V_e$ must be perpendicular to it. | Also parallel to $\overrightarrow{OM}$.
 D $\vec V_e=\Om\wedge\overrightarrow{OM}=6\,\uz\wedge(-\ux+\uy)=-6\,\ux-6\,\uy\ \text{ft/s}$
-Q $\VA{M}$? ;; $-8.12\,\ux-8.12\,\uy$: 11.5 ft/s | $-3.88\,\ux-3.88\,\uy$: 5.5 ft/s | $-8.12\,\ux-8.12\,\uy$: 16.2 ft/s | $-9\,\ux-9\,\uy$: 12.7 ft/s ;; At the middle of the slot the two velocities are parallel: $3+6\sqrt2=11.5$ ft/s.
+Q $\vec V_a$? ;; $-8.12\,\ux-8.12\,\uy$: 11.5 ft/s | $-3.88\,\ux-3.88\,\uy$: 5.5 ft/s | $-8.12\,\ux-8.12\,\uy$: 16.2 ft/s | $-9\,\ux-9\,\uy$: 12.7 ft/s ;; At the middle of the slot the two velocities are parallel: $3+6\sqrt2=11.5$ ft/s.
 X $\vec V_e$ has been subtracted. | The components have been added as numbers. | 3 ft/s must be projected on the two axes.
-D $\VA{M}=\VR{M}+\vec V_e=-8.12\,\ux-8.12\,\uy,\quad11.5\ \text{ft/s}$
+D $\vec V_a=\vec V_r+\vec V_e=-8.12\,\ux-8.12\,\uy,\quad11.5\ \text{ft/s}$
 Q $\vec a_e$, with $\Ep=-1.5\,\uz$ rad/s²? ;; $37.5\,\ux-34.5\,\uy$ ft/s² | $34.5\,\ux-37.5\,\uy$ ft/s² | $-37.5\,\ux+34.5\,\uy$ ft/s² | $36\,\ux-36\,\uy$ ft/s² ;; $-1.5\,\uz\wedge(-\ux+\uy)=1.5\,\ux+1.5\,\uy$, and $-36(-\ux+\uy)=36\,\ux-36\,\uy$.
 X The plate slows down: $\varepsilon$ is opposite to $\omega$. | The centripetal part must point from $M$ to the axis. | The term in $\varepsilon$ is missing.
 D $\vec a_e=\Ep\wedge\overrightarrow{OM}-\omega^2\,\overrightarrow{OM}=(1.5+36)\,\ux+(1.5-36)\,\uy=37.5\,\ux-34.5\,\uy\ \text{ft/s}^2$
-Q $\vec a_c=2\,\Om\wedge\VR{M}=12\,\uz\wedge(-2.12\,\ux-2.12\,\uy)$? ;; $25.5\,\ux-25.5\,\uy$ ft/s² | $-25.5\,\ux+25.5\,\uy$ ft/s² | $12.7\,\ux-12.7\,\uy$ ft/s² | $-25.5\,\ux-25.5\,\uy$ ft/s² ;; $12(-2.12\,\uy+2.12\,\ux)$: perpendicular to the slot.
-X Both signs are reversed. | The factor 2 is missing. | This is parallel to $\VR{M}$.
-D $\vec a_c=2\,\Om\wedge\VR{M}=25.5\,\ux-25.5\,\uy\ \text{ft/s}^2$
-Q $\aR{M}=1.5\,\vec u=-1.06\,\ux-1.06\,\uy$. $\aA{M}$ is… ;; $61.9\,\ux-61.0\,\uy$ ft/s² | $12.0\,\ux-9.0\,\uy$ ft/s² | $36.4\,\ux-35.6\,\uy$ ft/s² | $64.0\,\ux-58.9\,\uy$ ft/s² ;; $-1.06+37.5+25.5=61.9$ and $-1.06-34.5-25.5=-61.0$. The slot is straight, so $\aR{M}$ has no normal part.
-X $\vec a_c$ has been subtracted. | $\vec a_c$ has been forgotten. | $\aR{M}$ has been subtracted.
-D $\aA{M}=\aR{M}+\vec a_e+\vec a_c=61.9\,\ux-61.0\,\uy\ \text{ft/s}^2$
+Q $\vec a_c=2\,\Om\wedge\vec V_r=12\,\uz\wedge(-2.12\,\ux-2.12\,\uy)$? ;; $25.5\,\ux-25.5\,\uy$ ft/s² | $-25.5\,\ux+25.5\,\uy$ ft/s² | $12.7\,\ux-12.7\,\uy$ ft/s² | $-25.5\,\ux-25.5\,\uy$ ft/s² ;; $12(-2.12\,\uy+2.12\,\ux)$: perpendicular to the slot.
+X Both signs are reversed. | The factor 2 is missing. | This is parallel to $\vec V_r$.
+D $\vec a_c=2\,\Om\wedge\vec V_r=25.5\,\ux-25.5\,\uy\ \text{ft/s}^2$
+Q $\vec a_r=1.5\,\vec u=-1.06\,\ux-1.06\,\uy$. $\vec a_a$ is… ;; $61.9\,\ux-61.0\,\uy$ ft/s² | $12.0\,\ux-9.0\,\uy$ ft/s² | $36.4\,\ux-35.6\,\uy$ ft/s² | $64.0\,\ux-58.9\,\uy$ ft/s² ;; $-1.06+37.5+25.5=61.9$ and $-1.06-34.5-25.5=-61.0$. The slot is straight, so $\vec a_r$ has no normal part.
+X $\vec a_c$ has been subtracted. | $\vec a_c$ has been forgotten. | $\vec a_r$ has been subtracted.
+D $\vec a_a=\vec a_r+\vec a_e+\vec a_c=61.9\,\ux-61.0\,\uy\ \text{ft/s}^2$
 
 # R18 | 4 | Telescopic boom
-S A 60 ft boom turns at 0.02 rad/s and 0.01 rad/s² (same sense) while extending at a constant 0.5 ft/s.
-F =a 160-35*T;=r 58.3+6*T;Z 5;O .2857;p A 0 0;p B {r*cd(a)} {r*sd(a)};b A B;v {r*cd(a)} {r*sd(a)} {12*cd(a)} {12*sd(a)} 0.5 ft/s;w 0 0 cw $\omega,\alpha$;d 0 0 -40 0;o A;?e 0 0 150 180 30°;?n A B 60 ft
-Q Transverse velocity of the tip $B$? ;; 1.2 ft/s | 0.5 ft/s | 0.6 ft/s | 12 ft/s ;; $60\times0.02$.
-Q Speed of $B$? ;; 1.30 ft/s | 1.70 ft/s | 0.70 ft/s | 1.20 ft/s ;; Perpendicular parts: a 5–12–13 triangle.
-Q Component along the boom, towards the pivot? ;; 0.024 ft/s² | 1.2 ft/s² | 0.6 ft/s² | 0 ;; $60(0.02)^2$.
-Q Component perpendicular to the boom? ;; $0.60+0.02=0.62$ ft/s² | $0.60+0.01=0.61$ ft/s² | $0.60$ ft/s² | $0.60-0.02=0.58$ ft/s² ;; $60\alpha$ plus Coriolis $2(0.02)(0.5)$.
-Q Magnitude? ;; 0.62 ft/s² | 0.64 ft/s² | 1.24 ft/s² | 0.024 ft/s² ;; The 0.024 part is negligible.
+S A boom $AB$ is 60 ft long at this instant, 30° above the horizontal. It turns about $A$ at 0.02 rad/s, and this rotation increases at 0.01 rad/s² in the same sense. It also extends at the constant speed 0.5 ft/s. $\R$: ground, $\Rp$: frame that turns with the boom. Find the velocity and the acceleration of the tip $B$.
+F =a 160-35*T;=r 58.3+6*T;Z 5;O .2857;p A 0 0;p B {r*cd(a)} {r*sd(a)};b A B;vb {r*cd(a)} {r*sd(a)} {12*cd(a)} {12*sd(a)} 0.5 ft/s;w 0 0 cw $\omega,\varepsilon$;d 0 0 -40 0;o A;?e 0 0 150 180 30°;?n A B 60 ft;@1+ vg {r*cd(a)} {r*sd(a)} {14*sd(a)} {-14*cd(a)} ~$\vec V_e$
+Q In $\Rp$ the tip only moves along the boom: $|\VR{B}|=0.5$ ft/s. Size of $\vec V_e$? ;; $AB\,\omega=1.2$ ft/s | $0.5$ ft/s | $AB\,\varepsilon=0.6$ ft/s | $12$ ft/s ;; The point of $\Rp$ under $B$ turns on a circle of radius 60 ft: $60\times0.02=1.2$ ft/s, perpendicular to the boom.
+X This is the relative velocity. | $AB\,\varepsilon$ is an acceleration. | $60\times0.02=1.2$: check the power of ten.
+D $\vec V_e=\Om\wedge\overrightarrow{AB}$, perpendicular to the boom: $60\times0.02=1.2\ \text{ft/s}$
+Q $|\VA{B}|$? ;; $\sqrt{0.5^2+1.2^2}=1.30$ ft/s | $0.5+1.2=1.70$ ft/s | $1.2-0.5=0.70$ ft/s | $1.20$ ft/s ;; $\VR{B}$ is along the boom and $\vec V_e$ perpendicular to it: Pythagoras.
+X Perpendicular vectors do not add as numbers. | Nor do they subtract as numbers. | The relative velocity counts too.
+D $\VA{B}=\VR{B}+\vec V_e,\quad|\VA{B}|=\sqrt{0.5^2+1.2^2}=1.30\ \text{ft/s}$
+Q $\aR{B}=\vec0$ (straight, constant speed). Component of $\aA{B}$ along the boom, towards $A$? ;; $AB\,\omega^2=0.024$ ft/s² | $AB\,\omega=1.2$ ft/s² | $AB\,\varepsilon=0.6$ ft/s² | $0$ ;; The centripetal part of $\vec a_e$: $60\times0.02^2=0.024$ ft/s².
+X $\omega$ must be squared. | This one is perpendicular to the boom. | $B$ turns around $A$.
+D Along the boom: $AB\,\omega^2=60(0.02)^2=0.024\ \text{ft/s}^2$, towards $A$
+Q Component perpendicular to the boom? ;; $AB\,\varepsilon+2\omega V_r=0.62$ ft/s² | $AB\,\varepsilon+\omega V_r=0.61$ ft/s² | $AB\,\varepsilon=0.60$ ft/s² | $AB\,\varepsilon-2\omega V_r=0.58$ ft/s² ;; $60\times0.01=0.60$, plus Coriolis $2\times0.02\times0.5=0.02$. The tip moves outwards, so $\vec a_c$ has the sense of the rotation.
+X The factor 2 is missing. | $\vec a_c=2\,\Om\wedge\VR{B}$ is not zero: the boom extends while it turns. | Moving outwards, the tip must gain speed sideways: the two terms add.
+D Perpendicular: $AB\,\varepsilon+2\omega V_r=0.60+0.02=0.62\ \text{ft/s}^2$
+Q $|\aA{B}|$? ;; $\sqrt{0.62^2+0.024^2}=0.62$ ft/s² | $0.62+0.024=0.64$ ft/s² | $1.24$ ft/s² | $0.024$ ft/s² ;; The part along the boom is 25 times smaller. It has almost no effect on the sum of the squares.
+X Perpendicular components do not add as numbers. | There is no factor 2 here. | This is the smaller component.
+D $|\aA{B}|=\sqrt{0.62^2+0.024^2}=0.62\ \text{ft/s}^2$
 
 # R19 | 4 | Impeller of a pump
-S An impeller turns clockwise at a constant 15 rad/s. At $A(0,\,0.3)$ m water leaves along a line 30° above $-x$, at 25 m/s and 30 m/s² relative to the impeller.
-F =a -360*T;Z -8;c 0 0 5 {a} 1;*6 u 0 1 5*t*cos(.5+1.1*t+J*1.0472-6.2832*T) , 5*t*sin(.5+1.1*t+J*1.0472-6.2832*T);p O 0 0;p A 0 5;v 0 5 -3.7 2.1 25 m/s;w 0 0 cw $\omega$;d 0 5 -4 5;e 0 5 150 180 30°
-Q $\vec\Omega$? ;; $-15\uz$ rad/s | $+15\uz$ rad/s | $-15\uy$ rad/s | $15\ux$ rad/s ;; Clockwise is negative.
-Q Entrainment velocity at $A$? ;; $+4.5\ux$ m/s | $-4.5\ux$ m/s | $+4.5\uy$ m/s | $\vec0$ ;; Clockwise at the top means to the right.
-Q Absolute velocity, with $\vec V_r=(-21.7,\,12.5)$? ;; $(-17.2,\,12.5)$ m/s | $(-26.2,\,12.5)$ m/s | $(-21.7,\,17.0)$ m/s | $(-17.2,\,-12.5)$ m/s ;; $-21.7+4.5$.
-Q Entrainment acceleration? ;; $-67.5\uy$ m/s² | $+67.5\uy$ m/s² | $-4.5\uy$ m/s² | $-67.5\ux$ m/s² ;; $-225\times0.3$, towards the axis.
-Q Coriolis: $-30\uz\wedge(-21.7,\,12.5)$? ;; $(375,\,650)$ m/s² | $(-375,\,-650)$ m/s² | $(650,\,375)$ m/s² | $(188,\,325)$ m/s² ;; $\uz\wedge(x,\,y)=(-y,\,x)=(-12.5,\,-21.7)$, times $-30$.
-Q Total, with $\vec a_r=(-26,\,15)$? ;; $(349,\,597)$ m/s² | $(401,\,702)$ m/s² | $(-26,\,-52)$ m/s² | $(349,\,732)$ m/s² ;; Coriolis dominates by far.
+S The impeller of a pump turns clockwise at the constant 15 rad/s about $Oz$. At $A$, with $\overrightarrow{OA}=0.3\,\uy$ (m), the water leaves with 25 m/s and 30 m/s² relative to the impeller, both along the direction 30° above $-\ux$. Fixed frame $\R$: ground. Moving frame $\Rp$: impeller. Find the absolute velocity $\vec V_a$ and the absolute acceleration $\vec a_a$ of the water at $A$.
+F =a -360*T;Z -8;c 0 0 5 {a} 1;*6 u 0 1 5*t*cos(.5+1.1*t+J*1.0472-6.2832*T) , 5*t*sin(.5+1.1*t+J*1.0472-6.2832*T);p O 0 0;p A 0 5;vb 0 5 -3.7 2.1 25 m/s;w 0 0 cw $\omega$;d 0 5 -4 5;e 0 5 150 180 30°;@2+ vg 0 5 2.6 0 $\vec V_e$
+Q $\Om$, with $\uz$ towards you? ;; $-15\,\uz$ rad/s | $+15\,\uz$ rad/s | $-15\,\uy$ rad/s | $15\,\ux$ rad/s ;; Right-hand rule: a clockwise rotation, seen from the side of $\uz$, is along $-\uz$.
+X This is the anticlockwise sense. | $\Om$ is along the axis of rotation $Oz$. | Same reason.
+D $\Om=-15\,\uz\ \text{rad/s},\quad\Ep=\vec0$
+Q $\vec V_e=\Om\wedge\overrightarrow{OA}$? ;; $+4.5\,\ux$ m/s | $-4.5\,\ux$ m/s | $+4.5\,\uy$ m/s | $\vec0$ ;; $-15\,\uz\wedge0.3\,\uy=-4.5(\uz\wedge\uy)=+4.5\,\ux$. A clockwise wheel goes to the right at its top.
+X $\uz\wedge\uy=-\ux$, so there are two minus signs. | $\vec V_e$ is perpendicular to $\overrightarrow{OA}$. | $A$ is not on the axis.
+D $\vec V_e=-15\,\uz\wedge0.3\,\uy=+4.5\,\ux\ \text{m/s}$
+Q $\vec V_r=-21.7\,\ux+12.5\,\uy$. $\vec V_a$ is… ;; $-17.2\,\ux+12.5\,\uy$ m/s | $-26.2\,\ux+12.5\,\uy$ m/s | $-21.7\,\ux+17.0\,\uy$ m/s | $-17.2\,\ux-12.5\,\uy$ m/s ;; $-21.7+4.5=-17.2$.
+X $\vec V_e$ points towards $+\ux$. | $\vec V_e$ has no component on $\uy$. | The $\uy$ component does not change.
+D $\vec V_a=\vec V_r+\vec V_e=(-21.7+4.5)\,\ux+12.5\,\uy=-17.2\,\ux+12.5\,\uy\ \text{m/s}$
+Q $\vec a_e$? ;; $-67.5\,\uy$ m/s² | $+67.5\,\uy$ m/s² | $-4.5\,\uy$ m/s² | $-67.5\,\ux$ m/s² ;; Constant rotation: only $-\omega^2\,\overrightarrow{OA}=-225\times0.3\,\uy$, towards the axis.
+X This points away from the axis. | $\omega$ must be squared. | It is along $\overrightarrow{OA}$.
+D $\vec a_e=-\omega^2\,\overrightarrow{OA}=-15^2(0.3)\,\uy=-67.5\,\uy\ \text{m/s}^2$
+Q $\vec a_c=2\,\Om\wedge\vec V_r=-30\,\uz\wedge(-21.7\,\ux+12.5\,\uy)$? ;; $375\,\ux+650\,\uy$ m/s² | $-375\,\ux-650\,\uy$ m/s² | $650\,\ux+375\,\uy$ m/s² | $188\,\ux+325\,\uy$ m/s² ;; $\uz\wedge(-21.7\,\ux+12.5\,\uy)=-21.7\,\uy-12.5\,\ux$. Multiply by $-30$.
+X The sign of $\Om$ has been forgotten. | The components have been exchanged: $\vec a_c$ must be perpendicular to $\vec V_r$. | The factor 2 is missing.
+D $\vec a_c=2\,\Om\wedge\vec V_r=375\,\ux+650\,\uy\ \text{m/s}^2$ (check: $\vec a_c\cdot\vec V_r=0$)
+Q $\vec a_r=-26\,\ux+15\,\uy$. $\vec a_a$ is… ;; $349\,\ux+597\,\uy$ m/s² | $401\,\ux+702\,\uy$ m/s² | $-26\,\ux-52\,\uy$ m/s² | $349\,\ux+732\,\uy$ m/s² ;; $-26+375=349$ and $15-67.5+650=597$. Coriolis is by far the largest term.
+X The sign of $\vec a_r$ along $\ux$ and of $\vec a_e$ is wrong. | $\vec a_c$ has been forgotten. | $\vec a_e$ points down: subtract 67.5.
+D $\vec a_a=\vec a_r+\vec a_e+\vec a_c=349\,\ux+597\,\uy\ \text{m/s}^2$
 
 # R20 | 4 | Amusement-park ride
-S Arm $AB=10$ ft at 30°, turning at $+2$ rad/s. At $B$ a car turns at $-0.5$ rad/s relative to the arm. The passenger $C$ is 2 ft straight below $B$.
-F =a 30+50*T;=g -90+37.5*T;=x 10*cd(a);=y 10*sd(a);Z 5;p A 0 0;c {x} {y} 2.4 {g};p B {x} {y};b A B;T C;p C {x+2*cd(g)} {y+2*sd(g)};l B C;w 0 0 ccw 2 rad/s;o A;?e 0 0 0 30 30°;?n A B 10 ft;?n B C 2 ft;?d 0 0 5 0
-Q Angular velocity of the car relative to the ground? ;; $+1.5$ rad/s | $+2.5$ rad/s | $-0.5$ rad/s | $+2$ rad/s ;; Compose: $2+(-0.5)$.
-Q $\vec v_B=2\uz\wedge(8.66,\,5)$? ;; $(-10,\,17.3)$ ft/s | $(10,\,17.3)$ ft/s | $(17.3,\,10)$ ft/s | $(-10,\,-17.3)$ ft/s ;; $(-y,\,x)$ times 2.
-Q Velocity of $C$ around $B$, $1.5\uz\wedge(0,\,-2)$? ;; $(+3,\,0)$ ft/s | $(-3,\,0)$ ft/s | $(0,\,3)$ ft/s | $(+1,\,0)$ ft/s ;; So $\vec v_C=(-7,\,17.3)$ ft/s.
-Q $\vec a_C$ for constant rates? ;; $(-34.6,\,-15.5)$ ft/s² | $(-34.6,\,-24.5)$ ft/s² | $(-34.6,\,-20)$ ft/s² | $(34.6,\,15.5)$ ft/s² ;; $-4(8.66,\,5)-2.25(0,\,-2)$.
-Q Now the arm has $+1$ and the car $-0.6$ rad/s² relative to it. Angular acceleration of the car (ground)? ;; $+0.4$ rad/s² | $-0.6$ rad/s² | $+1.6$ rad/s² | $+1$ rad/s² ;; Parallel axes: simply add.
-Q Extra acceleration of $C$? ;; $(-5,\,8.66)+(0.8,\,0)$ | $(-5,\,8.66)+(-1.2,\,0)$ | $(5,\,-8.66)+(0.8,\,0)$ | $(8.66,\,5)$ ;; $1\uz\wedge(8.66,\,5)+0.4\uz\wedge(0,\,-2)$. Total: $(-38.8,\,-6.8)$ ft/s².
+S In a ride, the arm $AB=10$ ft is at 30° above the horizontal and turns about the fixed point $A$ at $+2$ rad/s. At $B$ a car turns at $-0.5$ rad/s relative to the arm. The passenger $C$ is 2 ft straight below $B$ at this instant. $\R$: ground. Find $\vec v_C$ and $\vec a_C$ in $\R$.
+F =a 30+50*T;=g -90+37.5*T;=x 10*cd(a);=y 10*sd(a);Z 5;p A 0 0;c {x} {y} 2.4 {g};p B {x} {y};b A B;T C;p C {x+2*cd(g)} {y+2*sd(g)};l B C;w 0 0 ccw 2 rad/s;o A;?e 0 0 0 30 30°;?n A B 10 ft;?n B C 2 ft;?d 0 0 5 0;@2+ v {x} {y} {-.35*y} {.35*x} $\vec v_B$
+Q Angular velocity of the car relative to the ground? ;; $+1.5$ rad/s | $+2.5$ rad/s | $-0.5$ rad/s | $+2$ rad/s ;; Composition of rotations: $\vec\Omega(\text{car}/\R)=\vec\Omega(\text{car}/\text{arm})+\vec\Omega(\text{arm}/\R)$.
+X The car turns the opposite way relative to the arm. | This is relative to the arm. | This is the arm.
+D $\vec\Omega(\text{car}/\R)=(-0.5+2)\,\uz=+1.5\,\uz\ \text{rad/s}$
+Q $\vec v_B=2\,\uz\wedge(8.66\,\ux+5\,\uy)$? ;; $-10\,\ux+17.3\,\uy$ ft/s | $10\,\ux+17.3\,\uy$ ft/s | $17.3\,\ux+10\,\uy$ ft/s | $-10\,\ux-17.3\,\uy$ ft/s ;; $\uz\wedge\ux=\uy$ and $\uz\wedge\uy=-\ux$.
+X $\uz\wedge\uy=-\ux$: the first sign is minus. | This is parallel to $\overrightarrow{AB}$. | $\uz\wedge\ux=+\uy$.
+D $\vec v_B=2\,\uz\wedge\overrightarrow{AB}=-10\,\ux+17.3\,\uy\ \text{ft/s}$
+Q $\vec v_C=\vec v_B+\vec\Omega(\text{car}/\R)\wedge\overrightarrow{BC}$, with $\overrightarrow{BC}=-2\,\uy$. The second term is… ;; $+3\,\ux$ ft/s | $-3\,\ux$ ft/s | $+3\,\uy$ ft/s | $+1\,\ux$ ft/s ;; $1.5\,\uz\wedge(-2\,\uy)=-3(\uz\wedge\uy)=+3\,\ux$. So $\vec v_C=-7\,\ux+17.3\,\uy$ ft/s.
+X There are two minus signs. | It is perpendicular to $\overrightarrow{BC}$. | Use the rotation relative to the ground, 1.5 rad/s, not 0.5.
+D $\vec v_C=\vec v_B+1.5\,\uz\wedge(-2\,\uy)=(-10+3)\,\ux+17.3\,\uy=-7\,\ux+17.3\,\uy\ \text{ft/s}$
+Q Constant rotations. $\vec a_C=-2^2\,\overrightarrow{AB}-1.5^2\,\overrightarrow{BC}$ is… ;; $-34.6\,\ux-15.5\,\uy$ ft/s² | $-34.6\,\ux-24.5\,\uy$ ft/s² | $-34.6\,\ux-20\,\uy$ ft/s² | $34.6\,\ux+15.5\,\uy$ ft/s² ;; $-4(8.66\,\ux+5\,\uy)-2.25(-2\,\uy)$: $-20+4.5=-15.5$.
+X $C$ is below $B$, so its centripetal acceleration points up. | The motion of $C$ around $B$ has been forgotten. | The accelerations point to the centres.
+D $\vec a_C=-4\,\overrightarrow{AB}-2.25\,\overrightarrow{BC}=-34.6\,\ux-15.5\,\uy\ \text{ft/s}^2$
+Q Now the arm also has $+1$ rad/s², and the car $-0.6$ rad/s² relative to the arm. Angular acceleration of the car relative to the ground? ;; $+0.4$ rad/s² | $-0.6$ rad/s² | $+1.6$ rad/s² | $+1$ rad/s² ;; All the rotations are about axes parallel to $\uz$, so the angular accelerations add: $-0.6+1$.
+X This is relative to the arm. | The signs are opposite. | This is the arm.
+D $\vec\varepsilon(\text{car}/\R)=(-0.6+1)\,\uz=+0.4\,\uz\ \text{rad/s}^2$
+Q What must be added to $\vec a_C$? ;; $(-5\,\ux+8.66\,\uy)+0.8\,\ux$ | $(-5\,\ux+8.66\,\uy)-1.2\,\ux$ | $(5\,\ux-8.66\,\uy)+0.8\,\ux$ | $8.66\,\ux+5\,\uy$ ;; $1\,\uz\wedge\overrightarrow{AB}+0.4\,\uz\wedge(-2\,\uy)$. Total: $\vec a_C=-38.8\,\ux-6.8\,\uy$ ft/s².
+X This uses $-0.6$, relative to the arm. | The sign of the first term is reversed. | The tangential part is perpendicular to $\overrightarrow{AB}$.
+D $\vec a_C=-34.6\,\ux-15.5\,\uy+(-5+0.8)\,\ux+8.66\,\uy=-38.8\,\ux-6.8\,\uy\ \text{ft/s}^2$
 
 # R21 | 4 | Robot arm with two links
-S $AB=0.300$ m at 30°, turning at $+5$ rad/s and $+2$ rad/s². $BC=0.125$ m at 15°, turning at $+6$ rad/s and $+2$ rad/s² relative to $AB$.
-F =a 20+35*T;=g -7+77*T;=x .3*cd(a);=y .3*sd(a);Z 5;O .2857;p A 0 0;p B {x} {y};T C;p C {x+.125*cd(g)} {y+.125*sd(g)};b A B;b B C;w 0 0 ccw 5 rad/s;o A;?e 0 0 0 30 30°;?n A B 0.300 m;?n B C 0.125 m;?d 0 0 .16 0
-Q Angular velocity and acceleration of $BC$ relative to the ground? ;; 11 rad/s and 4 rad/s² | 6 rad/s and 2 rad/s² | 1 rad/s and 0 | 11 rad/s and 2 rad/s² ;; Add the relative values to those of $AB$.
-Q $\vec v_B$, with $\overrightarrow{AB}=(0.260,\,0.150)$? ;; $(-0.75,\,1.30)$ m/s | $(0.75,\,1.30)$ m/s | $(1.30,\,0.75)$ m/s | $(-1.30,\,0.75)$ m/s ;; $5(-y,\,x)$.
-Q Velocity of $C$ around $B$, with $\overrightarrow{BC}=(0.121,\,0.032)$? ;; $(-0.36,\,1.33)$ m/s | $(-0.19,\,0.72)$ m/s | $(1.33,\,0.36)$ m/s | $(0.36,\,1.33)$ m/s ;; $11(-y,\,x)$.
-Q So $\vec v_C$ is… ;; $(-1.11,\,2.63)$ m/s | $(-0.94,\,2.02)$ m/s | $(-0.39,\,-0.03)$ m/s | $(1.11,\,2.63)$ m/s ;; Add.
-Q $\vec a_B$? ;; $2(-0.150,\,0.260)-25(0.260,\,0.150)$ | $2(0.260,\,0.150)-25(-0.150,\,0.260)$ | $-25(0.260,\,0.150)$ | $2(-0.150,\,0.260)-5(0.260,\,0.150)$ ;; $\alpha(-y,\,x)-\omega^2\vec r=(-6.80,\,-3.23)$.
-Q Around $B$: $4(-0.032,\,0.121)-121(0.121,\,0.032)=(-14.7,\,-3.4)$. Total $\vec a_C$? ;; $(-21.5,\,-6.7)$ m/s² | $(-7.9,\,-0.2)$ m/s² | $(-14.7,\,-3.4)$ m/s² | $(21.5,\,6.7)$ m/s² ;; Coriolis is already inside: $11^2=5^2+2(5)(6)+6^2$.
+S A robot arm has two links. $AB=0.300$ m is at 30° and turns about the fixed point $A$ at $+5$ rad/s and $+2$ rad/s². $BC=0.125$ m is at 15° and turns relative to $AB$ at $+6$ rad/s and $+2$ rad/s². Angles are measured from the horizontal. Find $\vec v_C$ and $\vec a_C$ relative to the ground.
+F =a 20+35*T;=g -7+77*T;=x .3*cd(a);=y .3*sd(a);Z 5;O .2857;p A 0 0;p B {x} {y};T C;p C {x+.125*cd(g)} {y+.125*sd(g)};b A B;b B C;w 0 0 ccw 5 rad/s;o A;?e 0 0 0 30 30°;?n A B 0.300 m;?n B C 0.125 m;?d 0 0 .16 0;@2+ v {x} {y} {-.35*y} {.35*x} $\vec v_B$
+Q Angular velocity and acceleration of $BC$ relative to the ground? ;; 11 rad/s and 4 rad/s² | 6 rad/s and 2 rad/s² | 1 rad/s and 0 | 11 rad/s and 2 rad/s² ;; Parallel axes: $6+5$ and $2+2$.
+X These are relative to $AB$. | Both links turn the same way: add. | The angular accelerations add too.
+D $\vec\Omega(BC/\R)=11\,\uz\ \text{rad/s},\quad\vec\varepsilon(BC/\R)=4\,\uz\ \text{rad/s}^2$
+Q $\vec v_B=5\,\uz\wedge\overrightarrow{AB}$, with $\overrightarrow{AB}=0.260\,\ux+0.150\,\uy$? ;; $-0.75\,\ux+1.30\,\uy$ m/s | $0.75\,\ux+1.30\,\uy$ m/s | $1.30\,\ux+0.75\,\uy$ m/s | $-1.30\,\ux+0.75\,\uy$ m/s ;; $\uz\wedge(x\,\ux+y\,\uy)=-y\,\ux+x\,\uy$, then multiply by 5.
+X $\uz\wedge\uy=-\ux$. | This is parallel to $\overrightarrow{AB}$. | The two components have been exchanged.
+D $\vec v_B=5(-0.150\,\ux+0.260\,\uy)=-0.75\,\ux+1.30\,\uy\ \text{m/s}$
+Q $\vec\Omega(BC/\R)\wedge\overrightarrow{BC}$, with $\overrightarrow{BC}=0.121\,\ux+0.032\,\uy$? ;; $-0.36\,\ux+1.33\,\uy$ m/s | $-0.19\,\ux+0.72\,\uy$ m/s | $1.33\,\ux+0.36\,\uy$ m/s | $0.36\,\ux+1.33\,\uy$ m/s ;; $11(-0.032\,\ux+0.121\,\uy)$. Use the rotation relative to the ground.
+X This uses 6 rad/s, relative to $AB$. | This is parallel to $\overrightarrow{BC}$. | $\uz\wedge\uy=-\ux$.
+D $11\,\uz\wedge\overrightarrow{BC}=-0.36\,\ux+1.33\,\uy\ \text{m/s}$
+Q So $\vec v_C$ is… ;; $-1.11\,\ux+2.63\,\uy$ m/s | $-0.94\,\ux+2.02\,\uy$ m/s | $-0.39\,\ux-0.03\,\uy$ m/s | $1.11\,\ux+2.63\,\uy$ m/s ;; $\vec v_C=\vec v_B+\vec\Omega(BC/\R)\wedge\overrightarrow{BC}$: add component by component.
+X This uses 6 rad/s. | The second term has been subtracted. | Both $\ux$ components are negative.
+D $\vec v_C=(-0.75-0.36)\,\ux+(1.30+1.33)\,\uy=-1.11\,\ux+2.63\,\uy\ \text{m/s}$
+Q $\vec a_B=\vec\varepsilon\wedge\overrightarrow{AB}-\omega^2\,\overrightarrow{AB}$? ;; $2(-0.150\,\ux+0.260\,\uy)-25(0.260\,\ux+0.150\,\uy)$ | $2(0.260\,\ux+0.150\,\uy)-25(-0.150\,\ux+0.260\,\uy)$ | $-25(0.260\,\ux+0.150\,\uy)$ | $2(-0.150\,\ux+0.260\,\uy)-5(0.260\,\ux+0.150\,\uy)$ ;; Tangential part perpendicular to $\overrightarrow{AB}$, centripetal part along $-\overrightarrow{AB}$. It gives $-6.80\,\ux-3.23\,\uy$.
+X The two directions have been exchanged. | The rotation is not uniform. | $\omega$ must be squared.
+D $\vec a_B=-6.80\,\ux-3.23\,\uy\ \text{m/s}^2$
+Q Around $B$: $4(-0.032\,\ux+0.121\,\uy)-121(0.121\,\ux+0.032\,\uy)=-14.7\,\ux-3.4\,\uy$. So $\vec a_C$ is… ;; $-21.5\,\ux-6.7\,\uy$ m/s² | $-7.9\,\ux-0.2\,\uy$ m/s² | $-14.7\,\ux-3.4\,\uy$ m/s² | $21.5\,\ux+6.7\,\uy$ m/s² ;; Add the two. Where is Coriolis? Inside $11^2=(5+6)^2=5^2+2(5)(6)+6^2$: the double product.
+X The two terms add. | The acceleration of $B$ has been forgotten. | The signs are reversed.
+D $\vec a_C=\vec a_B+4\,\uz\wedge\overrightarrow{BC}-11^2\,\overrightarrow{BC}=-21.5\,\ux-6.7\,\uy\ \text{m/s}^2$
 
 # R22 | 5 | The trebuchet
-S Arm $OC=a$ (angle $\theta$), rope $CM=b$ (angle $\varphi$ from the perpendicular to $OC$). $\mathcal R_C$ turns with the arm; $\mathcal R_S$ is the ground.
-F =a 158-68*T*T;=b 218-128*T*T;Z 4;h -4 -4 4 -4;b -1.8 -4 0 0;b 1.8 -4 0 0;p O 0 0;p C {5.4*cd(a)} {5.4*sd(a)};p B {-2.7*cd(a)} {-2.7*sd(a)};b C B;r {-2.7*cd(a)-.7} {-2.7*sd(a)-1.7} 1.4 1.4 crate;T M;p M {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)};d C M;t {2.7*cd(a)+.7} {2.7*sd(a)+.7} $a$
-Q $\overrightarrow{OM}$ on $(\ur,\uth)$? ;; $(a+b\sin\varphi)\ur-b\cos\varphi\,\uth$ | $(a+b)\ur$ | $(a+b\cos\varphi)\ur-b\sin\varphi\,\uth$ | $a\ur+b\uth$ ;; Check: at $\varphi=\pi/2$ the rope extends the arm.
-Q Relative velocity: differentiate with $\ur,\uth$ fixed. ;; $b\dot\varphi(\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $b\dot\varphi(-\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $a\dot\theta\uth$ | $b\dot\varphi(\sin\varphi\,\ur+\cos\varphi\,\uth)$ ;; $a$ is constant, only $\varphi$ varies in $\mathcal R_C$.
-Q What must be frozen to find the entrainment velocity? ;; $M$ in $\mathcal R_C$ ($\varphi$ constant) | The arm ($\theta$ constant) | Point $O$ | The rope and the arm ;; Then $M$ turns about $O$ with the arm.
-Q So $\vec V_e$ is… ;; $\dot\theta[b\cos\varphi\,\ur+(a+b\sin\varphi)\uth]$ | $\dot\theta(a+b)\ur$ | $\dot\varphi[b\cos\varphi\,\ur+(a+b\sin\varphi)\uth]$ | $a\dot\theta\,\uth$ ;; $\dot\theta\uz\wedge\overrightarrow{OM}$.
-Q At $\theta=\pi,\ \varphi=\pi/2$, the speed is… ;; $a\dot\theta+b(\dot\theta+\dot\varphi)$ | $(a+b)\dot\theta$ | $\sqrt{(a\dot\theta)^2+(b\dot\varphi)^2}$ | $a\dot\theta+b\dot\varphi$ ;; More than $(a+b)\dot\theta$ for a rigid arm, since $\dot\varphi>0$.
+S The arm $OC=a$ of a trebuchet turns around $O$ with the angle $\theta(t)$, with the basis $(\ur,\uth)$. The rope $CM=b$ makes the angle $\varphi(t)$ with the perpendicular to the arm. The stone $M$ is released at $\theta=\pi$, $\varphi=\dfrac\pi2$. $\R$: ground, $\Rp$: frame attached to the arm. Find $\VA{M}$ at the release.
+F =a 158-68*T*T;=b 218-128*T*T;Z 4;h -4 -4 4 -4;b -1.8 -4 0 0;b 1.8 -4 0 0;p O 0 0;p C {5.4*cd(a)} {5.4*sd(a)};p B {-2.7*cd(a)} {-2.7*sd(a)};b C B;r {-2.7*cd(a)-.7} {-2.7*sd(a)-1.7} 1.4 1.4 crate;T M;p M {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)};d C M;t {2.7*cd(a)+.7} {2.7*sd(a)+.7} $a$;@2+ vb {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)} {2.4*sd(b)} {-2.4*cd(b)} $\vec V_r$;@4+ vg {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)} {.3*(5.4*sd(a)+3.9*sd(b))} {-.3*(5.4*cd(a)+3.9*cd(b))} ~$\vec V_e$
+Q $\overrightarrow{OM}=\overrightarrow{OC}+\overrightarrow{CM}$ in the basis $(\ur,\uth)$? ;; $(a+b\sin\varphi)\ur-b\cos\varphi\,\uth$ | $(a+b)\ur$ | $(a+b\cos\varphi)\ur-b\sin\varphi\,\uth$ | $a\ur+b\uth$ ;; $\overrightarrow{OC}=a\,\ur$ and $\overrightarrow{CM}=b(\sin\varphi\,\ur-\cos\varphi\,\uth)$. Check: at $\varphi=\frac\pi2$ the rope extends the arm.
+X This is true only at the release. | At $\varphi=\frac\pi2$ the rope would be perpendicular to the arm. | The angle $\varphi$ must appear.
+D $\overrightarrow{OM}=(a+b\sin\varphi)\,\ur-b\cos\varphi\,\uth$
+Q $\VR{M}$: differentiate in $\Rp$, where $\ur$ and $\uth$ are fixed. ;; $b\dot\varphi(\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $b\dot\varphi(-\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $a\dot\theta\uth$ | $b\dot\varphi(\sin\varphi\,\ur+\cos\varphi\,\uth)$ ;; Only $\varphi$ changes in $\Rp$: $\frac d{dt}\sin\varphi=\dot\varphi\cos\varphi$ and $\frac d{dt}(-\cos\varphi)=\dot\varphi\sin\varphi$.
+X The derivative of $\sin\varphi$ is $+\cos\varphi$. | This is the velocity of $C$ in $\R$. | Sine and cosine have been exchanged.
+D $\VR{M}=\dd{\overrightarrow{OM}}{\Rp}=b\dot\varphi(\cos\varphi\,\ur+\sin\varphi\,\uth)$
+Q To find $\vec V_e$ we imagine that… ;; $M$ is fixed in $\Rp$ ($\varphi$ constant) and the arm turns | The arm is fixed ($\theta$ constant) and the rope turns | $O$ moves | Both are fixed ;; $\vec V_e$ is the velocity in $\R$ of the point of $\Rp$ that coincides with $M$. This point turns with the arm.
+X This gives the relative velocity. | $O$ is a fixed point of the ground. | Then everything is at rest.
+D Coincident point: fixed in $\Rp$, it turns about $O$ at $\Om=\dot\theta\,\uz$.
+Q So $\vec V_e=\dot\theta\,\uz\wedge\overrightarrow{OM}$ is… ;; $\dot\theta[b\cos\varphi\,\ur+(a+b\sin\varphi)\uth]$ | $\dot\theta(a+b)\ur$ | $\dot\varphi[b\cos\varphi\,\ur+(a+b\sin\varphi)\uth]$ | $a\dot\theta\,\uth$ ;; $\uz\wedge\ur=\uth$ and $\uz\wedge\uth=-\ur$.
+X $\vec V_e$ is perpendicular to $\overrightarrow{OM}$. | The arm turns at $\dot\theta$, not $\dot\varphi$. | This is the velocity of $C$, not of the coincident point.
+D $\vec V_e=\dot\theta\left[b\cos\varphi\,\ur+(a+b\sin\varphi)\,\uth\right]$
+Q At the release, $\varphi=\dfrac\pi2$. $|\VA{M}|$ is… ;; $a\dot\theta+b(\dot\theta+\dot\varphi)$ | $(a+b)\dot\theta$ | $\sqrt{(a\dot\theta)^2+(b\dot\varphi)^2}$ | $a\dot\theta+b\dot\varphi$ ;; $\VR{M}=b\dot\varphi\,\uth$ and $\vec V_e=(a+b)\dot\theta\,\uth$ are parallel. Since $\dot\varphi>0$, it is more than for a rigid arm of length $a+b$.
+X This is a rigid arm: the rope adds $b\dot\varphi$. | The two velocities are parallel, not perpendicular. | The coincident point is at $a+b$ from $O$.
+D $\VA{M}=\VR{M}+\vec V_e=\left[(a+b)\dot\theta+b\dot\varphi\right]\uth$
 
 # R23 | 4 | Slotted bar driven by a disc
-S A disc (centre $O$) turns at a constant $+4$ rad/s. Its pin $C$, $OC=60$ mm at 30° left of the vertical, slides in bar $AB$, pivoted at $A$, inclined at 60°. $AC=180$ mm.
-F =a 120+360*T;=x 120+60*cd(a);=y 104+60*sd(a);=u at(y,x);Z -6;O 0 near;c 120 104 74 {a};p O 120 104;p A 0 0;p B {235*cd(u)} {235*sd(u)};B A B;p C {x} {y};d O C;w 120 104 ccw ;o O;o A;?e 0 0 0 60 60°;?d 0 0 70 0;?n A C 180 mm;?n O C ~60 mm;?d 120 104 120 170;?e 120 104 90 120 30°
-Q Which moving frame is useful? ;; The bar $AB$: the pin slides straight in it | The disc: the pin is fixed in it | The ground | A frame translating with $C$ ;; Then $\vec V_r$ is along the slot.
-Q Speed of the pin $C$? ;; 240 mm/s | 720 mm/s | 960 mm/s | 15 mm/s ;; $4\times60$, perpendicular to $OC$, down-left at 30° below $-x$.
-Q The angle between $\vec v_C$ and the slot (pointing down) is 30°. So… ;; Along the slot 208, across it 120 mm/s | Along 120, across 208 mm/s | Along 240, across 0 mm/s | Along 170, across 170 mm/s ;; $240\cos30°$ and $240\sin30°$.
-Q So $\omega_{AB}$ is… ;; $120/180=0.667$ rad/s, counterclockwise | $208/180=1.15$ rad/s, counterclockwise | $0.667$ rad/s, clockwise | $240/180=1.33$ rad/s ;; The part across the slot is the entrainment velocity $AC\cdot\omega_{AB}$.
-Q $a_C=16\times60=960$ mm/s² towards $O$. Its part across the slot is $-831$. The equation across the slot is… ;; $180\,\alpha+2\omega_{AB}V_r=-831$ | $180\,\alpha=-831$ | $180\,\alpha-180\,\omega_{AB}^2=-831$ | $180\,\alpha+\omega_{AB}V_r=-831$ ;; Entrainment (tangential) plus Coriolis; $\vec a_r$ and the centripetal part lie along the slot.
-Q With $V_r=-208$ mm/s: ;; $\alpha=-3.08$ rad/s², clockwise | $\alpha=-4.62$ rad/s², clockwise | $\alpha=-6.16$ rad/s², clockwise | $\alpha=+3.08$ rad/s² ;; $(-831+277)/180$. The bar is slowing down.
+S A disc of centre $O$ turns at the constant $+4$ rad/s. Its pin $C$ ($OC=60$ mm, at 30° to the left of the vertical) slides in the slot of a bar $AB$, pivoted at $A$ and inclined at 60°, with $AC=180$ mm. $\R$: ground, $\Rp$: bar $AB$. Find the angular velocity and the angular acceleration of the bar.
+F =a 120+360*T;=x 120+60*cd(a);=y 104+60*sd(a);=u at(y,x);Z -6;O 0 near;c 120 104 74 {a};p O 120 104;p A 0 0;p B {235*cd(u)} {235*sd(u)};B A B;p C {x} {y};d O C;w 120 104 ccw ;o O;o A;?e 0 0 0 60 60°;?d 0 0 70 0;?n A C 180 mm;?n O C ~60 mm;?d 120 104 120 170;?e 120 104 90 120 30°;=s 70*sd(u-a);=n 70*cd(u-a);@2+ v {x} {y} {-70*sd(a)} {70*cd(a)} $\vec V_a$;@3+ vb {x} {y} {s*cd(u)+.1} {s*sd(u)} $\vec V_r$;@3+ vg {x} {y} {-n*sd(u)+.1} {n*cd(u)} $\vec V_e$
+Q Which moving frame $\Rp$ is useful? ;; The bar $AB$: the pin slides in it on a straight line | The disc: the pin is fixed in it | The ground | A frame in translation with $C$ ;; In the bar, $\VR{C}$ and $\aR{C}$ are both along the slot: two known directions.
+X The disc gives the absolute motion of $C$, not the motion of the bar. | The ground is $\R$. | It says nothing about the bar.
+D $\Rp$: bar $AB$. $\VR{C}$ and $\aR{C}$ are along the slot.
+Q Absolute motion: $C$ turns with the disc. $|\VA{C}|$? ;; $4\times60=240$ mm/s | $4\times180=720$ mm/s | $4^2\times60=960$ mm/s | $\dfrac{60}4=15$ mm/s ;; Perpendicular to $OC$, so 30° below $-\ux$.
+X 180 mm is the distance to $A$. The disc turns about $O$. | This is the acceleration. | Multiply, do not divide.
+D $\VA{C}$: circle of centre $O$, $4\times60=240$ mm/s, perpendicular to $OC$
+Q The angle between $\VA{C}$ and the slot is 30°. So… ;; Along the slot 208, across it 120 mm/s | Along 120, across 208 mm/s | Along 240, across 0 mm/s | Along 170, across 170 mm/s ;; $\VA{C}=\VR{C}+\vec V_e$ with $\VR{C}$ along the slot and $\vec V_e$ across it: $240\cos30°$ and $240\sin30°$.
+X Sine and cosine have been exchanged. | Then the bar would not turn. | This is for 45°.
+D $|\VR{C}|=240\cos30°=208\ \text{mm/s},\quad|\vec V_e|=240\sin30°=120\ \text{mm/s}$
+Q So the bar turns at… ;; $\dfrac{120}{180}=0.667$ rad/s, anticlockwise | $\dfrac{208}{180}=1.15$ rad/s, anticlockwise | $0.667$ rad/s, clockwise | $\dfrac{240}{180}=1.33$ rad/s, anticlockwise ;; $|\vec V_e|=AC\cdot\omega_{AB}$. The part across the slot points to the left, so the bar turns anticlockwise.
+X The part along the slot is sliding, not rotation. | $C$ is pushed to the left, above $A$. | Only the part across the slot turns the bar.
+D $\omega_{AB}=\dfrac{120}{180}=0.667\ \text{rad/s}$, anticlockwise
+Q $\aA{C}=4^2\times60=960$ mm/s² towards $O$. Its component across the slot (anticlockwise positive) is $-831$. So… ;; $180\,\varepsilon+2\omega_{AB}V_r=-831$ | $180\,\varepsilon=-831$ | $180\,\varepsilon-180\,\omega_{AB}^2=-831$ | $180\,\varepsilon+\omega_{AB}V_r=-831$ ;; Across the slot: tangential part of $\vec a_e$, plus $\vec a_c$. $\aR{C}$ and the centripetal part of $\vec a_e$ are along the slot.
+X The pin slides in a bar that turns: Coriolis is not zero. | The centripetal part is along the slot. | The factor 2 of Coriolis is missing.
+D Across the slot: $AC\,\varepsilon+2\omega_{AB}V_r=-831\ \text{mm/s}^2$
+Q With $V_r=-208$ mm/s (towards $A$), $\varepsilon$ is… ;; $-3.08$ rad/s²: clockwise | $-4.62$ rad/s²: clockwise | $-6.16$ rad/s²: clockwise | $+3.08$ rad/s²: anticlockwise ;; $2\times0.667\times(-208)=-277$, so $180\,\varepsilon=-831+277=-554$. It is opposite to $\omega_{AB}$: the bar slows down.
+X The Coriolis term has been forgotten. | It has the wrong sign: $V_r$ is negative. | $-831+277$ is negative.
+D $\varepsilon=\dfrac{-831+277}{180}=-3.08\ \text{rad/s}^2$
 
 # R24 | 4 | Block in the slot of a bar
-S $AB=100$ mm is horizontal ($B$ on the right) and turns clockwise at a constant 3 rad/s. Block $B$ slides in bar $CD$, 30° from the vertical, with $CB=200$ mm.
-F =a -360*T;=x 100*cd(a);=y 173+100*sd(a);=u at(y,x);Z -6;O 0 near;C 0 173 100;p A 0 173;p C 0 0;p D {290*cd(u)} {290*sd(u)};B C D;p B {x} {y};b A B;w 0 173 cw ;o A;o C;?e 0 0 60 90 30°;?d 0 0 0 110;?n A B ~100 mm;?n C B ~200 mm
-Q $\vec v_B$? ;; 0.30 m/s, down | 0.30 m/s, up | 0.30 m/s, right | 0.60 m/s, down ;; $B$ is to the right of $A$, turning clockwise.
-Q Bar direction $(0.5,\,0.866)$. Part of $\vec v_B$ across the bar? ;; $0.30\times0.5=0.15$ m/s | $0.30\times0.866=0.26$ m/s | 0.30 m/s | 0 ;; The bar is 30° from the vertical: $\sin30°$ across, $\cos30°$ along.
-Q So $\omega_{CD}$ is… ;; 0.75 rad/s, clockwise | 1.30 rad/s, clockwise | 1.5 rad/s, clockwise | 0.75 rad/s, counterclockwise ;; $0.15/0.20$.
-Q $\vec a_B$? ;; 0.90 m/s² towards $A$ | 0.90 m/s² down | 0.30 m/s² towards $A$ | $\vec0$ ;; $9\times0.1$, with $\alpha_{AB}=0$. Across the bar it gives $+0.779$ (counterclockwise side).
-Q Coriolis term across the bar, with $V_r=-0.26$ m/s (towards $C$) and $\omega=-0.75$? ;; $+0.39$ m/s² | $-0.39$ m/s² | $+0.195$ m/s² | 0 ;; $2\omega V_r$: two negatives.
-Q So $\alpha_{CD}$ is… ;; $(0.779-0.390)/0.2=1.95$ rad/s², counterclockwise | $0.779/0.2=3.90$ rad/s² | $(0.779+0.390)/0.2=5.85$ rad/s² | $1.95$ rad/s², clockwise ;; Opposite to $\omega_{CD}$, so $CD$ slows down.
+S The crank $AB=100$ mm is horizontal ($B$ on the right) and turns clockwise at the constant 3 rad/s. The block $B$ slides in the slot of a bar $CD$, pivoted at $C$, 30° from the vertical, with $CB=200$ mm. $\R$: ground, $\Rp$: bar $CD$. Find the angular velocity and the angular acceleration of $CD$.
+F =a -360*T;=x 100*cd(a);=y 173+100*sd(a);=u at(y,x);Z -6;O 0 near;C 0 173 100;p A 0 173;p C 0 0;p D {290*cd(u)} {290*sd(u)};B C D;p B {x} {y};b A B;w 0 173 cw ;o A;o C;?e 0 0 60 90 30°;?d 0 0 0 110;?n A B ~100 mm;?n C B ~200 mm;=s 70*sd(a-u);=n -70*cd(a-u);@1+ v {x} {y} {70*sd(a)} {-70*cd(a)} $\vec V_a$;@2+ vb {x} {y} {s*cd(u)+.1} {s*sd(u)} $\vec V_r$;@2+ vg {x} {y} {-n*sd(u)+.1} {n*cd(u)} $\vec V_e$
+Q Absolute motion: $\VA{B}$? ;; 0.30 m/s, down | 0.30 m/s, up | 0.30 m/s, right | 0.60 m/s, down ;; $3\times0.100=0.30$ m/s, perpendicular to $AB$. $B$ is to the right of $A$ and the crank turns clockwise.
+X This is the anticlockwise sense. | The velocity is perpendicular to the crank. | The radius is $AB=100$ mm, not $CB$.
+D $\VA{B}=3\times0.100=0.30\ \text{m/s}$, downwards
+Q The bar makes 30° with the vertical. Part of $\VA{B}$ across the bar? ;; $0.30\sin30°=0.15$ m/s | $0.30\cos30°=0.26$ m/s | $0.30$ m/s | $0$ ;; $\VA{B}$ is vertical, so its angle with the bar is 30°: sine across, cosine along.
+X This is the part along the bar: the sliding. | This would need a horizontal bar. | This would need a vertical bar.
+D Across: $|\vec V_e|=0.30\sin30°=0.15$ m/s. Along: $|\VR{B}|=0.30\cos30°=0.26$ m/s, towards $C$.
+Q So $CD$ turns at… ;; $\dfrac{0.15}{0.20}=0.75$ rad/s, clockwise | $\dfrac{0.26}{0.20}=1.30$ rad/s, clockwise | $1.5$ rad/s, clockwise | $0.75$ rad/s, anticlockwise ;; $|\vec V_e|=CB\cdot\omega_{CD}$. This part points down to the right, so clockwise about $C$.
+X The part along the bar does not turn it. | $CB=0.20$ m, not 0.10 m. | $B$ is pushed to the right of the bar.
+D $\omega_{CD}=\dfrac{0.15}{0.20}=0.75\ \text{rad/s}$, clockwise
+Q $\aA{B}$, with a constant rotation of the crank? ;; 0.90 m/s² towards $A$ | 0.90 m/s² down | 0.30 m/s² towards $A$ | $\vec0$ ;; $3^2\times0.100=0.90$ m/s². Its component across the bar is $+0.90\cos30°=+0.779$ m/s² (anticlockwise positive).
+X The acceleration of a uniform circular motion points to the centre. | $\omega$ must be squared. | The velocity changes direction.
+D $\aA{B}=\omega_{AB}^2\,AB=0.90\ \text{m/s}^2$ towards $A$, across the bar: $+0.779\ \text{m/s}^2$
+Q Coriolis across the bar, $2\omega V_r$, with $V_r=-0.26$ m/s (towards $C$) and $\omega=-0.75$ rad/s? ;; $+0.39$ m/s² | $-0.39$ m/s² | $+0.195$ m/s² | $0$ ;; $2\times(-0.75)\times(-0.26)=+0.39$: two negative factors.
+X Minus times minus is plus. | The factor 2 is missing. | The block slides in a bar that turns.
+D $2\omega V_r=2(-0.75)(-0.26)=+0.39\ \text{m/s}^2$
+Q Across the bar: $CB\,\varepsilon+2\omega V_r=+0.779$. So $\varepsilon$ is… ;; $\dfrac{0.779-0.390}{0.20}=1.95$ rad/s², anticlockwise | $\dfrac{0.779}{0.20}=3.90$ rad/s², anticlockwise | $\dfrac{0.779+0.390}{0.20}=5.85$ rad/s², anticlockwise | $1.95$ rad/s², clockwise ;; $\varepsilon>0$ and $\omega<0$: opposite signs, so the bar $CD$ slows down.
+X The Coriolis term has been forgotten. | It must be subtracted from the known acceleration. | The result is positive: anticlockwise.
+D $\varepsilon=\dfrac{0.779-0.390}{0.20}=+1.95\ \text{rad/s}^2$
 
 # R25 | 4 | Collar between two rods
-S Rod $AB$ turns counterclockwise at 4 rad/s and 2 rad/s², 60° from the downward vertical. Collar $C$ slides on it with $AC=0.75$ m, and is pinned to $CD=0.5$ m, horizontal, $D$ fixed on the right.
-F =a 180-32*sd(360*T);=x 1.15+.5*cd(a);=y -.375+.5*sd(a);=u at(y,x);Z -5;p A 0 0;p B {1.05*cd(u)} {1.05*sd(u)};b A B;p D 1.15 -.375;p C {x} {y};b C D;L {x} {y} {u};o A;o D;?w 0 0 ccw 4 rad/s, 2 rad/s²;?e 0 0 270 330 60°;?d 0 0 0 -.32;?n A C 0.75 m;?n C D 0.5 m
-Q In which frame does $C$ move in a straight line? ;; Rod $AB$ | Rod $CD$ | The ground | None ;; In the ground it turns about $D$.
-Q $C$ turns about $D$ with $CD$ horizontal, so $\vec v_C$ is… ;; Vertical | Horizontal | Along $AB$ | Zero ;; Perpendicular to $CD$.
-Q Entrainment velocity (point of $AB$ under $C$)? ;; 3 m/s, perpendicular to $AB$ | 3 m/s, along $AB$ | 2 m/s, vertical | 0.19 m/s ;; $0.75\times4$, pointing up-right at 60° above $+x$.
-Q $\vec v_C$ is vertical and its part across $AB$ is 3. $AB$ is 30° below the horizontal, so… ;; $v_C\cos30°=3$: $v_C=3.46$ m/s | $v_C=3\cos30°=2.60$ m/s | $v_C=3$ m/s | $v_C\sin30°=3$: $v_C=6$ m/s ;; Across $AB$ makes 30° with the vertical.
-Q So $\omega_{CD}$ is… ;; $3.46/0.5=6.93$ rad/s, clockwise | 6.93 rad/s, counterclockwise | 1.73 rad/s, clockwise | 3.46 rad/s, clockwise ;; $C$ goes up, to the left of $D$: clockwise.
-Q Sliding velocity along $AB$? ;; 1.73 m/s towards $A$ | 1.73 m/s towards $B$ | 3.46 m/s towards $A$ | 0 ;; $3.46\sin30°$.
-Q Across $AB$: $a_C$ has the centripetal part $24$ m/s² (to the right) and the vertical part $a_y$. The equation is… ;; $24(0.5)+0.866a_y=0.75(2)+2(4)(-1.73)$ | $0.866a_y=0.75(2)$ | $24+a_y=0.75(16)$ | $24(0.5)+0.866a_y=0.75(16)$ ;; Right side: tangential entrainment plus Coriolis. It gives $a_y=-28.1$ m/s².
-Q So $\alpha_{CD}$ is… ;; $28.1/0.5=56.2$ rad/s², counterclockwise | 56.2 rad/s², clockwise | 28.1 rad/s², counterclockwise | 14.1 rad/s², counterclockwise ;; Downward at $C$, left of $D$: counterclockwise.
+S The rod $AB$ turns anticlockwise about $A$ at 4 rad/s and 2 rad/s². At this instant it makes 60° with the downward vertical. The collar $C$ slides on it with $AC=0.75$ m. $C$ is pinned to the rod $CD=0.5$ m, horizontal, with $D$ fixed on its right. $\R$: ground, $\Rp$: rod $AB$. Find the angular velocity and the angular acceleration of $CD$.
+F =a 180-32*sd(360*T);=x 1.15+.5*cd(a);=y -.375+.5*sd(a);=u at(y,x);Z -5;p A 0 0;p B {1.05*cd(u)} {1.05*sd(u)};b A B;p D 1.15 -.375;p C {x} {y};b C D;L {x} {y} {u};o A;o D;?w 0 0 ccw 4 rad/s, 2 rad/s²;?e 0 0 270 330 60°;?d 0 0 0 -.32;?n A C 0.75 m;?n C D 0.5 m;=c cd(360*T);=s .42*c*sd(a-u);=n -.42*c*cd(a-u);@2+ v {x} {y} {.42*c*sd(a)+.001} {-.42*c*cd(a)} $\vec V_a$;@3+ vg {x} {y} {-n*sd(u)+.001} {n*cd(u)} $\vec V_e$;@6+ vb {x} {y} {s*cd(u)+.001} {s*sd(u)} $\vec V_r$
+Q In which frame does $C$ move on a straight line? ;; The rod $AB$ | The rod $CD$ | The ground | None ;; The collar slides along $AB$: $\VR{C}$ and $\aR{C}$ are along $AB$.
+X $C$ is an end of $CD$: it is at rest in it. | In the ground it turns about $D$. | The rod $AB$ guides it.
+D $\Rp$: rod $AB$. In $\R$, $C$ turns about $D$.
+Q $\VA{C}$ is… ;; Vertical | Horizontal | Along $AB$ | Zero ;; In $\R$, $C$ describes a circle of centre $D$, and $CD$ is horizontal: the velocity is perpendicular to it.
+X This is the direction of $CD$ itself. | This is the direction of $\VR{C}$. | The rod $AB$ pushes it.
+D $\VA{C}\perp CD$, so $\VA{C}=v_C\,\uy$
+Q $\vec V_e$, the velocity of the point of $AB$ under $C$? ;; 3 m/s, perpendicular to $AB$ | 3 m/s, along $AB$ | 2 m/s, vertical | 0.19 m/s ;; $AC\cdot\omega=0.75\times4=3$ m/s, up to the right, 60° above $\ux$.
+X A rotation gives a velocity perpendicular to the rod. | The radius is $AC$, not $CD$. | Multiply, do not divide.
+D $\vec V_e=4\,\uz\wedge\overrightarrow{AC}$: $0.75\times4=3\ \text{m/s}$, perpendicular to $AB$
+Q Across $AB$, $\VR{C}$ has no component. This direction makes 30° with the vertical, so… ;; $v_C\cos30°=3$: $v_C=3.46$ m/s | $v_C=3\cos30°=2.60$ m/s | $v_C=3$ m/s | $v_C\sin30°=3$: $v_C=6$ m/s ;; Project $\VA{C}=\VR{C}+\vec V_e$ across $AB$: the unknown $\VR{C}$ disappears.
+X $\vec V_e$ is the projection of $\VA{C}$, not the opposite. | This would need parallel directions. | 30° is the angle with the direction across $AB$: cosine.
+D Across $AB$: $v_C\cos30°=3\ \Rightarrow\ v_C=3.46\ \text{m/s}$, upwards
+Q So $\omega_{CD}$ is… ;; $\dfrac{3.46}{0.5}=6.93$ rad/s, clockwise | $6.93$ rad/s, anticlockwise | $3.46\times0.5=1.73$ rad/s, clockwise | $3.46$ rad/s, clockwise ;; $C$ is to the left of $D$ and goes up: clockwise.
+X An anticlockwise rotation would push $C$ down. | Divide by the radius. | $CD=0.5$ m, not 1 m.
+D $\omega_{CD}=\dfrac{v_C}{CD}=6.93\ \text{rad/s}$, clockwise
+Q Sliding velocity $\VR{C}$ along $AB$? ;; $3.46\sin30°=1.73$ m/s, towards $A$ | $1.73$ m/s, towards $B$ | $3.46$ m/s, towards $A$ | $0$ ;; $AB$ goes down to the right at 30°. A velocity upwards has a component up along $AB$, towards $A$.
+X This would need $C$ to go down. | Only a part of $\VA{C}$ is along $AB$. | $\VA{C}$ is not perpendicular to $AB$.
+D $\VR{C}=3.46\sin30°=1.73\ \text{m/s}$ towards $A$
+Q Accelerations across $AB$. $\aA{C}$ has $CD\,\omega_{CD}^2=24$ m/s² along $\ux$, and an unknown $a_y$. The equation is… ;; $24(0.5)+0.866\,a_y=0.75(2)+2(4)(-1.73)$ | $0.866\,a_y=0.75(2)$ | $24+a_y=0.75(16)$ | $24(0.5)+0.866\,a_y=0.75(16)$ ;; Left: projection of $\aA{C}$. Right: tangential part of $\vec a_e$, plus $\vec a_c$. $\aR{C}$ and the centripetal part of $\vec a_e$ are along $AB$. It gives $a_y=-28.1$ m/s².
+X The centripetal part of $CD$ and Coriolis have been forgotten. | The components must be projected. | The centripetal part of $AB$ is along the rod: it does not appear.
+D Across $AB$: $12+0.866\,a_y=1.5-13.9\ \Rightarrow\ a_y=-28.1\ \text{m/s}^2$
+Q So $\varepsilon_{CD}$ is… ;; $\dfrac{28.1}{0.5}=56.2$ rad/s², anticlockwise | $56.2$ rad/s², clockwise | $28.1$ rad/s², anticlockwise | $14.1$ rad/s², anticlockwise ;; The tangential acceleration of $C$ points down, to the left of $D$: anticlockwise. The clockwise rotation slows down.
+X This would push $C$ up. | Divide by $CD=0.5$ m. | Divide, do not multiply.
+D $\varepsilon_{CD}=\dfrac{28.1}{0.5}=56.2\ \text{rad/s}^2$, anticlockwise
 
 # R26 | 4 | Link driving a rod
-S Link $DC=2$ ft, 45° from the vertical, turns clockwise at 4 rad/s and 2 rad/s². Its collar $C$ slides on the horizontal rod $AB$, pivoted at $A$, 3 ft to the right of $C$.
-F =a 45-28*sd(360*T);=x 2*cd(a);=y 2*sd(a);=u at(y-1.41,x-4.41);Z -5;p D 0 0;p A 4.41 1.41;p B {4.41+4.2*cd(u)} {1.41+4.2*sd(u)};b A B;p C {x} {y};b D C;L {x} {y} {u};o D;o A;?w 0 0 cw ;?t 1.5 -.45 4 rad/s, 2 rad/s²;?e 0 0 45 90 45°;?d 0 0 0 1.1;?n D C ~2 ft;?n C A 3 ft
-Q $\vec v_C$? ;; 8 ft/s, down-right at 45° | 8 ft/s, up-left at 45° | 8 ft/s, along $DC$ | 2 ft/s, down ;; $4\times2$, perpendicular to $DC$, clockwise.
-Q Part across the horizontal rod? ;; 5.66 ft/s down | 8 ft/s down | 5.66 ft/s right | 4 ft/s down ;; $8\sin45°$. The other 5.66 ft/s is sliding, towards $A$.
-Q So $\omega_{AB}$ is… ;; $5.66/3=1.89$ rad/s, counterclockwise | 1.89 rad/s, clockwise | 2.67 rad/s, counterclockwise | 5.66 rad/s ;; $C$ is left of $A$ and goes down: counterclockwise.
-Q $\vec a_C$: 32 ft/s² towards $D$ and 4 ft/s² tangent. Its downward part? ;; $(32+4)\cos45°=25.5$ ft/s² | $(32-4)\cos45°=19.8$ ft/s² | 32 ft/s² | 36 ft/s² ;; Both have a downward part.
-Q Coriolis: $2(1.89)(5.66)=21.3$ ft/s². Its direction, for $\vec\Omega$ along $+\uz$ and sliding to the right? ;; Up | Down | Left | Right ;; $\uz\wedge\ux=\uy$.
-Q So downwards: $3\alpha=25.5+21.3$, and $\alpha_{AB}$ is… ;; 15.6 rad/s², counterclockwise | 1.4 rad/s², counterclockwise | 8.5 rad/s², counterclockwise | 15.6 rad/s², clockwise ;; The tangential part must also make up for the upward Coriolis term.
+S The link $DC=2$ ft, at 45° from the vertical, turns clockwise about $D$ at 4 rad/s and 2 rad/s² (same sense). Its collar $C$ slides on the rod $AB$, pivoted at $A$. At this instant $AB$ is horizontal and $A$ is 3 ft to the right of $C$. $\R$: ground, $\Rp$: rod $AB$. Find the angular velocity and the angular acceleration of $AB$.
+F =a 45-28*sd(360*T);=x 2*cd(a);=y 2*sd(a);=u at(y-1.41,x-4.41);Z -5;p D 0 0;p A 4.41 1.41;p B {4.41+4.2*cd(u)} {1.41+4.2*sd(u)};b A B;p C {x} {y};b D C;L {x} {y} {u};o D;o A;?w 0 0 cw ;?t 1.5 -.45 4 rad/s, 2 rad/s²;?e 0 0 45 90 45°;?d 0 0 0 1.1;?n D C ~2 ft;?n C A 3 ft;=c cd(360*T);=s 1.5*c*sd(a-u);=n -1.5*c*cd(a-u);@1+ v {x} {y} {1.5*c*sd(a)+.001} {-1.5*c*cd(a)} $\vec V_a$;@2+ vb {x} {y} {s*cd(u)+.001} {s*sd(u)} $\vec V_r$;@2+ vg {x} {y} {-n*sd(u)+.001} {n*cd(u)} $\vec V_e$
+Q $\VA{C}$, by the rotation of $DC$? ;; 8 ft/s, down to the right at 45° | 8 ft/s, up to the left at 45° | 8 ft/s, along $DC$ | 2 ft/s, down ;; $4\times2=8$ ft/s, perpendicular to $DC$, in the clockwise sense.
+X This is the anticlockwise sense. | The velocity is perpendicular to the link. | Multiply by the radius.
+D $\VA{C}=4\times2=8\ \text{ft/s}$: $5.66\,\ux-5.66\,\uy$
+Q The rod $AB$ is horizontal. Part of $\VA{C}$ across it? ;; $8\sin45°=5.66$ ft/s, down | $8$ ft/s, down | $5.66$ ft/s, right | $4$ ft/s, down ;; The vertical part is $\vec V_e$. The horizontal part, also 5.66 ft/s, is the sliding $\VR{C}$ towards $A$.
+X Only a part of the velocity is vertical. | This is the part along the rod. | $\sin45°=0.707$, not 0.5.
+D $\vec V_e=-5.66\,\uy$ (across), $\VR{C}=+5.66\,\ux$ (along, towards $A$)
+Q So $\omega_{AB}$ is… ;; $\dfrac{5.66}3=1.89$ rad/s, anticlockwise | $1.89$ rad/s, clockwise | $\dfrac83=2.67$ rad/s, anticlockwise | $5.66$ rad/s, anticlockwise ;; $C$ is to the left of $A$ and goes down: anticlockwise about $A$.
+X This would push $C$ up. | Only the part across the rod counts. | Divide by $AC=3$ ft.
+D $\omega_{AB}=\dfrac{5.66}{3}=1.89\ \text{rad/s}$, anticlockwise
+Q $\aA{C}$: 32 ft/s² towards $D$, and 4 ft/s² tangential. Its component downwards? ;; $(32+4)\cos45°=25.5$ ft/s² | $(32-4)\cos45°=19.8$ ft/s² | $32$ ft/s² | $36$ ft/s² ;; Normal: $4^2\times2=32$, down to the left. Tangential: $2\times2=4$, down to the right. Both go down.
+X The two horizontal parts subtract, not the vertical ones. | Each vector must be projected. | Same: project with $\cos45°$.
+D Downwards: $32\cos45°+4\cos45°=25.5\ \text{ft/s}^2$
+Q $\vec a_c=2\,\Om\wedge\VR{C}$ with $\Om=1.89\,\uz$ and $\VR{C}=5.66\,\ux$? ;; $21.3$ ft/s², up | $21.3$ ft/s², down | $10.7$ ft/s², up | $21.3$ ft/s², to the right ;; $2\times1.89\times5.66(\uz\wedge\ux)=21.3\,\uy$.
+X $\uz\wedge\ux=+\uy$. | The factor 2 is missing. | $\vec a_c$ is perpendicular to $\VR{C}$.
+D $\vec a_c=2(1.89\,\uz)\wedge5.66\,\ux=+21.3\,\uy\ \text{ft/s}^2$
+Q Vertical projection, downwards: $25.5=3\,\varepsilon_{AB}-21.3$. So $\varepsilon_{AB}$ is… ;; $15.6$ rad/s², anticlockwise | $1.4$ rad/s², anticlockwise | $8.5$ rad/s², anticlockwise | $15.6$ rad/s², clockwise ;; The tangential part of $\vec a_e$ must give the 25.5 and also compensate the Coriolis term, which goes up.
+X Coriolis has been taken downwards. | Coriolis has been forgotten. | $C$ is accelerated downwards, to the left of $A$: anticlockwise.
+D $\varepsilon_{AB}=\dfrac{25.5+21.3}{3}=15.6\ \text{rad/s}^2$, anticlockwise
 
 # R27 | 4 | Peg in a slotted member
-S Crank $AB=0.3$ m (vertical, $B$ on top) turns counterclockwise at 10 rad/s. Peg $B$ slides in a slot of member $CDE$, pivoted at $C$. $CD=0.3$ m is 30° from the vertical, and the slot is perpendicular to $CD$, with $DB=0.3$ m.
-F =a 90+14*sd(360*T);=x .41+.3*cd(a);=y -.41+.3*sd(a);=g at(y,x)-acosd(.3/hypot(x,y));Z -5;p C 0 0;p D {.3*cd(g)} {.3*sd(g)};p E {.3*cd(g)+.46*cd(g+90)} {.3*sd(g)+.46*sd(g+90)};b C D;B D E;p A .41 -.41;p B {x} {y};b A B;o C;o A;?w .41 -.41 ccw ;?t .53 -.36 10 rad/s;?e 0 0 270 300 30°;?d 0 0 0 -.17;?n C D 0.3 m;?n D B ~0.3 m;?n A B ~0.3 m
-Q $\vec v_B$? ;; 3 m/s to the left | 3 m/s to the right | 3 m/s up | 33 m/s to the left ;; Top of a counterclockwise crank.
-Q The slot is inclined at… ;; 30° above the horizontal | 60° above the horizontal | 30° below the horizontal | 90° ;; Perpendicular to $CD$, which is 30° from the vertical.
-Q Part of $\vec v_B$ perpendicular to the slot? ;; $3\sin30°=1.5$ m/s | $3\cos30°=2.6$ m/s | 3 m/s | 0 ;; The part along the slot mixes with the sliding.
-Q For member $CDE$ at $B$, the entrainment velocity perpendicular to the slot is… ;; $0.3\,\omega$ (the arm is $DB$) | $0.424\,\omega$ (the arm is $CB$) | $0.6\,\omega$ | 0 ;; $\omega\cdot CB$ is perpendicular to $CB$; only its share $DB\cdot\omega$ is across the slot.
-Q So $\omega_{CDE}$ is… ;; 5 rad/s, counterclockwise | 3.5 rad/s, counterclockwise | 8.7 rad/s, counterclockwise | 5 rad/s, clockwise ;; $1.5/0.3$.
+S The crank $AB=0.3$ m is vertical ($B$ at the top) and turns anticlockwise at 10 rad/s. The peg $B$ slides in the slot $DE$ of a member $CDE$, pivoted at $C$. $CD=0.3$ m makes 30° with the vertical, the slot is perpendicular to $CD$, and $DB=0.3$ m. $\R$: ground, $\Rp$: member $CDE$. Find the angular velocity of the member.
+F =a 90+14*sd(360*T);=x .41+.3*cd(a);=y -.41+.3*sd(a);=g at(y,x)-acosd(.3/hypot(x,y));Z -5;p C 0 0;p D {.3*cd(g)} {.3*sd(g)};p E {.3*cd(g)+.46*cd(g+90)} {.3*sd(g)+.46*sd(g+90)};b C D;B D E;p A .41 -.41;p B {x} {y};b A B;o C;o A;?w .41 -.41 ccw ;?t .53 -.36 10 rad/s;?e 0 0 270 300 30°;?d 0 0 0 -.17;?n C D 0.3 m;?n D B ~0.3 m;?n A B ~0.3 m;=c cd(360*T);=h g+90;=s .2*c*sd(h-a);=n .2*c*cd(h-a);@1+ v {x} {y} {-.2*c*sd(a)-.001} {.2*c*cd(a)} $\vec V_a$;@3+ vp {x} {y} {-n*sd(h)-.001} {n*cd(h)} across
+Q $\VA{B}$, by the rotation of the crank? ;; 3 m/s to the left | 3 m/s to the right | 3 m/s up | 33 m/s to the left ;; $10\times0.3=3$ m/s, perpendicular to the crank. At the top of an anticlockwise rotation, to the left.
+X This is the clockwise sense. | The velocity is perpendicular to the vertical crank. | Multiply, do not divide.
+D $\VA{B}=10\times0.3=3\ \text{m/s}$: $-3\,\ux$
+Q Direction of the slot? ;; 30° above the horizontal | 60° above the horizontal | Horizontal | Vertical ;; It is perpendicular to $CD$, which makes 30° with the vertical. So the slot makes 30° with the horizontal.
+X This would be parallel to $CD$ or to its mirror image. | This would need a vertical $CD$. | This would need a horizontal $CD$.
+D $\VR{B}$ is along the slot, at 30° to the horizontal.
+Q To remove the unknown $\VR{B}$, project across the slot. Component of $\VA{B}$ across it? ;; $3\sin30°=1.5$ m/s | $3\cos30°=2.6$ m/s | $3$ m/s | $0$ ;; $\VA{B}$ is horizontal and makes 30° with the slot.
+X This is the component along the slot. It contains the sliding. | Only a part is across the slot. | $\VA{B}$ is not along the slot.
+D Across the slot: $3\sin30°=1.5\ \text{m/s}$
+Q $\vec V_e=\omega\,\uz\wedge\overrightarrow{CB}$. Its component across the slot is… ;; $DB\,\omega=0.3\,\omega$ | $CB\,\omega=0.424\,\omega$ | $(CD+DB)\,\omega=0.6\,\omega$ | $0$ ;; $\overrightarrow{CB}=\overrightarrow{CD}+\overrightarrow{DB}$. The part from $\overrightarrow{CD}$ is along the slot, the part from $\overrightarrow{DB}$ is across it.
+X This is the whole $|\vec V_e|$, which is perpendicular to $CB$ and not to the slot. | The two parts have perpendicular directions. | $DB$ is not zero.
+D $\omega\,\uz\wedge\overrightarrow{CB}=\omega\,\uz\wedge\overrightarrow{CD}+\omega\,\uz\wedge\overrightarrow{DB}$: across the slot, $DB\,\omega$
+Q So the member turns at… ;; $\dfrac{1.5}{0.3}=5$ rad/s, anticlockwise | $\dfrac{1.5}{0.424}=3.5$ rad/s, anticlockwise | $\dfrac{2.6}{0.3}=8.7$ rad/s, anticlockwise | $5$ rad/s, clockwise ;; $0.3\,\omega=1.5$. $\VR{B}$ does not appear, because it is along the slot.
+X This uses $CB$ instead of $DB$. | This uses the component along the slot. | $B$ goes to the left above $C$: anticlockwise.
+D $DB\,\omega=1.5\ \Rightarrow\ \omega=5\ \text{rad/s}$, anticlockwise
 
 # R28 | 4 | Two rods and a collar
-S $AC=2$ ft goes down-right at 30° from $A$; $DC=2$ ft goes up-right at 30° from $D$, 2 ft below $A$. $AB$ turns clockwise at 5 rad/s and 12 rad/s². Collar $C$ is pinned to $CD$ and slides on $AB$.
-F =a 30-22*sd(360*T);=x 2*cd(a);=y -2+2*sd(a);=u at(y,x);Z -5;p A 0 0;p D 0 -2;p B {2.6*cd(u)} {2.6*sd(u)};b A B;p C {x} {y};b D C;L {x} {y} {u};o A;o D;?w 0 0 cw 5 rad/s, 12 rad/s²;?n A C 2 ft;?n D C ~2 ft;?m -.75 -2 -.75 0 ~2 ft
-Q Entrainment velocity at $C$ (rod $AB$)? ;; 10 ft/s, down-left, perpendicular to $AB$ | 10 ft/s, along $AB$ | 10 ft/s, up-right | 20 ft/s, down ;; $5\times2$, clockwise.
-Q $\vec v_C$ is perpendicular to… ;; $CD$ | $AB$ | $AD$ | The slot ;; $C$ turns about $D$.
-Q The perpendiculars to $AB$ and to $CD$ make 60°. So… ;; $v_C\cos60°=10$, thus 20 ft/s | $v_C=10\cos60°=5$ ft/s | $v_C=10$ ft/s | $v_C\sin60°=10$, thus 11.5 ft/s ;; $\vec v_C$ has a part of 10 ft/s across $AB$.
-Q $\omega_{CD}$ and the sliding velocity? ;; 10 rad/s clockwise; 17.3 ft/s towards $B$ | 10 rad/s counterclockwise; 17.3 ft/s towards $A$ | 5 rad/s clockwise; 0 | 2.5 rad/s clockwise; 8.7 ft/s towards $B$ ;; $20/2$; $20\sin60°$.
-Q Across $AB$ (clockwise side), entrainment plus Coriolis gives… ;; $2(12)+2(5)(17.3)=197$ ft/s² | $2(12)=24$ ft/s² | $2(12)-2(5)(17.3)=-149$ ft/s² | $2(25)=50$ ft/s² ;; Sliding outwards on a clockwise rod: Coriolis is on the clockwise side.
-Q $\vec a_C$ has 200 ft/s² towards $D$, whose part on that side is $200\cos30°=173$, plus $2\alpha\cos60°$. So $\alpha_{CD}$ is… ;; 24 rad/s², clockwise | 197 rad/s², clockwise | 12 rad/s², clockwise | 48 rad/s², clockwise ;; $173+\alpha=197$.
+S The rod $AB$ turns clockwise about $A$ at 5 rad/s and 12 rad/s² (same sense), and goes down to the right at 30°. The collar $C$ slides on it with $AC=2$ ft, and is pinned to the rod $CD=2$ ft, which goes up to the right at 30° from $D$. $D$ is fixed, 2 ft below $A$. $\R$: ground, $\Rp$: rod $AB$. Find the angular velocity and the angular acceleration of $CD$.
+F =a 30-22*sd(360*T);=x 2*cd(a);=y -2+2*sd(a);=u at(y,x);Z -5;p A 0 0;p D 0 -2;p B {2.6*cd(u)} {2.6*sd(u)};b A B;p C {x} {y};b D C;L {x} {y} {u};o A;o D;?w 0 0 cw 5 rad/s, 12 rad/s²;?n A C 2 ft;?n D C ~2 ft;?m -.75 -2 -.75 0 ~2 ft;=c cd(360*T);=s 1.1*c*sd(a-u);=n -1.1*c*cd(a-u);@1+ vg {x} {y} {-n*sd(u)-.001} {n*cd(u)} ~$\vec V_e$;@3+ v {x} {y} {1.1*c*sd(a)+.001} {-1.1*c*cd(a)} $\vec V_a$;@4+ vb {x} {y} {s*cd(u)+.001} {s*sd(u)} $\vec V_r$
+Q $\vec V_e$ at $C$, by the rotation of $AB$? ;; 10 ft/s, down to the left, perpendicular to $AB$ | 10 ft/s, along $AB$ | 10 ft/s, up to the right | 20 ft/s, down ;; $5\times2=10$ ft/s, perpendicular to $AB$ in the clockwise sense.
+X A rotation gives a velocity perpendicular to the rod. | This is the anticlockwise sense. | $AC=2$ ft, and the direction is not vertical.
+D $|\vec V_e|=5\times2=10\ \text{ft/s}$, perpendicular to $AB$
+Q $\VA{C}$ is perpendicular to… ;; $CD$ | $AB$ | $AD$ | The horizontal ;; In $\R$, $C$ describes a circle of centre $D$.
+X This is $\vec V_e$. | Nothing moves around this line. | $CD$ is not horizontal.
+D $\VA{C}\perp CD$, and $\VR{C}$ is along $AB$.
+Q The perpendiculars to $AB$ and to $CD$ make 60° with each other. So… ;; $v_C\cos60°=10$: $v_C=20$ ft/s | $v_C=10\cos60°=5$ ft/s | $v_C=10$ ft/s | $v_C\sin60°=10$: $v_C=11.5$ ft/s ;; Project $\VA{C}=\VR{C}+\vec V_e$ across $AB$: $\VR{C}$ disappears.
+X $\vec V_e$ is the projection of $\VA{C}$, not the opposite. | The directions are not parallel. | Projection on a direction at 60°: cosine.
+D Across $AB$: $v_C\cos60°=10\ \Rightarrow\ v_C=20\ \text{ft/s}$
+Q $\omega_{CD}$ and the sliding velocity? ;; 10 rad/s clockwise; 17.3 ft/s towards $B$ | 10 rad/s anticlockwise; 17.3 ft/s towards $A$ | 5 rad/s clockwise; 0 | 2.5 rad/s clockwise; 8.7 ft/s towards $B$ ;; $\dfrac{20}2=10$ rad/s, and $20\sin60°=17.3$ ft/s along $AB$.
+X $C$ goes down to the right: clockwise about $D$. | $\VA{C}$ is not perpendicular to $AB$. | These are the values for $v_C=5$ ft/s and $v_C=10$ ft/s.
+D $\omega_{CD}=\dfrac{20}2=10\ \text{rad/s (clockwise)},\quad V_r=20\sin60°=17.3\ \text{ft/s towards }B$
+Q Accelerations across $AB$, on the clockwise side. $\vec a_e$ and $\vec a_c$ give… ;; $2(12)+2(5)(17.3)=197$ ft/s² | $2(12)=24$ ft/s² | $2(12)-2(5)(17.3)=-149$ ft/s² | $2(5^2)=50$ ft/s² ;; $C$ slides outwards on a clockwise rod, so Coriolis is on the clockwise side too.
+X Coriolis has been forgotten. | Coriolis has the wrong sense. | The centripetal part is along $AB$.
+D Across $AB$: $AC\,\varepsilon_{AB}+2\omega_{AB}V_r=24+173=197\ \text{ft/s}^2$
+Q On that side, $\aA{C}$ gives $200\cos30°=173$ (towards $D$), plus $2\,\varepsilon_{CD}\cos60°$. So $\varepsilon_{CD}$ is… ;; $24$ rad/s², clockwise | $197$ rad/s², clockwise | $12$ rad/s², clockwise | $48$ rad/s², clockwise ;; $173+\varepsilon_{CD}=197$, because $2\cos60°=1$.
+X The centripetal part of $\aA{C}$ has been forgotten. | $2\cos60°=1$, not 2. | $2\cos60°=1$, not $\frac12$.
+D $10^2(2)\cos30°+2\,\varepsilon_{CD}\cos60°=197\ \Rightarrow\ \varepsilon_{CD}=24\ \text{rad/s}^2$
 
 # R29 | 4 | Dumpster and hydraulic cylinder
-S A container pivots about $C$. Its attachment $B$ is 1 ft above $C$. Cylinder $AB$ goes from $A$ (3 ft right of $C$, 3 ft below it) to $B$ and extends at 0.5 ft/s.
-F =a 78+45*T;=x cd(a);=y sd(a);=g at(y+3,x-3);Z 4;O .2667;p A 3 -3;S {.05*sd(a)} {-.05*cd(a)} {x} {y} {x-2.6*sd(a)+.4*cd(a)} {y+2.6*cd(a)+.4*sd(a)} {-2.6*sd(a)-.05*cd(a)} {2.6*cd(a)-.05*sd(a)} {.05*sd(a)} {-.05*cd(a)};p C 0 0;p B {x} {y};b C B;b A B;v {x} {y} {1.3*cd(g)} {1.3*sd(g)} 0.5 ft/s;o A;o C;?m .7 0 .7 1 1 ft;?m 3.8 -3 3.8 0 3 ft;?m 0 -3.9 3 -3.9 ~3 ft
-Q Length of $AB$? ;; 5 ft | 4.24 ft | 7 ft | 4 ft ;; 3 ft across and 4 ft up.
-Q $\vec v_B$, for a rotation about $C$ just below $B$? ;; Horizontal, $1\times\omega$ | Vertical, $1\times\omega$ | Along $AB$, 0.5 ft/s | Zero ;; Perpendicular to $CB$.
-Q How does the extension rate relate to $\vec v_B$? ;; It is the part of $\vec v_B$ along $AB$ | It equals $v_B$ | It is the part of $\vec v_B$ across $AB$ | They are unrelated ;; $A$ is fixed; the part across $AB$ only turns the cylinder.
-Q $AB$ makes an angle with the horizontal whose cosine is $3/5$. So… ;; $0.6\,\omega=0.5$ | $0.8\,\omega=0.5$ | $\omega=0.5$ | $0.6(0.5)=\omega$ ;; Project the horizontal velocity on $AB$.
-Q So $\omega$ is… ;; 0.833 rad/s, counterclockwise | 0.625 rad/s, counterclockwise | 0.30 rad/s, clockwise | 0.833 rad/s, clockwise ;; $B$ is pushed to the left, above $C$.
+S A container turns about the fixed point $C$. Its attachment $B$ is 1 ft above $C$. The hydraulic cylinder $AB$ goes from the fixed point $A$ (3 ft to the right of $C$ and 3 ft below it) to $B$, and gets longer at 0.5 ft/s. $\R$: ground, $\Rp$: frame that turns with the direction of the cylinder. Find the angular velocity of the container.
+F =a 78+45*T;=x cd(a);=y sd(a);=g at(y+3,x-3);Z 4;O .2667;p A 3 -3;S {.05*sd(a)} {-.05*cd(a)} {x} {y} {x-2.6*sd(a)+.4*cd(a)} {y+2.6*cd(a)+.4*sd(a)} {-2.6*sd(a)-.05*cd(a)} {2.6*cd(a)-.05*sd(a)} {.05*sd(a)} {-.05*cd(a)};p C 0 0;p B {x} {y};b C B;b A B;v {x} {y} {1.3*cd(g)} {1.3*sd(g)} 0.5 ft/s;o A;o C;?m .7 0 .7 1 1 ft;?m 3.8 -3 3.8 0 3 ft;?m 0 -3.9 3 -3.9 ~3 ft;@2+ vk {x} {y} {-1.3*sd(a)} {1.3*cd(a)} $\vec V_a$
+Q Length of $AB$ at this instant? ;; $\sqrt{3^2+4^2}=5$ ft | $\sqrt{3^2+3^2}=4.24$ ft | $3+4=7$ ft | $4$ ft ;; 3 ft horizontally and $3+1=4$ ft vertically.
+X $B$ is 1 ft above $C$: the height is 4 ft. | Perpendicular lengths do not add as numbers. | This is the height only.
+D $AB=\sqrt{3^2+(3+1)^2}=5\ \text{ft}$
+Q $\VA{B}$, by the rotation of the container about $C$? ;; Horizontal, $1\times\omega$ | Vertical, $1\times\omega$ | Along $AB$, 0.5 ft/s | Zero ;; $B$ is straight above $C$, so its velocity is perpendicular to $CB$: horizontal.
+X The velocity is perpendicular to $CB$, not along it. | This is only $\VR{B}$. | The container turns.
+D $\VA{B}\perp CB$: horizontal, $|\VA{B}|=CB\,\omega=1\times\omega$
+Q In $\Rp$, $B$ only moves along the cylinder. How is the 0.5 ft/s related to $\VA{B}$? ;; It is the component of $\VA{B}$ along $AB$ | It is equal to $|\VA{B}|$ | It is the component of $\VA{B}$ across $AB$ | There is no relation ;; $\VA{B}=\VR{B}+\vec V_e$. $\VR{B}$ is along $AB$ (0.5 ft/s) and $\vec V_e$ across it, because $A$ is fixed.
+X $\vec V_e$ is not zero: the cylinder also turns. | This part only turns the cylinder. | Project on $AB$: $\vec V_e$ disappears.
+D Along $AB$: $\VA{B}\cdot\vec u_{AB}=|\VR{B}|=0.5\ \text{ft/s}$
+Q The cylinder makes an angle with the horizontal of cosine $\dfrac35$. So… ;; $\frac35\,\omega=0.5$ | $\frac45\,\omega=0.5$ | $\omega=0.5$ | $\omega=\frac35(0.5)$ ;; Project the horizontal velocity $\omega$ on $AB$: $\omega\cos\theta$.
+X $\frac45$ is the sine: it goes with a vertical velocity. | This forgets the projection. | It is $\VA{B}$ that is projected, not $\VR{B}$.
+D $1\times\omega\times\dfrac35=0.5$
+Q So the container turns at… ;; $0.833$ rad/s, anticlockwise | $0.625$ rad/s, anticlockwise | $0.30$ rad/s, clockwise | $0.833$ rad/s, clockwise ;; $\omega=\dfrac{0.5}{0.6}$. The cylinder pushes $B$ to the left, above $C$: anticlockwise.
+X This uses $\frac45$. | This multiplies instead of dividing. | $B$ moves away from $A$, so to the left.
+D $\omega=\dfrac{0.5}{0.6}=0.833\ \text{rad/s}$, anticlockwise
 
 # R30 | 4 | Wheel and rod through a collar
-S A wheel (centre $O$) turns clockwise at 8 rad/s and 4 rad/s². Rod $AB$ is pinned at $A$, 0.300 m above $O$, and slides through a collar that pivots at the fixed point $C$, 0.720 m right of $O$.
-F =a 90-360*T;=x .3*cd(a);=y .3*sd(a);=u at(-y,.72-x);Z -5;c 0 0 .33 {a};p O 0 0;p B {x+1.18*cd(u)} {y+1.18*sd(u)};p A {x} {y};b A B;L .72 0 {u};p C .72 0;w 0 0 cw ;o O;o C;?n O A ~0.300 m;?m 0 -.42 .72 -.42 ~0.720 m;?t .78 .27 8 rad/s, 4 rad/s²
-Q Distance $AC$? ;; 0.78 m | 1.02 m | 0.72 m | 0.42 m ;; 0.30, 0.72, 0.78: a 5–12–13 triangle.
-Q $\vec v_A$? ;; 2.4 m/s to the right | 2.4 m/s to the left | 2.4 m/s down | 8.3 m/s to the right ;; $8\times0.3$, top of a clockwise wheel.
-Q The rod turns at the same rate as the line $CA$. Part of $\vec v_A$ across it? ;; $2.4\times\frac5{13}=0.923$ m/s | $2.4\times\frac{12}{13}=2.22$ m/s | 2.4 m/s | 0 ;; The rod is inclined with sine $5/13$. The other part, 2.22 m/s, shortens $CA$.
-Q So $\omega$ of the rod is… ;; $0.923/0.78=1.18$ rad/s, clockwise | $2.22/0.78=2.84$ rad/s, clockwise | $2.4/0.78=3.08$ rad/s, clockwise | 1.18 rad/s, counterclockwise ;; $A$ passes over $C$ from the left to the right.
-Q $\vec a_A$? ;; 1.2 m/s² right and 19.2 m/s² down | 1.2 m/s² right and 19.2 m/s² up | 19.2 m/s² right and 1.2 m/s² down | 19.2 m/s² down only ;; $\alpha r$ tangent and $\omega^2r$ towards $O$.
-Q Its part across the rod (counterclockwise positive)? ;; $19.2\cdot\frac{12}{13}-1.2\cdot\frac5{13}=17.3$ m/s² | $19.2\cdot\frac5{13}+1.2\cdot\frac{12}{13}=8.5$ m/s² | $19.2$ m/s² | $-17.3$ m/s² ;; Down means counterclockwise for a point left of $C$.
-Q Subtract the Coriolis term $2(1.18)(2.22)=5.2$: ;; $\alpha=12.0/0.78=15.4$ rad/s², counterclockwise | $\alpha=22.5/0.78=28.8$ rad/s², counterclockwise | $\alpha=17.3/0.78=22.1$ rad/s², counterclockwise | $\alpha=15.4$ rad/s², clockwise ;; $\omega$ and $V_r$ are both negative, so $2\omega V_r=+5.2$.
+S A wheel of centre $O$ turns clockwise at 8 rad/s and 4 rad/s² (same sense). The rod $AB$ is pinned to the wheel at $A$, 0.300 m above $O$, and slides through a collar that turns about the fixed point $C$, 0.720 m to the right of $O$. $\R$: ground, $\Rp$: collar, which turns with the rod. Find the angular velocity and the angular acceleration of the rod.
+F =a 90-360*T;=x .3*cd(a);=y .3*sd(a);=u at(-y,.72-x);Z -5;c 0 0 .33 {a};p O 0 0;p B {x+1.18*cd(u)} {y+1.18*sd(u)};p A {x} {y};b A B;L .72 0 {u};p C .72 0;w 0 0 cw ;o O;o C;?n O A ~0.300 m;?m 0 -.42 .72 -.42 ~0.720 m;?t .78 .27 8 rad/s, 4 rad/s²;=s .28*sd(a-u);=n -.28*cd(a-u);@2+ v {x} {y} {.28*sd(a)} {-.28*cd(a)} $\vec V_a$;@3+ vb {x} {y} {s*cd(u)+.001} {s*sd(u)} $\vec V_r$;@3+ vg {x} {y} {-n*sd(u)+.001} {n*cd(u)} $\vec V_e$
+Q Distance $AC$? ;; $\sqrt{0.300^2+0.720^2}=0.78$ m | $0.300+0.720=1.02$ m | $0.72$ m | $0.720-0.300=0.42$ m ;; A 5–12–13 triangle: $\sin\beta=\frac5{13}$ and $\cos\beta=\frac{12}{13}$, where $\beta$ is the angle of the rod with the horizontal.
+X Perpendicular lengths: use Pythagoras. | This is the horizontal part only. | Lengths do not subtract like this.
+D $AC=\sqrt{0.300^2+0.720^2}=0.78\ \text{m},\quad\sin\beta=\tfrac5{13},\ \cos\beta=\tfrac{12}{13}$
+Q $\VA{A}$, by the rotation of the wheel? ;; 2.4 m/s to the right | 2.4 m/s to the left | 2.4 m/s down | 8.3 m/s to the right ;; $8\times0.300=2.4$ m/s. At the top of a clockwise wheel, to the right.
+X This is the anticlockwise sense. | The velocity is perpendicular to $OA$. | This adds $8+0.3$.
+D $\VA{A}=8\times0.300\,\ux=2.4\,\ux\ \text{m/s}$
+Q In $\Rp$ the point $A$ moves along the rod. Part of $\VA{A}$ across the rod, $|\vec V_e|$? ;; $2.4\sin\beta=0.923$ m/s | $2.4\cos\beta=2.22$ m/s | $2.4$ m/s | $0$ ;; The velocity is horizontal and the rod makes the angle $\beta$ with it. The other part, 2.22 m/s, is $\VR{A}$ towards $C$.
+X This is the part along the rod: it shortens $AC$. | Only a part of the velocity turns the rod. | The rod is not horizontal.
+D $|\vec V_e|=2.4\cdot\tfrac5{13}=0.923\ \text{m/s},\quad|\VR{A}|=2.4\cdot\tfrac{12}{13}=2.22\ \text{m/s}$ towards $C$
+Q So the rod turns at… ;; $\dfrac{0.923}{0.78}=1.18$ rad/s, clockwise | $\dfrac{2.22}{0.78}=2.84$ rad/s, clockwise | $\dfrac{2.4}{0.78}=3.08$ rad/s, clockwise | $1.18$ rad/s, anticlockwise ;; $|\vec V_e|=AC\cdot\omega$. $A$ is above and to the left of $C$, and is pushed to the right: clockwise.
+X This uses the part along the rod. | This uses the whole velocity. | $A$ passes over $C$ from the left to the right.
+D $\omega=\dfrac{0.923}{0.78}=1.18\ \text{rad/s}$, clockwise
+Q $\aA{A}$? ;; $1.2\,\ux-19.2\,\uy$ m/s² | $1.2\,\ux+19.2\,\uy$ m/s² | $19.2\,\ux-1.2\,\uy$ m/s² | $-19.2\,\uy$ m/s² ;; Tangential: $4\times0.300=1.2$ m/s² to the right. Normal: $8^2\times0.300=19.2$ m/s² towards $O$, so down.
+X The normal part points to the centre $O$, below $A$. | The two parts have been exchanged. | The wheel speeds up: there is a tangential part.
+D $\aA{A}=4(0.300)\,\ux-8^2(0.300)\,\uy=1.2\,\ux-19.2\,\uy\ \text{m/s}^2$
+Q Its component across the rod, anticlockwise positive? ;; $19.2\cdot\frac{12}{13}-1.2\cdot\frac5{13}=17.3$ m/s² | $19.2\cdot\frac5{13}+1.2\cdot\frac{12}{13}=8.5$ m/s² | $19.2$ m/s² | $-17.3$ m/s² ;; For a point to the left of $C$, going down is the anticlockwise sense. Going to the right is clockwise.
+X This is the component along the rod. | Each part must be projected. | Down is positive here.
+D Across the rod: $19.2\cdot\tfrac{12}{13}-1.2\cdot\tfrac5{13}=+17.3\ \text{m/s}^2$
+Q Coriolis across the rod is $2\omega V_r=2(-1.18)(-2.22)=+5.2$. So $\varepsilon$ is… ;; $\dfrac{17.3-5.2}{0.78}=15.4$ rad/s², anticlockwise | $\dfrac{17.3+5.2}{0.78}=28.8$ rad/s², anticlockwise | $\dfrac{17.3}{0.78}=22.1$ rad/s², anticlockwise | $15.4$ rad/s², clockwise ;; $AC\,\varepsilon+2\omega V_r=17.3$. $\varepsilon$ is opposite to $\omega$: the rod slows down.
+X The Coriolis term must be subtracted. | It has been forgotten. | The result is positive: anticlockwise.
+D $\varepsilon=\dfrac{17.3-5.2}{0.78}=+15.4\ \text{rad/s}^2$
 
 # R31 | 4 | Two-link motion amplifier
-S Input $AB=200$ mm at 45° (up-left from $A$) turns clockwise at 2.5 rad/s and 3 rad/s². Its pin $B$ slides in link $CD$, with $CB=150$ mm at 30° (up-left from $C$).
-F =a 135-360*T;=x 200*cd(a);=y 200*sd(a);=u at(y-66,x+11);Z -6;O 0 near;C 0 0 200;p A 0 0;p C -11 66;p D {-11+290*cd(u)} {66+290*sd(u)};B C D;p B {x} {y};b A B;w 0 0 cw ;o A;?n A B ~200 mm;?n C B 150 mm;?e 0 0 135 180 45°;?d 0 0 -90 0;?t 70 -40 2.5 rad/s, 3 rad/s²
-Q $\vec v_B$? ;; 500 mm/s, up-right at 45° | 500 mm/s, down-left at 45° | 500 mm/s, along $AB$ | 80 mm/s, up ;; $2.5\times200$, clockwise.
-Q The perpendiculars to $AB$ and to $CD$ make 15°. Part of $\vec v_B$ across $CD$? ;; $500\cos15°=483$ mm/s | $500\sin15°=129$ mm/s | 500 mm/s | $500\cos30°=433$ mm/s ;; The difference between 45° and 30°.
-Q So $\omega_{CD}$ is… ;; 3.22 rad/s, clockwise | 2.5 rad/s, clockwise | 0.86 rad/s, clockwise | 3.22 rad/s, counterclockwise ;; $483/150$: larger than the input 2.5.
-Q Sliding velocity of $B$ in the slot? ;; 129 mm/s towards $C$ | 129 mm/s towards $D$ | 483 mm/s towards $C$ | 0 ;; $500\sin15°$.
-Q $\vec a_B$: 600 mm/s² tangent and $6.25(200)=1250$ mm/s² towards $A$. Clockwise part across $CD$? ;; $600\cos15°-1250\sin15°=256$ mm/s² | $600\cos15°+1250\sin15°=903$ mm/s² | 600 mm/s² | 1250 mm/s² ;; The centripetal part pulls slightly the other way.
-Q Coriolis: $2(3.22)(129)=833$ mm/s², on the counterclockwise side. So… ;; $150\alpha=256+833$: 7.26 rad/s², clockwise | $150\alpha=256$: 1.7 rad/s², clockwise | $150\alpha=833-256$: 3.8 rad/s² | $150\alpha=600$: 4 rad/s² ;; Sliding inwards on a clockwise link: Coriolis opposes the sense of rotation.
+S The input link $AB=200$ mm is at 45° (up to the left from $A$) and turns clockwise about $A$ at 2.5 rad/s and 3 rad/s² (same sense). Its pin $B$ slides in the slot of the link $CD$, pivoted at $C$, with $CB=150$ mm at 30° (up to the left from $C$). $\R$: ground, $\Rp$: link $CD$. Find the angular velocity and the angular acceleration of $CD$.
+F =a 135-360*T;=x 200*cd(a);=y 200*sd(a);=u at(y-66,x+11);Z -6;O 0 near;C 0 0 200;p A 0 0;p C -11 66;p D {-11+290*cd(u)} {66+290*sd(u)};B C D;p B {x} {y};b A B;w 0 0 cw ;o A;?n A B ~200 mm;?n C B 150 mm;?e 0 0 135 180 45°;?d 0 0 -90 0;?t 70 -40 2.5 rad/s, 3 rad/s²;=s 75*sd(a-u);=n -75*cd(a-u);@1+ v {x} {y} {75*sd(a)} {-75*cd(a)} $\vec V_a$;@2+ vg {x} {y} {-n*sd(u)+.1} {n*cd(u)} $\vec V_e$;@4+ vb {x} {y} {s*cd(u)+.1} {s*sd(u)} $\vec V_r$
+Q $\VA{B}$, by the rotation of $AB$? ;; 500 mm/s, up to the right at 45° | 500 mm/s, down to the left at 45° | 500 mm/s, along $AB$ | 80 mm/s, up ;; $2.5\times200=500$ mm/s, perpendicular to $AB$, in the clockwise sense.
+X This is the anticlockwise sense. | A rotation gives a velocity perpendicular to the link. | Multiply by the length, do not divide.
+D $\VA{B}=2.5\times200=500\ \text{mm/s}$, perpendicular to $AB$
+Q The perpendiculars to $AB$ and to $CD$ make 15°. Part of $\VA{B}$ across $CD$? ;; $500\cos15°=483$ mm/s | $500\sin15°=129$ mm/s | $500$ mm/s | $500\cos30°=433$ mm/s ;; Project $\VA{B}=\VR{B}+\vec V_e$ across $CD$: $\VR{B}$ is along the slot and disappears.
+X This is the part along the slot. | The two links are not parallel. | The angle between the links is $45°-30°=15°$.
+D $|\vec V_e|=500\cos15°=483\ \text{mm/s}$
+Q So $CD$ turns at… ;; $\dfrac{483}{150}=3.22$ rad/s, clockwise | $2.5$ rad/s, clockwise | $\dfrac{129}{150}=0.86$ rad/s, clockwise | $3.22$ rad/s, anticlockwise ;; $|\vec V_e|=CB\cdot\omega_{CD}$. The output turns faster than the input: this is a motion amplifier.
+X The two links do not have the same length. | This uses the part along the slot. | $B$ goes up to the right, to the left of $C$: clockwise.
+D $\omega_{CD}=\dfrac{483}{150}=3.22\ \text{rad/s}$, clockwise
+Q Sliding velocity $\VR{B}$ in the slot? ;; $500\sin15°=129$ mm/s, towards $C$ | $129$ mm/s, towards $D$ | $483$ mm/s, towards $C$ | $0$ ;; The part of $\VA{B}$ along the slot. It points down to the right, towards $C$.
+X Look at the sign of the projection: $B$ comes closer to $C$. | This is the part across the slot. | The links are not parallel.
+D $|\VR{B}|=500\sin15°=129\ \text{mm/s}$, towards $C$
+Q $\aA{B}$: 600 mm/s² tangential, and $2.5^2\times200=1250$ mm/s² towards $A$. Component across $CD$, clockwise positive? ;; $600\cos15°-1250\sin15°=256$ mm/s² | $600\cos15°+1250\sin15°=903$ mm/s² | $600$ mm/s² | $1250$ mm/s² ;; The normal part has a small component on the anticlockwise side.
+X The two components have opposite signs. | Each part must be projected. | The normal part is almost along the slot.
+D Across $CD$: $600\cos15°-1250\sin15°=256\ \text{mm/s}^2$
+Q Coriolis: $2(3.22)(129)=833$ mm/s², on the anticlockwise side. So… ;; $150\,\varepsilon=256+833$: 7.26 rad/s², clockwise | $150\,\varepsilon=256$: 1.7 rad/s², clockwise | $150\,\varepsilon=833-256$: 3.8 rad/s², clockwise | $150\,\varepsilon=600$: 4 rad/s², clockwise ;; $256=150\,\varepsilon-833$. $B$ slides inwards on a clockwise link, so Coriolis is on the opposite side.
+X Coriolis has been forgotten. | The signs are wrong: move $-833$ to the other side. | This ignores the geometry of the slot.
+D $150\,\varepsilon-833=256\ \Rightarrow\ \varepsilon=7.26\ \text{rad/s}^2$, clockwise
 
 # R32 | 4 | Quick-return mechanism
-S Crank $CD=2$ ft, 60° from the vertical, turns counterclockwise at 6 rad/s and 3 rad/s². Pin $D$ slides in arm $AB$, 30° from the vertical, with $AD=4$ ft.
-F =a 30+360*T;=x .27+2*cd(a);=y 2.46+2*sd(a);=u at(y,x);Z -6;O 0 near;C .27 2.46 2;p A 0 0;p B {5*cd(u)} {5*sd(u)};B A B;p C .27 2.46;p D {x} {y};b C D;w .27 2.46 ccw ;o A;o C;?n A D ~4 ft;?n C D ~2 ft;?e 0 0 60 90 30°;?d 0 0 0 1.6;?t -1.3 2 6 rad/s, 3 rad/s²;?d .27 2.46 .27 4;?e .27 2.46 30 90 60°
-Q $\vec v_D$? ;; 12 ft/s, perpendicular to $CD$ | 12 ft/s, along $CD$ | 6 ft/s, perpendicular to $CD$ | 24 ft/s, along $AB$ ;; $6\times2$.
-Q $CD$ and $AB$ make 30° with each other. Part of $\vec v_D$ across $AB$? ;; $12\cos30°=10.4$ ft/s | $12\sin30°=6$ ft/s | 12 ft/s | $12\cos60°=6$ ft/s ;; So the perpendiculars also make 30°.
-Q $\omega_{AB}$ and sliding velocity? ;; 2.60 rad/s and 6 ft/s outwards | 1.5 rad/s and 10.4 ft/s outwards | 3 rad/s and 0 | 2.60 rad/s and 6 ft/s inwards ;; $10.4/4$; $12\sin30°$.
-Q $\vec a_D$: 6 ft/s² tangent and $36(2)=72$ ft/s² towards $C$. Counterclockwise part across $AB$? ;; $6\cos30°+72\sin30°=41.2$ ft/s² | $6\cos30°-72\sin30°=-30.8$ ft/s² | $72\cos30°=62.4$ ft/s² | 6 ft/s² ;; Towards $C$ is to the left, the counterclockwise side of $AB$.
-Q Coriolis: ;; $2(2.60)(6)=31.2$ ft/s² | $2.60(6)=15.6$ ft/s² | $2(2.60)(10.4)=54$ ft/s² | 0 ;; Outward sliding on a counterclockwise arm: same side.
-Q So $\alpha_{AB}$ is… ;; $(41.2-31.2)/4=2.50$ rad/s², counterclockwise | $41.2/4=10.3$ rad/s² | $(41.2+31.2)/4=18.1$ rad/s² | 3 rad/s² ;; What Coriolis does not provide must come from $\alpha$.
+S The crank $CD=2$ ft is at 60° from the vertical and turns anticlockwise about $C$ at 6 rad/s and 3 rad/s² (same sense). Its pin $D$ slides in the slot of the arm $AB$, pivoted at $A$ and inclined at 30° from the vertical, with $AD=4$ ft. $\R$: ground, $\Rp$: arm $AB$. Find the angular velocity and the angular acceleration of $AB$.
+F =a 30+360*T;=x .27+2*cd(a);=y 2.46+2*sd(a);=u at(y,x);Z -6;O 0 near;C .27 2.46 2;p A 0 0;p B {5*cd(u)} {5*sd(u)};B A B;p C .27 2.46;p D {x} {y};b C D;w .27 2.46 ccw ;o A;o C;?n A D ~4 ft;?n C D ~2 ft;?e 0 0 60 90 30°;?d 0 0 0 1.6;?t -1.3 2 6 rad/s, 3 rad/s²;?d .27 2.46 .27 4;?e .27 2.46 30 90 60°;=s 1.5*sd(u-a);=n 1.5*cd(u-a);@1+ v {x} {y} {-1.5*sd(a)} {1.5*cd(a)} $\vec V_a$;@2+ vg {x} {y} {-n*sd(u)+.001} {n*cd(u)} $\vec V_e$;@3+ vb {x} {y} {s*cd(u)+.001} {s*sd(u)} $\vec V_r$
+Q $\VA{D}$, by the rotation of the crank? ;; 12 ft/s, perpendicular to $CD$ | 12 ft/s, along $CD$ | 6 ft/s, perpendicular to $CD$ | 24 ft/s, along $AB$ ;; $6\times2=12$ ft/s, perpendicular to $CD$.
+X A rotation gives a velocity perpendicular to the crank. | Multiply by the radius 2 ft. | $AB$ is the direction of the sliding only.
+D $|\VA{D}|=6\times2=12\ \text{ft/s}$, perpendicular to $CD$
+Q $CD$ and $AB$ make 30° with each other. Part of $\VA{D}$ across $AB$? ;; $12\cos30°=10.4$ ft/s | $12\sin30°=6$ ft/s | 12 ft/s | $12\cos60°=6$ ft/s ;; Their perpendiculars also make 30°, so the cosine of 30°.
+X This is the part along the slot. | The crank is not parallel to the arm. | The angle between the two is 30°, not 60°.
+D $|\vec V_e|=12\cos30°=10.4\ \text{ft/s}$
+Q Angular velocity of $AB$, and sliding velocity? ;; $2.60$ rad/s, anticlockwise; 6 ft/s towards $B$ | $1.5$ rad/s, anticlockwise; 10.4 ft/s towards $B$ | $3$ rad/s, anticlockwise; 0 | $2.60$ rad/s, anticlockwise; 6 ft/s towards $A$ ;; $\dfrac{10.4}4=2.60$ rad/s and $12\sin30°=6$ ft/s, away from $A$.
+X The two components have been exchanged. | The pin slides: the links are not parallel. | $D$ goes away from $A$ at this instant.
+D $\omega_{AB}=\dfrac{10.4}{4}=2.60\ \text{rad/s},\quad V_r=12\sin30°=6\ \text{ft/s outwards}$
+Q $\aA{D}$: 6 ft/s² tangential, and $6^2\times2=72$ ft/s² towards $C$. Component across $AB$, anticlockwise positive? ;; $6\cos30°+72\sin30°=41.2$ ft/s² | $6\cos30°-72\sin30°=-30.8$ ft/s² | $72\cos30°=62.4$ ft/s² | 6 ft/s² ;; $C$ is to the left of $D$, on the anticlockwise side of $AB$: both components are positive.
+X The normal part is on the same side. | Sine and cosine: the normal part makes 30° with $AB$. | The normal part has been forgotten.
+D Across $AB$: $6\cos30°+72\sin30°=41.2\ \text{ft/s}^2$
+Q Coriolis term $2\omega_{AB}V_r$? ;; $2(2.60)(6)=31.2$ ft/s² | $2.60(6)=15.6$ ft/s² | $2(2.60)(10.4)=54$ ft/s² | 0 ;; $2\times2.60\times6=31.2$ ft/s². Sliding outwards on an anticlockwise arm: on the anticlockwise side.
+X The factor 2 is missing. | $\VR{D}$ is 6 ft/s. 10.4 ft/s is $\vec V_e$. | The pin slides in a turning arm.
+D $2\omega_{AB}V_r=2(2.60)(6)=31.2\ \text{ft/s}^2$
+Q So $\varepsilon_{AB}$ is… ;; $\dfrac{41.2-31.2}4=2.50$ rad/s², anticlockwise | $\dfrac{41.2}4=10.3$ rad/s², anticlockwise | $\dfrac{41.2+31.2}4=18.1$ rad/s², anticlockwise | $3$ rad/s², anticlockwise ;; $41.2=4\,\varepsilon+31.2$.
+X Coriolis has been forgotten. | Both terms are on the same side of the equation: subtract. | This is the acceleration of the crank.
+D $4\,\varepsilon+31.2=41.2\ \Rightarrow\ \varepsilon=2.50\ \text{rad/s}^2$, anticlockwise
 
 # R33 | 5 | Geneva mechanism
-S Driving wheel $B$ turns clockwise at a constant 4 rad/s. Its pin $P$ is just entering a radial slot of star wheel $A$, at 4 in. from $A$'s centre, the slot being 30° from the line of centres. There $BP$ is perpendicular to the slot.
-F =a -30-120*T;=x 2.31*cd(a);=y 4.62+2.31*sd(a);=u at(y,x);Z 5;c 0 0 3.9 {u} 1;c 0 4.62 2.6 {a};p A 0 0;*6 B {1.3*cd(u+60*J)} {1.3*sd(u+60*J)} {4*cd(u+60*J)} {4*sd(u+60*J)};p B 0 4.62;p P {x} {y};b B P;w 0 4.62 cw ;o A;?n A P ~4 in.;?e 0 0 60 90 30°;?d A B
-Q Radius $BP$? ;; $4\tan30°=2.31$ in. | $4\sin30°=2$ in. | $4\cos30°=3.46$ in. | $4/\cos30°=4.62$ in. ;; Right angle at $P$.
-Q Direction of $\vec v_P$? ;; Along the slot, inwards | Across the slot | Along $BP$ | Vertical ;; Perpendicular to $BP$, so along $AP$: 9.24 in./s.
-Q So $\omega_A$ is… ;; 0 | 4 rad/s | 2.31 rad/s | 9.24 rad/s ;; No part across the slot: the star starts without a shock.
-Q $\vec a_P$? ;; $16(2.31)=37$ in./s² towards $B$ | 0 | $4(2.31)=9.24$ in./s² towards $B$ | 37 in./s² along the slot ;; Uniform circular motion about $B$, here across the slot.
-Q Coriolis term? ;; 0, since $\omega_A=0$ | $2(4)(9.24)$ | $2(2.31)(9.24)$ | 37 in./s² ;; It uses the rotation of the moving frame $A$, not of $B$.
-Q So $\alpha_A$ is… ;; $37/4=9.24$ rad/s², counterclockwise | 0 | 16 rad/s², counterclockwise | 9.24 rad/s², clockwise ;; $P$ is pulled to the upper left: counterclockwise about $A$.
+S In a Geneva mechanism the driving wheel $B$ turns clockwise at the constant 4 rad/s. Its pin $P$ is just entering a radial slot of the star wheel $A$, with $AP=4$ in. The slot makes 30° with the line of centres $AB$, and $BP$ is perpendicular to the slot. $\R$: ground, $\Rp$: star wheel. Find the angular velocity and the angular acceleration of the star wheel.
+F =a -30-120*T;=x 2.31*cd(a);=y 4.62+2.31*sd(a);=u at(y,x);Z 5;c 0 0 3.9 {u} 1;c 0 4.62 2.6 {a};p A 0 0;*6 B {1.3*cd(u+60*J)} {1.3*sd(u+60*J)} {4*cd(u+60*J)} {4*sd(u+60*J)};p B 0 4.62;p P {x} {y};b B P;w 0 4.62 cw ;o A;?n A P ~4 in.;?e 0 0 60 90 30°;?d A B;@2+ v {x} {y} {1.7*sd(a)} {-1.7*cd(a)} $\vec V_a$
+Q Radius $BP$ of the circle of the pin? ;; $4\tan30°=2.31$ in. | $4\sin30°=2$ in. | $4\cos30°=3.46$ in. | $4/\cos30°=4.62$ in. ;; Right angle at $P$: $\tan30°=\dfrac{BP}{AP}$.
+X The sine needs the hypotenuse $AB$, not $AP$. | $AP$ is adjacent to the angle: tangent. | This is the distance $AB$.
+D $BP=AP\tan30°=2.31\ \text{in.}$
+Q Direction of $\VA{P}$? ;; Along the slot, towards $A$ | Across the slot | Along $BP$ | Vertical ;; $\VA{P}$ is perpendicular to $BP$, and the slot is too. Magnitude $4\times2.31=9.24$ in./s.
+X Across the slot is the direction of $BP$. | The velocity is perpendicular to the radius. | The slot is at 30° from the line $AB$.
+D $\VA{P}\perp BP$, so $\VA{P}$ is along the slot: $4\times2.31=9.24\ \text{in./s}$
+Q So the star wheel turns at… ;; 0 | 4 rad/s | 2.31 rad/s | 9.24 rad/s ;; $\vec V_e$ is the part of $\VA{P}$ across the slot: zero. The star wheel starts without a shock.
+X The two wheels are not fixed together. | This is $BP$, a length. | This is the sliding velocity.
+D Across the slot: $AP\,\omega_A=0\ \Rightarrow\ \omega_A=0,\quad\VR{P}=\VA{P}$
+Q $\aA{P}$? ;; $4^2(2.31)=37$ in./s², towards $B$ | $\vec0$ | $4(2.31)=9.24$ in./s², towards $B$ | $37$ in./s², along the slot ;; Uniform circular motion about $B$. Towards $B$ is across the slot here.
+X The direction of the velocity changes. | $\omega$ must be squared. | $PB$ is perpendicular to the slot.
+D $\aA{P}=\omega_B^2\,PB=16(2.31)=37\ \text{in./s}^2$ towards $B$, across the slot
+Q Coriolis acceleration $2\,\Om\wedge\VR{P}$? ;; $\vec0$, because $\omega_A=0$ | $2(4)(9.24)$ in./s² | $2(2.31)(9.24)$ in./s² | $37$ in./s² ;; $\Om$ is the rotation of the moving frame, the star wheel. It is zero at this instant.
+X 4 rad/s is the rotation of the driving wheel, not of $\Rp$. | 2.31 is a length. | This is $\aA{P}$.
+D $\Om=\vec\Omega(A/\R)=\vec0\ \Rightarrow\ \vec a_c=\vec0$
+Q So the angular acceleration of the star wheel is… ;; $\dfrac{37}4=9.24$ rad/s², anticlockwise | $0$ | $16$ rad/s², anticlockwise | $9.24$ rad/s², clockwise ;; Across the slot only $AP\,\varepsilon_A$ remains, and $P$ is pulled to the upper left: anticlockwise about $A$.
+X $\omega_A=0$ does not give $\varepsilon_A=0$: the star wheel is about to start. | This is $4^2$, without the lengths. | $B$ is to the left of the slot.
+D $AP\,\varepsilon_A=37\ \Rightarrow\ \varepsilon_A=9.24\ \text{rad/s}^2$, anticlockwise
 
 # R34 | 5 | Rolling disk and slotted link
-S A disk ($R=0.7$ ft) rolls without slipping, turning counterclockwise at 2 rad/s and 4 rad/s². Peg $A$, 0.5 ft above $O$, slides in link $BC$, with $BA=2$ ft and $B$ at ground level on the left.
-F =s .5*sd(360*T);=a 90-s/.7*57.3;=x 1.6+s+.5*cd(a);=y .7+.5*sd(a);=u at(y,x);Z -5;h -.3 0 3 0;c {1.6+s} .7 .7 {a};p O {1.6+s} .7;p B 0 0;p C {2.8*cd(u)} {2.8*sd(u)};B B C;p A {x} {y};o B;?w 1.6 .7 ccw ;?t 2.75 1.1 2 rad/s, 4 rad/s²;?d O A;?n B A 2 ft;?t 1.8 1 0.5 ft;?m 1.6 0 1.6 .7 0.7 ft
-Q $\vec v_O$ when rolling? ;; 1.4 ft/s to the left | 1.4 ft/s to the right | 0 | 1.0 ft/s to the left ;; $\omega R$; counterclockwise rolls to the left.
-Q $\vec v_A$? ;; 2.4 ft/s to the left | 0.4 ft/s to the left | 1.4 ft/s to the left | 1.0 ft/s to the left ;; $A$ is 1.2 ft above the contact point: $2\times1.2$.
-Q Inclination of $BC$? ;; $\sin\theta=1.2/2=0.6$ | $\sin\theta=0.7/2$ | $\cos\theta=0.6$ | $\tan\theta=0.5/2$ ;; A 3–4–5 triangle: $\cos\theta=0.8$.
-Q $\omega_{BC}$ and sliding velocity? ;; 0.72 rad/s ccw, 1.92 ft/s towards $B$ | 0.96 rad/s ccw, 1.44 ft/s towards $B$ | 1.2 rad/s ccw, 0 | 0.72 rad/s cw, 1.92 ft/s towards $C$ ;; $2.4(0.6)/2$ and $2.4(0.8)$.
-Q $\vec a_A$? ;; 4.8 ft/s² left and 2 ft/s² down | 4.8 ft/s² left only | 2.8 ft/s² left and 2 ft/s² down | 4.8 ft/s² left and 4.8 ft/s² down ;; $\alpha(1.2)$ to the left; $\omega^2(0.5)$ towards $O$. The centre $O$ has no vertical acceleration.
-Q Counterclockwise part across $BC$? ;; $4.8(0.6)-2(0.8)=1.28$ ft/s² | $4.8(0.6)+2(0.8)=4.48$ ft/s² | $4.8(0.8)-2(0.6)=2.64$ ft/s² | 4.8 ft/s² ;; Unit vector across: $(-0.6,\,0.8)$.
-Q Coriolis: $2(0.72)(-1.92)=-2.76$. So $\alpha_{BC}$ is… ;; $(1.28+2.76)/2=2.02$ rad/s², counterclockwise | $1.28/2=0.64$ rad/s², counterclockwise | $(1.28-2.76)/2=-0.74$ rad/s² | 4 rad/s² ;; $1.28=2\alpha-2.76$.
+S A disk of radius $R=0.7$ ft and centre $O$ rolls without slipping on the ground. It turns anticlockwise at 2 rad/s and 4 rad/s² (same sense). The peg $A$, 0.5 ft above $O$, slides in the slot of the link $BC$, pivoted at $B$ at ground level on the left, with $BA=2$ ft. $\R$: ground, $\Rp$: link $BC$. Find the angular velocity and the angular acceleration of $BC$.
+F =s -.5*sd(360*T);=a 90-s/.7*57.3;=x 1.6+s+.5*cd(a);=y .7+.5*sd(a);=u at(y,x);Z -5;h -.3 0 3 0;c {1.6+s} .7 .7 {a};p O {1.6+s} .7;p B 0 0;p C {2.8*cd(u)} {2.8*sd(u)};B B C;p A {x} {y};o B;?w 1.6 .7 ccw ;?t 2.75 1.1 2 rad/s, 4 rad/s²;?d O A;?n B A 2 ft;?t 1.8 1 0.5 ft;?m 1.6 0 1.6 .7 0.7 ft;=c -.5*cd(360*T);=p c*(1+.5*sd(a)/.7);=q -c*.5*cd(a)/.7;=s1 p*cd(u)+q*sd(u);=n1 q*cd(u)-p*sd(u);@1+ vk {1.6+s} .7 {c+.001} 0 $\vec v_O$;@2+ v {x} {y} {p+.001} {q} $\vec V_a$;@4+ vb {x} {y} {s1*cd(u)+.001} {s1*sd(u)} $\vec V_r$;@4+ vg {x} {y} {-n1*sd(u)+.001} {n1*cd(u)} $\vec V_e$
+Q Rolling without slipping: $\vec v_O$? ;; $\omega R=1.4$ ft/s, to the left | $1.4$ ft/s, to the right | $\vec0$ | $1.0$ ft/s, to the left ;; The contact point has zero velocity, and $O$ is 0.7 ft above it. An anticlockwise disk rolls to the left.
+X This is a clockwise disk. | It is the contact point that has zero velocity. | $2\times0.5$: this is $OA$, not $R$.
+D $\vec v_O=-\omega R\,\ux=-2(0.7)\,\ux=-1.4\,\ux\ \text{ft/s}$
+Q $\VA{A}$? ;; $2.4$ ft/s, to the left | $0.4$ ft/s, to the left | $1.4$ ft/s, to the left | $1.0$ ft/s, to the left ;; $\VA{A}=\vec v_O+\omega\,\uz\wedge\overrightarrow{OA}=-1.4\,\ux-1.0\,\ux$. Or directly: $A$ is 1.2 ft above the contact point.
+X Above $O$ the two velocities add. | This is the velocity of $O$. | This is only the rotation about $O$.
+D $\VA{A}=-1.4\,\ux+2\,\uz\wedge0.5\,\uy=-2.4\,\ux\ \text{ft/s}$
+Q Inclination $\theta$ of the link $BC$? ;; $\sin\theta=\dfrac{0.7+0.5}2=0.6$ | $\sin\theta=\dfrac{0.7}2=0.35$ | $\cos\theta=0.6$ | $\tan\theta=\dfrac{0.5}2=0.25$ ;; $A$ is $0.7+0.5=1.2$ ft above the ground and $BA=2$ ft. A 3–4–5 triangle: $\cos\theta=0.8$.
+X This is the height of $O$. | The height is opposite to the angle: sine. | $BA=2$ ft is the hypotenuse.
+D $\sin\theta=\dfrac{1.2}2=0.6,\quad\cos\theta=0.8$
+Q Angular velocity of $BC$, and sliding velocity? ;; $0.72$ rad/s, anticlockwise; 1.92 ft/s towards $B$ | $0.96$ rad/s, anticlockwise; 1.44 ft/s towards $B$ | $1.2$ rad/s, anticlockwise; 0 | $0.72$ rad/s, clockwise; 1.92 ft/s towards $C$ ;; Across the link: $2.4\sin\theta=1.44$ ft/s, so $\omega=\dfrac{1.44}2$. Along it: $2.4\cos\theta=1.92$ ft/s.
+X Sine and cosine have been exchanged. | The velocity is not perpendicular to the link. | $A$ goes to the left, above $B$: anticlockwise.
+D $\omega_{BC}=\dfrac{2.4(0.6)}2=0.72\ \text{rad/s},\quad V_r=-2.4(0.8)=-1.92\ \text{ft/s}$
+Q $\aA{A}$? ;; $-4.8\,\ux-2\,\uy$ ft/s² | $-4.8\,\ux$ ft/s² | $-2.8\,\ux-2\,\uy$ ft/s² | $-4.8\,\ux-4.8\,\uy$ ft/s² ;; $\vec a_O=-\varepsilon R\,\ux=-2.8\,\ux$. Then add $4\,\uz\wedge0.5\,\uy=-2\,\ux$ and $-2^2(0.5)\,\uy=-2\,\uy$.
+X The centripetal part around $O$ is missing. | The tangential part around $O$ is missing. | The centripetal radius is $OA=0.5$ ft: $O$ has no vertical acceleration.
+D $\aA{A}=-2.8\,\ux-2\,\ux-2\,\uy=-4.8\,\ux-2\,\uy\ \text{ft/s}^2$
+Q Component across $BC$, along $-0.6\,\ux+0.8\,\uy$ (anticlockwise side)? ;; $4.8(0.6)-2(0.8)=1.28$ ft/s² | $4.8(0.6)+2(0.8)=4.48$ ft/s² | $4.8(0.8)-2(0.6)=2.64$ ft/s² | $4.8$ ft/s² ;; Dot product: $(-4.8)(-0.6)+(-2)(0.8)$.
+X The vertical component is downwards: its product is negative. | Sine and cosine have been exchanged. | The vector must be projected.
+D $(-4.8)(-0.6)+(-2)(0.8)=1.28\ \text{ft/s}^2$
+Q Coriolis: $2(0.72)(-1.92)=-2.76$ ft/s². So $\varepsilon_{BC}$ is… ;; $\dfrac{1.28+2.76}2=2.02$ rad/s², anticlockwise | $\dfrac{1.28}2=0.64$ rad/s², anticlockwise | $\dfrac{1.28-2.76}2=-0.74$ rad/s², clockwise | $4$ rad/s², anticlockwise ;; $1.28=2\,\varepsilon-2.76$.
+X Coriolis has been forgotten. | It goes to the other side with a plus sign. | This is the angular acceleration of the disk.
+D $2\,\varepsilon-2.76=1.28\ \Rightarrow\ \varepsilon=2.02\ \text{rad/s}^2$
 
 # R35 | 5 | Gear on a rack and a slotted link
-S A gear of pitch radius 0.4 m rolls on a fixed rack, counterclockwise at 4 rad/s and 6 rad/s². Peg $A$ is 0.3 m to the right of $O$ and slides in link $BC$; $B$ is at rack level and $BA=1.25$ m.
-F =s .3*sd(360*T);=a -s/.4*57.3;=x .884+s+.3*cd(a);=y .4+.3*sd(a);=u at(y,x);Z -5;h -.1 0 1.8 0;g {.884+s} .4 .4 {a} 22;p O {.884+s} .4;p B 0 0;p C {1.7*cd(u)} {1.7*sd(u)};B B C;p A {x} {y};d O A;o B;?w .884 .4 ccw ;?t .3 .7 4 rad/s, 6 rad/s²;?n B A ~1.25 m;?n O A 0.3 m;?m .884 0 .884 .4 0.4 m
-Q $\vec v_O$? ;; 1.6 m/s to the left | 1.6 m/s to the right | 0 | 1.2 m/s to the left ;; $4\times0.4$.
-Q $\vec v_A=\vec v_O+\omega\uz\wedge0.3\ux$? ;; $(-1.6,\,+1.2)$ m/s | $(-1.6,\,-1.2)$ m/s | $(-2.8,\,0)$ m/s | $(1.6,\,1.2)$ m/s ;; On the right side of a counterclockwise gear: up.
-Q Inclination of $BC$? ;; $\sin\theta=0.4/1.25=0.32$ | $\sin\theta=0.3/1.25=0.24$ | $\tan\theta=0.4/0.3$ | $\cos\theta=0.32$ ;; $A$ is at the height of $O$, so $\cos\theta=0.947$.
-Q Part of $\vec v_A$ across the link, on $(-0.32,\,0.947)$? ;; $0.51+1.14=1.65$ m/s | $1.14-0.51=0.63$ m/s | 2.0 m/s | 1.2 m/s ;; So $\omega_{BC}=1.65/1.25=1.32$ rad/s, counterclockwise.
-Q Sliding velocity, on $(0.947,\,0.32)$? ;; $-1.52+0.38=-1.13$ m/s, towards $B$ | $+1.13$ m/s, towards $C$ | $-1.90$ m/s, towards $B$ | 0 ;; The peg moves back down the slot.
-Q $\vec a_A$, with $\vec a_O=-2.4\ux$? ;; $(-7.2,\,+1.8)$ m/s² | $(-2.4,\,+1.8)$ m/s² | $(+2.4,\,+1.8)$ m/s² | $(-7.2,\,-1.8)$ m/s² ;; Add $-16(0.3)\ux$ and $6(0.3)\uy$.
-Q Across the link: $2.30+1.71=4.01$. Coriolis: $2(1.32)(-1.13)=-2.99$. So $\alpha_{BC}$ is… ;; $7.0/1.25=5.6$ rad/s², counterclockwise | $1.02/1.25=0.8$ rad/s², counterclockwise | $4.01/1.25=3.2$ rad/s², counterclockwise | 6 rad/s² ;; $4.01=1.25\alpha-2.99$.
+S A gear of pitch radius 0.4 m and centre $O$ rolls on a fixed rack. It turns anticlockwise at 4 rad/s and 6 rad/s² (same sense). The peg $A$, 0.3 m to the right of $O$, slides in the slot of the link $BC$. $B$ is a fixed pivot at the level of the rack, and $BA=1.25$ m. $\R$: ground, $\Rp$: link $BC$. Find the angular velocity and the angular acceleration of $BC$.
+F =s -.3*sd(360*T);=a -s/.4*57.3;=x .884+s+.3*cd(a);=y .4+.3*sd(a);=u at(y,x);Z -5;h -.1 0 1.8 0;g {.884+s} .4 .4 {a} 22;p O {.884+s} .4;p B 0 0;p C {1.7*cd(u)} {1.7*sd(u)};B B C;p A {x} {y};d O A;o B;?w .884 .4 ccw ;?t .3 .7 4 rad/s, 6 rad/s²;?n B A ~1.25 m;?n O A 0.3 m;?m .884 0 .884 .4 0.4 m;=c -.3*cd(360*T);=p c*(1+.3*sd(a)/.4);=q -c*.3*cd(a)/.4;=s1 p*cd(u)+q*sd(u);=n1 q*cd(u)-p*sd(u);@1+ vk {.884+s} .4 {c+.001} 0 $\vec v_O$;@2+ v {x} {y} {p+.001} {q} $\vec V_a$;@4+ vg {x} {y} {-n1*sd(u)+.001} {n1*cd(u)} $\vec V_e$;@5+ vb {x} {y} {s1*cd(u)+.001} {s1*sd(u)} $\vec V_r$
+Q $\vec v_O$, for a gear that rolls on the rack? ;; $1.6$ m/s, to the left | $1.6$ m/s, to the right | $\vec0$ | $1.2$ m/s, to the left ;; The contact point is at rest, and $O$ is 0.4 m above it: $4\times0.4=1.6$ m/s. Anticlockwise: to the left.
+X This is a clockwise gear. | It is the contact point that is at rest. | $4\times0.3$ uses $OA$ instead of the pitch radius.
+D $\vec v_O=-\omega R\,\ux=-4(0.4)\,\ux=-1.6\,\ux\ \text{m/s}$
+Q $\VA{A}=\vec v_O+4\,\uz\wedge0.3\,\ux$? ;; $-1.6\,\ux+1.2\,\uy$ m/s | $-1.6\,\ux-1.2\,\uy$ m/s | $-2.8\,\ux$ m/s | $1.6\,\ux+1.2\,\uy$ m/s ;; $\uz\wedge\ux=+\uy$: on the right side of an anticlockwise gear, up.
+X $\uz\wedge\ux=+\uy$. | The two velocities are perpendicular here. | $O$ goes to the left.
+D $\VA{A}=-1.6\,\ux+1.2\,\uy\ \text{m/s}$
+Q Inclination $\theta$ of the link? ;; $\sin\theta=0.4/1.25=0.32$ | $\sin\theta=0.3/1.25=0.24$ | $\tan\theta=0.4/0.3$ | $\cos\theta=0.32$ ;; $A$ is at the height of $O$, 0.4 m, and $BA=1.25$ m is the hypotenuse. $\cos\theta=0.947$.
+X 0.3 m is horizontal: it does not change the height of $A$. | This is not a triangle of the figure. | The height is opposite to $\theta$: sine.
+D $\sin\theta=\dfrac{0.4}{1.25}=0.32,\quad\cos\theta=0.947$
+Q Component of $\VA{A}$ across the link, along $-0.32\,\ux+0.947\,\uy$? ;; $0.51+1.14=1.65$ m/s | $1.14-0.51=0.63$ m/s | $\sqrt{1.6^2+1.2^2}=2.0$ m/s | $1.2$ m/s ;; $(-1.6)(-0.32)+(1.2)(0.947)$. So $\omega_{BC}=\dfrac{1.65}{1.25}=1.32$ rad/s, anticlockwise.
+X Both products are positive. | This is the magnitude of $\VA{A}$. | Both components of $\VA{A}$ count.
+D $|\vec V_e|=1.65\ \text{m/s}\ \Rightarrow\ \omega_{BC}=\dfrac{1.65}{1.25}=1.32\ \text{rad/s}$
+Q Component along the link, on $0.947\,\ux+0.32\,\uy$: the sliding velocity? ;; $-1.52+0.38=-1.13$ m/s: towards $B$ | $+1.13$ m/s: towards $C$ | $-1.52-0.38=-1.90$ m/s: towards $B$ | $0$ ;; Negative: the peg comes closer to $B$.
+X The sign of $-1.6\times0.947$ is minus. | The second product is positive. | $\VA{A}$ is not perpendicular to the link.
+D $V_r=(-1.6)(0.947)+(1.2)(0.32)=-1.13\ \text{m/s}$, towards $B$
+Q $\vec a_O=-2.4\,\ux$. $\aA{A}$ is… ;; $-7.2\,\ux+1.8\,\uy$ m/s² | $-2.4\,\ux+1.8\,\uy$ m/s² | $+2.4\,\ux+1.8\,\uy$ m/s² | $-7.2\,\ux-1.8\,\uy$ m/s² ;; Around $O$: $-4^2(0.3)\,\ux=-4.8\,\ux$ (centripetal) and $6\,\uz\wedge0.3\,\ux=1.8\,\uy$ (tangential).
+X The centripetal part is missing. | The centripetal part points from $A$ to $O$, to the left. | $\uz\wedge\ux=+\uy$.
+D $\aA{A}=-2.4\,\ux-4.8\,\ux+1.8\,\uy=-7.2\,\ux+1.8\,\uy\ \text{m/s}^2$
+Q Across the link: $2.30+1.71=4.01$ m/s². Coriolis: $2(1.32)(-1.13)=-2.99$ m/s². So $\varepsilon_{BC}$ is… ;; $\dfrac{4.01+2.99}{1.25}=5.6$ rad/s², anticlockwise | $\dfrac{4.01-2.99}{1.25}=0.8$ rad/s², anticlockwise | $\dfrac{4.01}{1.25}=3.2$ rad/s², anticlockwise | $6$ rad/s², anticlockwise ;; $4.01=1.25\,\varepsilon-2.99$.
+X The Coriolis term is negative: it changes side with a plus sign. | It has been forgotten. | This is the angular acceleration of the gear.
+D $1.25\,\varepsilon-2.99=4.01\ \Rightarrow\ \varepsilon=5.6\ \text{rad/s}^2$
 
 # R36 | 5 | Gear sliding a peg along a link
-S The centre $O$ of a gear (radius 0.150 m) on a fixed rack moves right at 3 m/s and 1.5 m/s². Peg $B$, at the top of the gear, slides in link $AB$, pivoted at $A$ at rack level on the right, with $AB=0.600$ m.
-F =s .1*sd(360*T);=a 90-s/.15*57.3;=x s+.15*cd(a);=y .15+.15*sd(a);=u at(y,x-.52);Z -5;h -.3 0 .65 0;g {s} .15 .15 {a} 18;p O {s} .15;p A .52 0;B .52 0 {.52+.7*cd(u)} {.7*sd(u)};p B {x} {y};d O B;o A;?v 0 .15 .16 0 ~3 m/s, 1.5 m/s²;?n B A 0.600 m;?m -.2 0 -.2 .15 ~0.150 m
-Q Angular velocity of the gear? ;; 20 rad/s, clockwise | 20 rad/s, counterclockwise | 10 rad/s, clockwise | 0.45 rad/s, clockwise ;; $3/0.15$. Its angular acceleration is 10 rad/s², clockwise.
-Q $\vec v_B$ at the top? ;; 6 m/s to the right | 3 m/s to the right | 0 | 9 m/s to the right ;; Twice the speed of the centre.
-Q Inclination of the link? ;; $\sin\theta=0.3/0.6$, 30° | $\sin\theta=0.15/0.6$, 14.5° | $\tan\theta=0.3/0.6$, 26.6° | 60° ;; $B$ is 0.3 m above the rack.
-Q $\omega_{AB}$ and sliding velocity? ;; 5 rad/s cw, 5.2 m/s towards $A$ | 8.7 rad/s cw, 3 m/s towards $A$ | 5 rad/s ccw, 5.2 m/s towards $B$ | 10 rad/s cw, 0 ;; $6\sin30°/0.6$ and $6\cos30°$.
-Q $\vec a_B$? ;; 3 m/s² right and 60 m/s² down | 1.5 m/s² right and 60 m/s² down | 3 m/s² right only | 3 m/s² right and 120 m/s² down ;; $2a_O$, and $20^2(0.15)$ towards $O$.
-Q Counterclockwise part across the link? ;; $60\cos30°-3\sin30°=50.5$ m/s² | $60\sin30°-3\cos30°=27.4$ m/s² | $60\cos30°+3\sin30°=53.5$ m/s² | 60 m/s² ;; Down is counterclockwise for a point left of $A$.
-Q Coriolis: $2(5)(5.2)=52$ m/s², same side. So $\alpha_{AB}$ is… ;; $(50.5-52)/0.6=-2.5$: 2.5 rad/s², clockwise | $50.5/0.6=84$ rad/s², counterclockwise | $(50.5+52)/0.6=171$ rad/s², counterclockwise | 10 rad/s², clockwise ;; $\omega$ and $V_r$ are both negative, so $2\omega V_r>0$.
+S A gear of radius 0.150 m rolls on a fixed rack. Its centre $O$ moves to the right at 3 m/s and 1.5 m/s². The peg $B$, at the top of the gear, slides in the slot of the link $AB$, pivoted at $A$ at the level of the rack on the right, with $AB=0.600$ m. $\R$: ground, $\Rp$: link $AB$. Find the angular velocity and the angular acceleration of the link.
+F =s .1*sd(360*T);=a 90-s/.15*57.3;=x s+.15*cd(a);=y .15+.15*sd(a);=u at(y,x-.52);Z -5;h -.3 0 .65 0;g {s} .15 .15 {a} 18;p O {s} .15;p A .52 0;B .52 0 {.52+.7*cd(u)} {.7*sd(u)};p B {x} {y};d O B;o A;?v 0 .15 .16 0 ~3 m/s, 1.5 m/s²;?n B A 0.600 m;?m -.2 0 -.2 .15 ~0.150 m;=c .1*cd(360*T);=p c*(1+sd(a));=q -c*cd(a);=s1 p*cd(u)+q*sd(u);=n1 q*cd(u)-p*sd(u);@2+ v {x} {y} {p+.001} {q} $\vec V_a$;@4+ vb {x} {y} {s1*cd(u)+.001} {s1*sd(u)} $\vec V_r$;@4+ vg {x} {y} {-n1*sd(u)+.001} {n1*cd(u)} $\vec V_e$
+Q Angular velocity of the gear? ;; $\dfrac{3}{0.150}=20$ rad/s, clockwise | $20$ rad/s, anticlockwise | $10$ rad/s, clockwise | $0.45$ rad/s, clockwise ;; Rolling without slipping: $v_O=\omega R$. A gear that goes to the right turns clockwise. In the same way $\varepsilon=\dfrac{1.5}{0.150}=10$ rad/s².
+X An anticlockwise gear would go to the left. | This divides by the diameter. | Divide, do not multiply.
+D $\omega=\dfrac{v_O}R=20\ \text{rad/s},\quad\varepsilon=\dfrac{a_O}R=10\ \text{rad/s}^2$ (clockwise)
+Q $\VA{B}$, at the top of the gear? ;; $6$ m/s, to the right | $3$ m/s, to the right | $\vec0$ | $9$ m/s, to the right ;; $B$ is at $2R$ above the contact point, which is at rest: $20\times0.300=6$ m/s.
+X This is the velocity of $O$. | This is the contact point. | $3+3$, not $3+6$.
+D $\VA{B}=\vec v_O+\omega R\,\ux=6\,\ux\ \text{m/s}$
+Q Inclination $\theta$ of the link? ;; $\sin\theta=\dfrac{0.300}{0.600}$: 30° | $\sin\theta=\dfrac{0.150}{0.600}$: 14.5° | $\tan\theta=\dfrac{0.300}{0.600}$: 26.6° | $\cos\theta=\dfrac{0.300}{0.600}$: 60° ;; $B$ is 0.300 m above the rack and $AB$ is the hypotenuse.
+X $B$ is at the top: its height is $2R$. | 0.600 m is the hypotenuse. | The height is opposite to $\theta$.
+D $\sin\theta=\dfrac{2(0.150)}{0.600}=0.5\ \Rightarrow\ \theta=30°$
+Q Angular velocity of the link, and sliding velocity? ;; $5$ rad/s, clockwise; 5.2 m/s towards $A$ | $8.7$ rad/s, clockwise; 3 m/s towards $A$ | $5$ rad/s, anticlockwise; 5.2 m/s away from $A$ | $10$ rad/s, clockwise; 0 ;; Across: $6\sin30°=3$ m/s, so $\dfrac3{0.600}=5$ rad/s. Along: $6\cos30°=5.2$ m/s.
+X Sine and cosine have been exchanged. | $B$ is above and to the left of $A$, and goes to the right: clockwise. | The velocity is not perpendicular to the link.
+D $\omega_{AB}=\dfrac{6\sin30°}{0.600}=5\ \text{rad/s (clockwise)},\quad|\VR{B}|=6\cos30°=5.2\ \text{m/s}$
+Q $\aA{B}$? ;; $3\,\ux-60\,\uy$ m/s² | $1.5\,\ux-60\,\uy$ m/s² | $3\,\ux$ m/s² | $3\,\ux-120\,\uy$ m/s² ;; $\vec a_O=1.5\,\ux$, tangential part around $O$: $10\times0.150=1.5$ to the right, centripetal part $20^2\times0.150=60$ towards $O$.
+X The tangential part around $O$ is missing. | The centripetal part is missing. | The radius is $R$, not $2R$: $O$ has no vertical acceleration.
+D $\aA{B}=(1.5+1.5)\,\ux-20^2(0.150)\,\uy=3\,\ux-60\,\uy\ \text{m/s}^2$
+Q Its component across the link, anticlockwise positive? ;; $60\cos30°-3\sin30°=50.5$ m/s² | $60\sin30°-3\cos30°=27.4$ m/s² | $60\cos30°+3\sin30°=53.5$ m/s² | 60 m/s² ;; To the left of $A$, down is anticlockwise and right is clockwise.
+X Sine and cosine have been exchanged. | The horizontal part is on the clockwise side. | The vector must be projected.
+D $60\cos30°-3\sin30°=50.5\ \text{m/s}^2$
+Q Coriolis: $2\omega V_r=2(-5)(-5.2)=+52$ m/s². So the angular acceleration of the link is… ;; $\dfrac{50.5-52}{0.600}=-2.5$ rad/s²: clockwise | $\dfrac{50.5}{0.600}=84$ rad/s²: anticlockwise | $\dfrac{50.5+52}{0.600}=171$ rad/s²: anticlockwise | $10$ rad/s²: clockwise ;; $50.5=0.600\,\varepsilon+52$ (more exactly 50.46 and 51.96). The two large terms almost cancel.
+X Coriolis has been forgotten, and here it is the largest term. | It must be subtracted. | This is the angular acceleration of the gear.
+D $0.600\,\varepsilon+51.96=50.46\ \Rightarrow\ \varepsilon=-2.5\ \text{rad/s}^2$
 
 # R37 | 5 | Small wheel rolling inside a circle
-S A wheel (centre $C$, radius $r$) rolls without slipping inside a fixed circle (centre $O$, radius $R$). $C$ moves at constant speed $v_0$. $\varphi$ locates the contact point $I$, and $\theta=(\overrightarrow{CI},\overrightarrow{CM})$. $\mathcal R'$ is attached to $(C,\ur,\up)$; $\omega_1=\dot\varphi$, $\omega_2=\dot\theta$.
-F =a 360*T;=g a*(1-5/1.6667);=x 3.333*cd(a);=y 3.333*sd(a);Z -7;O .2;f 0 0 5;T M;c {x} {y} 1.6667 {g};p O 0 0;p C {x} {y};p I {5*cd(a)} {5*sd(a)};d O I;p M {x+1.6667*cd(g)} {y+1.6667*sd(g)};l C M;?e 0 0 0 72 $\varphi$;vk 0 0 6 0 $x$
-Q Distance $OC$, and $\omega_1$? ;; $R-r$, so $\omega_1=\dfrac{v_0}{R-r}$ | $R+r$, so $\omega_1=\dfrac{v_0}{R+r}$ | $R$, so $\omega_1=\dfrac{v_0}R$ | $r$, so $\omega_1=\dfrac{v_0}r$ ;; It rolls inside. Then $\varphi=\omega_1t$.
-Q Velocity of $M$ in $\mathcal R'$? ;; $r\omega_2(-\sin\theta\,\ur+\cos\theta\,\up)$ | $r\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $r\omega_1(-\sin\theta\,\ur+\cos\theta\,\up)$ | $R\omega_2\,\up$ ;; A circle of radius $r$ about $C$.
-Q $\overrightarrow{OM}$? ;; $(R-r+r\cos\theta)\ur+r\sin\theta\,\up$ | $(R+r\cos\theta)\ur+r\sin\theta\,\up$ | $R\ur+r\up$ | $(R-r)\ur+r\sin\theta\,\up$ ;; $\overrightarrow{OC}+\overrightarrow{CM}$.
-Q Entrainment velocity $\omega_1\uz\wedge\overrightarrow{OM}$? ;; $\omega_1[-r\sin\theta\,\ur+(R-r+r\cos\theta)\up]$ | $\omega_1[(R-r+r\cos\theta)\ur+r\sin\theta\,\up]$ | $\omega_1(R-r)\up$ | $\omega_1[r\sin\theta\,\ur+(R-r+r\cos\theta)\up]$ ;; $\uz\wedge\ur=\up$ and $\uz\wedge\up=-\ur$.
-Q No slipping at $I$ ($\theta=0$): ;; $R\omega_1+r\omega_2=0$ | $R\omega_1-r\omega_2=0$ | $(R-r)\omega_1+r\omega_2=0$ | $\omega_1+\omega_2=0$ ;; Put $\theta=0$ in $\vec V_e+\vec V_r=\vec0$: the wheel turns the other way.
-Q Coriolis acceleration? ;; $-2r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $2r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $\vec0$ ;; $2\omega_1\uz\wedge\vec V_r$: along $\overrightarrow{CM}$.
-Q Sum of the three accelerations? ;; $-(R-r)\omega_1^2\ur-r(\omega_1+\omega_2)^2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-(R-r)\omega_1^2\ur-r\omega_2^2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-R\omega_1^2\ur$ | $-r(\omega_1+\omega_2)^2\ur$ ;; $\omega_2^2+\omega_1^2+2\omega_1\omega_2$ is a perfect square: $\omega_1+\omega_2$ is the wheel's rotation relative to the ground.
+S A wheel of centre $C$ and radius $r$ rolls without slipping inside a fixed circle of centre $O$ and radius $R$. $C$ moves at the constant speed $v_0$. $I$ is the contact point, $\varphi=(\ux,\overrightarrow{OI})$, and $M$ is a point of the rim with $\theta=(\overrightarrow{CI},\overrightarrow{CM})$. $\R$: fixed, basis $(\ux,\uy)$. $\Rp$: $(C,\ur,\up)$, where $\ur$ is along $\overrightarrow{OI}$. We write $\omega_1=\dot\varphi$ and $\omega_2=\dot\theta$. Find $\VA{M}$, then $\aA{M}$.
+F =a 360*T;=g a*(1-5/1.6667);=x 3.333*cd(a);=y 3.333*sd(a);Z -7;O .2;f 0 0 5;T M;c {x} {y} 1.6667 {g};p O 0 0;p C {x} {y};p I {5*cd(a)} {5*sd(a)};d O I;p M {x+1.6667*cd(g)} {y+1.6667*sd(g)};l C M;?e 0 0 0 72 $\varphi$;vk 0 0 6 0 $x$;@2+ vb {x+1.6667*cd(g)} {y+1.6667*sd(g)} {2.2*sd(g)} {-2.2*cd(g)} $\vec V_r$;@4+ vg {x+1.6667*cd(g)} {y+1.6667*sd(g)} {-.4*(y+1.6667*sd(g))} {.4*(x+1.6667*cd(g))} $\vec V_e$
+Q Distance $OC$, and $\omega_1$? ;; $R-r$, so $\omega_1=\dfrac{v_0}{R-r}$ | $R+r$, so $\omega_1=\dfrac{v_0}{R+r}$ | $R$, so $\omega_1=\dfrac{v_0}R$ | $r$, so $\omega_1=\dfrac{v_0}r$ ;; The wheel is inside, so $OC=R-r$. $C$ turns about $O$ with $v_0=OC\,\omega_1$, constant.
+X This is for a wheel that rolls outside. | $I$ is at the distance $R$, not $C$. | $r$ is the distance $CM$.
+D $OC=R-r,\quad\Om=\omega_1\,\uz,\quad\omega_1=\dfrac{v_0}{R-r}$ (constant)
+Q $\VR{M}$? ;; $r\omega_2(-\sin\theta\,\ur+\cos\theta\,\up)$ | $r\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $r\omega_1(-\sin\theta\,\ur+\cos\theta\,\up)$ | $R\omega_2\,\up$ ;; In $\Rp$, $C$ and $(\ur,\up)$ are fixed: $\overrightarrow{CM}=r(\cos\theta\,\ur+\sin\theta\,\up)$, and only $\theta$ changes.
+X This is along $\overrightarrow{CM}$: a velocity on a circle is perpendicular to the radius. | In $\Rp$ the wheel turns at $\omega_2=\dot\theta$. | The radius of this circle is $r$.
+D $\VR{M}=\dd{\overrightarrow{CM}}{\Rp}=r\omega_2(-\sin\theta\,\ur+\cos\theta\,\up)$
+Q $\overrightarrow{OM}=\overrightarrow{OC}+\overrightarrow{CM}$? ;; $(R-r+r\cos\theta)\ur+r\sin\theta\,\up$ | $(R+r\cos\theta)\ur+r\sin\theta\,\up$ | $R\ur+r\up$ | $(R-r)\ur+r\sin\theta\,\up$ ;; $\overrightarrow{OC}=(R-r)\,\ur$, then add $r\cos\theta\,\ur+r\sin\theta\,\up$.
+X $OC=R-r$, not $R$. | The angle $\theta$ is missing. | The component of $\overrightarrow{CM}$ on $\ur$ is missing.
+D $\overrightarrow{OM}=(R-r+r\cos\theta)\,\ur+r\sin\theta\,\up$
+Q $\vec V_e=\omega_1\,\uz\wedge\overrightarrow{OM}$? ;; $\omega_1[-r\sin\theta\,\ur+(R-r+r\cos\theta)\up]$ | $\omega_1[(R-r+r\cos\theta)\ur+r\sin\theta\,\up]$ | $\omega_1(R-r)\up$ | $\omega_1[r\sin\theta\,\ur+(R-r+r\cos\theta)\up]$ ;; The coincident point turns about $O$ with $\Rp$. $\uz\wedge\ur=\up$ and $\uz\wedge\up=-\ur$.
+X This is parallel to $\overrightarrow{OM}$. | This is the velocity of $C$, not of the coincident point. | $\uz\wedge\up=-\ur$: the first sign is minus.
+D $\vec V_e=\omega_1\left[-r\sin\theta\,\ur+(R-r+r\cos\theta)\,\up\right]$
+Q No slipping: the point of the wheel at $I$ ($\theta=0$) has zero velocity in $\R$. So… ;; $R\omega_1+r\omega_2=0$ | $R\omega_1-r\omega_2=0$ | $(R-r)\omega_1+r\omega_2=0$ | $\omega_1+\omega_2=0$ ;; At $\theta=0$: $\VR{M}=r\omega_2\,\up$ and $\vec V_e=R\omega_1\,\up$. Their sum is zero.
+X The two velocities are added. | At $I$ the distance to $O$ is $R$. | The radii are different.
+D $\theta=0:\ \VA{I}=(R\omega_1+r\omega_2)\,\up=\vec0\ \Rightarrow\ \omega_2=-\dfrac Rr\,\omega_1$
+Q $\vec a_c=2\,\Om\wedge\VR{M}$? ;; $-2r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $2r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$ | $\vec0$ ;; $2\omega_1r\omega_2\,\uz\wedge(-\sin\theta\,\ur+\cos\theta\,\up)=-2r\omega_1\omega_2(\sin\theta\,\up+\cos\theta\,\ur)$.
+X $\uz\wedge\up=-\ur$ gives the minus sign. | The factor 2 is missing. | $\Rp$ rotates and $M$ moves in it.
+D $\vec a_c=2\omega_1\,\uz\wedge\VR{M}=-2r\omega_1\omega_2(\cos\theta\,\ur+\sin\theta\,\up)$
+Q With $\aR{M}=-r\omega_2^2(\cos\theta\,\ur+\sin\theta\,\up)$ and $\vec a_e=-\omega_1^2\,\overrightarrow{OM}$, the sum $\aA{M}$ is… ;; $-(R-r)\omega_1^2\ur-r(\omega_1+\omega_2)^2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-(R-r)\omega_1^2\ur-r\omega_2^2(\cos\theta\,\ur+\sin\theta\,\up)$ | $-R\omega_1^2\ur$ | $-r(\omega_1+\omega_2)^2\ur$ ;; The terms along $\overrightarrow{CM}$ add up to $\omega_2^2+\omega_1^2+2\omega_1\omega_2=(\omega_1+\omega_2)^2$. And $\omega_1+\omega_2$ is the rotation of the wheel relative to $\R$.
+X The double product comes from Coriolis, and $\omega_1^2$ from $\vec a_e$. | $C$ is at $R-r$, and $M$ turns around $C$. | The acceleration of $C$ is missing.
+D $\aA{M}=-(R-r)\omega_1^2\,\ur-r(\omega_1+\omega_2)^2(\cos\theta\,\ur+\sin\theta\,\up)=\vec a_C-(\omega_1+\omega_2)^2\,\overrightarrow{CM}$
 
 # R38 | 5 | Shaft and spinning disc
 S A horizontal shaft $OA$ turns about the fixed vertical axis $(O,\uz)$ at $\omega_p=6$ rad/s, gaining 3 rad/s². At its end $A$ a disc spins about its axle, relative to the shaft, at $\omega_s=12$ rad/s, gaining 6 rad/s². At the instant studied, $\vv{OA}=0.75\,\uy$ (m), the axle is along $+\ux$, and $C$ is the top of the rim: $\vv{AC}=0.15\,\uz$ (m). Both rotations are positive about $\uz$ and $\ux$. Find $\VA C$ and $\aA C$.
@@ -603,64 +849,142 @@ X $\aA C$ is the acceleration in $\R$. It cannot depend on the method. | Neither
 D Remark: the auxiliary frame changes the three terms, never their sum.
 
 # R39 | 5 | Motor, shaft and sliding collar
-S A motor turns about $z$ at $\omega_1=3$ rad/s. Its shaft, along $+y$, spins at $\omega_2=6$ rad/s about $+y$. From $A(0,\,0.3,\,0)$ m a rod hangs down; collar $C$, 0.3 m below $A$, slides down at 6 m/s, gaining 3 m/s². Both rates are constant.
-F =a 50*T;=s 3+1.6*T;Z 4;3x 4.4;3c 0 0 -.9 1.4 0 0 1 -1 .25;3b 0 0 -.9 0 0 .9;3b 0 0 0 0 3 0;3b 0 3 0 {-5.2*sd(a)} 3 {-5.2*cd(a)};3p O 0 0 0;3p A 0 3 0;3p C {-s*sd(a)} 3 {-s*cd(a)};3w 0 0 3 .6 0 0 1 ccw $\omega_1$;3w 0 3.7 0 .5 0 1 0 ccw $\omega_2$;3vb {-s*sd(a)} 3 {-s*cd(a)} {-1.8*sd(a)} 0 {-1.8*cd(a)} 6 m/s
-Q In the motor's frame, the velocity of $C$ is sliding plus $6\uy\wedge(-0.3\uz)$: ;; $-6\uz-1.8\ux$ | $-6\uz+1.8\ux$ | $-6\uz$ | $-6\uz-1.8\uy$ ;; $\uy\wedge\uz=\ux$.
-Q Entrainment velocity from the motor? ;; $-0.9\ux$ m/s | $+0.9\ux$ m/s | $-0.9\uy$ m/s | $\vec0$ ;; $3\uz\wedge0.3\uy$.
-Q So $\vec V_C$ is… ;; $(-2.7,\,0,\,-6)$ m/s | $(-0.9,\,0,\,-6)$ m/s | $(0.9,\,0,\,-6)$ m/s | $(2.7,\,0,\,-6)$ m/s ;; Add.
-Q In the motor's frame, the Coriolis part $2(6\uy)\wedge(-6\uz)$? ;; $-72\ux$ | $+72\ux$ | $-36\ux$ | $-72\uy$ ;; A first moving frame inside the second one.
-Q Also there: centripetal $-36(-0.3\uz)$ and sliding $-3\uz$. So $\vec a_r$ is… ;; $(-72,\,0,\,7.8)$ m/s² | $(-72,\,0,\,-13.8)$ m/s² | $(-72,\,0,\,10.8)$ m/s² | $(0,\,0,\,7.8)$ m/s² ;; $+10.8-3$.
-Q Motor's Coriolis: $2(3\uz)\wedge(-1.8,\,0,\,-6)$? ;; $-10.8\uy$ | $+10.8\uy$ | $-36\uy$ | $-10.8\ux$ ;; $\uz\wedge\ux=\uy$; the $z$ part gives nothing.
-Q With the entrainment $-9(0.3)\uy$, the total is… ;; $(-72,\,-13.5,\,7.8)$ m/s² | $(-72,\,-2.7,\,7.8)$ m/s² | $(-72,\,8.1,\,7.8)$ m/s² | $(-72,\,-10.8,\,7.8)$ m/s² ;; $-10.8-2.7$.
+S A motor turns about $Oz$ at the constant $\omega_1=3$ rad/s. Its shaft, along $+\uy$ at this instant, spins at the constant $\omega_2=6$ rad/s about $+\uy$ relative to the motor. At $A(0,\,0.3,\,0)$ m a rod is fixed to the shaft and hangs straight down. The collar $C$, 0.3 m below $A$, slides down the rod at 6 m/s, and this speed increases at 3 m/s². $\R$: ground, $\Rp$: motor. Find $\VA{C}$ and $\aA{C}$.
+F =a 50*T;=s 3+1.6*T;Z 4;3x 4.4;3c 0 0 -.9 1.4 0 0 1 -1 .25;3b 0 0 -.9 0 0 .9;3b 0 0 0 0 3 0;3b 0 3 0 {-5.2*sd(a)} 3 {-5.2*cd(a)};3p O 0 0 0;3p A 0 3 0;3p C {-s*sd(a)} 3 {-s*cd(a)};3w 0 0 3 .6 0 0 1 ccw $\omega_1$;3w 0 3.7 0 .5 0 1 0 ccw $\omega_2$;3vb {-s*sd(a)} 3 {-s*cd(a)} {-1.8*sd(a)} 0 {-1.8*cd(a)} 6 m/s;@2+ 3vg {-s*sd(a)} 3 {-s*cd(a)} -1.3 {-.43*s*sd(a)} 0 $\vec V_e$
+Q In $\Rp$ (the motor), the rod turns with the shaft. $\VR{C}=-6\,\uz+6\,\uy\wedge(-0.3\,\uz)$ is… ;; $-1.8\,\ux-6\,\uz$ m/s | $+1.8\,\ux-6\,\uz$ m/s | $-6\,\uz$ m/s | $-1.8\,\uy-6\,\uz$ m/s ;; Sliding along the rod, plus the rotation of the rod about the shaft. $\uy\wedge\uz=\ux$.
+X $6\,\uy\wedge(-0.3\,\uz)=-1.8\,\ux$. | The rotation of the shaft relative to the motor is missing. | A rotation about $\uy$ gives nothing along $\uy$.
+D $\VR{C}=-6\,\uz+6\,\uy\wedge(-0.3\,\uz)=-1.8\,\ux-6\,\uz\ \text{m/s}$
+Q $\vec V_e=\Om\wedge\overrightarrow{OC}=3\,\uz\wedge(0.3\,\uy-0.3\,\uz)$? ;; $-0.9\,\ux$ m/s | $+0.9\,\ux$ m/s | $-0.9\,\uy$ m/s | $\vec0$ ;; $\uz\wedge\uy=-\ux$ and $\uz\wedge\uz=\vec0$.
+X $\uz\wedge\uy=-\ux$. | The result is perpendicular to $\uy$. | $C$ is not on the axis $Oz$.
+D $\vec V_e=3\,\uz\wedge0.3\,\uy=-0.9\,\ux\ \text{m/s}$
+Q $\VA{C}$? ;; $-2.7\,\ux-6\,\uz$ m/s | $-0.9\,\ux-6\,\uz$ m/s | $+0.9\,\ux-6\,\uz$ m/s | $+2.7\,\ux-6\,\uz$ m/s ;; Both rotations push $C$ towards $-\ux$: $-1.8-0.9$.
+X The rotation of the shaft has been forgotten. | The two components have the same sign. | Both signs are minus.
+D $\VA{C}=\VR{C}+\vec V_e=-2.7\,\ux-6\,\uz\ \text{m/s}$
+Q Now $\aR{C}$, still in $\Rp$. Inside it, the rod itself is a turning frame. Its Coriolis term $2(6\,\uy)\wedge(-6\,\uz)$ is… ;; $-72\,\ux$ m/s² | $+72\,\ux$ m/s² | $-36\,\ux$ m/s² | $-72\,\uy$ m/s² ;; $-72(\uy\wedge\uz)=-72\,\ux$. A moving frame inside a moving frame: apply the same law twice.
+X $\uy\wedge\uz=+\ux$, with a minus sign in front. | The factor 2 is missing. | The product is perpendicular to $\uy$.
+D $2(6\,\uy)\wedge(-6\,\uz)=-72\,\ux\ \text{m/s}^2$
+Q Add the centripetal part $-6^2(-0.3\,\uz)$ and the sliding part $-3\,\uz$. $\aR{C}$ is… ;; $-72\,\ux+7.8\,\uz$ m/s² | $-72\,\ux-13.8\,\uz$ m/s² | $-72\,\ux+10.8\,\uz$ m/s² | $7.8\,\uz$ m/s² ;; $+10.8-3=+7.8$: towards the shaft, so upwards.
+X The centripetal part points to the shaft, above $C$. | The sliding acceleration is missing. | The Coriolis term is missing.
+D $\aR{C}=-72\,\ux+(10.8-3)\,\uz=-72\,\ux+7.8\,\uz\ \text{m/s}^2$
+Q Coriolis term of the motor, $\vec a_c=2\,\Om\wedge\VR{C}=2(3\,\uz)\wedge(-1.8\,\ux-6\,\uz)$? ;; $-10.8\,\uy$ m/s² | $+10.8\,\uy$ m/s² | $-36\,\uy$ m/s² | $-10.8\,\ux$ m/s² ;; $6\times(-1.8)(\uz\wedge\ux)=-10.8\,\uy$. The part along $\uz$ gives zero.
+X $\uz\wedge\ux=+\uy$, and $-1.8$ is negative. | $\uz\wedge\uz=\vec0$: the 6 m/s do not count. | $\uz\wedge\ux=\uy$.
+D $\vec a_c=6\,\uz\wedge(-1.8\,\ux)=-10.8\,\uy\ \text{m/s}^2$
+Q $\vec a_e=-3^2(0.3)\,\uy$. $\aA{C}$ is… ;; $-72\,\ux-13.5\,\uy+7.8\,\uz$ m/s² | $-72\,\ux-2.7\,\uy+7.8\,\uz$ m/s² | $-72\,\ux+8.1\,\uy+7.8\,\uz$ m/s² | $-72\,\ux-10.8\,\uy+7.8\,\uz$ m/s² ;; Along $\uy$: $-10.8-2.7=-13.5$.
+X $\vec a_c$ is missing. | The sign of $\vec a_c$ is wrong. | $\vec a_e$ is missing.
+D $\aA{C}=\aR{C}+\vec a_e+\vec a_c=-72\,\ux-13.5\,\uy+7.8\,\uz\ \text{m/s}^2$
 
 # R40 | 5 | Rotating tube and a ball
-S A tube from $O$ lies in the $yz$ plane, 30° above $y$. It turns about $z$ at $\omega_1=2$ rad/s and rises at $\omega_2=5$ rad/s, both constant. The ball is at $r=3$ m, with $\dot r=7$ m/s and $\ddot r=2$ m/s².
-F =a 20+30*T;=g 4-12*T;=r 1.6+3*T;Z 4;O .3333;3x 5;3c 0 0 0 1.4 0 0 1 -1 .25;3d 0 0 0 {4.6*sd(g)} {4.6*cd(g)} 0;3b 0 0 0 {5.2*cd(a)*sd(g)} {5.2*cd(a)*cd(g)} {5.2*sd(a)};3p O 0 0 0;3p B {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)};3vb {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)} {1.6*cd(a)*sd(g)} {1.6*cd(a)*cd(g)} {1.6*sd(a)} $\vec V_r$;3w 0 0 3.8 .6 0 0 1 ccw $\omega_1$;3w {1.2*cd(g)} {-1.2*sd(g)} 0 .5 {cd(g)} {-sd(g)} 0 ccw $\omega_2$;3e 0 0 0 2.6 {sd(g)} {cd(g)} 0 {cd(a)*sd(g)} {cd(a)*cd(g)} {sd(a)} 30°||
-Q Use the frame turning at $\omega_1$. There the motion is… ;; Plane polar motion in the $yz$ plane | A straight line | A circle | Fully three-dimensional ;; With $r$ and the elevation angle.
-Q Along the tube and across it (upwards), $\vec V_r$ has… ;; 7 and 15 m/s | 7 and 5 m/s | 7 and 6 m/s | 2 and 15 m/s ;; $\dot r$ and $r\omega_2$.
-Q On $(y,\,z)$, with tube direction $(0.866,\,0.5)$: ;; $(-1.44,\,16.5)$ m/s | $(13.6,\,16.5)$ m/s | $(-1.44,\,-9.5)$ m/s | $(6.06,\,3.5)$ m/s ;; $7(0.866,\,0.5)+15(-0.5,\,0.866)$.
-Q Entrainment velocity? ;; $-5.2\ux$ m/s | $+5.2\ux$ m/s | $-6\ux$ m/s | $-3\ux$ m/s ;; $2\uz\wedge2.60\uy$. So $\vec V_B=(-5.2,\,-1.44,\,16.5)$ m/s.
-Q Relative acceleration along and across the tube? ;; $2-75=-73$ and $2(7)(5)=70$ m/s² | $2$ and $70$ m/s² | $-75$ and $35$ m/s² | $77$ and $70$ m/s² ;; $\ddot r-r\omega_2^2$ and $2\dot r\omega_2$: $(-98.2,\,24.1)$ on $(y,\,z)$.
-Q Entrainment and Coriolis accelerations for $\omega_1$? ;; $-10.4\uy$ and $+5.8\ux$ | $+10.4\uy$ and $+5.8\ux$ | $-10.4\uy$ and $-5.8\ux$ | $-5.2\uy$ and $+2.9\ux$ ;; $-4(2.60)\uy$ and $4\uz\wedge(-1.44\uy)$.
-Q Total? ;; $(5.8,\,-109,\,24.1)$ m/s² | $(5.8,\,-88,\,24.1)$ m/s² | $(-5.8,\,-109,\,24.1)$ m/s² | $(5.8,\,-98,\,24.1)$ m/s² ;; $-98.2-10.4$.
-Q If instead $\ddot r=0$, what changes? ;; Remove $2(0,\,0.866,\,0.5)$: $(5.8,\,-110,\,23.1)$ m/s² | Nothing | Only $\vec V$ | The Coriolis terms ;; Only the relative acceleration along the tube.
+S A straight tube starts from $O$ and lies in the plane $yOz$ at this instant, 30° above $\uy$. It turns about $Oz$ at the constant $\omega_1=2$ rad/s, and rises at the constant $\omega_2=5$ rad/s. A ball $B$ in the tube has $r=OB=3$ m, $\dot r=7$ m/s and $\ddot r=2$ m/s². $\R$: ground, $\Rp$: frame that turns about $Oz$ at $\omega_1$. Find $\VA{B}$ and $\aA{B}$.
+F =a 20+30*T;=g 4-12*T;=r 1.6+3*T;Z 4;O .3333;3x 5;3c 0 0 0 1.4 0 0 1 -1 .25;3d 0 0 0 {4.6*sd(g)} {4.6*cd(g)} 0;3b 0 0 0 {5.2*cd(a)*sd(g)} {5.2*cd(a)*cd(g)} {5.2*sd(a)};3p O 0 0 0;3p B {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)};3vb {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)} {1.6*cd(a)*sd(g)} {1.6*cd(a)*cd(g)} {1.6*sd(a)} ~7 m/s;3w 0 0 3.8 .6 0 0 1 ccw $\omega_1$;3w {1.2*cd(g)} {-1.2*sd(g)} 0 .5 {cd(g)} {-sd(g)} 0 ccw $\omega_2$;3e 0 0 0 2.6 {sd(g)} {cd(g)} 0 {cd(a)*sd(g)} {cd(a)*cd(g)} {sd(a)} 30°||;@3+ 3vb {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)} {(.8*cd(a)-1.7*sd(a))*sd(g)} {(.8*cd(a)-1.7*sd(a))*cd(g)} {.8*sd(a)+1.7*cd(a)} $\vec V_r$;@4+ 3vg {r*cd(a)*sd(g)} {r*cd(a)*cd(g)} {r*sd(a)} {-1.4*cd(g)} {1.4*sd(g)} 0 $\vec V_e$
+Q In $\Rp$, the motion of the ball is… ;; A plane motion in polar coordinates, in the plane $yOz$ | A straight line | A circle | A motion in space, impossible to simplify ;; In $\Rp$ the tube only rises in the plane $yOz$: $r$ and the elevation angle are polar coordinates.
+X The tube rises: it is not fixed in $\Rp$. | $r$ changes. | The rotation $\omega_1$ has been removed by the choice of $\Rp$.
+D $\Rp$: $\Om=\omega_1\,\uz$. In $\Rp$: polar coordinates $(r,\text{elevation})$ in the plane $yOz$.
+Q Components of $\VR{B}$ along the tube and across it (upwards)? ;; $\dot r=7$ and $r\omega_2=15$ m/s | $7$ and $\omega_2=5$ m/s | $7$ and $r\omega_1=6$ m/s | $\ddot r=2$ and $15$ m/s ;; Polar velocity: $\dot r$ along the tube, $r\omega_2=3\times5$ across it.
+X $\omega_2$ must be multiplied by $r$. | $\omega_1$ belongs to $\vec V_e$. | $\ddot r$ is an acceleration.
+D $\VR{B}=\dot r\,\ur+r\omega_2\,\uth$: 7 m/s along the tube, 15 m/s across it
+Q In the basis $(\uy,\uz)$, with the tube along $0.866\,\uy+0.5\,\uz$? ;; $-1.44\,\uy+16.5\,\uz$ m/s | $13.6\,\uy+16.5\,\uz$ m/s | $-1.44\,\uy-9.5\,\uz$ m/s | $6.06\,\uy+3.5\,\uz$ m/s ;; $7(0.866,0.5)+15(-0.5,0.866)$: across the tube, upwards, the $\uy$ component is negative.
+X The unit vector across the tube is $-0.5\,\uy+0.866\,\uz$. | The tube rises. | The part across the tube is missing.
+D $\VR{B}=(6.06-7.5)\,\uy+(3.5+13.0)\,\uz=-1.44\,\uy+16.5\,\uz\ \text{m/s}$
+Q $\vec V_e=2\,\uz\wedge\overrightarrow{OB}$, with $\overrightarrow{OB}=2.60\,\uy+1.5\,\uz$? ;; $-5.2\,\ux$ m/s | $+5.2\,\ux$ m/s | $-6\,\ux$ m/s | $-3\,\ux$ m/s ;; $2\times2.60(\uz\wedge\uy)=-5.2\,\ux$. Only the distance to the axis counts.
+X $\uz\wedge\uy=-\ux$. | The distance to the axis is $3\cos30°$, not 3 m. | 1.5 m is the height, not the distance to the axis.
+D $\vec V_e=2\,\uz\wedge2.60\,\uy=-5.2\,\ux\ \Rightarrow\ \VA{B}=-5.2\,\ux-1.44\,\uy+16.5\,\uz\ \text{m/s}$
+Q $\aR{B}$ along the tube and across it? ;; $\ddot r-r\omega_2^2=-73$ and $2\dot r\omega_2=70$ m/s² | $\ddot r=2$ and $70$ m/s² | $-r\omega_2^2=-75$ and $\dot r\omega_2=35$ m/s² | $\ddot r+r\omega_2^2=77$ and $70$ m/s² ;; Polar acceleration: $2-3\times25=-73$ and $2\times7\times5=70$. In the basis: $-98.2\,\uy+24.1\,\uz$.
+X The term $-r\omega_2^2$ is missing. | $\ddot r$ is missing, and the factor 2 too. | $r\omega_2^2$ is subtracted.
+D $\aR{B}=(\ddot r-r\omega_2^2)\,\ur+2\dot r\omega_2\,\uth=-98.2\,\uy+24.1\,\uz\ \text{m/s}^2$
+Q $\vec a_e$ and $\vec a_c$ for the rotation $\omega_1$? ;; $-10.4\,\uy$ and $+5.8\,\ux$ m/s² | $+10.4\,\uy$ and $+5.8\,\ux$ m/s² | $-10.4\,\uy$ and $-5.8\,\ux$ m/s² | $-5.2\,\uy$ and $+2.9\,\ux$ m/s² ;; $-2^2\times2.60\,\uy$, and $2(2\,\uz)\wedge(-1.44\,\uy+16.5\,\uz)=+5.8\,\ux$.
+X $\vec a_e$ points to the axis. | $\uz\wedge(-\uy)=+\ux$. | $\omega_1$ must be squared, and the factor 2 of Coriolis is missing.
+D $\vec a_e=-4(2.60)\,\uy=-10.4\,\uy,\quad\vec a_c=4\,\uz\wedge(-1.44\,\uy)=+5.8\,\ux\ \ (\text{m/s}^2)$
+Q $\aA{B}$? ;; $5.8\,\ux-109\,\uy+24.1\,\uz$ m/s² | $5.8\,\ux-88\,\uy+24.1\,\uz$ m/s² | $-5.8\,\ux-109\,\uy+24.1\,\uz$ m/s² | $5.8\,\ux-98\,\uy+24.1\,\uz$ m/s² ;; Along $\uy$: $-98.2-10.4=-108.6$.
+X $\vec a_e$ has been subtracted. | The sign of $\vec a_c$ is wrong. | $\vec a_e$ is missing.
+D $\aA{B}=\aR{B}+\vec a_e+\vec a_c=5.8\,\ux-109\,\uy+24.1\,\uz\ \text{m/s}^2$
+Q If instead $\ddot r=0$, what changes? ;; Only $\aR{B}$ along the tube: $\aA{B}=5.8\,\ux-110\,\uy+23.1\,\uz$ | Nothing | Only $\VA{B}$ | $\vec a_c$ ;; Remove $2(0.866\,\uy+0.5\,\uz)$. The velocity and $\vec a_c$ do not contain $\ddot r$.
+X $\ddot r$ is a part of $\aR{B}$. | The velocity depends on $\dot r$, not on $\ddot r$. | $\vec a_c$ depends on $\dot r$.
+D $\ddot r=0$: $\aA{B}=5.8\,\ux-110\,\uy+23.1\,\uz\ \text{m/s}^2$
 
 # R41 | 5 | Excavator
-S The cab turns about $z$ at 0.3 rad/s. The boom $OBC$ rises relative to the cab at $\dot\theta=0.6$ rad/s, $\ddot\theta=0.2$ rad/s² (about $+x$). $OB=5$ m at $\theta=60°$ above $y$, $BC=4$ m perpendicular to $OB$, going down.
-F =a 45+30*T;=g 7.5-15*T;=p 5*cd(a);=z 5*sd(a);=q p+4*sd(a);=k z-4*cd(a);Z 5;O .5;3x 5.4;3c 0 0 -.4 1.7 0 0 1 -1 .4;3d 0 0 0 {4.6*sd(g)} {4.6*cd(g)} 0;3b 0 0 0 {p*sd(g)} {p*cd(g)} {z};3b {p*sd(g)} {p*cd(g)} {z} {q*sd(g)} {q*cd(g)} {k};3p O 0 0 0;3p B {p*sd(g)} {p*cd(g)} {z};3p C {q*sd(g)} {q*cd(g)} {k};3w 0 0 4.4 .6 0 0 1 ccw $\omega_z$;3e 0 0 0 1.7 {sd(g)} {cd(g)} 0 {cd(a)*sd(g)} {cd(a)*cd(g)} {sd(a)} 60°||$\theta$;?3n O B 5 m;?3n B C 4 m
-Q $\overrightarrow{OC}$ on $(y,\,z)$? ;; $(5.96,\,2.33)$ m | $(5.96,\,6.33)$ m | $(4.5,\,7.8)$ m | $(-0.96,\,6.33)$ m ;; $5(0.5,\,0.866)+4(0.866,\,-0.5)$.
-Q $\vec V_r=0.6\ux\wedge\overrightarrow{OC}$? ;; $(0,\,-1.40,\,3.58)$ m/s | $(0,\,1.40,\,-3.58)$ m/s | $(0,\,3.58,\,1.40)$ m/s | $(0,\,-1.40,\,-3.58)$ m/s ;; $\ux\wedge\uy=\uz$ and $\ux\wedge\uz=-\uy$.
-Q Entrainment velocity? ;; $-1.79\ux$ m/s | $+1.79\ux$ m/s | $-0.70\ux$ m/s | $-1.79\uy$ m/s ;; $0.3\uz\wedge5.96\uy$. So $\vec V_C=(-1.79,\,-1.40,\,3.58)$ m/s.
-Q Relative acceleration: $0.2\ux\wedge\overrightarrow{OC}-0.36\,\overrightarrow{OC}$? ;; $(0,\,-2.61,\,0.35)$ m/s² | $(0,\,-0.47,\,1.19)$ m/s² | $(0,\,-2.15,\,-0.84)$ m/s² | $(0,\,2.61,\,0.35)$ m/s² ;; $(-0.47-2.15,\ 1.19-0.84)$.
-Q Entrainment and Coriolis accelerations? ;; $-0.54\uy$ and $+0.84\ux$ | $+0.54\uy$ and $+0.84\ux$ | $-0.54\uy$ and $-0.84\ux$ | $-1.79\uy$ and $+0.42\ux$ ;; $-0.09(5.96)$ and $0.6\uz\wedge(-1.40\uy)$. Total: $(0.84,\,-3.15,\,0.35)$ m/s².
-Q Part 2: the machine also moves along $y$ at 2 m/s and 1 m/s², and the cab gains 0.4 rad/s². New velocity? ;; $(-1.79,\,0.60,\,3.58)$ m/s | $(0.21,\,-1.40,\,3.58)$ m/s | $(-1.79,\,-3.40,\,3.58)$ m/s | $(-1.79,\,-1.40,\,5.58)$ m/s ;; Just add $2\uy$.
-Q New acceleration: add $1\uy$ and $0.4\uz\wedge5.96\uy$. ;; $(-1.55,\,-2.15,\,0.35)$ m/s² | $(3.22,\,-2.15,\,0.35)$ m/s² | $(-1.55,\,-4.15,\,0.35)$ m/s² | $(0.84,\,-2.15,\,0.35)$ m/s² ;; $-2.39\ux$ from the cab's angular acceleration.
+S The cab of an excavator turns about $Oz$ at the constant 0.3 rad/s. Relative to the cab, the boom $OBC$ rises in the plane $yOz$ at $\dot\theta=0.6$ rad/s and $\ddot\theta=0.2$ rad/s² (about $+\ux$). $OB=5$ m is at $\theta=60°$ above $\uy$. $BC=4$ m is perpendicular to $OB$ and goes down. $\R$: ground, $\Rp$: cab. Part 1: find $\VA{C}$ and $\aA{C}$. Part 2: the machine also moves along $\uy$ at 2 m/s and 1 m/s², and the rotation of the cab increases at 0.4 rad/s².
+F =a 45+30*T;=g 7.5-15*T;=p 5*cd(a);=z 5*sd(a);=q p+4*sd(a);=k z-4*cd(a);Z 5;O .5;3x 5.4;3c 0 0 -.4 1.7 0 0 1 -1 .4;3d 0 0 0 {4.6*sd(g)} {4.6*cd(g)} 0;3b 0 0 0 {p*sd(g)} {p*cd(g)} {z};3b {p*sd(g)} {p*cd(g)} {z} {q*sd(g)} {q*cd(g)} {k};3p O 0 0 0;3p B {p*sd(g)} {p*cd(g)} {z};3p C {q*sd(g)} {q*cd(g)} {k};3w 0 0 4.4 .6 0 0 1 ccw $\omega_z$;3e 0 0 0 1.7 {sd(g)} {cd(g)} 0 {cd(a)*sd(g)} {cd(a)*cd(g)} {sd(a)} 60°||$\theta$;?3n O B 5 m;?3n B C 4 m;@2+ 3vb {q*sd(g)} {q*cd(g)} {k} {-.35*k*sd(g)} {-.35*k*cd(g)} {.35*q} $\vec V_r$;@3+ 3vg {q*sd(g)} {q*cd(g)} {k} {-.3*q*cd(g)} {.3*q*sd(g)} 0 $\vec V_e$
+Q $\overrightarrow{OC}=\overrightarrow{OB}+\overrightarrow{BC}$? ;; $5.96\,\uy+2.33\,\uz$ m | $5.96\,\uy+6.33\,\uz$ m | $4.5\,\uy+7.8\,\uz$ m | $-0.96\,\uy+6.33\,\uz$ m ;; $5(0.5\,\uy+0.866\,\uz)+4(0.866\,\uy-0.5\,\uz)$.
+X $BC$ goes down: its $\uz$ component is negative. | The two parts are perpendicular, not aligned. | $BC$ goes away from the cab.
+D $\overrightarrow{OC}=(2.5+3.46)\,\uy+(4.33-2)\,\uz=5.96\,\uy+2.33\,\uz\ \text{m}$
+Q $\VR{C}=0.6\,\ux\wedge\overrightarrow{OC}$? ;; $-1.40\,\uy+3.58\,\uz$ m/s | $1.40\,\uy-3.58\,\uz$ m/s | $3.58\,\uy+1.40\,\uz$ m/s | $-1.40\,\uy-3.58\,\uz$ m/s ;; $\ux\wedge\uy=\uz$ and $\ux\wedge\uz=-\uy$.
+X Both signs are reversed: this boom would go down. | This is parallel to $\overrightarrow{OC}$. | $\ux\wedge\uy=+\uz$: the boom rises.
+D $\VR{C}=0.6(5.96\,\uz-2.33\,\uy)=-1.40\,\uy+3.58\,\uz\ \text{m/s}$
+Q $\vec V_e=0.3\,\uz\wedge\overrightarrow{OC}$? ;; $-1.79\,\ux$ m/s | $+1.79\,\ux$ m/s | $-0.70\,\ux$ m/s | $-1.79\,\uy$ m/s ;; $0.3\times5.96(\uz\wedge\uy)=-1.79\,\ux$. So $\VA{C}=-1.79\,\ux-1.40\,\uy+3.58\,\uz$.
+X $\uz\wedge\uy=-\ux$. | 2.33 m is the height. The distance to the axis is 5.96 m. | It is perpendicular to $\uy$.
+D $\vec V_e=-1.79\,\ux\ \Rightarrow\ \VA{C}=-1.79\,\ux-1.40\,\uy+3.58\,\uz\ \text{m/s}$
+Q $\aR{C}=0.2\,\ux\wedge\overrightarrow{OC}-0.6^2\,\overrightarrow{OC}$? ;; $-2.61\,\uy+0.35\,\uz$ m/s² | $-0.47\,\uy+1.19\,\uz$ m/s² | $-2.15\,\uy-0.84\,\uz$ m/s² | $2.61\,\uy+0.35\,\uz$ m/s² ;; $(-0.47\,\uy+1.19\,\uz)+(-2.15\,\uy-0.84\,\uz)$.
+X The centripetal part is missing. | The tangential part is missing. | Both $\uy$ components are negative.
+D $\aR{C}=(-0.47-2.15)\,\uy+(1.19-0.84)\,\uz=-2.61\,\uy+0.35\,\uz\ \text{m/s}^2$
+Q $\vec a_e$ and $\vec a_c$? ;; $-0.54\,\uy$ and $+0.84\,\ux$ m/s² | $+0.54\,\uy$ and $+0.84\,\ux$ m/s² | $-0.54\,\uy$ and $-0.84\,\ux$ m/s² | $-1.79\,\uy$ and $+0.42\,\ux$ m/s² ;; $-0.3^2\times5.96\,\uy$, and $2(0.3\,\uz)\wedge(-1.40\,\uy)=+0.84\,\ux$. Total: $0.84\,\ux-3.15\,\uy+0.35\,\uz$.
+X $\vec a_e$ points to the axis. | $\uz\wedge(-\uy)=+\ux$. | $\omega$ must be squared, and the factor 2 of Coriolis is missing.
+D $\aA{C}=0.84\,\ux+(-2.61-0.54)\,\uy+0.35\,\uz=0.84\,\ux-3.15\,\uy+0.35\,\uz\ \text{m/s}^2$
+Q Part 2. $\Rp$ now also translates. New $\VA{C}$? ;; $-1.79\,\ux+0.60\,\uy+3.58\,\uz$ m/s | $0.21\,\ux-1.40\,\uy+3.58\,\uz$ m/s | $-1.79\,\ux-3.40\,\uy+3.58\,\uz$ m/s | $-1.79\,\ux-1.40\,\uy+5.58\,\uz$ m/s ;; $\vec V_e=\vec v_O+\Om\wedge\overrightarrow{OC}$: just add $2\,\uy$.
+X The machine moves along $\uy$. | $2\,\uy$ is added, not subtracted. | The machine does not rise.
+D $\VA{C}=-1.79\,\ux+(-1.40+2)\,\uy+3.58\,\uz\ \text{m/s}$
+Q New $\aA{C}$: add $1\,\uy$ and $0.4\,\uz\wedge5.96\,\uy$. ;; $-1.55\,\ux-2.15\,\uy+0.35\,\uz$ m/s² | $3.22\,\ux-2.15\,\uy+0.35\,\uz$ m/s² | $-1.55\,\ux-4.15\,\uy+0.35\,\uz$ m/s² | $0.84\,\ux-2.15\,\uy+0.35\,\uz$ m/s² ;; $\Ep\wedge\overrightarrow{OC}=-2.39\,\ux$, so $0.84-2.39=-1.55$. Along $\uy$: $-3.15+1$.
+X $\uz\wedge\uy=-\ux$. | $1\,\uy$ is added. | The term in $\Ep$ is missing.
+D $\aA{C}=(0.84-2.39)\,\ux+(-3.15+1)\,\uy+0.35\,\uz=-1.55\,\ux-2.15\,\uy+0.35\,\uz\ \text{m/s}^2$
 
 # R42 | 5 | Tower crane
-S A crane turns about $z$ at $\omega_1=0.6$ rad/s. Its boom, hinged at $B(0,\,1.5,\,0)$ m, turns downwards at $\omega_2=0.2$ rad/s (about $-x$). The end $A$ satisfies $\overrightarrow{BA}=(0,\,8,\,6)$ m.
-F =a 50-26*T;=g 30.2-60*T;=p 1.2+6*cd(a);=z 6*sd(a);Z 5;O .5038;3x 5.4;3c 0 0 -.3 1.9 0 0 1 -1 .4;3d {1.2*sd(g)} {1.2*cd(g)} 0 {p*sd(g)} {p*cd(g)} 0;3b {-1.2*sd(g)} {-1.2*cd(g)} 0 {1.2*sd(g)} {1.2*cd(g)} 0;3b {1.2*sd(g)} {1.2*cd(g)} 0 {p*sd(g)} {p*cd(g)} {z};3l {p*sd(g)} {p*cd(g)} {z} {p*sd(g)} {p*cd(g)} {z-1.6};3p • {p*sd(g)} {p*cd(g)} {z-1.6};3p O 0 0 0;3p B {1.2*sd(g)} {1.2*cd(g)} 0;3p A {p*sd(g)} {p*cd(g)} {z};3w 0 0 4 .6 0 0 1 ccw $\omega_1$;3w {1.2*sd(g)+1*cd(g)} {1.2*cd(g)-1*sd(g)} 0 .45 {cd(g)} {-sd(g)} 0 cw $\omega_2$;?3m 0 6.02 0 0 6.02 3.6 6 m;?3m 0 1.2 -.8 0 6 -.8 8 m
-Q $\vec V_r=-0.2\ux\wedge(0,\,8,\,6)$? ;; $(0,\,1.2,\,-1.6)$ m/s | $(0,\,-1.2,\,1.6)$ m/s | $(0,\,1.6,\,-1.2)$ m/s | $(0,\,-1.6,\,-1.2)$ m/s ;; Outwards and down, as expected.
-Q Distance of $A$ from the $z$ axis? ;; 9.5 m | 8 m | 10 m | 11.2 m ;; $1.5+8$. So $\vec V_e=-5.7\ux$ m/s and $\vec V_A=(-5.7,\,1.2,\,-1.6)$ m/s.
-Q Relative acceleration (constant rates)? ;; $(0,\,-0.32,\,-0.24)$ m/s² | $(0,\,0.32,\,0.24)$ m/s² | $\vec0$ | $(0,\,-1.6,\,-1.2)$ m/s² ;; $-\omega_2^2\,\overrightarrow{BA}$.
-Q Entrainment and Coriolis accelerations? ;; $-3.42\uy$ and $-1.44\ux$ | $-3.42\uy$ and $+1.44\ux$ | $-2.88\uy$ and $-1.44\ux$ | $+3.42\uy$ and $-0.72\ux$ ;; $-0.36(9.5)$ and $1.2\uz\wedge1.2\uy$.
-Q So $\vec a_A$ is… ;; $(-1.44,\,-3.74,\,-0.24)$ m/s² | $(1.44,\,-3.74,\,-0.24)$ m/s² | $(-1.44,\,-3.10,\,-0.24)$ m/s² | $(-1.44,\,-3.42,\,0)$ m/s² ;; $-3.42-0.32$.
-Q Part 2: $\dot\omega_1=0.6$ and $\dot\omega_2=0.3$ rad/s². Extra terms? ;; $-5.7\ux$ and $(0,\,1.8,\,-2.4)$ | $+5.7\ux$ and $(0,\,1.8,\,-2.4)$ | $-5.7\ux$ and $(0,\,-1.8,\,2.4)$ | $-4.8\ux$ and $(0,\,1.2,\,-1.6)$ ;; $0.6\uz\wedge9.5\uy$ and $-0.3\ux\wedge(0,\,8,\,6)$. Total: $(-7.14,\,-1.94,\,-2.64)$ m/s².
+S A crane turns about $Oz$ at $\omega_1=0.6$ rad/s. Its boom $BA$, hinged at $B(0,\,1.5,\,0)$ m, turns downwards at $\omega_2=0.2$ rad/s about $-\ux$. At this instant $\overrightarrow{BA}=8\,\uy+6\,\uz$ (m). $\R$: ground, $\Rp$: body of the crane, which turns at $\omega_1$. Part 1: constant rotations, find $\VA{A}$ and $\aA{A}$. Part 2: $\dot\omega_1=0.6$ rad/s² and $\dot\omega_2=0.3$ rad/s².
+F =a 50-26*T;=g 30.2-60*T;=p 1.2+6*cd(a);=z 6*sd(a);Z 5;O .5038;3x 5.4;3c 0 0 -.3 1.9 0 0 1 -1 .4;3d {1.2*sd(g)} {1.2*cd(g)} 0 {p*sd(g)} {p*cd(g)} 0;3b {-1.2*sd(g)} {-1.2*cd(g)} 0 {1.2*sd(g)} {1.2*cd(g)} 0;3b {1.2*sd(g)} {1.2*cd(g)} 0 {p*sd(g)} {p*cd(g)} {z};3l {p*sd(g)} {p*cd(g)} {z} {p*sd(g)} {p*cd(g)} {z-1.6};3p • {p*sd(g)} {p*cd(g)} {z-1.6};3p O 0 0 0;3p B {1.2*sd(g)} {1.2*cd(g)} 0;3p A {p*sd(g)} {p*cd(g)} {z};3w 0 0 4 .6 0 0 1 ccw $\omega_1$;3w {1.2*sd(g)+1*cd(g)} {1.2*cd(g)-1*sd(g)} 0 .45 {cd(g)} {-sd(g)} 0 cw $\omega_2$;?3m 0 6.02 0 0 6.02 3.6 6 m;?3m 0 1.2 -.8 0 6 -.8 8 m;@1+ 3vb {p*sd(g)} {p*cd(g)} {z} {.28*z*sd(g)} {.28*z*cd(g)} {-.28*(p-1.2)} $\vec V_r$;@2+ 3vg {p*sd(g)} {p*cd(g)} {z} {-.25*p*cd(g)} {.25*p*sd(g)} 0 $\vec V_e$
+Q $\VR{A}=-0.2\,\ux\wedge\overrightarrow{BA}$? ;; $1.2\,\uy-1.6\,\uz$ m/s | $-1.2\,\uy+1.6\,\uz$ m/s | $1.6\,\uy-1.2\,\uz$ m/s | $-1.6\,\uy-1.2\,\uz$ m/s ;; $-0.2(8\,\uz-6\,\uy)$: outwards and down, as expected for a boom that goes down.
+X This boom would rise. | The components have been exchanged: the result must be perpendicular to $\overrightarrow{BA}$. | This is not perpendicular to $\overrightarrow{BA}$ in the right sense.
+D $\VR{A}=-0.2\,\ux\wedge(8\,\uy+6\,\uz)=1.2\,\uy-1.6\,\uz\ \text{m/s}$
+Q For $\vec V_e$ we need the distance from $A$ to the axis $Oz$: ;; $1.5+8=9.5$ m | $8$ m | $\sqrt{8^2+6^2}=10$ m | $\sqrt{9.5^2+6^2}=11.2$ m ;; The axis passes through $O$, not through $B$. Then $\vec V_e=0.6\,\uz\wedge9.5\,\uy=-5.7\,\ux$.
+X The hinge $B$ is 1.5 m away from the axis. | This is the length of the boom. | This is the distance $OA$. The height does not count.
+D $\vec V_e=-5.7\,\ux\ \Rightarrow\ \VA{A}=-5.7\,\ux+1.2\,\uy-1.6\,\uz\ \text{m/s}$
+Q $\aR{A}$ for constant rotations? ;; $-0.32\,\uy-0.24\,\uz$ m/s² | $0.32\,\uy+0.24\,\uz$ m/s² | $\vec0$ | $-1.6\,\uy-1.2\,\uz$ m/s² ;; In $\Rp$, $A$ turns uniformly about $B$: $-\omega_2^2\,\overrightarrow{BA}=-0.04(8\,\uy+6\,\uz)$.
+X It points from $A$ to $B$. | A uniform rotation has a centripetal acceleration. | $\omega_2$ must be squared.
+D $\aR{A}=-\omega_2^2\,\overrightarrow{BA}=-0.32\,\uy-0.24\,\uz\ \text{m/s}^2$
+Q $\vec a_e$ and $\vec a_c$? ;; $-3.42\,\uy$ and $-1.44\,\ux$ m/s² | $-3.42\,\uy$ and $+1.44\,\ux$ m/s² | $-2.88\,\uy$ and $-1.44\,\ux$ m/s² | $+3.42\,\uy$ and $-0.72\,\ux$ m/s² ;; $-0.6^2\times9.5\,\uy$, and $2(0.6\,\uz)\wedge(1.2\,\uy-1.6\,\uz)=-1.44\,\ux$.
+X $\uz\wedge\uy=-\ux$. | This uses 8 m instead of 9.5 m. | $\vec a_e$ points to the axis, and the factor 2 is missing.
+D $\vec a_e=-0.36(9.5)\,\uy=-3.42\,\uy,\quad\vec a_c=1.2\,\uz\wedge1.2\,\uy=-1.44\,\ux\ \ (\text{m/s}^2)$
+Q $\aA{A}$? ;; $-1.44\,\ux-3.74\,\uy-0.24\,\uz$ m/s² | $1.44\,\ux-3.74\,\uy-0.24\,\uz$ m/s² | $-1.44\,\ux-3.10\,\uy-0.24\,\uz$ m/s² | $-1.44\,\ux-3.42\,\uy$ m/s² ;; Along $\uy$: $-0.32-3.42=-3.74$.
+X The sign of $\vec a_c$ is wrong. | The two parts along $\uy$ add. | $\aR{A}$ is missing.
+D $\aA{A}=\aR{A}+\vec a_e+\vec a_c=-1.44\,\ux-3.74\,\uy-0.24\,\uz\ \text{m/s}^2$
+Q Part 2. Which terms must be added? ;; $-5.7\,\ux$ and $1.8\,\uy-2.4\,\uz$ m/s² | $+5.7\,\ux$ and $1.8\,\uy-2.4\,\uz$ m/s² | $-5.7\,\ux$ and $-1.8\,\uy+2.4\,\uz$ m/s² | $-4.8\,\ux$ and $1.2\,\uy-1.6\,\uz$ m/s² ;; $\Ep\wedge\overrightarrow{OA}=0.6\,\uz\wedge9.5\,\uy$, and in $\Rp$ $-0.3\,\ux\wedge\overrightarrow{BA}$. Total: $-7.14\,\ux-1.94\,\uy-2.64\,\uz$.
+X $\uz\wedge\uy=-\ux$. | The boom goes down faster and faster. | This uses 8 m, and $\omega_2$ instead of $\dot\omega_2$.
+D $\aA{A}=(-1.44-5.7)\,\ux+(-3.74+1.8)\,\uy+(-0.24-2.4)\,\uz=-7.14\,\ux-1.94\,\uy-2.64\,\uz\ \text{m/s}^2$
 
 # R43 | 5 | Tail rotor of a helicopter
-S A helicopter rises at 4 ft/s, gaining 2 ft/s², and turns about $z$ at a constant 0.9 rad/s. Its tail rotor, centred at $(0,\,20,\,0)$ ft, spins at a constant 180 rad/s about $-x$. $P$ is the top of the vertical blade, 2.5 ft above the hub.
-F =a 360*T;=u .7*T;Z 5;3x 4;3E 0 -.3 {u-.5} 2 .95 0 1 0;3E 0 -1.5 {u-.3} .95 .7 0 1 0;3b 0 1.4 {u-.2} 0 5 {u};3b 0 0 {u+.3} 0 0 {u+1};3c 0 0 {1+u} 3.2 0 0 1 -1;3b {3.2*cd(a*2)} {3.2*sd(a*2)} {1+u} {-3.2*cd(a*2)} {-3.2*sd(a*2)} {1+u};3c 0 5 {u} 1.3 1 0 0 -1;3b 0 {5-1.3*sd(a)} {u-1.3*cd(a)} 0 {5+1.3*sd(a)} {u+1.3*cd(a)};3p P 0 {5+1.3*sd(a)} {u+1.3*cd(a)};3vg 0 0 {u+1} 0 0 1.8 $\vec v_H$;3w 0 0 {3.4+u} .6 0 0 1 ccw $\omega_H$;3w .9 5 {u} .45 1 0 0 cw $\omega_{B/H}$;3l -.8 -1.8 {u-1.7} -.8 1.2 {u-1.7};3l .8 -1.8 {u-1.7} .8 1.2 {u-1.7};3l -.8 -.6 {u-1.7} -.5 -.5 {u-1.1};3l .8 -.6 {u-1.7} .5 -.5 {u-1.1}
-Q $\vec V_r=-180\ux\wedge2.5\uz$? ;; $+450\uy$ ft/s | $-450\uy$ ft/s | $+450\uz$ ft/s | $+72\uy$ ft/s ;; $\ux\wedge\uz=-\uy$.
-Q Velocity of $P$ due to the motion of the frame $H$? ;; $4\uz-18\ux$ ft/s | $4\uz+18\ux$ ft/s | $4\uz$ ft/s | $-18\ux$ ft/s ;; Rising plus $0.9\uz\wedge20\uy$. So $\vec V_P=(-18,\,450,\,4)$ ft/s.
-Q Relative acceleration? ;; $-81\,000\uz$ ft/s² | $+81\,000\uz$ ft/s² | $-450\uz$ ft/s² | $-81\,000\uy$ ft/s² ;; $180^2\times2.5$, towards the hub.
-Q Coriolis acceleration $2(0.9\uz)\wedge450\uy$? ;; $-810\ux$ ft/s² | $+810\ux$ ft/s² | $-405\ux$ ft/s² | $-810\uy$ ft/s² ;; $\uz\wedge\uy=-\ux$.
-Q With the entrainment $2\uz-0.81(20)\uy$, the total is about… ;; $(-810,\,-16.2,\,-81\,000)$ ft/s² | $(810,\,-16.2,\,-81\,000)$ ft/s² | $(-810,\,16.2,\,81\,000)$ ft/s² | $(0,\,-16.2,\,-81\,000)$ ft/s² ;; The blade's own rotation dominates completely.
+S A helicopter $H$ rises at 4 ft/s and 2 ft/s², and turns about $\uz$ at the constant 0.9 rad/s. Its tail rotor has its centre $B$ at $20\,\uy$ (ft) from the axis, and spins at the constant 180 rad/s about $-\ux$ relative to the helicopter. $P$ is the tip of the vertical blade, 2.5 ft above $B$. $\R$: ground, $\Rp$: helicopter. Find $\VA{P}$ and $\aA{P}$.
+F =a 360*T;=u .7*T;Z 5;3x 4;3E 0 -.3 {u-.5} 2 .95 0 1 0;3E 0 -1.5 {u-.3} .95 .7 0 1 0;3b 0 1.4 {u-.2} 0 5 {u};3b 0 0 {u+.3} 0 0 {u+1};3c 0 0 {1+u} 3.2 0 0 1 -1;3b {3.2*cd(a*2)} {3.2*sd(a*2)} {1+u} {-3.2*cd(a*2)} {-3.2*sd(a*2)} {1+u};3c 0 5 {u} 1.3 1 0 0 -1;3b 0 {5-1.3*sd(a)} {u-1.3*cd(a)} 0 {5+1.3*sd(a)} {u+1.3*cd(a)};3p P 0 {5+1.3*sd(a)} {u+1.3*cd(a)};3vg 0 0 {u+1} 0 0 1.8 $\vec v_H$;3w 0 0 {3.4+u} .6 0 0 1 ccw $\omega_H$;3w .9 5 {u} .45 1 0 0 cw $\omega_{B/H}$;3l -.8 -1.8 {u-1.7} -.8 1.2 {u-1.7};3l .8 -1.8 {u-1.7} .8 1.2 {u-1.7};3l -.8 -.6 {u-1.7} -.5 -.5 {u-1.1};3l .8 -.6 {u-1.7} .5 -.5 {u-1.1};@1+ 3vb 0 {5+1.3*sd(a)} {u+1.3*cd(a)} 0 {1.7*cd(a)} {-1.7*sd(a)} $\vec V_r$
+Q $\VR{P}=-180\,\ux\wedge2.5\,\uz$? ;; $+450\,\uy$ ft/s | $-450\,\uy$ ft/s | $+450\,\uz$ ft/s | $+72\,\uy$ ft/s ;; $\ux\wedge\uz=-\uy$, so $-180\times2.5\times(-1)=+450$.
+X Two minus signs give plus. | The velocity is perpendicular to the blade. | Multiply, do not divide.
+D $\VR{P}=-180\,\ux\wedge2.5\,\uz=+450\,\uy\ \text{ft/s}$
+Q $\vec V_e$: the frame $\Rp$ rises and turns. ;; $-18\,\ux+4\,\uz$ ft/s | $+18\,\ux+4\,\uz$ ft/s | $4\,\uz$ ft/s | $-18\,\ux$ ft/s ;; $\vec V_e=4\,\uz+0.9\,\uz\wedge(20\,\uy+2.5\,\uz)=4\,\uz-18\,\ux$.
+X $\uz\wedge\uy=-\ux$. | The rotation of the helicopter is missing. | The climb is missing.
+D $\vec V_e=\vec v_H+\Om\wedge\overrightarrow{HP}=-18\,\ux+4\,\uz\ \Rightarrow\ \VA{P}=-18\,\ux+450\,\uy+4\,\uz\ \text{ft/s}$
+Q $\aR{P}$? ;; $-81\,000\,\uz$ ft/s² | $+81\,000\,\uz$ ft/s² | $-450\,\uz$ ft/s² | $-81\,000\,\uy$ ft/s² ;; Uniform rotation about $B$: $180^2\times2.5$, towards $B$, so downwards.
+X It points to the centre, below $P$. | $\omega$ must be squared. | It is along the blade.
+D $\aR{P}=-180^2(2.5)\,\uz=-81\,000\,\uz\ \text{ft/s}^2$
+Q $\vec a_c=2(0.9\,\uz)\wedge450\,\uy$? ;; $-810\,\ux$ ft/s² | $+810\,\ux$ ft/s² | $-405\,\ux$ ft/s² | $-810\,\uy$ ft/s² ;; $\uz\wedge\uy=-\ux$.
+X The sign of the vector product is wrong. | The factor 2 is missing. | $\vec a_c$ is perpendicular to $\VR{P}$.
+D $\vec a_c=1.8\,\uz\wedge450\,\uy=-810\,\ux\ \text{ft/s}^2$
+Q With $\vec a_e=2\,\uz-0.9^2(20)\,\uy$, $\aA{P}$ is about… ;; $-810\,\ux-16.2\,\uy-81\,000\,\uz$ ft/s² | $810\,\ux-16.2\,\uy-81\,000\,\uz$ ft/s² | $-810\,\ux+16.2\,\uy+81\,000\,\uz$ ft/s² | $-16.2\,\uy-81\,000\,\uz$ ft/s² ;; The rotation of the blade dominates completely. The 2 ft/s² are lost in the rounding of 81 000.
+X The sign of $\vec a_c$ is wrong. | The centripetal parts point to their axes. | $\vec a_c$ is missing.
+D $\aA{P}=\aR{P}+\vec a_e+\vec a_c\approx-810\,\ux-16.2\,\uy-81\,000\,\uz\ \text{ft/s}^2$
 
 # R44 | 5 | Robotic arm
-S The base turns about $Z$ at $\omega_1=4$ rad/s, $\dot\omega_1=3$ rad/s². At $B$, 0.5 m above $A$ on the axis, the boom $BC=0.7$ m points along $+X$ and turns at $\omega_{BC}=8$ rad/s about $+Y$.
-F =g 70*T;=a 60*T;=p 4.6*cd(a);Z 4;3x 5.4;3c 0 0 0 1.8 0 0 1 {g} .35;3b 0 0 0 0 0 4;3b 0 0 4 {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)};3l {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)} {p*cd(g)} {p*sd(g)} {3-4.6*sd(a)};3p A 0 0 0;3p B 0 0 4;3p C {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)};3w 0 0 1.8 .7 0 0 1 ccw $\omega_1$;3w {-1*sd(g)} {1*cd(g)} 4 .5 {-sd(g)} {cd(g)} 0 ccw $\omega_{BC}$
-Q $\vec V_r=8\uy\wedge0.7\ux$? ;; $-5.6\uz$ m/s | $+5.6\uz$ m/s | $+5.6\uy$ m/s | $-5.6\ux$ m/s ;; $\uy\wedge\ux=-\uz$: the part goes down.
-Q $\vec V_e=4\uz\wedge\overrightarrow{AC}$? ;; $+2.8\uy$ m/s | $-2.8\uy$ m/s | $+3.4\uy$ m/s | $+2.8\ux$ m/s ;; Only the 0.7 m along $X$ counts. So $\vec V_C=(0,\,2.8,\,-5.6)$ m/s.
-Q Coriolis acceleration $2(4\uz)\wedge(-5.6\uz)$? ;; $\vec0$ | $-44.8\ux$ | $+44.8\uy$ | $-44.8\uz$ ;; Relative velocity parallel to the axis: no Coriolis.
-Q Relative and entrainment centripetal parts? ;; $-44.8\ux$ and $-11.2\ux$ | $+44.8\ux$ and $+11.2\ux$ | $-44.8\uz$ and $-11.2\ux$ | $-5.6\ux$ and $-2.8\ux$ ;; $64(0.7)$ and $16(0.7)$, both towards the axis.
-Q With $\dot\omega_1$ included, $\vec a_C$ is… ;; $(-56,\,2.1,\,0)$ m/s² | $(-56,\,0,\,0)$ m/s² | $(-33.6,\,2.1,\,0)$ m/s² | $(-56,\,-2.1,\,0)$ m/s² ;; Add $3\uz\wedge0.7\ux$.
-Q Part 2: $\dot\omega_{BC}=2$ rad/s². New $\vec a_C$? ;; $(-56,\,2.1,\,-1.4)$ m/s² | $(-56,\,2.1,\,+1.4)$ m/s² | $(-56,\,3.5,\,0)$ m/s² | $(-57.4,\,2.1,\,0)$ m/s² ;; $2\uy\wedge0.7\ux=-1.4\uz$. The velocity is unchanged.
+S The base of a robot turns about $Az$ at $\omega_1=4$ rad/s with $\dot\omega_1=3$ rad/s². At $B$, on the axis and 0.5 m above $A$, a boom $BC=0.7$ m points along $+\ux$ at this instant and turns relative to the base at $\omega_2=8$ rad/s about $+\uy$. $\R$: ground, $\Rp$: base. Part 1: $\omega_2$ constant, find $\VA{C}$ and $\aA{C}$. Part 2: $\dot\omega_2=2$ rad/s².
+F =g 70*T;=a 60*T;=p 4.6*cd(a);Z 4;3x 5.4;3c 0 0 0 1.8 0 0 1 {g} .35;3b 0 0 0 0 0 4;3b 0 0 4 {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)};3l {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)} {p*cd(g)} {p*sd(g)} {3-4.6*sd(a)};3p A 0 0 0;3p B 0 0 4;3p C {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)};3w 0 0 1.8 .7 0 0 1 ccw $\omega_1$;3w {-1*sd(g)} {1*cd(g)} 4 .5 {-sd(g)} {cd(g)} 0 ccw $\omega_{BC}$;@1+ 3vb {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)} {-1.7*sd(a)*cd(g)} {-1.7*sd(a)*sd(g)} {-1.7*cd(a)} $\vec V_r$;@2+ 3vg {p*cd(g)} {p*sd(g)} {4-4.6*sd(a)} {-1.6*sd(g)} {1.6*cd(g)} 0 $\vec V_e$
+Q $\VR{C}=8\,\uy\wedge0.7\,\ux$? ;; $-5.6\,\uz$ m/s | $+5.6\,\uz$ m/s | $+5.6\,\uy$ m/s | $-5.6\,\ux$ m/s ;; $\uy\wedge\ux=-\uz$: the end $C$ goes down.
+X $\ux\wedge\uy=+\uz$, but here the order is $\uy\wedge\ux$. | The result is perpendicular to $\uy$. | The velocity is perpendicular to the boom.
+D $\VR{C}=8\,\uy\wedge0.7\,\ux=-5.6\,\uz\ \text{m/s}$
+Q $\vec V_e=4\,\uz\wedge\overrightarrow{AC}$, with $\overrightarrow{AC}=0.7\,\ux+0.5\,\uz$? ;; $+2.8\,\uy$ m/s | $-2.8\,\uy$ m/s | $+3.4\,\uy$ m/s | $+2.8\,\ux$ m/s ;; $4\times0.7(\uz\wedge\ux)=2.8\,\uy$, and $\uz\wedge\uz=\vec0$: the height does not count.
+X $\uz\wedge\ux=+\uy$. | This uses $AC=0.86$ m instead of the distance to the axis. | The velocity is perpendicular to $\ux$.
+D $\vec V_e=+2.8\,\uy\ \Rightarrow\ \VA{C}=2.8\,\uy-5.6\,\uz\ \text{m/s}$
+Q $\vec a_c=2(4\,\uz)\wedge(-5.6\,\uz)$? ;; $\vec0$ | $-44.8\,\ux$ m/s² | $+44.8\,\uy$ m/s² | $-44.8\,\uz$ m/s² ;; $\VR{C}$ is parallel to $\Om$, so the vector product is zero. The frame turns and $C$ moves in it, but there is no Coriolis here.
+X This is $\aR{C}$. | The product of two parallel vectors is zero. | Same reason.
+D $\VR{C}\parallel\Om\ \Rightarrow\ \vec a_c=2\,\Om\wedge\VR{C}=\vec0$
+Q Centripetal parts of $\aR{C}$ and of $\vec a_e$? ;; $-44.8\,\ux$ and $-11.2\,\ux$ m/s² | $+44.8\,\ux$ and $+11.2\,\ux$ m/s² | $-44.8\,\uz$ and $-11.2\,\ux$ m/s² | $-5.6\,\ux$ and $-2.8\,\ux$ m/s² ;; $8^2\times0.7$ towards $B$, and $4^2\times0.7$ towards the axis: both along $-\ux$.
+X They point to the axis. | $B$ is at the same height as $C$. | The angular velocities must be squared.
+D $-8^2(0.7)\,\ux=-44.8\,\ux,\quad-4^2(0.7)\,\ux=-11.2\,\ux\ \ (\text{m/s}^2)$
+Q Add the term of $\dot\omega_1$. $\aA{C}$ is… ;; $-56\,\ux+2.1\,\uy$ m/s² | $-56\,\ux$ m/s² | $-33.6\,\ux+2.1\,\uy$ m/s² | $-56\,\ux-2.1\,\uy$ m/s² ;; $\Ep\wedge\overrightarrow{AC}=3\,\uz\wedge0.7\,\ux=2.1\,\uy$.
+X The term of $\dot\omega_1$ is missing. | The two centripetal parts add. | $\uz\wedge\ux=+\uy$.
+D $\aA{C}=-(44.8+11.2)\,\ux+3\,\uz\wedge0.7\,\ux=-56\,\ux+2.1\,\uy\ \text{m/s}^2$
+Q Part 2: $\dot\omega_2=2$ rad/s². New $\aA{C}$? ;; $-56\,\ux+2.1\,\uy-1.4\,\uz$ m/s² | $-56\,\ux+2.1\,\uy+1.4\,\uz$ m/s² | $-56\,\ux+3.5\,\uy$ m/s² | $-57.4\,\ux+2.1\,\uy$ m/s² ;; $\aR{C}$ gains $2\,\uy\wedge0.7\,\ux=-1.4\,\uz$. The velocity does not change.
+X $\uy\wedge\ux=-\uz$. | The new term is along $\uz$. | Same reason.
+D $\aA{C}=-56\,\ux+2.1\,\uy-1.4\,\uz\ \text{m/s}^2$
