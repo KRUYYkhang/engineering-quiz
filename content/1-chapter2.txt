@@ -2,101 +2,209 @@
 
 # 2.1 | 1 | Runner on a straight track
 S A runner goes from $x=-40$ m ($t=0$) to $x=120$ m ($t=20$ s), then back to $x=30$ m ($t=35$ s).
-F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -30 38 145 0 0 → 20 s;vb 115 62 -85 0 ~20 → 35 s
-Q What is the total displacement? ;; $+70$ m | $+250$ m | $-90$ m | $+30$ m ;; Displacement only looks at the ends: $30-(-40)=70$ m.
-Q What is the total distance? ;; 250 m | 70 m | 160 m | 210 m ;; Add the length of each leg: $160+90=250$ m.
-Q So the average velocity over the 35 s is… ;; $+2.0$ m/s | $+7.1$ m/s | $+8.0$ m/s | $-2.6$ m/s ;; Displacement over time: $70/35=2.0$ m/s.
-Q And the average speed? ;; 7.1 m/s | 2.0 m/s | 4.6 m/s | 8.0 m/s ;; Distance over time: $250/35\approx7.1$ m/s.
-Q Why do the two averages differ? ;; The runner turned back, so distance exceeds displacement | The runner's speed was not constant | The runner started at a negative position | The two legs took different times ;; They would be equal if the runner never reversed, even with a changing speed.
+F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;@1 k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -30 38 145 0 0 → 20 s;@2 vb 115 62 -85 0 ~20 → 35 s
+Q Take $Ox$ along the track. What is the total displacement $\Delta x$? ;; $x_{final}-x_{initial}=+70$ m | $160+90=+250$ m | $30-120=-90$ m | $x_{final}=+30$ m ;; Displacement compares only the last position with the first one. What happens in between does not count: $30-(-40)=+70$ m.
+X This adds the lengths of the two legs. It is the distance, not the displacement. | This is the displacement of the second leg only. | This is the final position. It equals the displacement only if the runner starts at $x=0$.
+D $\Delta x=x(35)-x(0)=30-(-40)=+70\ \text{m}$
+Q And the total distance $d$ really covered? ;; 250 m | 70 m | 160 m | 210 m ;; Cut the motion where the runner turns back, then add the lengths: $|120-(-40)|+|30-120|=160+90=250$ m.
+X This is the displacement. It forgets the part of the track covered twice. | This is only the first leg. | The start is at $-40$ m, not at $0$: the first leg is 160 m long, not 120 m.
+D $d=|120+40|+|30-120|=160+90=250\ \text{m}$
+Q The average velocity over the 35 s is… ;; $\dfrac{\Delta x}{\Delta t}=+2.0$ m/s | $\dfrac{d}{\Delta t}=+7.1$ m/s | $\dfrac{160}{20}=+8.0$ m/s | $\dfrac{-90}{35}=-2.6$ m/s ;; By definition, average velocity is displacement over duration: $70/35=+2.0$ m/s. It has a sign, like the displacement.
+X This divides the distance by the time. It is the average speed. | This is the average velocity of the first leg only. | The displacement of one leg has been divided by the time of both.
+D $v_{av}=\dfrac{\Delta x}{\Delta t}=\dfrac{70}{35}=+2.0\ \text{m/s}$
+Q And the average speed? ;; 7.1 m/s | 2.0 m/s | 4.6 m/s | 8.0 m/s ;; Average speed is distance over duration: $250/35\approx7.1$ m/s. It can never be negative.
+X This is the average velocity: it uses the displacement. | $160/35$ forgets the way back. | This is the average speed of the first leg only.
+D $\text{average speed}=\dfrac{d}{\Delta t}=\dfrac{250}{35}\approx7.1\ \text{m/s}$
+Q Why do the two averages differ? ;; The runner turned back, so distance exceeds displacement | The runner's speed was not constant | The runner started at a negative position | The two legs took different times ;; Going back increases the distance but decreases the displacement. Without a turn, the two would be equal, even with a changing speed.
+X A runner who speeds up and slows down but never turns back has equal averages. | The origin is a free choice. Moving it changes neither $\Delta x$ nor $d$. | The durations change the values, but not the fact that $|\Delta x|<d$.
+D $|\Delta x|=d$ only if the runner never turns back. Here $70<250$.
 
 # 2.2 | 1 | Velocity and acceleration: concepts
 S Four short situations about the signs of $v_x$ and $a_x$. No calculation needed.
 F =s -3*(2*T-T*T);Z 4;h -7 0 7 0;i car {0+s} 0 0 -1;vb {-1.6+s} 1.4 {-3*(1-T)-.01} 0 $\vec v$;vp {1.6+s} 1.4 3 0 $\vec a$;t -5.4 3 West;t 5.4 3 East
-Q A car travels west and its acceleration points east. What is it doing? ;; Slowing down while moving west | Speeding up while moving west | Moving east | This is impossible ;; Acceleration opposite to velocity means the speed decreases.
-Q Zero acceleration but non-zero velocity: on a $v_x$–$t$ graph this is… ;; A horizontal line away from the axis | A line crossing the axis | A sloping line through the origin | Impossible ;; Slope zero means $a_x=0$; the height of the line is the constant velocity.
-Q Which motion has $v=0$ and $a\neq0$ at one instant? ;; A ball at the top of a vertical throw | A parked car | A train at constant speed | A ball resting on a table ;; At the top $v=0$, but $a=-g$ still acts and turns the motion round.
-Q Can a particle slow down while $|a_x|$ increases? ;; Yes, if $a_x$ stays opposite to $v_x$ | No, a larger $|a_x|$ always gives a larger speed | Only if $v_x=0$ | Only if $a_x$ changes sign ;; The signs decide speeding up or slowing down. The size of $a_x$ only decides how quickly.
+Q The axis $Ox$ points east. A car travels west and its acceleration points east. What is it doing? ;; Slowing down while moving west | Speeding up while moving west | Moving east | This is impossible ;; Here $v_x<0$ and $a_x>0$. The derivative of $v_x$ is positive, so $v_x$ rises towards zero: the speed $|v_x|$ decreases.
+X This needs $v_x$ and $a_x$ of the same sign: here an acceleration to the west. | $\vec a$ gives the change of the velocity, not the direction of the motion. | It is the ordinary case of braking.
+D $v_xa_x<0$: the speed decreases. $v_xa_x>0$: the speed increases.
+Q Zero acceleration but non-zero velocity: on a $v_x$–$t$ graph this is… ;; A horizontal line, not on the axis | A line that crosses the axis | A sloping line through the origin | Impossible ;; $a_x$ is the slope of the $v_x$–$t$ graph. Slope zero means a horizontal line, and its height is the constant velocity.
+X A line that crosses the axis has a slope, so $a_x\neq0$. | A slope means a constant acceleration, not a zero one. | A train on a straight track at constant speed does exactly this.
+D $a_x=\dfrac{dv_x}{dt}=0\ \Rightarrow\ v_x=\text{constant}$, which may be different from 0.
+Q Which motion has $v=0$ and $a\neq0$ at one instant? ;; A ball at the top of a vertical throw | A parked car | A train at constant speed | A ball resting on a table ;; A value can be zero at an instant while its derivative is not. At the top $v=0$, but the weight still acts, so $a=-g$.
+X Its velocity stays zero, so its acceleration is zero too. | Here $v\neq0$ and $a=0$: the opposite case. | It stays at rest: $v=0$ and $a=0$ all the time.
+D $v(t_1)=0$ does not give $a(t_1)=0$: $a$ is the slope of $v(t)$, not its value.
+Q Can a particle slow down while $|a_x|$ increases? ;; Yes, if $a_x$ stays opposite to $v_x$ | No, a larger $|a_x|$ always gives a larger speed | Only if $v_x=0$ | Only if $a_x$ changes sign ;; The signs say whether the speed grows or falls. The size of $a_x$ says only how fast this happens. Example: pressing the brake harder and harder.
+X A larger $|a_x|$ gives a faster change, and the change can be a decrease. | At $v_x=0$ the particle cannot slow down any more. | If $a_x$ changes sign, the particle passes from braking to speeding up.
+D Slowing down $\Leftrightarrow v_xa_x<0$, whatever the variation of $|a_x|$.
 
 # 2.3 | 1 | Grand Prix car
 S A racing car has $v_x(t)=60+0.50\,t^2$ (m/s, $t$ in s).
 F =s 4*(.9*T+.1*T**3);Z 4;h -4 0 9 0;i car {-1+s} 0;v {.9+s} .9 {(4+1.2*T*T)*.62} 0 $\vec v(t)$;t 2 3 $v_x=60+0.50\,t^2$
-Q First, $v_x$ at $t=1$ s and $t=3$ s? ;; 60.5 and 64.5 m/s | 60.5 and 61.5 m/s | 61 and 69 m/s | 60 and 64 m/s ;; $0.50\times1=0.5$ and $0.50\times9=4.5$.
-Q Average acceleration between those times? ;; 2.0 m/s² | 4.0 m/s² | 1.0 m/s² | 1.5 m/s² ;; $\Delta v/\Delta t=4.0/2.0$.
-Q Which expression gives the instantaneous acceleration? ;; $a_x=1.0\,t$ | $a_x=0.50\,t$ | $a_x=60+1.0\,t$ | $a_x=0.50$ ;; Differentiate: $2\times0.50\,t$. The constant 60 disappears.
-Q So $a_x$ at $t=1.0$ s is… ;; 1.0 m/s² | 2.0 m/s² | 0.50 m/s² | 61 m/s² ;; It is smaller than the average, because $a_x$ keeps growing during the interval.
+Q Start with the velocity at $t=1$ s and at $t=3$ s. ;; 60.5 and 64.5 m/s | 60.5 and 61.5 m/s | 61 and 69 m/s | 60 and 64 m/s ;; Square the time first, then multiply: $0.50\times1^2=0.5$ and $0.50\times3^2=4.5$ m/s.
+X For $t=3$ s the time has not been squared: $0.50\times3=1.5$. | The factor 0.50 has been forgotten: $60+1^2$ and $60+3^2$. | $60$ m/s is the velocity at $t=0$, not at $t=1$ s.
+D $v_x(1)=60.5\ \text{m/s},\quad v_x(3)=64.5\ \text{m/s}$
+Q What is the average acceleration between these two instants? ;; 2.0 m/s² | 4.0 m/s² | 1.0 m/s² | 1.5 m/s² ;; It is the change of velocity over the duration: $(64.5-60.5)/(3-1)=2.0$ m/s².
+X This is $\Delta v_x$. It still has to be divided by the 2 s. | This is the instantaneous acceleration at $t=1$ s, not an average. | The duration is $3-1=2$ s, and $\Delta v_x=4.0$ m/s.
+D $a_{av}=\dfrac{v_x(3)-v_x(1)}{3-1}=\dfrac{4.0}{2.0}=2.0\ \text{m/s}^2$
+Q Which expression gives the instantaneous acceleration? ;; $a_x=1.0\,t$ | $a_x=0.50\,t$ | $a_x=60+1.0\,t$ | $a_x=0.50$ ;; The instantaneous acceleration is the derivative of $v_x$. The derivative of the constant 60 is 0, and that of $0.50t^2$ is $2\times0.50\,t$.
+X The derivative of $t^2$ is $2t$, not $t$. | The derivative of a constant is zero: 60 m/s is a velocity, it cannot stay in an acceleration. | This would be constant. But $v_x$ is not a linear function of $t$.
+D $a_x=\dfrac{dv_x}{dt}=1.0\,t\quad(\text{m/s}^2,\ t\text{ in s})$
+Q So $a_x$ at $t=1$ s is 1.0 m/s², but the average was 2.0 m/s². Is there a contradiction? ;; No: $a_x$ grows during the interval, and 2.0 is its value in the middle, at $t=2$ s | Yes, one of the two calculations is wrong | No: the average is always twice the first value | No: 2.0 is the value at $t=3$ s ;; An average acceleration belongs to an interval, an instantaneous one to an instant. On a $v$–$t$ graph: slope of a chord, slope of a tangent.
+X Both are correct. They answer two different questions. | This is a coincidence of the chosen interval. Try 1 s to 5 s: the average is 3.0. | $a_x(3)=3.0$ m/s². The average lies between 1.0 and 3.0.
+D $a_x(1)=1.0\ \text{m/s}^2\ \text{(tangent)},\quad a_{av}=2.0\ \text{m/s}^2\ \text{(chord)}$
 
 # 2.4 | 1 | Entering the freeway
-S A car starts from rest and reaches 20 m/s at the end of a 120 m ramp, with constant acceleration. The freeway traffic moves at a constant 20 m/s.
+S A car starts from rest and reaches $v=20$ m/s at the end of a ramp of length $L=120$ m, with constant acceleration. The freeway traffic moves at a constant 20 m/s.
 F =s 13*T*T;Z 5;y -2 .08 0 .54 22 5.62 28 5.62;i car {2+s} {1+s*.231} 13;v {5.6+s} {4.4+s*.231} 7 1.62 $\vec v$;m 0 -2.4 20 2.3 ~120 m;t 1 7 at rest;t 23 10.5 20 m/s
-Q Time is unknown. Which relation gives $a$ directly? ;; $v^2=v_0^2+2a\,\Delta x$ | $v=v_0+at$ | $\Delta x=v_0t+\frac12at^2$ | $\Delta x=vt$ ;; It is the one constant-acceleration formula without $t$.
-Q So $a$ is about… ;; 1.67 m/s² | 3.33 m/s² | 0.167 m/s² | 6.0 m/s² ;; $400/240\approx1.67$.
-Q What is the average velocity on the ramp? ;; 10 m/s | 20 m/s | 5 m/s | 14 m/s ;; For constant acceleration it is the mean of the end values: $(0+20)/2$.
-Q So the time on the ramp is… ;; 12 s | 6 s | 24 s | 8 s ;; $120/10=12$ s.
-Q How far does the traffic go in that time? ;; 240 m | 120 m | 360 m | 60 m ;; $20\times12=240$ m, exactly double, since its average velocity is double.
+Q Take $Ox$ along the ramp. The time is unknown. Which relation gives $a$ directly? ;; $v^2=v_0^2+2a\,\Delta x$ | $v=v_0+at$ | $\Delta x=v_0t+\frac12at^2$ | $\Delta x=vt$ ;; It comes from $v=v_0+at$ and $\Delta x=v_0t+\frac12at^2$ after eliminating $t$. It holds only for a constant acceleration, which the statement gives.
+X Correct, but it contains two unknowns: $a$ and $t$. | Correct too, but again $a$ and $t$ are both unknown. | This is true only at constant velocity.
+D $a_x=a$ constant and $v_0=0$, so $v^2-0=2aL$.
+Q So the acceleration is… ;; $\dfrac{v^2}{2L}=1.67$ m/s² | $\dfrac{v^2}{L}=3.33$ m/s² | $\dfrac{v}{L}=0.167$ m/s² | $\dfrac{L}{v}=6.0$ m/s² ;; From $v^2=2aL$: $a=400/240\approx1.67$ m/s².
+X The factor 2 of $v^2=2aL$ is missing. | Check the units: m/s divided by m is 1/s, not an acceleration. | The unit of $L/v$ is the second: it is a time.
+D $a=\dfrac{v^2}{2L}=\dfrac{20^2}{2\times120}=1.67\ \text{m/s}^2$
+Q What is the average velocity on the ramp? ;; 10 m/s | 20 m/s | 5 m/s | 14 m/s ;; With constant acceleration $v(t)$ is a straight line, so its average is the middle of the end values: $(0+20)/2=10$ m/s.
+X This is the final velocity. The car was slower all along the ramp. | It is half of the right value. The mean of 0 and 20 is 10. | 14 m/s is the velocity at half the distance, not the average over time.
+D $v_{av}=\dfrac{0+v}2=10\ \text{m/s}$ (constant acceleration only)
+Q So the time on the ramp is… ;; $\dfrac{2L}{v}=12$ s | $\dfrac Lv=6$ s | $\dfrac{4L}{v}=24$ s | $\dfrac{L}{v_{av}+5}=8$ s ;; Length over average velocity: $120/10=12$ s. Second method: $t=v/a=20/1.67=12$ s.
+X This would be the time at 20 m/s all along the ramp. | This uses 5 m/s as the average velocity. | The average velocity is 10 m/s, there is nothing to add to it.
+D $t=\dfrac{L}{v_{av}}=\dfrac{2L}{v}=12\ \text{s}$
+Q How far does the traffic go in that time? ;; 240 m | 120 m | 360 m | 60 m ;; At constant velocity $d=vt=20\times12=240$ m. It is exactly $2L$: same duration, double average velocity. The result does not depend on the numbers.
+X This is the length of the ramp. The car is slower on average, so it covers less. | The ratio of the average velocities is $20/10=2$, not 3. | The traffic is faster on average: it covers more than the car.
+D $d=vt=v\cdot\dfrac{2L}{v}=2L=240\ \text{m}$
 
 # 2.5 | 1 | Coin from the Leaning Tower
-S A coin falls freely from rest. Up is positive and $y=0$ at the release point.
-F =s -16*T*T;Z 3;r 0 0 4.6 16 tower;h -3 0 14 0;p • 8 {16+s};d 6.4 16 8 16;vp 9.4 14.5 0 -4 $\vec g$;vo 12.6 3 0 5 $\vec u_y$;t 10.6 16.6 $y=0$
-Q Which pair is right? ;; $v_y=-gt,\; y=-\frac12gt^2$ | $v_y=gt,\; y=-\frac12gt^2$ | $v_y=-gt,\; y=-gt^2$ | $v_y=-g,\; y=-gt$ ;; Up is positive, so $a_y=-g$; start from rest at the origin.
-Q Velocity after 1.0, 2.0 and 3.0 s? ;; $-9.8,\,-19.6,\,-29.4$ m/s | $-4.9,\,-9.8,\,-14.7$ m/s | $-9.8,\,-39.2,\,-88.2$ m/s | $-9.8$ m/s each time ;; It gains 9.8 m/s every second.
-Q Position after 1.0 s? ;; $-4.9$ m | $-9.8$ m | $+4.9$ m | $-19.6$ m ;; $-\frac12(9.8)(1)$.
-Q Without a calculator: position after 2.0 s and 3.0 s? ;; $-19.6$ and $-44.1$ m | $-9.8$ and $-14.7$ m | $-14.7$ and $-24.5$ m | $-19.6$ and $-29.4$ m ;; $y\propto t^2$: multiply 4.9 by 4 and by 9.
+S A coin falls freely from rest. The axis $Oy$ points up and $y=0$ at the release point. $g=9.8$ m/s².
+F =s -16*T*T;Z 3;r 0 0 4.6 16 tower;h -3 0 14 0;p • 8 {16+s};d 6.4 16 8 16;@1+ vp 9.4 14.5 0 -4 $\vec g$;vo 12.6 3 0 5 $\vec u_y$;t 10.6 16.6 $y=0$
+Q Integrate $a_y=-g$ twice, with the coin at rest at $y=0$ at $t=0$. Which pair is right? ;; $v_y=-gt,\; y=-\frac12gt^2$ | $v_y=gt,\; y=-\frac12gt^2$ | $v_y=-gt,\; y=-gt^2$ | $v_y=-g,\; y=-gt$ ;; First integration: $v_y=-gt+v_y(0)$ with $v_y(0)=0$. Second: $y=-\frac12gt^2+y(0)$ with $y(0)=0$.
+X The two signs do not agree: $y$ decreases, so its derivative $v_y$ must be negative. | The integral of $t$ is $\frac12t^2$: the factor $\frac12$ is missing. | The velocity is not constant: these lines are shifted by one derivative.
+D $a_y=-g\ \Rightarrow\ v_y=-gt\ \Rightarrow\ y=-\tfrac12gt^2\quad(v_y(0)=0,\ y(0)=0)$
+Q Velocity after 1.0, 2.0 and 3.0 s? ;; $-9.8,\,-19.6,\,-29.4$ m/s | $-4.9,\,-9.8,\,-14.7$ m/s | $-9.8,\,-39.2,\,-88.2$ m/s | $-9.8$ m/s each time ;; $v_y=-gt$ is proportional to $t$: each second adds the same $-9.8$ m/s.
+X The factor $\frac12$ belongs to $y$, not to $v_y$. | $v_y$ grows like $t$, not like $t^2$. | $-9.8$ m/s² is the acceleration. The velocity keeps growing.
+D $v_y=-9.8,\ -19.6,\ -29.4\ \text{m/s}$ at 1, 2 and 3 s.
+Q Position after 1.0 s? ;; $-4.9$ m | $-9.8$ m | $+4.9$ m | $-19.6$ m ;; $y=-\frac12gt^2=-\frac12(9.8)(1.0)^2=-4.9$ m. The coin is below the origin, so $y<0$.
+X The factor $\frac12$ is missing. This would be the fall at 9.8 m/s all the time, but the coin starts from rest. | The coin is below the release point and the axis points up. | This is the position at 2.0 s.
+D $y(1)=-\tfrac12(9.8)(1.0)^2=-4.9\ \text{m}$
+Q Without a calculator: position after 2.0 s and 3.0 s? ;; $-19.6$ and $-44.1$ m | $-9.8$ and $-14.7$ m | $-14.7$ and $-24.5$ m | $-19.6$ and $-29.4$ m ;; $y$ is proportional to $t^2$: twice the time gives 4 times the fall, three times the time gives 9 times.
+X This multiplies by 2 and 3, as if the velocity were constant. | These are the lengths fallen during the second and the third second, not since the start. | The first value is right. For 3 s the factor is $3^2=9$, not 6.
+D $y(2)=4\,y(1)=-19.6\ \text{m},\quad y(3)=9\,y(1)=-44.1\ \text{m}$
 
 # 2.6 | 2 | A bike ride in two halves
-S A 20 mi ride: the first 10 mi are ridden at an average of 8 mi/h.
+S A 20 mi ride is cut into two halves of 10 mi each. The first half is ridden at an average speed of 8 mi/h.
 F =s 18*T;Z 6;h -1 0 21 0;i bike {1.5+s} 0;m 0 -2 10 -2 ~10 mi;m 10 -2 20 -2 ~10 mi;v 3.4 3 5 0 8 mi/h;v 12.5 3 5 0 ?;d 10 0 10 5
-Q How long does the first half take? ;; 1.25 h | 0.80 h | 2.5 h | 1.0 h ;; $10/8=1.25$ h.
-Q For an overall average of 4 mi/h, the total time must be… ;; 5 h | 2.5 h | 4 h | 1.25 h ;; $20/4=5$ h, which leaves 3.75 h for the second half.
-Q So the speed needed on the second half is… ;; 2.7 mi/h | 0 mi/h | 4 mi/h | 2.0 mi/h ;; $10/3.75\approx2.7$. Speeds over equal distances do not average simply.
-Q Now an overall average of 12 mi/h. Speed on the second half? ;; 24 mi/h | 16 mi/h | 20 mi/h | 18 mi/h ;; Total time $20/12=1.67$ h leaves $0.417$ h, so $10/0.417=24$.
-Q Can the overall average be 16 mi/h? ;; No, the first half already used all the time | Yes, at 24 mi/h | Yes, at 32 mi/h | Yes, at 48 mi/h ;; It would need $20/16=1.25$ h in total, already spent. No time is left.
+Q An average speed is always distance over time, so find the times first. How long does the first half take? ;; 1.25 h | 0.80 h | 2.5 h | 1.0 h ;; $t_1=d_1/v_1=10/8=1.25$ h.
+X This is $8/10$: the fraction is upside down. Its unit would be 1/h. | This is the time for the whole 20 mi at 8 mi/h. | This would need 10 mi/h.
+D $t_1=\dfrac{10}{8}=1.25\ \text{h}$
+Q For an overall average of 4 mi/h, what must the total time be? ;; 5 h | 2.5 h | 4 h | 1.25 h ;; The definition uses the total distance: $T=20/4=5$ h.
+X This is the time for one half at 4 mi/h, not for the 20 mi. | $20/5=4$ mixes up speed and time. The question gives 4 mi/h. | This is the time of the first half alone.
+D $T=\dfrac{20}{4}=5\ \text{h}$
+Q So the speed needed on the second half is… ;; $\dfrac{10}{T-t_1}=2.7$ mi/h | $2\times4-8=0$ mi/h | $4$ mi/h, the average itself | $\dfrac{10}{T}=2.0$ mi/h ;; The time left is $5-1.25=3.75$ h for 10 mi: $10/3.75\approx2.7$ mi/h.
+X This takes the mean of the two speeds. That works for equal times, not for equal distances. | The first half was faster than 4 mi/h, so the second must be slower. | The first half has already used 1.25 h of the 5 h.
+D $v_2=\dfrac{10}{T-t_1}=\dfrac{10}{3.75}\approx2.7\ \text{mi/h}$
+Q Same method for an overall average of 12 mi/h. Speed on the second half? ;; 24 mi/h | 16 mi/h | 20 mi/h | 18 mi/h ;; $T=20/12=1.67$ h. The time left is $1.67-1.25=0.417$ h, so $v_2=10/0.417=24$ mi/h.
+X This is $2\times12-8$: again the mean of the speeds, wrong for equal distances. | At 20 mi/h the second half takes 0.50 h: the average is $20/1.75=11.4$ mi/h. | At 18 mi/h the average is only 11.1 mi/h.
+D $v_2=\dfrac{10}{20/12-1.25}=24\ \text{mi/h}$
+Q Can the overall average be 16 mi/h? ;; No, the first half already used all the time | Yes, at 24 mi/h | Yes, at 32 mi/h | Yes, at 48 mi/h ;; It would need $T=20/16=1.25$ h, exactly the time already spent on the first half. No time is left. In the limit $v_2\to\infty$, the average tends to 16 mi/h without reaching it.
+X This gives an average of 12 mi/h, as just found. | $20/(1.25+0.31)=12.8$ mi/h only. | $20/(1.25+0.21)=13.7$ mi/h only.
+D $T-t_1=\dfrac{20}{16}-1.25=0$: impossible. The average stays below $2v_1=16$ mi/h.
 
 # 2.7 | 2 | Cart: areas under a $v$–$t$ graph
 S $v_x=4.0$ m/s for 0–5 s, then falls linearly to $-2.0$ m/s at 11 s, then stays $-2.0$ m/s until 15 s. $x_0=-3.0$ m.
 F g 0,4;5,4;11,-2;15,-2 | t (s) | v (m/s)
-Q Slope between 5 s and 11 s? ;; $-1.0$ m/s² | $-0.33$ m/s² | $-2.0$ m/s² | $+1.0$ m/s² ;; $(-2-4)/6=-1$.
-Q When does the cart reverse direction? ;; 9.0 s | 5.0 s | 11.0 s | 8.0 s ;; It loses 1 m/s each second from 4 m/s: zero 4 s after $t=5$ s.
-Q Area above the axis (0 to 9 s)? ;; 28 m | 20 m | 36 m | 24 m ;; Rectangle $4\times5=20$ plus triangle $\frac12(4)(4)=8$.
-Q Area below the axis (9 to 15 s)? ;; 10 m | 12 m | 8 m | 6 m ;; Triangle $\frac12(2)(2)=2$ plus rectangle $2\times4=8$.
-Q Displacement and distance? ;; 18 m and 38 m | 38 m and 18 m | 28 m and 38 m | 18 m and 28 m ;; Subtract for displacement, add for distance.
-Q Finally $x(15)$, average velocity and average speed? ;; 15 m, 1.2 m/s, 2.5 m/s | 18 m, 1.2 m/s, 2.5 m/s | 15 m, 2.5 m/s, 1.2 m/s | 21 m, 1.4 m/s, 2.5 m/s ;; $-3+18=15$ m; $18/15$ and $38/15$.
+Q On a $v$–$t$ graph, the slope is the acceleration. Its value between 5 s and 11 s? ;; $-1.0$ m/s² | $-0.33$ m/s² | $-2.0$ m/s² | $+1.0$ m/s² ;; Slope: change of $v_x$ over change of $t$. $(-2.0-4.0)/(11-5)=-1.0$ m/s².
+X The change of velocity goes from $+4$ to $-2$: it is $-6$ m/s, not $-2$. | The duration is 6 s, not 3 s. | The line goes down: the slope is negative.
+D $a_x=\dfrac{-2.0-4.0}{11-5}=-1.0\ \text{m/s}^2$
+Q When does the cart reverse direction? ;; 9.0 s | 5.0 s | 11.0 s | 8.0 s ;; The cart turns back when $v_x$ changes sign. From 5 s: $4.0-1.0(t-5)=0$ gives $t=9.0$ s.
+X At 5 s the cart starts to brake. It still goes forward. | At 11 s it already goes backward, at $-2.0$ m/s. | At 8 s, $v_x=+1.0$ m/s: still forward.
+D $v_x=4.0-1.0(t-5)=0\ \Rightarrow\ t=9.0\ \text{s}$
+Q $\Delta x=\int v_x\,dt$ is the area under the graph. Area above the axis, from 0 to 9 s? ;; 28 m | 20 m | 36 m | 24 m ;; A rectangle, then a triangle: $4.0\times5+\frac12\times4\times4.0=20+8=28$ m.
+X This is the rectangle only. The cart still moves forward from 5 s to 9 s. | The triangle has been counted as a rectangle: the factor $\frac12$ is missing. | The base of the triangle is $9-5=4$ s, which gives 8 m, not 4 m.
+D $A_1=4.0\times5+\tfrac12\times4\times4.0=28\ \text{m}$
+Q Area below the axis (9 to 15 s)? ;; 10 m | 12 m | 8 m | 6 m ;; A triangle from 9 to 11 s, a rectangle from 11 to 15 s: $\frac12\times2\times2.0+4\times2.0=2+8=10$ m.
+X The triangle is $\frac12\times2\times2=2$ m, not 4 m. | This is the rectangle only. | The rectangle is 4 s wide: $4\times2.0=8$ m.
+D $A_2=\tfrac12\times2\times2.0+2.0\times4=10\ \text{m}$ (below the axis)
+Q Displacement and distance? ;; 18 m and 38 m | 38 m and 18 m | 28 m and 38 m | 18 m and 28 m ;; An area below the axis is a motion backward. It counts negatively in the displacement, positively in the distance.
+X The two have been exchanged. The distance is always the larger one. | 28 m is only the forward part. | The distance must include the 10 m of the way back.
+D $\Delta x=A_1-A_2=18\ \text{m},\quad d=A_1+A_2=38\ \text{m}$
+Q Finally the position $x(15)$, the average velocity and the average speed? ;; 15 m, 1.2 m/s, 2.5 m/s | 18 m, 1.2 m/s, 2.5 m/s | 15 m, 2.5 m/s, 1.2 m/s | 21 m, 1.4 m/s, 2.5 m/s ;; $x(15)=x_0+\Delta x=-3+18=15$ m. The averages are $\Delta x/15$ and $d/15$.
+X 18 m is the displacement. The cart started at $x_0=-3.0$ m. | The two averages have been exchanged: velocity goes with the displacement. | $x_0$ has been subtracted. It must be added: $-3+18$.
+D $x(15)=x_0+\Delta x=15\ \text{m},\quad v_{av}=\tfrac{18}{15}=1.2\ \text{m/s},\quad \text{speed}=\tfrac{38}{15}=2.5\ \text{m/s}$
 
 # 2.8 | 2 | Slopes and signed areas
 S $v_x=8.0-2.0t$ (m/s) for $0\le t\le7.0$ s, and $x(0)=5.0$ m.
 F g 0,8;7,-6 | t (s) | v (m/s)
-Q When does the particle change direction? ;; 4.0 s | 8.0 s | 3.5 s | 2.0 s ;; $8-2t=0$.
-Q Area of the triangle above the axis? ;; $+16$ m | $+32$ m | $+8$ m | $+12$ m ;; $\frac12\times4\times8$.
-Q $v_x(7)=-6$ m/s. Signed area from 4 s to 7 s? ;; $-9$ m | $-18$ m | $+9$ m | $-6$ m ;; $-\frac12\times3\times6$.
-Q So $x(7.0)$ is… ;; 12 m | 7 m | 30 m | 25 m ;; $5+16-9=12$ m.
-Q Total distance? ;; 25 m | 7 m | 12 m | 30 m ;; $16+9$.
-Q What does the $x$–$t$ graph look like? ;; Concave down everywhere, maximum at 4 s | Concave up, minimum at 4 s | A straight line | Concave down, then concave up after 4 s ;; $a_x=-2$ m/s² is negative all the time, even after the reversal.
+Q When does the particle change direction? ;; 4.0 s | 8.0 s | 3.5 s | 2.0 s ;; The direction of motion is the sign of $v_x$. It changes when $8.0-2.0t=0$, so at $t=4.0$ s.
+X $8.0$ is the value of $v_x$ at $t=0$. Divide it by 2.0. | This is the middle of the time interval. Nothing special happens there. | At 2.0 s, $v_x=+4.0$ m/s: still forward.
+D $v_x=8.0-2.0t=0\ \Rightarrow\ t_1=4.0\ \text{s}$
+Q Area of the triangle above the axis, from 0 to 4 s? ;; $+16$ m | $+32$ m | $+8$ m | $+12$ m ;; $\frac12\times\text{base}\times\text{height}=\frac12\times4\times8.0=16$ m. It is $\int_0^4v_x\,dt$.
+X The factor $\frac12$ of the triangle is missing. | The height is $v_x(0)=8.0$ m/s, not 4. | The base is 4 s, up to the point where $v_x=0$.
+D $\int_0^4v_x\,dt=\tfrac12\times4\times8.0=+16\ \text{m}$
+Q $v_x(7)=-6$ m/s. Signed area from 4 s to 7 s? ;; $-9$ m | $-18$ m | $+9$ m | $-6$ m ;; The triangle is below the axis, so its integral is negative: $-\frac12\times3\times6.0=-9$ m.
+X The factor $\frac12$ is missing. | The size is right, but $v_x<0$ there: the particle goes back. | $-6$ is the velocity at 7 s, in m/s, not a length.
+D $\int_4^7v_x\,dt=-\tfrac12\times3\times6.0=-9\ \text{m}$
+Q So $x(7.0)$ is… ;; 12 m | 7 m | 30 m | 25 m ;; Position = initial position + signed areas: $5+16-9=12$ m. Check: $5+8t-t^2$ at $t=7$ gives $5+56-49=12$ m.
+X This is the displacement. The initial position 5.0 m must be added. | The second area has been added instead of subtracted. | This is the distance covered.
+D $x(7)=x(0)+16-9=12\ \text{m}$
+Q Total distance? ;; 25 m | 7 m | 12 m | 30 m ;; The distance adds the sizes of the two areas: $16+9=25$ m.
+X This is the displacement: the way back has been subtracted. | This is the final position. | The initial position 5.0 m is not a length covered.
+D $d=16+|-9|=25\ \text{m}$
+Q What does the $x$–$t$ graph look like? ;; Concave down everywhere, maximum at 4 s | Concave up, minimum at 4 s | A straight line | Concave down, then concave up after 4 s ;; The curvature of $x(t)$ is the sign of $a_x=-2.0$ m/s²: concave down all the time. The maximum is where $v_x=0$, at 4 s.
+X Concave up needs $a_x>0$. | A straight line needs a constant velocity. | Turning back does not change $a_x$, so the curvature does not change.
+D $x=5.0+8.0t-1.0t^2$: a parabola open downwards, maximum $x(4)=21$ m.
 
 # 2.9 | 2 | Train journey in stages
 S East at 18.0 m/s for 45 s, brakes uniformly to rest in 12 s, stops for 18 s, then west at 12.0 m/s for 30 s.
 F =s 14*min(T/.55,1) if T<.75 else 14-7*(T-.75)/.25;Z 7;h -4 0 30 0;i train {4+s} 0 0 {1 if T<.75 else -1};v 9 7 7 0 18 m/s, then stops;vb 24 7 -7 0 ~12 m/s;t -2 10 West;t 28 10 East
-Q Distance in the first stage? ;; 810 m | 405 m | 900 m | 720 m ;; $18\times45$.
-Q Distance while braking? ;; 108 m | 216 m | 54 m | 18 m ;; Average speed 9 m/s for 12 s.
-Q Total displacement (east positive)? ;; $+558$ m | $+1278$ m | $+918$ m | $+450$ m ;; $810+108-360$.
-Q Total time, including the stop? ;; 105 s | 87 s | 75 s | 90 s ;; $45+12+18+30$. The stop counts in the averages.
-Q Average velocity and average speed? ;; 5.3 m/s and 12.2 m/s | 12.2 m/s and 5.3 m/s | 6.4 m/s and 14.7 m/s | 8.7 m/s and 12.2 m/s ;; $558/105$ and $1278/105$. They differ because the train comes back.
+Q The axis points east. Distance in the first stage? ;; 810 m | 405 m | 900 m | 720 m ;; Constant velocity: $18.0\times45=810$ m.
+X This has a factor $\frac12$, as for a train that starts from rest. | The duration is 45 s, not 50 s. | $18.0\times40$: the duration is 45 s.
+D $d_1=18.0\times45=810\ \text{m}$
+Q Distance while braking uniformly from 18.0 m/s to rest in 12 s? ;; $\frac12(18.0+0)\times12=108$ m | $18.0\times12=216$ m | $\frac14\times18.0\times12=54$ m | $18.0$ m ;; With constant acceleration, the average velocity is the mean of the end values, here 9.0 m/s.
+X This is the distance at constant speed, without braking. | The mean of 18 and 0 is 9, not 4.5. | 18.0 is a velocity in m/s. It must be multiplied by a time.
+D $d_2=\dfrac{18.0+0}2\times12=108\ \text{m}$
+Q Total displacement (east positive)? ;; $810+108-360=+558$ m | $810+108+360=+1278$ m | $810+108=+918$ m | $810-360=+450$ m ;; The last stage is to the west, so it counts negatively: $-12.0\times30=-360$ m.
+X This is the total distance: the way back has been added. | The way back is missing. | The 108 m covered while braking are missing.
+D $\Delta x=810+108+0-12.0\times30=+558\ \text{m}$
+Q Total time, including the stop? ;; 105 s | 87 s | 75 s | 90 s ;; $45+12+18+30=105$ s. The stop belongs to the duration, even if the train covers nothing.
+X The 18 s of the stop are missing. The averages would be too large. | Only the first and the last stage have been counted. | The 12 s of braking, and more, are missing.
+D $\Delta t=45+12+18+30=105\ \text{s}$
+Q Average velocity and average speed? ;; 5.3 m/s and 12.2 m/s | 12.2 m/s and 5.3 m/s | 6.4 m/s and 14.7 m/s | 8.7 m/s and 12.2 m/s ;; $558/105=5.3$ m/s to the east and $1278/105=12.2$ m/s. They differ because the train comes back.
+X The two have been exchanged. The average speed is never smaller than the average velocity. | The stop has been left out: 87 s instead of 105 s. | 8.7 m/s uses $918$ m: the way back is missing in the displacement.
+D $v_{av}=\dfrac{558}{105}=+5.3\ \text{m/s},\quad \text{speed}=\dfrac{1278}{105}=12.2\ \text{m/s}$
 
 # 2.10 | 2 | Subway train in three phases
 S From rest: 1.60 m/s² for 14.0 s, constant speed for 70.0 s, then slows at 3.50 m/s² to a stop.
 F =t 90.4*T;=s (.8*t*t if t<14 else 156.8+22.4*(t-14) if t<84 else 1796.5-1.75*(90.4-t)**2)*21/1796.5;Z 7;h -2 0 32 0;i train {4+s} 0;p A 0 0;p B 30 0;v {8+s} 5 6 0 $\vec v$;m 0 -4 6 -4 ~speeds up;m 6 -4 24 -4 ~constant speed;m 24 -4 30 -4 ~slows down
-Q Top speed? ;; 22.4 m/s | 11.2 m/s | 44.8 m/s | 16.0 m/s ;; $1.60\times14$.
-Q Distance while accelerating? ;; 157 m | 314 m | 224 m | 78 m ;; Average 11.2 m/s for 14 s.
-Q Distance at constant speed? ;; 1568 m | 784 m | 1254 m | 1680 m ;; $22.4\times70$.
-Q Which gives the braking distance? ;; $v^2/(2a)\approx72$ m | $v^2/a\approx143$ m | $v/a\approx6.4$ m | $v\,a\approx78$ m ;; $22.4^2/7.0\approx72$ m.
-Q Total distance? ;; About 1.80 km | About 1.57 km | About 1.95 km | About 2.11 km ;; $157+1568+72\approx1797$ m.
+Q The top speed is reached at the end of the first phase. Its value? ;; 22.4 m/s | 11.2 m/s | 44.8 m/s | 16.0 m/s ;; Constant acceleration from rest: $V=a_1t_1=1.60\times14.0=22.4$ m/s.
+X This is the average velocity of the first phase, half of the top speed. | A factor 2 too much: $V=a_1t_1$. | $1.60\times10$: the phase lasts 14.0 s.
+D $V=a_1t_1=1.60\times14.0=22.4\ \text{m/s}$
+Q Distance while accelerating? ;; $\frac12a_1t_1^2=157$ m | $a_1t_1^2=314$ m | $10\,V=224$ m | $\frac14a_1t_1^2=78$ m ;; From rest with constant acceleration: $\frac12\times1.60\times14.0^2=157$ m. Second method: average velocity $11.2\times14.0$.
+X This is the distance at 22.4 m/s for 14 s: the factor $\frac12$ is missing. | The phase does not last 10 s. | The factor is $\frac12$, not $\frac14$.
+D $d_1=\tfrac12a_1t_1^2=157\ \text{m}$
+Q Distance at constant speed? ;; 1568 m | 784 m | 1254 m | 1680 m ;; Constant speed: $V\times70.0=22.4\times70.0=1568$ m.
+X This uses the average velocity of the first phase. Now the speed is always 22.4 m/s. | $22.4\times56$: the 14 s of the first phase are not included in the 70 s. | $22.4\times75$: the phase lasts 70 s.
+D $d_2=V\times70.0=1568\ \text{m}$
+Q Which expression gives the braking distance, with $a$ the size of the acceleration? ;; $v^2/(2a)\approx72$ m | $v^2/a\approx143$ m | $v/a\approx6.4$ m | $v\,a\approx78$ m ;; From $0-V^2=-2ad_3$: $d_3=V^2/(2a)=22.4^2/7.00=72$ m.
+X The factor 2 is missing. | This is the braking time, in seconds. | Check the units: m²/s³ is not a length.
+D $0-V^2=-2ad_3\ \Rightarrow\ d_3=\dfrac{V^2}{2a}=\dfrac{22.4^2}{2\times3.50}=71.7\ \text{m}$
+Q Total distance? ;; About 1.80 km | About 1.57 km | About 1.95 km | About 2.11 km ;; $157+1568+72\approx1797$ m. The middle phase dominates.
+X This is the middle phase only. | The first phase has been counted as $a_1t_1^2=314$ m. | Both the first and the last phase have lost their factor $\frac12$.
+D $d=d_1+d_2+d_3=157+1568+72\approx1.80\ \text{km}$
 
 # 2.11 | 2 | Braking and reaction distance
 S $v_0=25.0$ m/s, obstacle 95.0 m ahead, reaction time 0.750 s, then $a=-6.00$ m/s².
-F =t 2*T;=s (25*t-3*max(0,t-.75)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 {(25-6*max(0,t-.75))/4.2} 0 25 m/s||$\vec v$;r 27 0 1.6 4.4 wall;m 0 -3 6 -3 ~reaction;m 6 -3 20 -3 ~braking;m 0 8 27 8 95 m
-Q What happens during the reaction time? ;; Constant 25 m/s, so 18.75 m are covered | The car already slows down | Constant 25 m/s, so 33 m are covered | The car does not move ;; $25\times0.75=18.75$ m.
-Q Braking distance? ;; 52.1 m | 104 m | 26.0 m | 78.1 m ;; $v_0^2/(2|a|)=625/12$.
-Q Does it stop in time? ;; Yes, with 24.2 m to spare | Yes, with 42.9 m to spare | No, 5 m too late | Yes, exactly at the obstacle ;; $95-(18.75+52.1)=24.2$ m.
-Q To stop exactly at the obstacle, what distance is available for braking? ;; 76.25 m | 95.0 m | 52.1 m | 113.75 m ;; $95-18.75$. Reaction distance is lost whatever the brakes do.
-Q So the minimum braking magnitude is… ;; 4.10 m/s² | 3.29 m/s² | 8.20 m/s² | 6.00 m/s² ;; $625/(2\times76.25)\approx4.10$.
+F =t 2*T;=s (25*t-3*max(0,t-.75)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 {(25-6*max(0,t-.75))/4.2} 0 25 m/s||$\vec v$;r 27 0 1.6 4.4 wall;@1 m 0 -3 6 -3 ~reaction;@2 m 6 -3 20 -3 ~braking;m 0 8 27 8 95 m
+Q What happens during the reaction time? ;; Constant velocity, so $v_0t_r=18.75$ m are covered | The car already slows down | Constant velocity, so $v_0/t_r=33$ m are covered | The car does not move ;; The driver has not touched the brake yet, so $a=0$: the car covers $25.0\times0.750=18.75$ m.
+X Braking starts only after the reaction time. | Check the units: m/s divided by s is an acceleration. | Without braking, nothing stops the car.
+D $d_r=v_0t_r=25.0\times0.750=18.75\ \text{m}$
+Q Braking distance? ;; $\dfrac{v_0^2}{2|a|}=52.1$ m | $\dfrac{v_0^2}{|a|}=104$ m | $\dfrac{v_0^2}{4|a|}=26.0$ m | $\dfrac{3v_0^2}{4|a|}=78.1$ m ;; The final velocity is 0: $0-v_0^2=2ad_b$ with $a=-6.00$ m/s², so $d_b=625/12=52.1$ m.
+X The factor 2 of $v^2-v_0^2=2a\,\Delta x$ is missing. | One factor 2 too many. | Compare with the relation: only $2|a|$ stands under $v_0^2$.
+D $0-v_0^2=2ad_b\ \Rightarrow\ d_b=\dfrac{v_0^2}{2|a|}=52.1\ \text{m}$
+Q Does it stop in time? ;; Yes, with 24.2 m to spare | Yes, with 42.9 m to spare | No, 5 m too late | Yes, exactly at the obstacle ;; The stopping distance is $18.75+52.1=70.8$ m, shorter than 95.0 m. The margin is 24.2 m.
+X This forgets the reaction distance. | This uses 104 m or a wrong sum. The two distances add up to 70.8 m. | The sum is 70.8 m, not 95.0 m.
+D $d_r+d_b=70.8\ \text{m}<95.0\ \text{m}$: it stops, 24.2 m before the obstacle.
+Q To stop exactly at the obstacle, what distance is available for braking? ;; 76.25 m | 95.0 m | 52.1 m | 113.75 m ;; The reaction distance is lost, whatever the brakes do: $95.0-18.75=76.25$ m.
+X The car covers 18.75 m before the brakes act. | This is the braking distance at 6.00 m/s², not the distance available. | The reaction distance has been added instead of subtracted.
+D $d_{max}=95.0-v_0t_r=76.25\ \text{m}$
+Q So the minimum braking magnitude is… ;; $\dfrac{v_0^2}{2d_{max}}=4.10$ m/s² | $\dfrac{v_0^2}{2\times95.0}=3.29$ m/s² | $\dfrac{v_0^2}{d_{max}}=8.20$ m/s² | $6.00$ m/s² ;; Same relation, solved for $|a|$: $625/(2\times76.25)=4.10$ m/s². It is less than 6.00, which agrees with the margin found before.
+X This forgets the reaction distance. The car would hit the obstacle. | The factor 2 is missing. | With 6.00 m/s² the car stops 24.2 m too early: a smaller value is enough.
+D $|a|_{min}=\dfrac{v_0^2}{2d_{max}}=\dfrac{625}{152.5}=4.10\ \text{m/s}^2$
 
 # 2.12 | 2 | Ball thrown up from a roof
 S A ball is thrown vertically upwards at 18.0 m/s from a roof 32.0 m above the ground. It just misses the roof on its way down. Air resistance is neglected, $g=9.80$ m/s².

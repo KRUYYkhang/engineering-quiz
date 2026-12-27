@@ -1,6 +1,7 @@
 /* The game side: Quark the duck, encouragements, confetti, ranks and the result card. */
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pickOne=a=>a[Math.random()*a.length|0];
+let said;
+const pickOne=a=>{const rest=a.filter(x=>x!==said);return said=rest[Math.random()*rest.length|0]}; // never the same one twice in a row
 // Quark the duck. Poses: hi, sleep, happy, cool (a series), dance (a long one), oops, champ (end of an exercise).
 function duck(pose,medal='#d9a93a'){
   const FUR='#f3cb58',BILL='#e8873a',ink=(d,w=3.2,fill='none')=>path(d,LINE,w,fill);
@@ -27,7 +28,7 @@ const SAY={
   poke:['Hey! That tickles. Contact force!','Not the hair!','Boing. That was an impulse.','Quack quack. That means quack.','Do you have bread? No? Then calculate.'],
   good:['Quack! Correct!','Right sign, right axis, right you.','Clean step. Write it on your paper!','The whole pond approves.','No friction there. Keep sliding!','Even the fixed frame is impressed.','Straight to the point, like a unit vector.'],
   row:[n=>`${n} in a row! Uniformly accelerated student.`,n=>`${n} in a row. No friction can stop you.`,n=>`${n} in a row: escape velocity!`,n=>`${n} in a row. Somebody check this rocket.`],
-  bad:['Quack? Not yet. Here is the reason.','Deflected by Coriolis. It happens to everyone.','A wrong sign today is a right sign in the exam.','An apple fell on your head. Now comes the idea.','Water off a duck\'s back. Read why and go on.','I once walked into a window. You are fine.']};
+  bad:['Quack?! My little brother is still an egg, and he knew this one.','That answer has zero velocity. And zero direction.','I have seen bread with better arguments.','Your answer is not even wrong. It is in another frame.','Did you calculate that with your feet? I do, and I still get it right.','Bold. Confident. Completely sideways.','That was a guess wearing a tie.','Your sign went for a swim. Go and fetch it.','If wrong answers could fly, you would be a goose.','Newton just fell out of his tree.','Congratulations, you invented new physics. We need the old one.','My feathers fell off when I read that.','Even the friction is laughing, and friction never moves.','That vector is lost. So are you. Follow me.','I asked for physics, not for modern art.','The calculator is not guilty. I checked.','You divided by common sense. It was zero.','Quack. That was duck language for: no.']};
 const RANKS=[[0,'Brave beginner'],[20,'Vector tamer'],[60,'Free-fall survivor'],[120,'Frame jumper'],[220,'Curve rider'],[350,'Coriolis wrestler'],[520,'Master of rotating frames'],[750,'Legend of mechanics']];
 const right=()=>ALL.reduce((s,e)=>s+(store.done[e.id]||0),0);
 const rank=n=>{const i=RANKS.findLastIndex(r=>n>=r[0]);return {i,name:RANKS[i][1],from:RANKS[i][0],next:RANKS[i+1]}};
