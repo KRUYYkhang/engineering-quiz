@@ -293,7 +293,7 @@ X 1 ms has been taken as 1 s. | A power of ten is lost: $16.7/10^{-3}=16\,700$. 
 D $|a|=\dfrac{16.7}{1.0\times10^{-3}}=1.67\times10^4\ \text{m/s}^2\approx1700\,g$
 Q Part (b): Superman must go from the rear to the front of a moving train. In which frame is the distance to cover simply 500 m? ;; The frame of the train | The frame of the ground | The frame of Superman | None ;; In the frame of the train, its rear and its front are at rest, 500 m apart. The train moves at constant velocity, so the acceleration of Superman is the same as in the ground frame.
 X On the ground the front moves away while Superman flies: he covers more than 500 m. | In his own frame Superman does not move at all. | There is one: the frame where both ends of the train are at rest.
-D Frame $\Rp$ of the train, in uniform translation with respect to the ground $\R$: $\vec a(S/\Rp)=\vec a(S/\R)$.
+D Frame $\Rp$ of the train, in uniform translation with respect to the ground $\R$: $\vec a_{S/\Rp}=\vec a_{S/\R}$.
 Q His initial velocity relative to the train? ;; $\dfrac{100-50}{3.6}=13.9$ m/s | $\dfrac{100}{3.6}=27.8$ m/s | $\dfrac{100+50}{3.6}=41.7$ m/s | $0$ ;; Composition of velocities: absolute minus entrainment. Both go the same way, so the values subtract.
 X This is his velocity in the ground frame. | They would add if Superman flew towards the train. | He arrives faster than the train, so he is not at rest relative to it.
 D $v_r=v_a-v_e=\dfrac{100-50}{3.6}=13.9\ \text{m/s}$

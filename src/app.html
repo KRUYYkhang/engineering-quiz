@@ -96,13 +96,13 @@ fieldset{border:0;margin:0 0 16px;padding:0}legend{padding:0;margin-bottom:7px;c
 .reset button{background:none;text-decoration:underline;text-underline-offset:4px;color:var(--no);min-height:44px;padding:4px 6px}.reset .no~button{color:var(--ink)}
 main.end{display:block;max-width:720px;margin:6vh auto 0}.end .box{padding:18px 24px;margin-top:14px}.end .hint{text-align:center;margin-top:10px}
 .pts .combo{background:#c0640f;color:#fff;font-weight:700;border-radius:8px;padding:2px 9px;margin-right:10px}
-.pet svg{display:block;width:100%;overflow:visible}.pet{flex:none;width:58px}
-.host{display:flex;align-items:flex-end;gap:10px;margin:-8px 0 8px}.poke{background:none;padding:0;border-radius:12px}.host .pet{width:56px}
+.pet svg{display:block;width:100%;overflow:visible}.pet{flex:none;width:76px}
+.host{display:flex;align-items:flex-end;gap:10px;margin:-8px 0 8px}.poke{background:none;padding:0;border-radius:12px}.host .pet{width:72px}
 .quip{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:13px;padding:5px 14px;margin-bottom:13px;font-size:.95rem;color:#544e42}.quip::before{content:'';position:absolute;left:-7px;bottom:9px;width:12px;height:12px;background:var(--card);border:1px solid var(--rule);border-width:0 0 1px 1px;transform:rotate(45deg)}
 .wave{transform-origin:92px 70px;animation:wave .5s 4 alternate ease-in-out}@keyframes wave{to{transform:rotate(-20deg)}}.blink{transform-origin:60px 39px;animation:blink 4.5s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
-.swing{transform-origin:60px 112px;animation:swing .45s 6 alternate ease-in-out}@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.poke .happy{animation:hop .5s 2}
+.swing{transform-origin:60px 112px;animation:swing .45s 6 alternate ease-in-out}@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.poke .happy,.poke .giggle{animation:hop .5s 2}.spin{transform-origin:60px -3px;animation:spin .7s linear infinite}@keyframes spin{50%{transform:scaleX(-1)}}.orbit{transform-origin:60px 4px;animation:orbit 1.6s infinite alternate ease-in-out}@keyframes orbit{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 .cheer{position:relative;display:flex;align-items:center;gap:12px;margin:-2px 0 6px}.cheer p{margin:0;font-weight:700;font-size:1.08rem}
-.cheer .happy{animation:hop .55s 2}.cheer .cool{animation:hop .4s 3}.cheer .oops{animation:wob .5s 2}
+.cheer .happy,.cheer .love,.cheer .wink{animation:hop .55s 2}.cheer .cool{animation:hop .4s 3}.cheer .oops,.cheer .shock,.cheer .huff,.cheer .giggle{animation:wob .5s 2}
 .runner{position:absolute;right:0;left:0;top:-52px;height:52px;overflow:hidden;pointer-events:none}.runner svg{position:absolute;height:52px;animation:dash 1.9s linear forwards}
 @keyframes hop{0%,100%{transform:none}45%{transform:translateY(-13px) scale(1.03,.98)}}
 @keyframes wob{0%,100%{transform:none}30%{transform:rotate(-13deg)}70%{transform:rotate(11deg)}}
@@ -139,7 +139,7 @@ main.end{display:block;max-width:720px;margin:6vh auto 0}.end .box{padding:18px 
 <script>const DATA=/*DATA*/;</script>
 <script>
 const MACROS={'\\ux':'\\vec u_x','\\uy':'\\vec u_y','\\uz':'\\vec u_z','\\ur':'\\vec u_r','\\uth':'\\vec u_\\theta','\\up':'\\vec u_\\varphi','\\R':'\\mathcal R','\\Rp':"\\mathcal R'",'\\Om':"\\vec\\Omega(\\mathcal R'/\\mathcal R)",'\\Ep':"\\vec\\varepsilon(\\mathcal R'/\\mathcal R)",
-'\\VA':'\\vec V(#1/\\mathcal R)','\\VR':"\\vec V(#1/\\mathcal R')",'\\aA':'\\vec a(#1/\\mathcal R)','\\aR':"\\vec a(#1/\\mathcal R')",'\\vv':'\\overrightarrow{#1}','\\dd':'\\left(\\dfrac{d#1}{dt}\\right)_{\\!#2}','\\col':'\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}',
+'\\VA':'\\vec V_{#1/\\mathcal R}','\\VR':"\\vec V_{#1/\\mathcal R'}",'\\aA':'\\vec a_{#1/\\mathcal R}','\\aR':"\\vec a_{#1/\\mathcal R'}",'\\vv':'\\overrightarrow{#1}','\\dd':'\\left(\\dfrac{d#1}{dt}\\right)_{\\!#2}','\\col':'\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}',
 '\\er':'\\vec e_r','\\eth':'\\vec e_\\theta','\\ez':'\\vec e_z'};
 const app=document.getElementById('app'),ALL=DATA.flatMap((c,i)=>c.ex.map(e=>({...e,ch:i}))),BY=Object.fromEntries(ALL.map(e=>[e.id,e]));
 let store={};try{store=JSON.parse(localStorage.stjQuiz2||'{}')}catch{}
@@ -275,6 +275,7 @@ function finished(){
   scrollTo(0,0);confetti();
 }
 function step(){
+  theme=themeOf(run.ex);
   const {ex,i,res,pick}=run,q=ex.q[i],order=run.ord[i]??=shuffle([0,1,2,3]),wide=matchMedia('(min-width:901px)').matches,last=i+1===ex.q.length;
   const list=()=>ALL.filter(chosen),progress=part=>100*Math.min(1,(list().filter(isDone).length+(isDone(ex)?0:part))/list().length);
   const score=()=>[store.streak>1&&h('span.combo',{title:`${store.streak} right answers in a row`},`×${store.streak}`),String(store.pts),h('span.wide',{},' points')],pts=h('span.pts',{},...score()),count=h('span.count.wide',{},tally(list())+' done'),after=h('div.after.wrapmath',{role:'status'});
@@ -284,7 +285,7 @@ function step(){
   app.replaceChildren(
     h('header',{},h('h1',{},ex.title,' ',h('span.level',{role:'img','aria-label':`Level ${ex.stars} of 5`},'('+'*'.repeat(ex.stars)+')')),h('span.brand',{},'STJ Physics Quiz · ITC-STJ Physics'),buttons()),
     h('main',{},h('section.scene',{},h('details.say'+(i?'':'.first'),{open:!i||wide},h('summary',{},'Show the statement'),h('p.wrapmath',{},ex.s)),run.view),
-      h('section.ask',{},host(pickOne(i?SAY.next:SAY.start)),title,h('div.tiles',{},tiles),after)),
+      h('section.ask',{},host(i?'next':'start'),title,h('div.tiles',{},tiles),after)),
     h('footer',{},h('div',{id:'prog',style:`width:${progress(i/ex.q.length)}%`}),h('button.back1',{disabled:!i,'aria-label':'Previous step',title:'Previous step',onclick:()=>{run.i--;step()}},'‹'),h('span.chip',{},`Step ${i+1}`),
       h('span.dots',{role:'img','aria-label':`Step ${i+1} of ${ex.q.length}`},ex.q.map((_,k)=>h('i'+(k===i?'.now':k<res.length?(res[k]?'.ok':'.no'):''),{}))),count,pts,h('button.skip',{onclick:forward},'Skip',h('span.wide',{},' exercise'))));
   // refreshes what depends on the points, the finished exercises or the filter

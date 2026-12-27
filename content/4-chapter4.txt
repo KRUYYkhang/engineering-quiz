@@ -412,7 +412,7 @@ D $h_{max}=0.600+0.600+0.257=1.46\ \text{m}$
 
 # 4.21 | 1 | Who pulls harder on the rope?
 S Two people each pull a light rope with a force of magnitude $F$. Case 1: they pull at the two ends. Case 2: the rope is tied to a wall, and both pull on the same side. The rope is at rest. Find its tension in each case.
-F i person -6 4 0 -1;i person 6 4 0;l -5.4 5.4 5.4 5.4;v -5.4 5.4 -3 0 ~$\vec F$;v 5.4 5.4 3 0 $\vec F$;h -9 4 9 4;t 0 6.4 case 1;r -8.6 -1 1 3.4 wall;h -8.6 -1 10 -1;l -7.6 .4 5.8 .4;i person 3.4 -1 0;i person 6.4 -1 0;v 3 .4 2.4 0 $\vec F$;v 6 .4 3 0 $\vec F$;t -2 1.4 case 2;@4+ v -7.6 .4 -2.4 0 $\vec R$
+F i person -6 4 0 -1;i person 6 4 0;l -5.4 5.4 5.4 5.4;v -5.4 5.4 -3 0 ~$\vec F$;v 5.4 5.4 3 0 $\vec F$;h -9 4 9 4;t 0 6.4 case 1;r -8.6 -1 1 3.4 wall;h -8.6 -1 10 -1;l -7.6 .4 5.8 .4;i person 3.4 -1 0;i person 6.4 -1 0;v 3 .4 2.4 0 $\vec F$;v 6 .4 3 0 $\vec F$;t -2 1.4 case 2;@1+ d -.6 4.4 -.6 6.2;@2+ v -.6 5.4 2.6 0 $\vec T$;@4+ v -7.6 .4 -2.4 0 $\vec R$
 Q Case 1. The rope is at rest under $\vec F$ on the right and $\vec F$ on the left. To find the tension, you isolate… ;; One half of the rope | The whole rope | One person | The floor ;; The tension is an internal force of the rope. It appears only when you cut the rope in thought.
 X For the whole rope the tension is internal: it does not appear. | Then the friction of the floor appears too. | The floor does not touch the rope.
 D Cut the rope at a point. System {left half of the rope}: $\vec F$ and the tension $\vec T$ of the other half.
