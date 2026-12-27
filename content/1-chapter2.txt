@@ -185,7 +185,7 @@ X The factor 2 is missing. | This is the braking time, in seconds. | Check the u
 D $0-V^2=-2ad_3\ \Rightarrow\ d_3=\dfrac{V^2}{2a}=\dfrac{22.4^2}{2\times3.50}=71.7\ \text{m}$
 Q Total distance? ;; About 1.80 km | About 1.57 km | About 1.95 km | About 2.11 km ;; $157+1568+72\approx1797$ m. The middle phase dominates.
 X This is the middle phase only. | The first phase has been counted as $a_1t_1^2=314$ m. | Both the first and the last phase have lost their factor $\frac12$.
-D $d=d_1+d_2+d_3=157+1568+72\approx1.80\ \text{km}$
+D $d=d_1+d_2+d_3=157+1568+72=1797\ \text{m}\approx1.80\ \text{km}$
 
 # 2.11 | 2 | Braking and reaction distance
 S $v_0=25.0$ m/s, obstacle 95.0 m ahead, reaction time 0.750 s, then $a=-6.00$ m/s².
