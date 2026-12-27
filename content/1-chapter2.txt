@@ -238,135 +238,289 @@ D $v_y(t_3)=v_0-gt_3=-\sqrt{v_0^2+2gh}=-30.8\ \text{m/s}$
 # 2.13 | 2 | Motorbike catches a cyclist
 S At $t=0$ a cyclist passes $x=0$ at a constant 12.0 m/s, and a motorbike starts from rest at $x=-30.0$ m with $a=2.00$ m/s².
 F =t 2*T;Z 4;h -36 0 24 0;i moto {-30+(t*t)} 0;i bike {0+(12*t)} 0;v {4+(12*t)} 5.5 13 0 12 m/s;va {-25+(t*t)} 5.5 9 0 2 m/s²;m -30 -6 0 -6 ~30 m
-Q Position functions? ;; $x_c=12t,\; x_m=-30+t^2$ | $x_c=12t,\; x_m=-30+2t^2$ | $x_c=12t,\; x_m=30+t^2$ | $x_c=-30+12t,\; x_m=t^2$ ;; $\frac12at^2=t^2$, and the bike starts at $-30$ m.
-Q Catching up means… ;; Same position at the same time | Same velocity at the same time | Same acceleration | Same distance covered ;; Equal velocities only mark the instant when the gap stops growing.
-Q So we solve… ;; $t^2-12t-30=0$ | $t^2+12t-30=0$ | $t^2-12t+30=0$ | $2t^2-12t-30=0$ ;; From $12t=-30+t^2$.
-Q $t=6+\sqrt{66}$ gives… ;; 14.1 s, at 169 m | 14.1 s, at 199 m | 6.0 s, at 72 m | 2.1 s, at 25 m ;; $\sqrt{66}\approx8.12$, and $12\times14.12\approx169$ m.
-Q Velocities then? ;; Cyclist 12.0, bike 28.2 m/s | Both 12.0 m/s | Cyclist 12.0, bike 14.1 m/s | Both 28.2 m/s ;; $v_m=2t$. The bike must be faster to overtake.
-Q The velocities are equal at $t=6$ s. What is special then? ;; The gap is largest | The bike overtakes | The bike stops accelerating | The gap is 30 m ;; Before 6 s the cyclist pulls away; after 6 s the bike gains.
+Q One axis and one clock for both: $Ox$ along the road, $t=0$ when the cyclist passes. The position functions are… ;; $x_c=12t,\; x_m=-30+t^2$ | $x_c=12t,\; x_m=-30+2t^2$ | $x_c=12t,\; x_m=30+t^2$ | $x_c=-30+12t,\; x_m=t^2$ ;; The cyclist has a constant velocity. The motorbike has $a=2.00$ m/s², $v_0=0$ and $x_0=-30$ m: $x_m=-30+\frac12(2.00)t^2$.
+X $\frac12a$ is $1.00$ m/s², not 2.00: the factor $\frac12$ is missing. | The motorbike starts behind the cyclist, at a negative position. | The initial positions have been exchanged.
+D $x_c=12.0\,t,\quad x_m=-30.0+\tfrac12(2.00)t^2=-30.0+t^2$
+Q What does "the motorbike catches the cyclist" mean in equations? ;; Same position at the same time | Same velocity at the same time | Same acceleration | Same distance covered ;; Two objects meet when they are at the same place at the same moment: $x_m(t)=x_c(t)$, with one single $t$.
+X At equal velocities the gap stops growing, but it is not zero. | The accelerations stay 2.00 and 0 m/s² all the time. | The motorbike covers 30 m more than the cyclist, because it starts behind.
+D Meeting: $x_m(t)=x_c(t)$ at the same time $t$.
+Q So we solve… ;; $t^2-12t-30=0$ | $t^2+12t-30=0$ | $t^2-12t+30=0$ | $2t^2-12t-30=0$ ;; $-30+t^2=12t$, then everything on one side: $t^2-12t-30=0$.
+X The term $12t$ changes sign when it crosses the equals sign. | $-30$ was already on this side: its sign does not change. | This keeps $x_m=-30+2t^2$, without the factor $\frac12$.
+D $-30+t^2=12t\ \Rightarrow\ t^2-12t-30=0\ \Rightarrow\ t=6\pm\sqrt{66}$
+Q The roots are $6\pm\sqrt{66}$, that is 14.1 s and $-2.1$ s. When and where does the motorbike catch the cyclist? ;; 14.1 s, at 169 m | 14.1 s, at 199 m | 6.0 s, at 72 m | 2.1 s, at 25 m ;; The motion of the motorbike starts at $t=0$, so the negative root is rejected. Then $x=12\times14.12=169$ m. Check: $-30+14.12^2=169$ m.
+X 199 m is the distance covered by the motorbike, from $-30$ m. The position is 169 m. | 6.0 s is the instant of equal velocities, not the meeting. | This changes the sign of the root $-2.1$ s. $t=+2.1$ s is not a root.
+D $t=6+\sqrt{66}=14.1\ \text{s}\ (t\ge0),\quad x=12.0\times14.1=169\ \text{m}$
+Q Velocities then? ;; Cyclist 12.0, bike 28.2 m/s | Both 12.0 m/s | Cyclist 12.0, bike 14.1 m/s | Both 28.2 m/s ;; The cyclist keeps 12.0 m/s. For the motorbike, $v_m=2.00\,t=28.2$ m/s. It must be the faster one to overtake.
+X With equal velocities the gap would not change at that moment: no overtaking. | $v_m=2.00\,t$: the factor 2.00 is missing. | The cyclist does not accelerate.
+D $v_m=2.00\times14.1=28.2\ \text{m/s}>v_c=12.0\ \text{m/s}$
+Q The velocities are equal at $t=6$ s. What is special then? ;; The gap is largest | The bike overtakes | The bike stops accelerating | The gap is 30 m ;; The gap is $x_c-x_m=30+12t-t^2$. Its derivative $12-2t$ is zero at $t=6$ s: the gap is maximal, 66 m.
+X It is still 66 m behind at that moment. | Its acceleration is constant during the whole motion. | 30 m is the gap at $t=0$. It has grown since.
+D $\dfrac{d}{dt}(x_c-x_m)=12-2t=0$ at $t=6$ s: largest gap, $30+72-36=66$ m.
 
 # 2.14 | 2 | Variable acceleration
 S $a_x=4.00-1.50t$ (m/s²). At $t=0$: $v_x=-2.00$ m/s, $x=6.00$ m.
 F =t 4*T;=s -2*t+2*t*t-.25*t**3;Z 5;X -4 16 x;p • {6+(s)} 0;k 6 6 m;vb {6+(s)} 0 {(-2+4*t-.75*t*t)*1.6+.01} 0 ~2 m/s||~$\vec v$;t 6 5 $a_x=4.00-1.50\,t$
-Q Which method is allowed? ;; Integrate $a_x(t)$ | $v=v_0+at$ with $a=4$ | $v^2=v_0^2+2a\Delta x$ | Multiply $a_x(t)$ by $t$ ;; The constant-acceleration formulas fail when $a$ depends on $t$.
-Q $v_x(t)$? ;; $-2+4t-0.75t^2$ | $-2+4t-1.5t^2$ | $4t-0.75t^2$ | $2+4t-0.75t^2$ ;; Integrate, then add $v_0=-2$.
-Q $x(t)$? ;; $6-2t+2t^2-0.25t^3$ | $6-2t+4t^2-0.75t^3$ | $6-2t+2t^2-0.75t^3$ | $-2t+2t^2-0.25t^3$ ;; Integrate once more and add $x_0=6$.
-Q At $t=4$ s? ;; $v=2.0$ m/s, $x=14$ m | $v=2.0$ m/s, $x=8$ m | $v=14$ m/s, $x=2$ m | $v=-10$ m/s, $x=14$ m ;; $-2+16-12=2$ and $6-8+32-16=14$.
-Q When is $a_x=0$? ;; 2.67 s | 1.33 s | 0.56 s | 4.00 s ;; $4/1.5$.
-Q $v_x=0$ inside $0\le t\le4$ s at… ;; 0.56 s only | 2.67 s only | 0.56 s and 4.77 s | Never ;; The roots are 0.56 s and 4.77 s; the second is outside the interval.
-Q Does $a_x=0$ mean the particle is at rest? ;; No, here $v_x=3.3$ m/s at that instant | Yes, always | Yes, if $a_x$ changes sign | Only if $x=0$ too ;; $a_x=0$ marks an extremum of $v_x$, here its maximum.
+Q $a_x$ depends on time. Which method is allowed? ;; Integrate $a_x(t)$ | $v=v_0+at$ with $a=4$ | $v^2=v_0^2+2a\Delta x$ | Multiply $a_x(t)$ by $t$ ;; $a_x=\dfrac{dv_x}{dt}$ is always true, so $v_x$ is a primitive of $a_x(t)$. The usual formulas are the special case $a_x$ constant.
+X 4.00 is only the value at $t=0$. | This formula also needs a constant acceleration. | $v=at$ is an integral with $a$ constant. A product cannot replace the integral.
+D $dv_x=a_x(t)\,dt$ and $dx=v_x(t)\,dt$: integrate twice, one constant each time.
+Q $v_x(t)$? ;; $-2.00+4.00t-0.75t^2$ | $-2.00+4.00t-1.50t^2$ | $4.00t-0.75t^2$ | $2.00+4.00t-0.75t^2$ ;; Integrate term by term: $4.00t-1.50\dfrac{t^2}2+C$. With $v_x(0)=-2.00$, the constant is $C=-2.00$.
+X The integral of $t$ is $\frac12t^2$: the factor $\frac12$ is missing. | The constant of integration has been forgotten: $v_x(0)=-2.00$ m/s. | The initial velocity is negative.
+D $v_x=\int a_x\,dt=-2.00+4.00t-0.75t^2$
+Q $x(t)$? ;; $6.00-2.00t+2.00t^2-0.25t^3$ | $6.00-2.00t+4.00t^2-0.75t^3$ | $6.00-2.00t+2.00t^2-0.75t^3$ | $-2.00t+2.00t^2-0.25t^3$ ;; $\int t\,dt=\frac12t^2$ and $\int t^2dt=\frac13t^3$. The constant is $x(0)=6.00$ m.
+X The powers have been raised without dividing: check by differentiating. | $0.75/3=0.25$: the last term has not been divided. | The constant is missing: the particle starts at $x=6.00$ m.
+D $x=\int v_x\,dt=6.00-2.00t+2.00t^2-0.25t^3$
+Q At $t=4$ s? ;; $v=2.0$ m/s, $x=14$ m | $v=2.0$ m/s, $x=8$ m | $v=14$ m/s, $x=2$ m | $v=-10$ m/s, $x=14$ m ;; $v_x=-2+16-12=2.0$ m/s and $x=6-8+32-16=14$ m.
+X The velocity is right. In $x$ the initial 6 m has been forgotten: $8=14-6$. | The two values have been exchanged. | The position is right. For $v_x$: $-0.75\times16=-12$, not $-24$.
+D $v_x(4)=2.0\ \text{m/s},\quad x(4)=14\ \text{m}$
+Q When is $a_x=0$? ;; 2.67 s | 1.33 s | 0.56 s | 4.00 s ;; $4.00-1.50t=0$, so $t=4.00/1.50=2.67$ s.
+X This is half of the right value. | This is a root of $v_x$, not of $a_x$. | 4.00 is the value of $a_x$ at $t=0$, in m/s².
+D $a_x=0\ \Rightarrow\ t=\dfrac{4.00}{1.50}=2.67\ \text{s}$
+Q $v_x=0$ has the roots 0.56 s and 4.77 s. During $0\le t\le4$ s, the particle turns back at… ;; 0.56 s only | 2.67 s only | 0.56 s and 4.77 s | Never ;; Only the root inside the interval counts. There $v_x$ passes from negative to positive, so it is a real change of direction.
+X This is where $a_x=0$: the velocity is maximal, not zero. | 4.77 s is outside the interval studied. | $v_x(0)<0$ and $v_x(4)>0$: it must be zero somewhere between.
+D $v_x=0$: $t=0.56$ s (the root 4.77 s is outside $0\le t\le4$ s).
+Q Does $a_x=0$ mean the particle is at rest? ;; No, here $v_x=3.3$ m/s at that instant | Yes, always | Yes, if $a_x$ changes sign | Only if $x=0$ too ;; At 2.67 s, $v_x=-2+10.67-5.33=+3.3$ m/s. Where the derivative of $v_x$ is zero, $v_x$ has an extremum, here its maximum.
+X A train at constant speed has $a_x=0$ and is not at rest. | The sign change of $a_x$ makes $v_x$ maximal or minimal, not zero. | The position plays no role here: the origin is a free choice.
+D $a_x=0$: $v_x$ is extremal, $v_{x,max}=v_x(2.67)=3.3$ m/s.
 
 # 2.15 | 2 | Superman and the train
 S (a) A train at 60 km/h is stopped in 1.0 ms. (b) Superman at 100 km/h reaches the rear of a 500 m train going the same way at 50 km/h, then accelerates at 10 m/s² to its front.
 F =t 5*T;Z 5;h -4 0 44 0;i train {13+13.9*t*.036} 0;i person {2+(27.8*t+5*t*t)*.036} 0;v {5+(27.8*t+5*t*t)*.036} 8.5 9 0 100 km/h||$\vec v_S$;vb {19+13.9*t*.036} 8.5 7 0 50 km/h;m 3 -4 21 -4 ~500 m
-Q 60 km/h in m/s? ;; 16.7 m/s | 216 m/s | 6.0 m/s | 60 000 m/s ;; Divide by 3.6.
-Q Deceleration in part (a)? ;; $1.67\times10^4$ m/s² | 16.7 m/s² | $1.67\times10^3$ m/s² | $6.0\times10^4$ m/s² ;; $16.7/10^{-3}$, about 1700 $g$.
-Q For part (b), the simplest frame is… ;; The train | The ground | Superman | The sky ;; In the train's frame Superman simply covers 500 m.
-Q His initial velocity relative to the train? ;; 13.9 m/s | 27.8 m/s | 41.7 m/s | 0 ;; $(100-50)/3.6$.
-Q Equation for the time? ;; $5t^2+13.9t=500$ | $10t^2+13.9t=500$ | $5t^2+27.8t=500$ | $5t^2=500$ ;; $\frac12at^2$ with $a=10$. The root is $t\approx8.7$ s.
-Q Distance covered by the train meanwhile? ;; 121 m | 500 m | 621 m | 242 m ;; $13.9\times8.7\approx121$ m.
+Q Everything in SI units first. 60 km/h is… ;; $\dfrac{60}{3.6}=16.7$ m/s | $60\times3.6=216$ m/s | $\dfrac{60}{10}=6.0$ m/s | $60\,000$ m/s ;; 60 km/h is 60 000 m in 3600 s: $60\,000/3600=16.7$ m/s.
+X Multiplied instead of divided. 1 km/h is slower than 1 m/s. | The factor is 3.6, not 10. | The 60 000 m are covered in one hour, not in one second.
+D $60\ \text{km/h}=\dfrac{60\,000\ \text{m}}{3600\ \text{s}}=16.7\ \text{m/s}$
+Q Size of the average acceleration in part (a)? ;; $\dfrac{16.7}{10^{-3}}=1.67\times10^4$ m/s² | $\dfrac{16.7}{1}=16.7$ m/s² | $1.67\times10^3$ m/s² | $\dfrac{60}{10^{-3}}=6.0\times10^4$ m/s² ;; $|a|=|\Delta v|/\Delta t$ with $\Delta t=1.0$ ms $=10^{-3}$ s. It is about 1700 times $g$: nobody in the train would survive.
+X 1 ms has been taken as 1 s. | A power of ten is lost: $16.7/10^{-3}=16\,700$. | 60 km/h must first be changed into m/s.
+D $|a|=\dfrac{16.7}{1.0\times10^{-3}}=1.67\times10^4\ \text{m/s}^2\approx1700\,g$
+Q Part (b): Superman must go from the rear to the front of a moving train. In which frame is the distance to cover simply 500 m? ;; The frame of the train | The frame of the ground | The frame of Superman | None ;; In the frame of the train, its rear and its front are at rest, 500 m apart. The train moves at constant velocity, so the acceleration of Superman is the same as in the ground frame.
+X On the ground the front moves away while Superman flies: he covers more than 500 m. | In his own frame Superman does not move at all. | There is one: the frame where both ends of the train are at rest.
+D Frame $\Rp$ of the train, in uniform translation with respect to the ground $\R$: $\vec a(S/\Rp)=\vec a(S/\R)$.
+Q His initial velocity relative to the train? ;; $\dfrac{100-50}{3.6}=13.9$ m/s | $\dfrac{100}{3.6}=27.8$ m/s | $\dfrac{100+50}{3.6}=41.7$ m/s | $0$ ;; Composition of velocities: absolute minus entrainment. Both go the same way, so the values subtract.
+X This is his velocity in the ground frame. | They would add if Superman flew towards the train. | He arrives faster than the train, so he is not at rest relative to it.
+D $v_r=v_a-v_e=\dfrac{100-50}{3.6}=13.9\ \text{m/s}$
+Q In the frame of the train, which equation gives the time $t$? ;; $5t^2+13.9t=500$ | $10t^2+13.9t=500$ | $5t^2+27.8t=500$ | $5t^2=500$ ;; Constant acceleration along the train: $v_rt+\frac12at^2=500$ with $\frac12a=5.0$ m/s². The positive root is $t=8.7$ s.
+X The factor $\frac12$ is missing in $\frac12at^2$. | 27.8 m/s is the velocity on the ground, but 500 m is measured on the train. Do not mix two frames. | This forgets the initial relative velocity.
+D $13.9\,t+5.0\,t^2=500\ \Rightarrow\ t=\dfrac{-13.9+\sqrt{13.9^2+4\times5.0\times500}}{2\times5.0}=8.7\ \text{s}$
+Q Back to the ground frame: distance covered by the train meanwhile? ;; 121 m | 500 m | 621 m | 242 m ;; The train moves at a constant $50/3.6=13.9$ m/s: $13.9\times8.7=121$ m.
+X This is the length of the train. | This is the distance covered by Superman on the ground: $500+121$. | This uses 27.8 m/s, the initial speed of Superman.
+D $d=v_et=13.9\times8.7=121\ \text{m}$, and Superman covers $500+121=621$ m on the ground.
 
 # 2.16 | 2 | Acceleration growing linearly
-S $x_0=-3.00$ m, $v_0=4.00$ m/s, $a_x=1.50t-2.00$ (SI).
+S At $t=0$ a cart has $x_0=-3.00$ m and $v_0=4.00$ m/s. Its acceleration is $a_x=1.50t-2.00$ (m/s², $t$ in s).
 F =t 4*T;=s 4*t-t*t+.25*t**3;Z 5;X -8 14 x;p • {-3+(s)} 0;k -3 −3 m;vb {-3+(s)} 0 {(4-2*t+.75*t*t)*.8} 0 4 m/s||$\vec v$;t 3 4.4 $a_x=1.50\,t-2.00$
-Q $v_x(t)$? ;; $4-2t+0.75t^2$ | $4-2t+1.5t^2$ | $-2t+0.75t^2$ | $4+1.5t$ ;; Integrate and add $v_0$.
-Q $x(t)$? ;; $-3+4t-t^2+0.25t^3$ | $-3+4t-2t^2+0.75t^3$ | $4t-t^2+0.25t^3$ | $-3+4t-t^2+0.75t^3$ ;; Integrate again and add $x_0$.
-Q At $t=6$ s? ;; $v=19$ m/s, $x=39$ m | $v=39$ m/s, $x=19$ m | $v=19$ m/s, $x=42$ m | $v=7$ m/s, $x=39$ m ;; $4-12+27=19$; $-3+24-36+54=39$.
-Q When is the velocity minimum? ;; When $a_x=0$: $t=1.33$ s | At $t=0$ | At $t=0.75$ s | At $t=6$ s ;; $a_x$ goes from negative to positive there.
-Q That minimum is $+2.67$ m/s. So the cart… ;; Never reverses | Reverses at 1.33 s | Reverses twice | Stops at 1.33 s ;; If the smallest $v_x$ is positive, $v_x$ never reaches zero.
+Q $a_x$ is not constant, so integrate. $v_x(t)$? ;; $4.00-2.00t+0.75t^2$ | $4.00-2.00t+1.50t^2$ | $-2.00t+0.75t^2$ | $4.00+1.50t$ ;; $\int(1.50t-2.00)\,dt=0.75t^2-2.00t+C$, and $v_x(0)=4.00$ gives $C$.
+X The factor $\frac12$ of $\int t\,dt$ is missing. | The initial velocity has been forgotten. | This is not a primitive: differentiate it, you get 1.50 and not $a_x$.
+D $v_x=4.00-2.00t+0.75t^2$
+Q $x(t)$? ;; $-3.00+4.00t-1.00t^2+0.25t^3$ | $-3.00+4.00t-2.00t^2+0.75t^3$ | $4.00t-1.00t^2+0.25t^3$ | $-3.00+4.00t-1.00t^2+0.75t^3$ ;; Each power $t^n$ becomes $\dfrac{t^{n+1}}{n+1}$. The constant is $x_0=-3.00$ m.
+X The coefficients must be divided by 2 and by 3. | The cart starts at $x_0=-3.00$ m, not at the origin. | $0.75/3=0.25$: the last coefficient has not been divided.
+D $x=-3.00+4.00t-1.00t^2+0.25t^3$
+Q At $t=6$ s? ;; $v=19$ m/s, $x=39$ m | $v=39$ m/s, $x=19$ m | $v=19$ m/s, $x=42$ m | $v=7$ m/s, $x=39$ m ;; $v_x=4-12+27=19$ m/s and $x=-3+24-36+54=39$ m.
+X The two values have been exchanged. | 42 m is the displacement. The position includes $x_0=-3$ m. | $1.50\times6-2.00=7$ is the acceleration, in m/s².
+D $v_x(6)=19\ \text{m/s},\quad x(6)=39\ \text{m}$
+Q When is $v_x$ minimal? ;; When $a_x=0$: $t=1.33$ s | At $t=0$ | At $t=0.75$ s | At $t=6$ s ;; At a minimum the derivative is zero: $a_x=1.50t-2.00=0$ gives $t=1.33$ s. Before it $a_x<0$ and after it $a_x>0$: it is a minimum.
+X At $t=0$ the velocity is already decreasing, since $a_x(0)=-2.00$. | $1.50/2.00$ is the fraction upside down. | After 1.33 s the velocity only grows.
+D $\dfrac{dv_x}{dt}=a_x=0\ \Rightarrow\ t=\dfrac{2.00}{1.50}=1.33\ \text{s}$
+Q This minimum is $v_x(1.33)=+2.67$ m/s. So the cart… ;; Never reverses | Reverses at 1.33 s | Reverses twice | Stops at 1.33 s ;; A change of direction needs a change of sign of $v_x$. The smallest value is positive, so $v_x$ is never zero.
+X At 1.33 s it is the acceleration that changes sign, not the velocity. | Two reversals need two zeros of $v_x$. The equation $v_x=0$ has no real root. | It is slowest there, but still at 2.67 m/s.
+D $v_{x,min}=+2.67\ \text{m/s}>0$: the cart always moves towards $+x$. Distance = displacement.
 
 # 2.17 | 3 | Position function and turning points
 S $x=2.0+12.0t-3.0t^2+0.20t^3$ (m), for $0\le t\le10$ s.
 F =t 10*T;=s 12*t-3*t*t+.2*t**3;Z 7;X -4 24 x;p • {2+(s)} 0;k 2 2 m;vb {2+(s)} 0 {(12-6*t+.6*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2.0+12.0\,t-3.0\,t^2+0.20\,t^3$
-Q $v_x(t)$? ;; $12-6t+0.6t^2$ | $12-3t+0.2t^2$ | $12-6t+0.2t^2$ | $-6+1.2t$ ;; Differentiate each power.
-Q $v_x=0$ simplifies to… ;; $t^2-10t+20=0$ | $t^2-6t+12=0$ | $t^2-10t+12=0$ | $t^2-5t+10=0$ ;; Divide by 0.6.
-Q So the turning times are… ;; 2.76 s and 7.24 s | 5.0 s only | 4.0 s and 6.0 s | 2.0 s and 10 s ;; $5\pm\sqrt5$.
-Q Direction of motion? ;; $+$, then $-$, then $+$ | $-$, then $+$, then $-$ | $+$ all the time | $+$, then $-$ ;; $v_x$ is a parabola opening upwards with two roots.
-Q $x(10)=22$ m. Displacement? ;; 20 m | 22 m | 24 m | 38 m ;; $22-2$.
-Q $x=16.5$ m at 2.76 s and $x=7.5$ m at 7.24 s. Distance? ;; 37.9 m | 20 m | 29.0 m | 46.9 m ;; $14.5+8.9+14.5\approx37.9$ m.
+Q $v_x$ is the derivative of $x(t)$. Its expression? ;; $12.0-6.0t+0.60t^2$ | $12.0-3.0t+0.20t^2$ | $12.0-6.0t+0.20t^2$ | $-6.0+1.2t$ ;; $\dfrac{d}{dt}t^n=nt^{n-1}$, term by term. The constant 2.0 disappears.
+X The powers have been lowered, but the factors 2 and 3 are missing. | The last term lacks its factor 3. | This is the second derivative, the acceleration.
+D $v_x=\dot x=12.0-6.0t+0.60t^2$
+Q $v_x=0$ simplifies to… ;; $t^2-10t+20=0$ | $t^2-6t+12=0$ | $t^2-10t+12=0$ | $t^2-5t+10=0$ ;; Divide $0.60t^2-6.0t+12.0=0$ by $0.60$: $t^2-10t+20=0$.
+X Each coefficient must be divided by the same number, 0.60. | $12.0/0.60=20$, not 12. | $6.0/0.60=10$ and $12.0/0.60=20$: this is half of both.
+D $v_x=0\ \Rightarrow\ t^2-10t+20=0$
+Q So the turning times are… ;; $5\pm\sqrt5$: 2.76 s and 7.24 s | 5.0 s only | 4.0 s and 6.0 s | 2.0 s and 10 s ;; Discriminant: $100-80=20$, so $t=\dfrac{10\pm\sqrt{20}}2=5\pm\sqrt5$. Both roots are between 0 and 10 s.
+X 5.0 s is the middle of the two roots, where $a_x=0$. | Check: $4^2-40+20=-4$, not zero. | Their product is 20, but their sum is 12 instead of 10.
+D $t_{1,2}=5\pm\sqrt5=2.76\ \text{s and }7.24\ \text{s}$
+Q Sign of $v_x$ in the three intervals? ;; $+$, then $-$, then $+$ | $-$, then $+$, then $-$ | $+$ all the time | $+$, then $-$ ;; $v_x$ is a parabola open upwards: positive outside the roots, negative between them. Check: $v_x(0)=+12$ and $v_x(5)=-3$.
+X At $t=0$, $v_x=+12.0$ m/s: the motion starts forward. | Between the roots $v_x$ is negative, for example $v_x(5)=-3.0$ m/s. | After the second root $v_x$ is positive again.
+D $v_x>0$ for $t<t_1$, $v_x<0$ for $t_1<t<t_2$, $v_x>0$ for $t>t_2$.
+Q $x(10)=22$ m. The displacement from 0 to 10 s? ;; 20 m | 22 m | 24 m | 38 m ;; $\Delta x=x(10)-x(0)=22-2.0=20$ m. The turning points play no role.
+X This is the final position. The start is at 2.0 m, not at 0. | The initial position has been added instead of subtracted. | This is the distance covered.
+D $\Delta x=22-2.0=20\ \text{m}$
+Q $x(t_1)=16.5$ m and $x(t_2)=7.5$ m. Total distance? ;; 37.9 m | 20 m | 29.0 m | 46.9 m ;; Cut the motion at the turning points: $|16.5-2.0|+|7.5-16.5|+|22-7.5|=14.5+8.9+14.5=37.9$ m.
+X This is the displacement. The way back has been subtracted. | Only the two forward legs have been added: the way back is missing. | One of the legs of about 9 m has been counted twice.
+D $d=14.5+8.9+14.5=37.9\ \text{m}$
 
 # 2.18 | 3 | Reaction time and safe stopping
-S $v_0=27.0$ m/s, obstacle at 95.0 m, reaction time 0.850 s, then $a=-6.20$ m/s².
-F =t 1.5*T;=s (27*t-3.1*max(0,t-.85)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 6 0 27 m/s||$\vec v$;r 27 0 1.6 4.4 wall;m 0 -3 6 -3 ~0.85 s;m 0 8 27 8 95 m
-Q Reaction distance? ;; 23.0 m | 31.8 m | 11.5 m | 27.0 m ;; $27\times0.85=22.95$ m.
-Q Braking distance? ;; 58.8 m | 118 m | 29.4 m | 72.0 m ;; $729/12.4$.
-Q Collision? ;; No, it stops after 81.7 m | Yes, it needs 141 m | Yes, it needs 95.9 m | No, it stops after 58.8 m ;; $22.95+58.8=81.7<95$, a margin of 13.3 m. So there is no impact speed to find.
-Q Largest total reaction distance that is still safe? ;; 36.2 m | 13.3 m | 95.0 m | 58.8 m ;; $95-58.8$.
-Q So the maximum reaction time is… ;; 1.34 s | 0.49 s | 2.18 s | 1.70 s ;; $36.2/27$.
+S A car drives at $v_0=27.0$ m/s. An obstacle appears 95.0 m ahead. The reaction time is $t_r=0.850$ s, then the car brakes with $a=-6.20$ m/s².
+F =t 1.5*T;=s (27*t-3.1*max(0,t-.85)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 6 0 27 m/s||$\vec v$;r 27 0 1.6 4.4 wall;@1 m 0 -3 6 -3 ~0.85 s;m 0 8 27 8 95 m
+Q During the reaction time nothing changes. Distance covered? ;; $v_0t_r=23.0$ m | $\dfrac{v_0}{t_r}=31.8$ m | $\frac12v_0t_r=11.5$ m | $27.0$ m ;; The velocity stays 27.0 m/s until the brakes act: $27.0\times0.850=22.95$ m.
+X Check the units: m/s divided by s is not a length. | The factor $\frac12$ belongs to an acceleration from rest. Here $a=0$. | 27.0 m would be covered in 1 s, not in 0.850 s.
+D $d_r=v_0t_r=27.0\times0.850=22.95\ \text{m}$
+Q Braking distance? ;; $\dfrac{v_0^2}{2|a|}=58.8$ m | $\dfrac{v_0^2}{|a|}=118$ m | $\dfrac{v_0^2}{4|a|}=29.4$ m | $95.0-23.0=72.0$ m ;; From $0-v_0^2=2ad_b$: $d_b=729/12.4=58.8$ m.
+X The factor 2 is missing. | One factor 2 too many. | This is the distance available, not the distance needed.
+D $d_b=\dfrac{v_0^2}{2|a|}=\dfrac{27.0^2}{12.4}=58.8\ \text{m}$
+Q Is there a collision? ;; No, it stops after 81.7 m | Yes, it needs 141 m | Yes, it needs 95.9 m | No, it stops after 58.8 m ;; $22.95+58.8=81.7$ m is less than 95.0 m: it stops 13.3 m before the obstacle. There is no impact speed to calculate.
+X This uses a braking distance of 118 m, without the factor 2. | The sum of the two distances is 81.7 m. | The conclusion is right, but the reaction distance has been forgotten.
+D $d_r+d_b=81.7\ \text{m}<95.0\ \text{m}$: no collision, margin 13.3 m.
+Q With the same brakes, what is the longest reaction distance that is still safe? ;; 36.2 m | 13.3 m | 95.0 m | 58.8 m ;; The braking distance 58.8 m is needed in every case. What is left: $95.0-58.8=36.2$ m.
+X This is the margin: it comes on top of the 22.95 m already used. | Then no distance would be left for braking. | This is the braking distance.
+D $d_{r,max}=95.0-58.8=36.2\ \text{m}$
+Q So the maximum reaction time is… ;; $\dfrac{d_{r,max}}{v_0}=1.34$ s | $\dfrac{13.3}{27.0}=0.49$ s | $\dfrac{58.8}{27.0}=2.18$ s | $2\times0.850=1.70$ s ;; At constant velocity $t=d/v_0=36.2/27.0=1.34$ s.
+X This is only the extra time: $0.850+0.49=1.34$ s. | This uses the braking distance. | Then the car would need $45.9+58.8=104.7$ m, more than 95.0 m.
+D $t_{r,max}=\dfrac{d_{r,max}}{v_0}=\dfrac{36.2}{27.0}=1.34\ \text{s}$
 
 # 2.19 | 3 | Stone launched from a cliff
-S Thrown up at 19.0 m/s from a cliff 62.0 m above the sea ($y=0$ at sea level).
+S A stone is thrown vertically upwards at $v_0=19.0$ m/s from the edge of a cliff, $h=62.0$ m above the sea. The axis $Oy$ points up with $y=0$ at sea level. $g=9.80$ m/s².
 F =t 5.99*T;=s (19*t-4.9*t*t)*9/62;Z 5;r -9 -2 9 11 rock;r 0 -2 14 2 water;i stand -1.4 9;p • {.3+1.6*T} {9+s};v {.3+1.6*T} {9+s} 0 {(19-9.8*t)/5+.01} 19 m/s||$\vec v$;vp 10 9 0 -3 $\vec g$;m 5.6 0 5.6 9 62 m;t 11 -1 sea
-Q Height gained above the cliff? ;; 18.4 m | 36.8 m | 9.7 m | 19.0 m ;; $19^2/(2g)$, so the top is at 80.4 m.
-Q Back at the launch height, the time and velocity are… ;; 3.88 s and $-19.0$ m/s | 1.94 s and 0 | 3.88 s and $+19.0$ m/s | 1.94 s and $-19.0$ m/s ;; $2v_0/g$. Same height, same speed, opposite direction.
-Q Impact speed at sea level? ;; 39.7 m/s | 34.9 m/s | 53.9 m/s | 19.0 m/s ;; $\sqrt{19^2+2g(62)}=\sqrt{1576}$.
-Q So the impact time, from $v=v_0-gt$, is… ;; 5.99 s | 4.05 s | 2.11 s | 3.88 s ;; $(19+39.7)/9.8$.
-Q Time above 70 m: the stone must rise more than 8 m above the cliff. Which equation? ;; $19t-4.9t^2=8$ | $19t-4.9t^2=70$ | $62-4.9t^2=8$ | $19-9.8t=8$ ;; Its roots are 0.48 s and 3.40 s.
-Q So it stays above 70 m for… ;; 2.92 s | 3.88 s | 3.40 s | 1.46 s ;; $3.40-0.48$.
+Q Height gained above the cliff? ;; $\dfrac{v_0^2}{2g}=18.4$ m | $\dfrac{v_0^2}{g}=36.8$ m | $\dfrac{v_0}{2}=9.7$ m | $19.0$ m ;; At the top $v_y=0$: $0-v_0^2=-2g\,\Delta y$. So $\Delta y=361/19.6=18.4$ m, and the top is 80.4 m above the sea.
+X The factor 2 is missing. | Check the units: half of a velocity is still in m/s. | 19.0 is the initial velocity, in m/s.
+D $0-v_0^2=-2g\,\Delta y\ \Rightarrow\ \Delta y=\dfrac{v_0^2}{2g}=18.4\ \text{m}$
+Q When the stone passes the cliff again, the time and the velocity $v_y$ are… ;; 3.88 s and $-19.0$ m/s | 1.94 s and 0 | 3.88 s and $+19.0$ m/s | 1.94 s and $-19.0$ m/s ;; $y=h$ gives $v_0t-\frac12gt^2=0$, so $t=2v_0/g=3.88$ s. Then $v_y=v_0-gt=-v_0$: same speed, opposite direction.
+X This is the top: half of the way. | The stone now goes down, so $v_y<0$. | At 1.94 s it is at the top with $v_y=0$.
+D $y=h:\ t=\dfrac{2v_0}g=3.88\ \text{s},\quad v_y=-v_0=-19.0\ \text{m/s}$
+Q Impact speed at sea level? ;; $\sqrt{v_0^2+2gh}=39.7$ m/s | $\sqrt{2gh}=34.9$ m/s | $v_0+\sqrt{2gh}=53.9$ m/s | $v_0=19.0$ m/s ;; $v^2-v_0^2=-2g(0-h)$, so $v=\sqrt{361+1215}=39.7$ m/s.
+X This is a stone released from rest at the cliff. | Add the squares, not the speeds. | This is the speed at the cliff. The stone still falls 62.0 m.
+D $v^2-v_0^2=-2g(0-h)\ \Rightarrow\ v=\sqrt{v_0^2+2gh}=39.7\ \text{m/s}$
+Q Just before the impact $v_y=-39.7$ m/s. With $v_y=v_0-gt$, the impact time is… ;; $\dfrac{19.0+39.7}{9.80}=5.99$ s | $\dfrac{39.7}{9.80}=4.05$ s | $\dfrac{39.7-19.0}{9.80}=2.11$ s | $\dfrac{2\times19.0}{9.80}=3.88$ s ;; $-39.7=19.0-9.80t$. The minus sign of $v_y$ is essential: the two speeds add up.
+X This starts from rest, at the top of the motion. | $v_y$ has been taken as $+39.7$ m/s. This is the time from the cliff down to the sea. | This is the passage at the cliff, not the impact.
+D $-39.7=19.0-9.80\,t\ \Rightarrow\ t=5.99\ \text{s}$
+Q How long is the stone higher than 70.0 m above the sea? Start with the instants when $y=70.0$ m. ;; $19.0t-4.90t^2=8.0$ | $19.0t-4.90t^2=70.0$ | $62.0-4.90t^2=8.0$ | $19.0-9.80t=8.0$ ;; $62.0+19.0t-4.90t^2=70.0$, so $19.0t-4.90t^2=8.0$. The roots are 0.48 s going up and 3.40 s going down.
+X The 62.0 m of the cliff have been forgotten. | This is a stone released from rest, and 8.0 m is not the height above the sea. | This sets a velocity equal to 8.0, not a height.
+D $62.0+19.0t-4.90t^2=70.0\ \Rightarrow\ t=0.48\ \text{s and }3.40\ \text{s}$
+Q So it stays above 70 m for… ;; 2.92 s | 3.88 s | 3.40 s | 1.46 s ;; Between the two roots the parabola is above 70 m: $3.40-0.48=2.92$ s.
+X This is the time above the cliff, not above 70 m. | This is the second instant, not a duration above 70 m. | This is half of the duration: only the way up.
+D $\Delta t=3.40-0.48=2.92\ \text{s}$
 
 # 2.20 | 3 | Two stones meet
 S Stone 1 is released from rest at 80.0 m. At the same instant stone 2 is thrown up from the ground at 24.0 m/s.
 F =t 2.6*T;Z 4;h -8 0 10 0;p 1 0 {12-4.9*t*t*.15};p 2 0 {(24*t-4.9*t*t)*.15};d 0 0 0 12;v 0 {(24*t-4.9*t*t)*.15} 0 {(24-9.8*t)/6+.01} 24 m/s||$\vec v$;vp 6 9 0 -3 $\vec g$;m -3 0 -3 12 80 m
-Q $y_1$ and $y_2$? ;; $80-4.9t^2$ and $24t-4.9t^2$ | $80-4.9t^2$ and $24t+4.9t^2$ | $80+4.9t^2$ and $24t-4.9t^2$ | $80-24t$ and $24t-4.9t^2$ ;; Both have $a_y=-g$.
-Q Setting $y_1=y_2$ gives… ;; $80=24t$ | $80=24t-9.8t^2$ | $80=24t+4.9t^2$ | $80=9.8t^2$ ;; The $-4.9t^2$ terms cancel: seen from stone 1, stone 2 moves at a constant 24 m/s.
-Q When and where do they meet? ;; 3.33 s, at 25.6 m | 3.33 s, at 54.4 m | 2.45 s, at 25.6 m | 3.33 s, at 80 m ;; $80/24=3.33$ s and $80-4.9(11.1)=25.6$ m, above the ground.
-Q Velocities then? ;; $-32.7$ and $-8.7$ m/s | $-32.7$ and $+8.7$ m/s | $+32.7$ and $-8.7$ m/s | $-32.7$ and $-24$ m/s ;; $-gt=-32.7$; $24-32.7=-8.7$. Stone 2 is already falling.
+Q One axis $Oy$ upwards, origin at the ground, one clock. Positions of the two stones? ;; $80.0-4.90t^2$ and $24.0t-4.90t^2$ | $80.0-4.90t^2$ and $24.0t+4.90t^2$ | $80.0+4.90t^2$ and $24.0t-4.90t^2$ | $80.0-24.0t$ and $24.0t-4.90t^2$ ;; Both have $a_y=-g$. Stone 1: $y_0=80.0$ m and $v_0=0$. Stone 2: $y_0=0$ and $v_0=+24.0$ m/s.
+X The weight pulls stone 2 down as well: $-\frac12gt^2$. | Stone 1 falls: its height must decrease. | Stone 1 has no initial velocity.
+D $y_1=80.0-\tfrac12gt^2,\quad y_2=24.0t-\tfrac12gt^2$
+Q They meet when $y_1=y_2$. This gives… ;; $80=24t$ | $80=24t-9.8t^2$ | $80=24t+4.9t^2$ | $80=9.8t^2$ ;; The terms $-\frac12gt^2$ are on both sides and cancel. Seen from stone 1, stone 2 has no acceleration: it comes at a constant 24.0 m/s from 80.0 m.
+X One of the two terms $4.90t^2$ has changed side without its sign. | The terms cancel. Nothing in $t^2$ is left. | The initial velocity of stone 2 has disappeared.
+D $80.0-\tfrac12gt^2=24.0t-\tfrac12gt^2\ \Rightarrow\ t=\dfrac{80.0}{24.0}=3.33\ \text{s}$
+Q When and at what height above the ground do they meet? ;; 3.33 s, at 25.6 m | 3.33 s, at 54.4 m | 2.45 s, at 25.6 m | 3.33 s, at 80 m ;; $y_1=80.0-4.90\times3.33^2=25.6$ m. It is positive, so they meet before the ground.
+X 54.4 m is the length fallen by stone 1. | 2.45 s is when stone 2 is at its top. | This is the starting height of stone 1.
+D $y=80.0-4.90\times3.33^2=25.6\ \text{m}>0$
+Q Velocities $v_1$ and $v_2$ at that moment? ;; $-32.7$ and $-8.7$ m/s | $-32.7$ and $+8.7$ m/s | $+32.7$ and $-8.7$ m/s | $-32.7$ and $-24$ m/s ;; $v_1=-gt=-32.7$ m/s and $v_2=24.0-gt=-8.7$ m/s. Stone 2 passed its top at 2.45 s and is already falling.
+X $24.0-32.7$ is negative. | With $Oy$ upwards, a falling stone has $v_y<0$. | $-24$ m/s would be stone 2 arriving at the ground.
+D $v_1=-32.7\ \text{m/s},\quad v_2=24.0-32.7=-8.7\ \text{m/s}$
 
 # 2.21 | 3 | Height of a cliff by ear
-S A rock is dropped from a cliff; the sound of the impact arrives 10.0 s after the release. Speed of sound 330 m/s.
-F =s 5-10*min(1,(T/.65)**2);=q 8.5*max(0,(T-.65)/.35);Z 5;r -9 0 9 10 rock;h 0 0 12 0;i stand -1.5 10;p • 1 {5+s};v 1 9 0 -3.4 rock;vb 5 0 0 {.01+q} ~sound;m 9 0 9 10 $h=?$
-Q What adds up to 10.0 s? ;; Fall time plus sound time | Fall time only | Twice the fall time | Fall time minus sound time ;; $t_f+t_s=10$.
-Q The height $h$ is written in two ways: ;; $4.9t_f^2$ and $330(10-t_f)$ | $4.9t_f^2$ and $330t_f$ | $9.8t_f$ and $330(10-t_f)$ | $4.9(10)^2$ and $330t_f$ ;; The rock falls $h$ and the sound climbs the same $h$.
-Q The positive root is $t_f=8.84$ s. So $h$ is about… ;; 383 m | 490 m | 330 m | 766 m ;; $330\times1.16\approx383$ m.
-Q Ignoring the sound would make $h$… ;; Overestimated (490 m) | Underestimated | Unchanged | Zero ;; You would count 10 s of falling instead of 8.84 s.
+S A rock is released from rest at the top of a cliff. The sound of the impact arrives at the top $T=10.0$ s after the release. Speed of sound $c=330$ m/s, $g=9.8$ m/s².
+F =s 5-10*min(1,(T/.65)**2);=q 8.5*max(0,(T-.65)/.35);Z 5;r -9 0 9 10 rock;h 0 0 12 0;i stand -1.5 10;p • 1 {5+s};v 1 9 0 -3.4 rock;@1+ vb 5 0 0 {.01+q} ~sound;m 9 0 9 10 $h=?$
+Q What happens during the 10.0 s? ;; The rock falls, then the sound climbs: $t_f+t_s=T$ | The rock falls: $t_f=T$ | The rock falls twice: $2t_f=T$ | The rock falls and the sound climbs at the same time: $t_f-t_s=T$ ;; The sound starts only when the rock hits the ground. The two durations follow each other, so they add up.
+X The sound also needs time to come back. | Going up is done by the sound, at 330 m/s, not by the rock. | The sound cannot start before the impact.
+D $t_f+t_s=T=10.0\ \text{s}$
+Q The same height $h$ can be written in two ways: ;; $h=\frac12gt_f^2=c(T-t_f)$ | $h=\frac12gt_f^2=ct_f$ | $h=gt_f=c(T-t_f)$ | $h=\frac12gT^2=ct_f$ ;; Free fall from rest for the rock, constant velocity for the sound during $t_s=T-t_f$.
+X $t_f$ is the time of the rock. The sound travels during $T-t_f$. | $gt_f$ is a velocity, not a length. | The rock does not fall for 10.0 s.
+D $\tfrac12gt_f^2=c(T-t_f)\ \Rightarrow\ 4.9t_f^2+330t_f-3300=0$
+Q The positive root is $t_f=8.84$ s. So $h$ is about… ;; 383 m | 490 m | 330 m | 766 m ;; $h=330\times(10.0-8.84)=383$ m. Check with the fall: $4.9\times8.84^2=383$ m.
+X This is $4.9\times10.0^2$: it forgets the time of the sound. | 330 m would be exactly 1.00 s of sound. Here it is 1.16 s. | The factor $\frac12$ of the free fall is missing.
+D $t_f=8.84\ \text{s},\quad h=c(T-t_f)=330\times1.16=383\ \text{m}$
+Q If you ignore the time of the sound, your value of $h$ is… ;; Too large: 490 m | Too small | Unchanged | Zero ;; You would let the rock fall for 10.0 s instead of 8.84 s, so it would fall too far. The error is 28 %: the sound cannot be neglected here.
+X A longer fall gives a larger height. | The sound takes 1.16 s out of 10.0 s, and $h$ grows like $t^2$. | The rock falls in any case.
+D Without the sound: $\tfrac12gT^2=490$ m, that is 28 % too much.
 
 # 2.22 | 3 | Reversals of a cubic motion
-S $x=2+12t-4.5t^2+0.5t^3$ (SI), $0\le t\le8$ s.
+S The position of a particle is $x=2+12t-4.5t^2+0.5t^3$ (m, $t$ in s), for $0\le t\le8$ s.
 F =t 5*T;=s 12*t-4.5*t*t+.5*t**3;Z 6;X -4 16 x;p • {2+(s)} 0;k 2 2 m;vb {2+(s)} 0 {(12-9*t+1.5*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2+12\,t-4.5\,t^2+0.5\,t^3$
-Q $v_x(t)$? ;; $12-9t+1.5t^2$ | $12-4.5t+0.5t^2$ | $12-9t+0.5t^2$ | $-9+3t$ ;; Term by term.
-Q $v_x=1.5(t^2-6t+8)$ is zero at… ;; 2 s and 4 s | 1 s and 8 s | 3 s only | $-2$ s and $-4$ s ;; $(t-2)(t-4)$.
-Q Are these reversals? ;; Both, since $v_x$ changes sign each time | Only the first | Only the second | Neither ;; Simple roots mean a sign change.
-Q $x(0)=2$, $x(2)=12$, $x(4)=10$, $x(8)=66$. Displacement? ;; 64 m | 66 m | 68 m | 56 m ;; $66-2$.
-Q Total distance? ;; 68 m | 64 m | 66 m | 78 m ;; $10+2+56$.
+Q $v_x(t)$? ;; $12-9t+1.5t^2$ | $12-4.5t+0.5t^2$ | $12-9t+0.5t^2$ | $-9+3t$ ;; $v_x=\dot x$: each $t^n$ becomes $nt^{n-1}$, and the constant 2 disappears.
+X The factors 2 and 3 of the derivative are missing. | The last term lacks its factor 3. | This is $a_x$, the second derivative.
+D $v_x=12-9t+1.5t^2$
+Q Factor: $v_x=1.5(t^2-6t+8)$. It is zero at… ;; 2 s and 4 s | 1 s and 8 s | 3 s only | $-2$ s and $-4$ s ;; Two numbers with sum 6 and product 8: 2 and 4. So $v_x=1.5(t-2)(t-4)$.
+X Their product is 8, but their sum is 9. | 3 s is the middle of the roots, where $a_x=0$. | The signs are wrong: $(t+2)(t+4)$ gives $+6t$.
+D $v_x=1.5(t-2)(t-4)=0\ \Rightarrow\ t=2\ \text{s or }4\ \text{s}$
+Q Does the particle really turn back at these two instants? ;; Both, since $v_x$ changes sign each time | Only the first | Only the second | Neither ;; A zero of $v_x$ is a turning point only if $v_x$ changes sign. Here it goes $+$, $-$, $+$: it changes sign twice.
+X After 4 s the factor $(t-4)$ becomes positive, so the sign changes again. | Before 2 s both factors are negative: $v_x>0$. After 2 s, $v_x<0$. | That would happen with a double root, like $(t-3)^2$.
+D $v_x>0$ on $[0,2[$, $v_x<0$ on $]2,4[$, $v_x>0$ on $]4,8]$.
+Q $x(0)=2$, $x(2)=12$, $x(4)=10$, $x(8)=66$ (m). Displacement? ;; 64 m | 66 m | 68 m | 56 m ;; Last position minus first position: $66-2=64$ m.
+X This is the final position. | This is the distance covered. | This is the displacement of the last leg only.
+D $\Delta x=x(8)-x(0)=64\ \text{m}$
+Q Total distance? ;; 68 m | 64 m | 66 m | 78 m ;; $|12-2|+|10-12|+|66-10|=10+2+56=68$ m. The way back of 2 m counts, so the distance is $64+2\times2$.
+X This is the displacement. | This adds only the two forward legs. | 78 counts the first leg twice.
+D $d=10+2+56=68\ \text{m}$
 
 # 2.23 | 3 | Piecewise acceleration
-S $x_0=0$, $v_0=3$ m/s. $a=+2$ for 0–4 s, $a=0$ for 4–7 s, $a=-3$ m/s² for 7–12 s.
+S A particle has $x_0=0$ and $v_0=3$ m/s. Its acceleration is $a_x=+2$ m/s² from 0 to 4 s, 0 from 4 to 7 s, and $-3$ m/s² from 7 to 12 s.
 F g 0,3;4,11;7,11;12,-4 | t (s) | v (m/s)
-Q What must join smoothly at 4 s and 7 s? ;; $v_x$ and $x$ are continuous | $a_x$ is continuous | $v_x$ restarts from 3 m/s | $x$ restarts from 0 ;; $a$ may jump, but $v$ and $x$ cannot.
-Q $v$ and $x$ at 4 s? ;; 11 m/s and 28 m | 8 m/s and 28 m | 11 m/s and 44 m | 11 m/s and 16 m ;; $3+8$; average 7 m/s for 4 s.
-Q $x$ at 7 s? ;; 61 m | 33 m | 77 m | 49 m ;; $28+11\times3$.
-Q When does it reverse? ;; 10.67 s | 9.33 s | 12.0 s | 3.67 s ;; $11/3=3.67$ s after $t=7$ s.
-Q Distance covered from 7 s to the stop? ;; 20.2 m | 40.3 m | 33.0 m | 11.0 m ;; $11^2/(2\times3)$, so the farthest point is 81.2 m.
-Q At 12 s, displacement and distance? ;; 78.5 m and 83.8 m | 81.2 m and 81.2 m | 83.8 m and 78.5 m | 78.5 m and 81.2 m ;; It comes back $\frac12(3)(1.33)^2=2.7$ m.
+Q Three phases, three sets of equations. What links them at 4 s and at 7 s? ;; $v_x$ and $x$ are continuous | $a_x$ is continuous | $v_x$ restarts from 3 m/s | $x$ restarts from 0 ;; $v_x$ and $x$ cannot jump, because their derivatives stay finite. So the final values of a phase are the initial values of the next one.
+X The statement makes $a_x$ jump from 2 to 0, then from 0 to $-3$. | 3 m/s is the initial value of the first phase only. | The origin does not move during the motion.
+D At 4 s and 7 s: $v_x$ and $x$ are continuous, $a_x$ is not.
+Q Values of $v_x$ and $x$ at 4 s? ;; 11 m/s and 28 m | 8 m/s and 28 m | 11 m/s and 44 m | 11 m/s and 16 m ;; $v=3+2\times4=11$ m/s and $x=3\times4+\frac12\times2\times4^2=28$ m.
+X The initial 3 m/s is missing in $v$. | $11\times4$: the velocity was not 11 m/s from the start. | $\frac12\times2\times16$ only: the term $v_0t=12$ m is missing.
+D $v(4)=3+2(4)=11\ \text{m/s},\quad x(4)=3(4)+\tfrac12(2)(4)^2=28\ \text{m}$
+Q Position at 7 s? ;; 61 m | 33 m | 77 m | 49 m ;; Constant velocity for 3 s, starting from 28 m: $28+11\times3=61$ m.
+X This is the length of this phase only. The 28 m must be added. | $11\times7$: the velocity was not 11 m/s during the first 4 s. | $28+3\times7$: the velocity is 11 m/s, not 7.
+D $x(7)=28+11\times3=61\ \text{m}$
+Q When does the particle turn back? ;; 10.67 s | 9.33 s | 12.0 s | 3.67 s ;; In phase 3, $v=11-3(t-7)$. It is zero at $t=7+\frac{11}3=10.67$ s, which is before 12 s.
+X $7+\frac73$: the velocity at 7 s is 11 m/s, not 7. | At 12 s, $v=-4$ m/s: it is already coming back. | This is the duration since 7 s, not the instant.
+D $v=11-3(t-7)=0\ \Rightarrow\ t=7+\tfrac{11}3=10.67\ \text{s}$
+Q Distance covered from 7 s to this stop? ;; $\dfrac{11^2}{2\times3}=20.2$ m | $\dfrac{11^2}{3}=40.3$ m | $11\times3=33.0$ m | $11.0$ m ;; $0-v^2=2a\,\Delta x$. The farthest point is then $61+20.2=81.2$ m.
+X The factor 2 is missing. | $11\times3$ multiplies a velocity by an acceleration. | 11.0 is the velocity at 7 s.
+D $\Delta x=\dfrac{11^2}{2\times3}=20.2\ \text{m},\quad x_{max}=81.2\ \text{m}$
+Q At 12 s, displacement and distance? ;; 78.5 m and 83.8 m | 81.2 m and 81.2 m | 83.8 m and 78.5 m | 78.5 m and 81.2 m ;; It comes back for 1.33 s: $\frac12\times3\times1.33^2=2.7$ m. So $\Delta x=81.2-2.7$ and $d=81.2+2.7$.
+X This stops at the farthest point and forgets the way back. | Displacement and distance have been exchanged. | The distance must include the way back.
+D $\Delta x=81.2-2.7=78.5\ \text{m},\quad d=81.2+2.7=83.8\ \text{m}$ (exact values: 78.50 and 83.83)
 
 # 2.24 | 3 | Speeding up or slowing down?
 S $a_x=0.60t^2-3.60t+3.00$ (m/s²), $0\le t\le6$ s, $v_0=2.00$ m/s, $x_0=0$.
 F G 0 6 0.6*t*t-3.6*t+3 | $t$ | $a_x$
-Q $v_x(t)$? ;; $2+3t-1.8t^2+0.2t^3$ | $2+3t-3.6t^2+0.6t^3$ | $3t-1.8t^2+0.2t^3$ | $2+3t-1.8t^2+0.6t^3$ ;; Integrate and add 2.
-Q Write $a_x=0.6(t^2-6t+5)$. It changes sign at… ;; 1 s and 5 s | 2 s and 3 s | 3 s only | 0.6 s and 5 s ;; $(t-1)(t-5)$.
-Q $x(t)=2t+1.5t^2-0.6t^3+0.05t^4$. Net displacement at 6 s? ;; 1.2 m | 12 m | $-1.6$ m | 6.6 m ;; $12+54-129.6+64.8=1.2$ m.
-Q $v(3)=+0.2$ and $v(4)=-2.0$ m/s. So $v_x=0$ near… ;; 3.1 s | 3.9 s | 3.5 s | 5.0 s ;; Interpolate: $3+0.2/2.2\approx3.09$. The exact root is 3.08 s.
-Q From 1 s to 3.08 s: $v>0$ and $a<0$. The speed… ;; Decreases | Increases | Stays constant | Is zero ;; Opposite signs.
-Q So the speed increases during… ;; 0–1 s and 3.08–5 s | 1–3.08 s and 5–6 s | 0–1 s only | 1–5 s ;; $v$ and $a$ share a sign there: both positive, then both negative.
+Q Integrate $a_x$ with $v_x(0)=2.00$ m/s. $v_x(t)$? ;; $2.00+3.00t-1.80t^2+0.20t^3$ | $2.00+3.00t-3.60t^2+0.60t^3$ | $3.00t-1.80t^2+0.20t^3$ | $2.00+3.00t-1.80t^2+0.60t^3$ ;; $3.60/2=1.80$ and $0.60/3=0.20$. The constant is $v_x(0)$.
+X The powers have been raised without dividing by 2 and 3. | The initial velocity is missing. | The last coefficient has not been divided by 3.
+D $v_x=2.00+3.00t-1.80t^2+0.20t^3$
+Q Write $a_x=0.60(t^2-6t+5)$. It changes sign at… ;; 1 s and 5 s | 2 s and 3 s | 3 s only | 0.6 s and 5 s ;; $t^2-6t+5=(t-1)(t-5)$: sum 6, product 5. $a_x$ is positive, then negative between 1 s and 5 s, then positive.
+X Their product is 6, not 5. | 3 s is where $a_x$ is minimal. | 0.60 is the factor in front, not a root.
+D $a_x=0.60(t-1)(t-5)$: zero at 1 s and at 5 s, negative between them.
+Q $x(t)=2.00t+1.50t^2-0.60t^3+0.050t^4$. Displacement at 6 s? ;; 1.2 m | 12 m | $-1.6$ m | 6.6 m ;; $12+54-129.6+64.8=1.2$ m. Small, because the particle goes forward and then comes back.
+X This is the first term only. | $-1.6$ is $v_x(6)$, in m/s. | Check the last term: $0.050\times1296=64.8$.
+D $x(6)=12+54-129.6+64.8=1.2\ \text{m}$
+Q $v_x(3)=+0.2$ m/s and $v_x(4)=-2.0$ m/s. So $v_x=0$ near… ;; 3.1 s | 3.9 s | 3.5 s | 5.0 s ;; $v_x$ falls by 2.2 m/s in 1 s, and only 0.2 m/s is needed: $3+0.2/2.2\approx3.1$ s. The exact root is 3.08 s.
+X The zero is close to 3 s, because $v_x(3)$ is much closer to 0 than $v_x(4)$. | The middle would be right only if the two values were opposite. | At 5 s, $a_x=0$ and $v_x=-3.0$ m/s.
+D $t_0\approx3+\dfrac{0.2}{0.2+2.0}=3.1\ \text{s}$ (exact root 3.08 s)
+Q From 1 s to 3.08 s: $v>0$ and $a<0$. The speed… ;; Decreases | Increases | Stays constant | Is zero ;; Velocity and acceleration of opposite signs: $|v_x|$ decreases, here down to zero.
+X This needs the same sign for $v_x$ and $a_x$. | A constant speed needs $a_x=0$. | It becomes zero only at the end, at 3.08 s.
+D $1\text{ s}<t<3.08\text{ s}$: $v_x>0,\ a_x<0$, so the speed decreases.
+Q During which intervals does the speed increase? ;; 0–1 s and 3.08–5 s | 1–3.08 s and 5–6 s | 0–1 s only | 1–5 s ;; It increases when $v_xa_x>0$. From 0 to 1 s both are positive. From 3.08 to 5 s both are negative: it goes back faster and faster.
+X These are the intervals where the speed decreases. | From 3.08 to 5 s the speed grows too, in the negative direction. | From 1 to 3.08 s, $v_x>0$ and $a_x<0$: the speed decreases.
+D Speed increases $\Leftrightarrow v_xa_x>0$: $0$–$1$ s and $3.08$–$5$ s.
 
 # 2.25 | 3 | A race with a delayed start
-S A starts with 4 m/s². B starts from the same line 1 s later with 5 m/s².
+S Car A starts from rest with 4 m/s². Car B starts from rest from the same line 1 s later, with 5 m/s².
 F =t 3.6*T;=a 2*t*t-14;=b 2.5*max(0,t-1)**2-3;Z 5;h -6 7 34 7;h -6 0 34 0;i car {14+a} 0;i car {3+b} 7;d 0 -1 0 13;va {18+a} 2 6 0 A: 4 m/s²;va {7+b} 9 7 0 B: 5 m/s², 1 s later;t 0 14 start
-Q Let $t$ run from B's start. Positions? ;; $x_A=2(t+1)^2,\; x_B=2.5t^2$ | $x_A=2(t-1)^2,\; x_B=2.5t^2$ | $x_A=4(t+1)^2,\; x_B=5t^2$ | $x_A=2t^2+1,\; x_B=2.5t^2$ ;; A has already been driving for 1 s more.
-Q Quick way to solve $2(t+1)^2=2.5t^2$? ;; Take square roots: $t+1=1.118\,t$ | Set the velocities equal | Set $t+1=1.25\,t$ | Drop the 1 ;; Both sides are positive squares: $\sqrt{1.25}=1.118$.
-Q So B needs… ;; 8.5 s (9.5 s for A) | 4.0 s (5.0 s for A) | 9.5 s (8.5 s for A) | 1.1 s (2.1 s for A) ;; $1/0.118\approx8.5$ s.
-Q Distance? ;; About 180 m | About 90 m | About 360 m | About 225 m ;; $2.5\times8.47^2\approx179$ m.
-Q Speeds then? ;; A: 38 m/s, B: 42 m/s | Both 38 m/s | A: 42 m/s, B: 38 m/s | A: 34 m/s, B: 47 m/s ;; $4\times9.47$ and $5\times8.47$.
-Q In the $v$–$x$ plane, "B passes A" appears as… ;; Two points on one vertical line | One intersection point | Two points on one horizontal line | Nothing visible ;; Same $x$, different $v_x$.
+Q One clock for both: $t=0$ when B starts. The positions are… ;; $x_A=2(t+1)^2,\; x_B=2.5t^2$ | $x_A=2(t-1)^2,\; x_B=2.5t^2$ | $x_A=4(t+1)^2,\; x_B=5t^2$ | $x_A=2t^2+1,\; x_B=2.5t^2$ ;; At the time $t$, A has been driving for $t+1$ seconds: $x_A=\frac12\times4(t+1)^2$. For B, $x_B=\frac12\times5t^2$.
+X With $t-1$, A would start after B. | The factors $\frac12$ are missing. | A delay of 1 s is not a lead of 1 m.
+D $x_A=2(t+1)^2,\quad x_B=2.5\,t^2\quad(t\ge0,\ \text{clock of B})$
+Q B catches A when $2(t+1)^2=2.5t^2$. The quickest way to solve it? ;; Take square roots: $t+1=1.118\,t$ | Set the velocities equal | Set $t+1=1.25\,t$ | Drop the 1 ;; Both sides are squares of positive numbers, so take the roots: $t+1=\sqrt{1.25}\,t=1.118t$. No quadratic formula needed.
+X Catching up means equal positions, not equal velocities. | The square root of 1.25 is 1.118. | The delay of 1 s is the whole problem. Without it they never meet again.
+D $t+1=\sqrt{\tfrac{2.5}{2}}\;t=1.118\,t$
+Q So B needs… ;; 8.5 s (9.5 s for A) | 4.0 s (5.0 s for A) | 9.5 s (8.5 s for A) | 1.1 s (2.1 s for A) ;; $0.118t=1$, so $t=8.47$ s for B and $t+1=9.47$ s for A.
+X Test: $2\times5^2=50$ but $2.5\times4^2=40$. | A has been driving longer than B, not less. | Test: $2\times2.1^2=8.8$ but $2.5\times1.1^2=3.0$.
+D $t=\dfrac1{0.118}=8.47\ \text{s (B)},\quad t+1=9.47\ \text{s (A)}$
+Q At what distance from the start? ;; About 180 m | About 90 m | About 360 m | About 225 m ;; $x_B=2.5\times8.47^2=179$ m. Check with A: $2\times9.47^2=179$ m.
+X This is half: $\frac12$ has been counted twice. | The factor $\frac12$ is missing. | $2.5\times9.47^2$ uses the time of A for B.
+D $x=2.5\times8.47^2=2\times9.47^2=179\ \text{m}$
+Q Velocities at that moment? ;; A: 38 m/s, B: 42 m/s | Both 38 m/s | A: 42 m/s, B: 38 m/s | A: 34 m/s, B: 47 m/s ;; $v_A=4\times9.47=38$ m/s and $v_B=5\times8.47=42$ m/s. The car that overtakes is the faster one.
+X With equal velocities, B could not be overtaking. | The one that catches up must be faster. | The two times have been exchanged.
+D $v_A=4\times9.47=37.9\ \text{m/s},\quad v_B=5\times8.47=42.4\ \text{m/s}$
+Q In a diagram with $x$ horizontally and $v_x$ vertically, the instant when B passes A appears as… ;; Two points on one vertical line | One intersection point | Two points on one horizontal line | Nothing visible ;; Same $x$, but two different velocities: two points one above the other.
+X An intersection would need the same position and the same velocity. | The same height would mean equal velocities. | Position can be read on the horizontal axis.
+D Same $x$, $v_B>v_A$: two points on one vertical line.
 
 # 2.26 | 3 | Pursuit with a speed limit
 S A cyclist passes $x=0$ at $t=0$ at 8.00 m/s. A motorbike starts from rest at $x=-120$ m at $t=5.00$ s, accelerates at 2.40 m/s² up to 24.0 m/s, then keeps that speed.
 F =t 9*T;=b 1.2*max(0,t-5)**2;Z 5;h -128 0 70 0;i moto {-120+(b)} 0;i bike {0+(8*t)} 0;v {14+(8*t)} 18 36 0 8 m/s;va {-102+(b)} 18 36 0 2.4 m/s²;m -120 -20 0 -20 ~120 m;t -60 48 limit 24 m/s
-Q How long does the bike accelerate, and until when? ;; 10 s, until $t=15$ s | 10 s, until $t=10$ s | 5 s, until $t=10$ s | 15 s, until $t=20$ s ;; $24/2.4=10$ s, from $t=5$ s.
-Q Where is it then? ;; $x=0$ | $x=+120$ m | $x=-60$ m | $x=+240$ m ;; It covers $12\times10=120$ m from $-120$ m.
-Q And the cyclist at $t=15$ s? ;; 120 m, still ahead | 80 m, still ahead | 120 m, already caught | 40 m, still ahead ;; $8\times15$. So the catch happens in the constant-speed phase.
-Q Closing speed from now on? ;; 16 m/s | 24 m/s | 32 m/s | 8 m/s ;; $24-8$.
-Q So the catch is at… ;; $t=22.5$ s, $x=180$ m | $t=7.5$ s, $x=60$ m | $t=20$ s, $x=160$ m | $t=22.5$ s, $x=300$ m ;; $120/16=7.5$ s later; $8\times22.5=180$ m.
+Q How long does the motorbike accelerate, and until what time? ;; 10 s, until $t=15$ s | 10 s, until $t=10$ s | 5 s, until $t=10$ s | 15 s, until $t=20$ s ;; From rest to 24.0 m/s at 2.40 m/s²: 10.0 s. It starts at $t=5.00$ s, so until $t=15.0$ s.
+X The duration is right, but the motorbike starts at 5.00 s, not at 0. | The duration is $24.0/2.40=10$ s, not 5 s. | The 5 s of delay have been added twice.
+D $\Delta t=\dfrac{24.0}{2.40}=10.0\ \text{s}$: from $t=5.0$ s to $t=15.0$ s.
+Q Where is the motorbike at $t=15.0$ s? ;; $x=0$ | $x=+120$ m | $x=-60$ m | $x=+240$ m ;; Average velocity 12.0 m/s for 10.0 s: it covers 120 m, starting from $-120$ m. So $x=0$.
+X 120 m is the length covered, not the position. | The length covered is $\frac12\times2.40\times10^2=120$ m, not 60 m. | The factor $\frac12$ and the sign of the start are both wrong.
+D $x_m(15)=-120+\tfrac12(2.40)(10.0)^2=0$
+Q And the cyclist at the same time? ;; 120 m, still ahead | 80 m, still ahead | 120 m, already caught | 40 m, still ahead ;; $x_c=8.00\times15.0=120$ m. The gap is 120 m, so the catch happens later, at constant velocities.
+X This uses 10 s. The cyclist has been riding since $t=0$. | The motorbike is at $x=0$: it has not caught anybody yet. | This uses 5 s only.
+D $x_c(15)=8.00\times15.0=120\ \text{m}$: gap 120 m, no catch before 15.0 s.
+Q From now on both velocities are constant. At what rate does the gap shrink? ;; 16 m/s | 24 m/s | 32 m/s | 8 m/s ;; Relative velocity: $24.0-8.00=16.0$ m/s, because both go the same way.
+X This would be right if the cyclist stood still. | They would add if the two went towards each other. | This is the velocity of the cyclist alone.
+D $v_{rel}=24.0-8.00=16.0\ \text{m/s}$
+Q So the motorbike catches the cyclist at… ;; $t=22.5$ s, $x=180$ m | $t=7.5$ s, $x=60$ m | $t=20$ s, $x=160$ m | $t=22.5$ s, $x=300$ m ;; 120 m at 16.0 m/s takes 7.50 s, so $t=15.0+7.5=22.5$ s. Then $x=8.00\times22.5=180$ m. Check: $24.0\times7.5=180$ m.
+X 7.5 s is counted from $t=15$ s, not from $t=0$. | At 20 s the cyclist is at 160 m and the motorbike at 120 m. | The time is right. The motorbike was at $x=0$ at 15 s, not at 120 m.
+D $t=15.0+\dfrac{120}{16.0}=22.5\ \text{s},\quad x=8.00\times22.5=180\ \text{m}$
 
 # 2.27 | 3 | Stones released at different times
 S A is dropped from 78.4 m at $t=0$. B is launched up from the ground at $t=1.50$ s at 22.0 m/s.
