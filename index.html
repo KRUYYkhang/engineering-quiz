@@ -534,7 +534,7 @@ function forward(){
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let said;
 const pickOne=a=>{const rest=a.filter(x=>x!==said);return said=rest[Math.random()*rest.length|0]}; // never the same one twice in a row
-// Quark the duck. Poses: hi, sleep, happy, cool (a series), dance (a long one), oops, champ (end of an exercise).
+// Quark the duck. Poses: hi, sleep, happy, cool (a series), dance (a long one), meh (half-hearted), deny (will not admit it), oops, champ (end of an exercise).
 function duck(pose,medal='#d9a93a'){
   const FUR='#f3cb58',BILL='#e8873a',ink=(d,w=3.2,fill='none')=>path(d,LINE,w,fill);
   const tuft=ink('M58 31Q55 18 44 20M60 30Q58 14 64 8M62 31Q68 19 78 23',3.6),feet=ink('M48 104V110L36 115H53L50 109M72 104V110L67 115H84L72 109',2.8,BILL);
@@ -549,6 +549,8 @@ function duck(pose,medal='#d9a93a'){
     happy:()=>tuft+feet+up(1,1)+body+krama+eyes+laugh,
     cool:()=>tuft+feet+up(0,1)+body+krama+shades+bill,
     dance:()=>`<g class="swing">${tuft+ink('M46 104 34 106 28 114H44L48 108M72 104 86 102 95 108 80 113 72 109',2.8,BILL)+up(1,0)+body+krama+shades+laugh}</g>`+ink('M104 24V10L114 7V20M8 32V19L17 16V28',2.4),
+    meh:()=>tuft+feet+up(0,0)+body+krama+eyes+path('M37 47A11 10.500 0 0 1 59 47ZM62.500 46A8.500 8 0 0 1 79.500 46Z',LINE,2.6,FUR)+bill+ink('M52 77Q60 74 68 77',2.4),
+    deny:()=>tuft+feet+up(0,0)+body+krama+ball(48,48,9.5,-5,1)+ball(71,47,7,-3.5,1)+ink('M36 36 57 43M64 42 82 33',4.4)+ink('M41 66Q52 55 79 61 81 69 62 71 40 74 41 66Z',2.8,BILL)+path('M56 62.500h.1M64 62h.1',LINE,2.6)+ink('M92 24Q100 18 108 25M95 36Q104 31 112 38',2.4),
     oops:()=>ink('M58 31Q50 24 40 30M60 30Q60 20 52 12M62 31Q74 26 82 34',3.6)+feet+up(1,0)+body+krama+circle(48,48,9.500,LINE,2.4,'#fff')+circle(71,47,7,LINE,2.4,'#fff')+ink('M48 48q3-2 3 1-1 4-5 2-4-4 1-7 7-1 7 5M71 47q2-1 2 1-1 3-4 1-2-3 1-5 5 0 4 4',1.7)+bill+ink('M55 71Q54 84 60 84 66 83 64 71Z',2.4,'#ec9d92')+path('M98 34Q92 44 98 47 104 44 98 34Z','#5d8fb8',1.6,'#cfe2f1'),
     champ:()=>ink('M43 33 38 13 50 22 60 6 70 22 82 13 77 33Q60 26 43 33Z',2.8,'#f0cf73')+feet+up(1,0)+body+krama+ink('M39 50Q48 40 57 50M64 49Q71 41 78 49',2.8)+laugh+circle(60,100,8,LINE,2.4,medal)+ink('M60 96V104M57 99 60 96 63 99',1.6)+ink('M3 22H23V30Q23 39 13 39T3 30ZM13 39V45M7 47H19',2.6,'#f0cf73')};
   return Object.assign(h('div.pet.'+pose,{'aria-hidden':'true'}),{innerHTML:`<svg viewBox="0 0 120 118" fill="none" stroke-linecap="round" stroke-linejoin="round">${P[pose]()}</svg>`});
@@ -558,7 +560,9 @@ const SAY={
   next:['Write first, click second.','Which frame are we in? Always ask.','Units are free. Take some.','Symbols first, numbers last.','Say why, not only what.','If a term disappears, somebody must explain it.','Point, frame, basis. In this order.','Arrow on top of every vector, please. Like my hair.'],
   sleep:['Zzz... wake me up when you find it.','Zzz... at rest in the frame of my bed.','Zzz... bread... zzz...'],
   poke:['Hey! That tickles. Contact force!','Not the hair!','Boing. That was an impulse.','Quack quack. That means quack.','Do you have bread? No? Then calculate.'],
-  good:['Quack! Correct!','Right sign, right axis, right you.','Clean step. Write it on your paper!','The whole pond approves.','No friction there. Keep sliding!','Even the fixed frame is impressed.','Straight to the point, like a unit vector.'],
+  good:['Quack! Correct!','Right sign, right axis, right you.','Clean step. Write it on your paper!','The whole pond approves.','No friction there. Keep sliding!','Straight to the point, like a unit vector.','Beautiful. I want to frame it. A fixed frame.','Newton picked up his apple and clapped.','Yes! I almost laid an egg.'],
+  meh:['Fine. Not bad. For a mammal.','Okay, okay. It is correct. Happy now?','Hmm. Acceptable. Barely.','Yes. But I have seen faster eggs.','Correct. I would clap, but I have wings.','Not terrible. Do not let it go to your head.','Good... ish. Next.','Slow clap. Very slow. Velocity tends to zero.'],
+  deny:['Tsk tsk. That was luck.','Tsk tsk tsk. You looked at my notes, no?','Wrong! ... Wait. No. Hmph.','I did not see anything. Do it again.','Impossible. Who told you?','The machine says it is right. I say nothing.','Hmph. I was going to say that first.','Right? No comment. Ask my lawyer.','Tsk. Even a stopped clock is right twice a day.','I refuse to be impressed. Look at my face. Not impressed.'],
   row:[n=>`${n} in a row! Uniformly accelerated student.`,n=>`${n} in a row. No friction can stop you.`,n=>`${n} in a row: escape velocity!`,n=>`${n} in a row. Somebody check this rocket.`],
   bad:['Quack?! My little brother is still an egg, and he knew this one.','That answer has zero velocity. And zero direction.','I have seen bread with better arguments.','Your answer is not even wrong. It is in another frame.','Did you calculate that with your feet? I do, and I still get it right.','Bold. Confident. Completely sideways.','That was a guess wearing a tie.','Your sign went for a swim. Go and fetch it.','If wrong answers could fly, you would be a goose.','Newton just fell out of his tree.','Congratulations, you invented new physics. We need the old one.','My feathers fell off when I read that.','Even the friction is laughing, and friction never moves.','That vector is lost. So are you. Follow me.','I asked for physics, not for modern art.','The calculator is not guilty. I checked.','You divided by common sense. It was zero.','Quack. That was duck language for: no.']};
 const RANKS=[[0,'Brave beginner'],[20,'Vector tamer'],[60,'Free-fall survivor'],[120,'Frame jumper'],[220,'Curve rider'],[350,'Coriolis wrestler'],[520,'Master of rotating frames'],[750,'Legend of mechanics']];
@@ -581,8 +585,9 @@ function runner(){
 }
 // The encouragement at the top of an answer.
 function cheer(ok,streak){
-  const row=ok&&streak>=3;
-  return h('div.cheer',{},duck(streak>=6?'dance':row?'cool':ok?'happy':'oops'),h('p',{},row?pickOne(SAY.row)(streak):pickOne(ok?SAY.good:SAY.bad)),row&&streak%3===0&&runner());
+  // Every third right answer in a row gets the series line. Otherwise Quark praises, or half-heartedly agrees, or refuses to admit it.
+  const row=ok&&streak>=3&&streak%3===0,mood=!ok?'bad':row?'row':['good','good','meh','deny'][Math.random()*4|0],line=pickOne(SAY[mood]);
+  return h('div.cheer',{},duck(row?(streak>=6?'dance':'cool'):{good:'happy',bad:'oops'}[mood]||mood),h('p',{},row?line(streak):line),row&&runner());
 }
 // Quark next to a question. He falls asleep after a while, and he does not like to be poked.
 let nap;
