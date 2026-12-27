@@ -1,155 +1,319 @@
 @ Chapter 3 | Motion in 2D and 3D
 
 # 3.1 | 1 | Dot on a computer screen
-S $\vec r=(4.0+2.5t^2)\ux+5.0t\,\uy$ in cm, $t$ in s.
+S A dot moves on a screen: $\vec r=(4.0+2.5t^2)\ux+5.0t\,\uy$, in cm with $t$ in s. $\ux$ points right and $\uy$ points up.
 F Z 5;r 0 0 16 10.5 screen;q 0 2 4+2.5*t*t , 5*t;vo .4 .4 2.4 0 $\vec u_x$;vo .4 .4 0 2.4 $\vec u_y$;t 4 -1 4.0 cm
-Q $\Delta\vec r$ between 0 and 2.0 s? ;; $10\ux+10\uy$ cm | $14\ux+10\uy$ cm | $10\ux+5\uy$ cm | $5\ux+5\uy$ cm ;; $x$ goes from 4 to 14, $y$ from 0 to 10.
-Q So the average velocity is… ;; 7.1 cm/s at 45° | 10 cm/s at 45° | 7.1 cm/s at 27° | 5.0 cm/s at 90° ;; $5\ux+5\uy$: magnitude $5\sqrt2$.
-Q Instantaneous velocity? ;; $5.0t\,\ux+5.0\uy$ | $2.5t\,\ux+5.0\uy$ | $(4+5t)\ux+5.0\uy$ | $5.0t\,\ux$ ;; Differentiate each component.
-Q Angle of $\vec v$ with $x$ at 0, 1 and 2 s? ;; 90°, 45°, 27° | 0°, 45°, 63° | 90°, 63°, 45° | 45° each time ;; $\tan\theta=5/(5t)=1/t$.
-Q Shape of the path? ;; A parabola opening towards $+x$ | A parabola opening upwards | A straight line | A circle ;; $t=y/5$ gives $x=4+0.10y^2$.
+Q Displacement $\Delta\vec r$ between 0 and 2.0 s? ;; $10\ux+10\uy$ cm | $14\ux+10\uy$ cm | $10\ux+5\uy$ cm | $5\ux+5\uy$ cm ;; $\vec r(2)=14\ux+10\uy$ and $\vec r(0)=4.0\ux$. Subtract component by component.
+X This is the final position $\vec r(2)$. The start is not at the origin. | $y$ goes from 0 to $5.0\times2=10$ cm. | This is already divided by the duration: the average velocity.
+D $\Delta\vec r=\vec r(2)-\vec r(0)=(14-4.0)\ux+(10-0)\uy=10\ux+10\uy\ \text{cm}$
+Q So the average velocity is… ;; 7.1 cm/s at 45° | 10 cm/s at 45° | 7.1 cm/s at 27° | 5.0 cm/s at 90° ;; $\dfrac{\Delta\vec r}{\Delta t}=5.0\ux+5.0\uy$. Magnitude $\sqrt{5.0^2+5.0^2}=7.1$ cm/s, equal components so 45°.
+X This has been divided by 1 s instead of 2 s, or not added as vectors. | The two components are equal, so the angle is 45°. | Only the $y$ component has been kept.
+D $\vec v_{av}=\dfrac{\Delta\vec r}{\Delta t}=5.0\ux+5.0\uy\ \text{cm/s},\quad 7.1\ \text{cm/s at }45°$
+Q The basis $(\ux,\uy)$ is fixed, so differentiate each component. $\vec v(t)$? ;; $5.0t\,\ux+5.0\uy$ | $2.5t\,\ux+5.0\uy$ | $(4+5t)\ux+5.0\uy$ | $5.0t\,\ux$ ;; $\dfrac{d}{dt}(4.0+2.5t^2)=5.0t$ and $\dfrac{d}{dt}(5.0t)=5.0$.
+X The derivative of $t^2$ is $2t$. | The constant 4.0 cm disappears in the derivative. | The dot also moves along $y$, at a constant 5.0 cm/s.
+D $\vec v=\dfrac{d\vec r}{dt}=5.0t\,\ux+5.0\uy\quad(\ux,\uy\text{ fixed})$
+Q Angle of $\vec v$ with $\ux$ at 0, 1 and 2 s? ;; 90°, 45°, 27° | 0°, 45°, 63° | 90°, 63°, 45° | 45° each time ;; $\tan\theta=\dfrac{v_y}{v_x}=\dfrac{5.0}{5.0t}=\dfrac1t$: vertical at first, then it leans towards $\ux$.
+X This is the angle with $\uy$, or $v_x/v_y$ instead of $v_y/v_x$. | $\tan\theta=1/t$ gives 45° at 1 s. | 45° is the direction of the average velocity only.
+D $\tan\theta=\dfrac{v_y}{v_x}=\dfrac1t$: 90°, 45°, 27°.
+Q Shape of the path? Eliminate $t$. ;; A parabola opening towards $+x$ | A parabola opening upwards | A straight line | A circle ;; $t=y/5.0$ gives $x=4.0+0.10y^2$: $x$ is a function of $y^2$, so the axis of the parabola is along $Ox$.
+X This would be $y$ as a function of $x^2$. | $x$ is not a linear function of $y$. | A circle would need $x^2+y^2$ to appear.
+D $t=\dfrac y{5.0}\ \Rightarrow\ x=4.0+0.10\,y^2$
 
 # 3.2 | 1 | Squirrel in a park
-S $\vec r=(0.280t+0.0360t^2)\ux+0.0190t^3\uy$ (SI).
+S A squirrel runs in a park: $\vec r=(0.280t+0.0360t^2)\ux+0.0190t^3\,\uy$, in m with $t$ in s.
 F Z 5;vk 0 0 3.4 0 $x$;vk 0 0 0 2.3 $y$;q:squirrel 0 5 .28*t+.036*t*t , .019*t**3*.8;p O 0 0
-Q $v_x$ and $v_y$? ;; $0.280+0.0720t$ and $0.0570t^2$ | $0.280+0.0360t$ and $0.0190t^2$ | $0.0720t$ and $0.0570t^2$ | $0.280+0.0720t$ and $0.0380t$ ;; Power rule.
-Q Position at 5 s? ;; $(2.30,\,2.38)$ m | $(1.40,\,2.38)$ m | $(2.30,\,0.48)$ m | $(0.64,\,1.43)$ m ;; $1.40+0.90$ and $0.019\times125$.
-Q Distance from the start? ;; 3.31 m | 4.68 m | 2.34 m | 10.9 m ;; $\sqrt{2.30^2+2.38^2}$.
-Q Velocity at 5 s is $(0.64,\,1.43)$ m/s, so… ;; 1.56 m/s at 65.8° | 2.07 m/s at 65.8° | 1.56 m/s at 24.2° | 1.56 m/s at 45° ;; $\tan\theta=1.43/0.64\approx2.2$.
+Q Components $v_x$ and $v_y$? ;; $0.280+0.0720t$ and $0.0570t^2$ | $0.280+0.0360t$ and $0.0190t^2$ | $0.0720t$ and $0.0570t^2$ | $0.280+0.0720t$ and $0.0380t$ ;; Differentiate each component: $\frac{d}{dt}t^2=2t$ and $\frac{d}{dt}t^3=3t^2$.
+X The factors 2 and 3 are missing. | The term $0.280t$ gives a constant 0.280 m/s. | The derivative of $t^3$ is $3t^2$, not $2t$.
+D $v_x=0.280+0.0720t,\quad v_y=0.0570t^2$
+Q Position at 5.00 s? ;; $(2.30,\,2.38)$ m | $(1.40,\,2.38)$ m | $(2.30,\,0.48)$ m | $(0.64,\,1.43)$ m ;; $x=1.40+0.90=2.30$ m and $y=0.0190\times125=2.38$ m.
+X The term $0.0360t^2=0.90$ m is missing in $x$. | $y$ contains $t^3=125$, not $t^2=25$. | These are the components of the velocity at 5.00 s.
+D $\vec r(5)=2.30\ux+2.38\uy\ \text{m}$
+Q Distance from the starting point? ;; 3.31 m | 4.68 m | 2.34 m | 10.9 m ;; The start is at the origin, so it is $|\vec r|=\sqrt{2.30^2+2.38^2}=3.31$ m, by Pythagoras.
+X The two components have been added as numbers. | This is their mean. | This is $|\vec r|^2$, without the square root.
+D $|\vec r|=\sqrt{2.30^2+2.38^2}=3.31\ \text{m}$
+Q $\vec v(5)=0.64\ux+1.43\uy$ m/s. Magnitude and direction? ;; 1.56 m/s at 65.8° | 2.07 m/s at 65.8° | 1.56 m/s at 24.2° | 1.56 m/s at 45° ;; $\sqrt{0.64^2+1.43^2}=1.56$ m/s and $\tan\theta=1.43/0.64=2.23$. $v_y>v_x$, so the angle is larger than 45°.
+X $0.64+1.43$: components do not add as numbers. | This is the angle with $\uy$. | 45° needs equal components.
+D $|\vec v|=1.56\ \text{m/s},\quad\theta=\arctan\dfrac{1.43}{0.64}=65.8°$
 
 # 3.3 | 1 | A parabolic trajectory
-S $x=t$ and $y=2t-t^2$.
+S A particle moves with $x=t$ and $y=2t-t^2$ (in m, $t\ge0$ in s).
 F Z 5;X -.6 2.9 x;vk 0 -.6 0 2.3 $y$ (m);q 0 2.4 t , 2*t-t*t;t 2.1 1.6 $x=t,\ y=2t-t^2$
-Q Equation of the path? ;; $y=2x-x^2$ | $y=2x$ | $y=x^2-2x$ | $y=2-x$ ;; Replace $t$ by $x$.
-Q Top of the parabola? ;; $(1,\,1)$ | $(2,\,0)$ | $(1,\,2)$ | $(0,\,0)$ ;; $y=1-(x-1)^2$.
-Q Where does it cross $y=0$? ;; $x=0$ and $x=2$ | $x=0$ and $x=1$ | $x=\pm1$ | $x=2$ only ;; $x(2-x)=0$.
+Q Equation of the path? ;; $y=2x-x^2$ | $y=2x$ | $y=x^2-2x$ | $y=2-x$ ;; Eliminate the time: $t=x$, so $y=2x-x^2$. The path says where, not when.
+X The term $-t^2$ has disappeared. | The signs have been exchanged. | $t^2$ becomes $x^2$, not $x$.
+D $t=x\ \Rightarrow\ y=2x-x^2$
+Q Velocity vector $\vec v(t)$? ;; $\ux+(2-2t)\uy$ | $\ux+(2-t)\uy$ | $(2-2t)\uy$ | $\ux-2\uy$ ;; $\dot x=1$ and $\dot y=2-2t$. The horizontal velocity is constant.
+X The derivative of $t^2$ is $2t$. | $x=t$, so $v_x=1$ m/s: it is not zero. | $-2$ is the vertical acceleration.
+D $\vec v=\dot x\,\ux+\dot y\,\uy=\ux+(2-2t)\uy\ \text{(m/s)}$
+Q Highest point of the path? ;; $(1,\,1)$ | $(2,\,0)$ | $(1,\,2)$ | $(0,\,0)$ ;; At the top $v_y=0$, so $t=1$ s, $x=1$ m and $y=1$ m. Check: $y=1-(x-1)^2$.
+X At $x=2$ m the particle is back at $y=0$. | $y(1)=2-1=1$ m, not 2 m. | This is the start.
+D $v_y=2-2t=0\ \Rightarrow\ t=1\ \text{s},\quad(x,y)=(1,\,1)\ \text{m}$
+Q Where does the path cross $y=0$? ;; $x=0$ and $x=2$ | $x=0$ and $x=1$ | $x=\pm1$ | $x=2$ only ;; $x(2-x)=0$: at the start and at $x=2$ m, symmetric about the top $x=1$ m.
+X At $x=1$ m the particle is at the top. | $x=-1$ would need $t<0$. | The start is on the axis too.
+D $x(2-x)=0\ \Rightarrow\ x=0\ \text{or}\ x=2\ \text{m}$
 
 # 3.4 | 1 | Raindrops on a train window
-S A train goes east at 12.0 m/s. Rain falls vertically for the ground; its traces on the window are at 30.0° to the vertical.
-F Z 3;r -6 0 4.6 5 window;v 4 5 0 -5 ground: $\vec V_a$;vb 4 5 -2.89 -5 train: $\vec V_r$;vg 1.11 5 2.89 0 $\vec V_e$;e 4 5 240 270 30°;t -3.7 -.8 window of the train;t 5.6 0 
-Q Horizontal velocity of a drop relative to the earth? ;; 0 | 12.0 m/s east | 12.0 m/s west | 6.0 m/s west ;; It falls vertically.
-Q And relative to the train? ;; 12.0 m/s west | 12.0 m/s east | 0 | 24.0 m/s west ;; $\vec v_{drop}-\vec v_{train}$.
-Q In the triangle, 12 m/s faces the 30° angle. So the vertical speed is… ;; $12/\tan30°=20.8$ m/s | $12\tan30°=6.9$ m/s | $12\cos30°=10.4$ m/s | $12/\cos30°=13.9$ m/s ;; $\tan30°$ = horizontal over vertical. This is the speed relative to the earth.
-Q Speed relative to the train? ;; 24.0 m/s | 20.8 m/s | 13.9 m/s | 32.8 m/s ;; $12/\sin30°$.
+S A train goes east at 12.0 m/s. For an observer on the ground the rain falls vertically. On the window of the train, the drops leave traces at 30.0° to the vertical. $\R$: ground, $\Rp$: train, $M$: a drop.
+F Z 3;r -6 0 4.6 5 window;v 4 5 0 -5 ground: $\VA{M}$;@2+ vb 4 5 -2.89 -5 train: $\VR{M}$;@2+ vg 1.11 5 2.89 0 $\vec V_e$;e 4 5 240 270 30°;t -3.7 -.8 window of the train;t 5.6 0 
+Q Horizontal velocity of a drop in the frame $\R$ of the ground? ;; 0 | 12.0 m/s east | 12.0 m/s west | 6.0 m/s west ;; For the ground the drops fall vertically: $\VA{M}$ has no horizontal component.
+X This is the velocity of the train, not of the drop. | This is what a passenger sees. | The angle of 30° is seen from the train only.
+D Frames: $\R$ (ground), $\Rp$ (train, in translation). $\VA{M}=-v\,\uz$ (vertical), $\vec V_e=12.0\,\ux$ (east).
+Q And in the frame $\Rp$ of the train? ;; 12.0 m/s west | 12.0 m/s east | 0 | 24.0 m/s west ;; $\VR{M}=\VA{M}-\vec V_e$. The horizontal part is $0-12.0$: 12.0 m/s towards the west.
+X The entrainment velocity must be subtracted, not added. | The traces are inclined, so there is a horizontal part. | $\VA{M}$ has no horizontal part to add.
+D $\VR{M}=\VA{M}-\vec V_e$: horizontal part $-12.0\,\ux$, vertical part $-v\,\uz$.
+Q In the triangle, 12.0 m/s is opposite to the angle of 30°. So the speed on the ground is… ;; $\dfrac{12.0}{\tan30°}=20.8$ m/s | $12.0\tan30°=6.9$ m/s | $12.0\cos30°=10.4$ m/s | $\dfrac{12.0}{\cos30°}=13.9$ m/s ;; The angle is measured from the vertical: $\tan30°=\dfrac{12.0}{v}$. The trace is steep, so $v>12.0$ m/s.
+X The fraction is upside down. | $\cos$ needs the hypotenuse, which is $|\VR{M}|$, not 12.0. | Same error: 12.0 is not a side next to the angle.
+D $\tan30.0°=\dfrac{V_e}{v}\ \Rightarrow\ |\VA{M}|=v=\dfrac{12.0}{\tan30.0°}=20.8\ \text{m/s}$
+Q Speed of the drops relative to the train? ;; $\dfrac{12.0}{\sin30°}=24.0$ m/s | $20.8$ m/s | $\dfrac{12.0}{\cos30°}=13.9$ m/s | $20.8+12.0=32.8$ m/s ;; 12.0 is the side opposite to 30° and $|\VR{M}|$ is the hypotenuse. Check: $\sqrt{20.8^2+12.0^2}=24.0$ m/s.
+X This is the speed on the ground. | The opposite side goes with the sine. | The two velocities are perpendicular: they do not add as numbers.
+D $|\VR{M}|=\dfrac{12.0}{\sin30.0°}=24.0\ \text{m/s}$
 
 # 3.5 | 1 | Airplane in a crosswind
-S Airspeed 240 km/h. Wind 100 km/h from west to east.
-F Z 4;vb 0 0 0 5 ~air speed 240;vg 0 5 2.08 0 wind 100;v 0 0 2.08 5 ~ground velocity;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
-Q Heading north. Ground speed? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; Perpendicular: $\sqrt{240^2+100^2}$, a 5–12–13 triangle.
-Q Direction? ;; 22.6° east of north | 22.6° west of north | 24.6° east of north | 67.4° east of north ;; $\tan\varphi=100/240$.
-Q To really travel north, the pilot must head… ;; West of north, to cancel the wind | East of north | North | Into the south ;; The plane's west component must be 100 km/h.
-Q By what angle? ;; $\sin\beta=\frac{100}{240}$, 24.6° | $\tan\beta=\frac{100}{240}$, 22.6° | $\cos\beta=\frac{100}{240}$, 65.4° | $\sin\beta=\frac{100}{260}$, 22.6° ;; Now 240 is the hypotenuse.
-Q Ground speed then? ;; 218 km/h | 260 km/h | 240 km/h | 140 km/h ;; $\sqrt{240^2-100^2}$.
+S An airplane flies at 240 km/h relative to the air. The wind blows from west to east at 100 km/h. $\R$: ground, $\Rp$: air, $M$: airplane.
+F Z 4;vb 0 0 0 5 ~$\VR{M}$, 240;vg 0 5 2.08 0 $\vec V_e$, 100;@1+ v 0 0 2.08 5 ~$\VA{M}$;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
+Q The nose points north. Speed relative to the ground? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; $\VA{M}=\VR{M}+\vec V_e$. The two vectors are perpendicular: $\sqrt{240^2+100^2}=260$ km/h.
+X The two speeds have been added, but they are not parallel. | $\sqrt{240^2-100^2}$ is for a triangle where 240 is the hypotenuse. | This would be a flight straight against the wind.
+D $\VA{M}=\VR{M}+\vec V_e,\quad|\VA{M}|=\sqrt{240^2+100^2}=260\ \text{km/h}$
+Q Direction of the motion over the ground? ;; 22.6° east of north | 22.6° west of north | 24.6° east of north | 67.4° east of north ;; $\tan\varphi=\dfrac{100}{240}$ gives 22.6°. The wind pushes to the east.
+X The wind blows towards the east, not from it. | $\sin\varphi=100/240$ is wrong: 240 is not the hypotenuse here. | This is the angle measured from the east.
+D $\tan\varphi=\dfrac{100}{240}\ \Rightarrow\ \varphi=22.6°$ east of north
+Q Now the pilot wants to travel exactly north over the ground. The nose must point… ;; West of north, to cancel the wind | East of north | North | Into the south ;; $\VA{M}$ must have no east component. So $\VR{M}$ needs a west component of 100 km/h.
+X Then the wind and the nose would both carry it east. | This is the first case: the plane drifts east. | It would fly away from its goal.
+D $\VA{M}$ along the north: the west part of $\VR{M}$ cancels $\vec V_e$.
+Q By what angle $\beta$ from the north? ;; $\sin\beta=\frac{100}{240}$, 24.6° | $\tan\beta=\frac{100}{240}$, 22.6° | $\cos\beta=\frac{100}{240}$, 65.4° | $\sin\beta=\frac{100}{260}$, 22.6° ;; $|\VR{M}|=240$ km/h is now the hypotenuse, and 100 km/h is opposite to $\beta$.
+X This was the first case. Here the right angle is between the wind and the ground velocity. | The side next to $\beta$ is the ground speed, not the wind. | 260 km/h was the ground speed of the first case.
+D $\sin\beta=\dfrac{100}{240}\ \Rightarrow\ \beta=24.6°$ west of north
+Q Ground speed in this case? ;; $\sqrt{240^2-100^2}=218$ km/h | $\sqrt{240^2+100^2}=260$ km/h | $240$ km/h | $240-100=140$ km/h ;; Side of a right triangle with hypotenuse 240: $240\cos24.6°=218$ km/h. Part of the airspeed is used against the wind.
+X This is the first case. | This is the speed relative to the air. | This would be a wind straight from the front.
+D $|\VA{M}|=\sqrt{240^2-100^2}=218\ \text{km/h}$
 
 # 3.6 | 1 | Batted baseball
-S $v_0=37.0$ m/s at 53.1° ($\sin=0.800$, $\cos=0.600$). Lands at launch height.
-F Z 4;h -1 0 17 0;q 0 1 15*t , 20*t*(1-t);v 0 0 2.6 3.47 37.0 m/s;e 0 0 0 53 53.1°;m 7.5 0 7.5 5 $h$;m 0 -1.4 15 -1.4 ~$R$
-Q Components of $\vec v_0$? ;; 22.2 and 29.6 m/s | 29.6 and 22.2 m/s | 37.0 and 37.0 m/s | 18.5 and 18.5 m/s ;; $37\times0.6$ and $37\times0.8$.
-Q Position at 2.00 s? ;; $(44.4,\,39.6)$ m | $(44.4,\,59.2)$ m | $(59.2,\,24.8)$ m | $(44.4,\,19.6)$ m ;; $29.6(2)-4.9(4)=39.6$.
-Q Velocity at 2.00 s? ;; $(22.2,\,10.0)$ m/s | $(22.2,\,29.6)$ m/s | $(2.6,\,10.0)$ m/s | $(22.2,\,-10.0)$ m/s ;; $29.6-19.6$; $v_x$ never changes.
-Q Time to the top and height? ;; 3.02 s and 44.7 m | 3.02 s and 89.4 m | 2.27 s and 25.1 m | 6.04 s and 44.7 m ;; $29.6/9.8$; average vertical speed 14.8 m/s.
-Q Flight time and range? ;; 6.04 s and 134 m | 6.04 s and 179 m | 3.02 s and 67 m | 6.04 s and 223 m ;; Twice the time to the top, times 22.2.
+S A baseball is hit at $v_0=37.0$ m/s, at $\alpha=53.1°$ above the horizontal ($\sin\alpha=0.800$, $\cos\alpha=0.600$). It lands at its launch height. Air resistance is neglected, $g=9.80$ m/s².
+F Z 4;h -1 0 17 0;q 0 1 15*t , 20*t*(1-t);v 0 0 2.6 3.47 37.0 m/s;e 0 0 0 53 53.1°;@4 m 7.5 0 7.5 5 $h$;m 0 -1.4 15 -1.4 ~$R$
+Q Components of $\vec v_0$ on $\ux$ (horizontal) and $\uy$ (up)? ;; $v_0\cos\alpha=22.2$ and $v_0\sin\alpha=29.6$ m/s | $v_0\sin\alpha=29.6$ and $v_0\cos\alpha=22.2$ m/s | $37.0$ and $37.0$ m/s | $18.5$ and $18.5$ m/s ;; The angle is measured from the horizontal, so the cosine gives the horizontal component.
+X Sine and cosine have been exchanged. | The components are shorter than the vector. | Half and half does not respect Pythagoras.
+D $\vec v_0=v_0\cos\alpha\,\ux+v_0\sin\alpha\,\uy=22.2\,\ux+29.6\,\uy\ \text{m/s}$
+Q $\vec a=-g\,\uy$ only. Position at 2.00 s? ;; $(44.4,\,39.6)$ m | $(44.4,\,59.2)$ m | $(59.2,\,24.8)$ m | $(44.4,\,19.6)$ m ;; $x=22.2\times2.00=44.4$ m and $y=29.6\times2.00-4.90\times4.00=39.6$ m.
+X The fall $\frac12gt^2=19.6$ m has been forgotten. | The two components of $\vec v_0$ have been exchanged. | $\frac12g$ has been replaced by $g$.
+D $x=22.2t,\quad y=29.6t-4.90t^2\ \Rightarrow\ (44.4,\ 39.6)\ \text{m at }2.00\ \text{s}$
+Q Velocity at 2.00 s? ;; $(22.2,\,10.0)$ m/s | $(22.2,\,29.6)$ m/s | $(2.6,\,10.0)$ m/s | $(22.2,\,-10.0)$ m/s ;; $v_x$ stays 22.2 m/s because $a_x=0$. $v_y=29.6-9.80\times2.00=10.0$ m/s, still going up.
+X The weight changes $v_y$. | The weight is vertical: it does not change $v_x$. | $29.6-19.6$ is positive: the ball is still rising.
+D $\vec v=22.2\,\ux+(29.6-9.80t)\,\uy=22.2\,\ux+10.0\,\uy\ \text{m/s}$
+Q Time to reach the top, and its height? ;; $\dfrac{v_{0y}}g=3.02$ s and $\dfrac{v_{0y}^2}{2g}=44.7$ m | $3.02$ s and $89.4$ m | $\dfrac{v_{0x}}g=2.27$ s and $25.1$ m | $6.04$ s and $44.7$ m ;; At the top $v_y=0$, but $v_x$ is still 22.2 m/s. Only the vertical component decides the height.
+X The factor $\frac12$ is missing in the height. | The horizontal component plays no role in the time of rise. | 6.04 s is the whole flight.
+D $v_y=0\ \Rightarrow\ t_1=\dfrac{29.6}{9.80}=3.02\ \text{s},\quad h=\dfrac{29.6^2}{19.6}=44.7\ \text{m}$
+Q Flight time and range? ;; 6.04 s and 134 m | 6.04 s and 179 m | 3.02 s and 67 m | 6.04 s and 223 m ;; Same height at the end: down takes as long as up, so 6.04 s. Then $R=22.2\times6.04=134$ m.
+X This multiplies by $v_{0y}$ instead of $v_{0x}$. | This is the top, half of the way. | The horizontal velocity is 22.2 m/s, not 37.0.
+D $T=2t_1=6.04\ \text{s},\quad R=v_{0x}T=134\ \text{m}$
 
 # 3.7 | 1 | Curved road and carnival ride
-S (a) A car can take at most $a_n=9.4$ m/s² at 40 m/s. (b) Riders on a circle of $R=5.0$ m with period $T=4.0$ s.
-F =a 360*T;Z -6;K 0 0 5;p C 0 0;i cartop {5*cd(a)} {5*sd(a)} {90+a};v {5*cd(a)} {5*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} ~$\vec v$;va {5*cd(a)} {5*sd(a)} {-2.6*cd(a)} {-2.6*sd(a)} $\vec a_n$;d 0 0 3.5 -3.57;t 1.2 -2 $R$
-Q Centripetal acceleration? ;; $v^2/R$ | $v/R$ | $vR$ | $v^2R$ ;; Directed to the centre.
-Q Tightest radius for the car? ;; 170 m | 4.3 m | 376 m | 85 m ;; $1600/9.4$.
-Q Rider's speed? ;; 7.9 m/s | 1.25 m/s | 3.9 m/s | 31 m/s ;; $2\pi R/T=31.4/4$.
-Q Rider's acceleration? ;; 12 m/s² | 1.6 m/s² | 6.2 m/s² | 0 ;; $7.85^2/5$. The speed is constant, but the direction turns.
+S (a) A car can support a normal acceleration of at most $9.4$ m/s². It drives at 40 m/s. (b) Riders turn on a circle of radius $R=5.0$ m with a period $T=4.0$ s, at constant speed.
+F =a 360*T;Z -6;K 0 0 5;p C 0 0;i cartop {5*cd(a)} {5*sd(a)} {90+a};v {5*cd(a)} {5*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} ~$\vec v$;@1+ va {5*cd(a)} {5*sd(a)} {-2.6*cd(a)} {-2.6*sd(a)} $\vec a_n$;d 0 0 3.5 -3.57;t 1.2 -2 $R$
+Q Uniform circular motion. The magnitude of the acceleration is… ;; $v^2/R$ | $v/R$ | $vR$ | $v^2R$ ;; The speed is constant but the direction of $\vec v$ turns. The change of $\vec v$ points to the centre: $\vec a=\dfrac{v^2}R\,\vec u_n$.
+X Check the units: this is in 1/s. | This is in m²/s. | This is in m³/s². And a larger circle at the same speed turns less.
+D $\vec a=\dfrac{dv}{dt}\,\vec u_t+\dfrac{v^2}R\,\vec u_n$, with $\dfrac{dv}{dt}=0$.
+Q (a) Smallest radius of a bend for the car? ;; $\dfrac{v^2}{a_{max}}=170$ m | $\dfrac{v}{a_{max}}=4.3$ m | $v\,a_{max}=376$ m | $\dfrac{v^2}{2a_{max}}=85$ m ;; $\dfrac{v^2}{R}\le9.4$, so $R\ge\dfrac{1600}{9.4}=170$ m.
+X This is a time, in s. The speed must be squared. | Check the units: m²/s³. | The factor 2 belongs to a braking distance.
+D $\dfrac{v^2}R\le a_{max}\ \Rightarrow\ R_{min}=\dfrac{40^2}{9.4}=170\ \text{m}$
+Q (b) Speed of a rider? ;; $\dfrac{2\pi R}T=7.9$ m/s | $\dfrac RT=1.25$ m/s | $\dfrac{\pi R}T=3.9$ m/s | $2\pi R=31$ m/s ;; One turn is the circumference $2\pi R=31.4$ m, covered in 4.0 s.
+X The rider covers the circumference, not one radius. | This is half a turn per period. | This is a length. Divide by the period.
+D $v=\dfrac{2\pi R}T=\dfrac{31.4}{4.0}=7.9\ \text{m/s}$
+Q Acceleration of a rider? ;; $\dfrac{v^2}R=12$ m/s² | $\dfrac vR=1.6$ m/s² | $\dfrac{v^2}{2R}=6.2$ m/s² | $0$, the speed is constant ;; $7.85^2/5.0=12$ m/s², towards the centre, a little more than $g$.
+X This is the angular velocity, in rad/s. | There is no factor 2 here. | The direction of $\vec v$ changes, so $\vec a\neq\vec0$.
+D $a=\dfrac{v^2}R=\dfrac{7.85^2}{5.0}=12\ \text{m/s}^2$, towards the centre
 
 # 3.8 | 1 | Ferris wheel
-S Radius 14.0 m, constant speed 7.00 m/s.
+S A Ferris wheel of radius 14.0 m turns so that a passenger on the rim has a constant speed of 7.00 m/s.
 F =a 360*T;Z -7;h -8 0 8 0;c 0 7 5.6 {a};b -3 0 0 7;b 3 0 0 7;*8 i gondola {5.6*cd(a+45*J)} {7+5.6*sd(a+45*J)};p • {5.6*cd(a)} {7+5.6*sd(a)};v {5.6*cd(a)} {7+5.6*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} $\vec v$;m 8 7 8 12.6 14 m
-Q Magnitude of the acceleration? ;; 3.50 m/s² | 0.50 m/s² | 9.80 m/s² | 0 ;; $49/14$.
-Q Direction at the lowest and highest points? ;; Up, then down | Down, then up | Down both times | Tangent both times ;; Always towards the centre.
-Q Time for one turn? ;; 12.6 s | 6.3 s | 2.0 s | 25 s ;; $2\pi(14)/7=4\pi$.
+Q Magnitude of the acceleration of a passenger? ;; $\dfrac{v^2}R=3.50$ m/s² | $\dfrac vR=0.50$ m/s² | $g=9.80$ m/s² | $0$ ;; Constant speed on a circle: only the normal acceleration, $49.0/14.0=3.50$ m/s².
+X This is the angular velocity, 0.50 rad/s. | The passenger is held by the seat: he is not in free fall. | The speed is constant, but not the direction.
+D $a=\dfrac{v^2}R=\dfrac{7.00^2}{14.0}=3.50\ \text{m/s}^2$
+Q Direction of the acceleration at the lowest point, then at the highest point? ;; Up, then down | Down, then up | Down both times | Along the motion both times ;; It always points to the centre. The centre is above the lowest point and below the highest one.
+X This points away from the centre. | The acceleration is not the weight. | A tangential part would change the speed, which is constant.
+D $\vec a=\dfrac{v^2}R\,\vec u_n$, towards the centre: up at the bottom, down at the top.
+Q Time for one turn? ;; $\dfrac{2\pi R}v=12.6$ s | $\dfrac{\pi R}v=6.3$ s | $\dfrac Rv=2.0$ s | $\dfrac{4\pi R}v=25$ s ;; Circumference over speed: $2\pi\times14.0/7.00=4\pi=12.6$ s.
+X This is half a turn. | This is the time for one radian. | The circumference is $2\pi R$.
+D $T=\dfrac{2\pi R}v=12.6\ \text{s}$
 
 # 3.9 | 2 | Leap from a cliff
-S A swimmer (510 N) runs horizontally off a cliff. She must clear a ledge 1.75 m wide, 9.00 m below.
+S A swimmer (weight 510 N) runs and leaves the edge of a cliff horizontally. She must pass a ledge 1.75 m wide that lies 9.00 m below the edge. $g=9.80$ m/s².
 F Z 3;r -6 -1 6 10 rock;r 0 -1 1.75 2 rock;r 1.75 -1 10 1.4 water;q:person 0 1 -.4+3.6*t , 9-9*t*t;v 0 10 3.5 0 $\vec v_0$;m 0 -1.8 1.75 -1.8 ~1.75 m;m 8 1 8 9 9.00 m
-Q Is her weight needed? ;; No, free fall does not depend on it | Yes, to find $g$ | Yes, to find the time | Yes, for the range ;; 510 N is an extra number.
-Q Initial vertical velocity? ;; 0 | $v_0$ | $gt$ | 9.8 m/s ;; The leap is horizontal.
-Q Fall time over 9.00 m? ;; 1.36 s | 1.84 s | 0.92 s | 0.96 s ;; $\sqrt{18/9.8}$.
-Q Minimum speed? ;; 1.29 m/s | 2.38 m/s | 0.95 m/s | 6.64 m/s ;; $1.75/1.355$.
+Q Is her weight needed to answer? ;; No, free fall does not depend on it | Yes, to find $g$ | Yes, to find the time | Yes, for the range ;; Without air resistance, $\vec a=\vec g$ for every mass. The 510 N is extra information.
+X $g$ is given and does not depend on her. | The time of fall depends on the height and on $g$ only. | The range depends on the speed and the time.
+D In free fall $\vec a=\vec g$ for any mass: 510 N is not used.
+Q Component of the initial velocity on the vertical axis? ;; 0 | $v_0$ | $gt$ | 9.8 m/s ;; She leaves horizontally, so $\vec v_0=v_0\ux$. The vertical motion starts from rest.
+X $v_0$ is entirely horizontal. | This is the vertical speed after a time $t$. | 9.8 is an acceleration, in m/s².
+D $\vec v_0=v_0\,\ux,\quad v_{0y}=0$
+Q Time to fall 9.00 m? ;; $\sqrt{\dfrac{2h}g}=1.36$ s | $\dfrac{2h}g=1.84$ s | $\dfrac hg=0.92$ s | $\sqrt{\dfrac hg}=0.96$ s ;; $h=\frac12gt^2$, exactly as for a vertical fall from rest. The horizontal motion does not change it.
+X The square root is missing. | The factor 2 and the square root are missing. | The factor 2 is missing.
+D $h=\tfrac12gt^2\ \Rightarrow\ t=\sqrt{\dfrac{2\times9.00}{9.80}}=1.36\ \text{s}$
+Q Smallest speed $v_0$ to pass the ledge? ;; $\dfrac{1.75}t=1.29$ m/s | $1.75\,t=2.38$ m/s | $\dfrac{1.75}{1.84}=0.95$ m/s | $\dfrac{9.00}t=6.64$ m/s ;; Horizontally the velocity is constant: 1.75 m must be covered in 1.355 s.
+X Distance over time, not times time. | This uses a wrong time. | 9.00 m is the vertical distance.
+D $v_{0,min}=\dfrac{1.75}{1.355}=1.29\ \text{m/s}$
 
 # 3.10 | 2 | Firefighter's hose
-S Water leaves at 25.0 m/s and hits a building 45.0 m away after 3.00 s.
-F Z 4;h -1 0 14 0;r 10 0 4 8 building;q 0 1 10*t , 13.3*t-9.8*t*t;v 0 0 2.4 3.2 25.0 m/s;e 0 0 0 53 $\alpha$;m 0 -1.4 10 -1.4 ~45.0 m
-Q Horizontal velocity? ;; 15.0 m/s | 25.0 m/s | 20.0 m/s | 8.33 m/s ;; $45/3$.
-Q Elevation angle? ;; $\cos\alpha=0.60$, 53.1° | $\sin\alpha=0.60$, 36.9° | $\tan\alpha=0.60$, 31.0° | 45° ;; $15/25$.
-Q Initial vertical velocity? ;; 20.0 m/s | 15.0 m/s | 25.0 m/s | 10.0 m/s ;; A 3–4–5 triangle.
-Q Height of impact? ;; 15.9 m | 60.0 m | 44.1 m | 30.6 m ;; $20(3)-4.9(9)$.
+S A hose at ground level throws water at 25.0 m/s. The water hits a building 45.0 m away after 3.00 s. $g=9.80$ m/s².
+F Z 4;h -1 0 14 0;r 10 0 4 8 building;q 0 1 10*t , 13.3*t-9.8*t*t;v 0 0 2.4 3.2 25.0 m/s;@2 e 0 0 0 53 $\alpha$;m 0 -1.4 10 -1.4 ~45.0 m
+Q Horizontal component of the velocity? ;; $\dfrac{45.0}{3.00}=15.0$ m/s | $25.0$ m/s | $20.0$ m/s | $\dfrac{25.0}{3.00}=8.33$ m/s ;; $a_x=0$, so the horizontal velocity is constant: distance over time.
+X This is the magnitude of $\vec v_0$, larger than its component. | This is the vertical component. | A speed divided by a time is an acceleration.
+D $v_{0x}=\dfrac{45.0}{3.00}=15.0\ \text{m/s}$ (constant, $a_x=0$)
+Q Elevation angle $\alpha$ of the hose? ;; $\cos\alpha=0.60$, 53.1° | $\sin\alpha=0.60$, 36.9° | $\tan\alpha=0.60$, 31.0° | 45° ;; The horizontal component is $v_0\cos\alpha$: $\cos\alpha=15.0/25.0=0.600$.
+X The sine goes with the vertical component. | The tangent is $v_{0y}/v_{0x}$. Here 25.0 is the hypotenuse. | 45° would give equal components.
+D $\cos\alpha=\dfrac{v_{0x}}{v_0}=0.600\ \Rightarrow\ \alpha=53.1°$
+Q Initial vertical component? ;; $\sqrt{25.0^2-15.0^2}=20.0$ m/s | $15.0$ m/s | $25.0$ m/s | $25.0-15.0=10.0$ m/s ;; Pythagoras, or $25.0\sin53.1°=20.0$ m/s.
+X This is the horizontal component. | This is the magnitude. | Components subtract by their squares, not as numbers.
+D $v_{0y}=\sqrt{25.0^2-15.0^2}=20.0\ \text{m/s}$
+Q Height of the impact on the building? ;; $20.0t-\frac12gt^2=15.9$ m | $20.0t=60.0$ m | $\frac12gt^2=44.1$ m | $20.0t-gt=30.6$ m ;; $y=20.0\times3.00-4.90\times9.00=15.9$ m. At 3.00 s, $v_y=-9.4$ m/s: the water is already going down.
+X The weight has been forgotten. | This is only the fall. It must be subtracted from 60.0 m. | $gt$ is a velocity, it cannot be subtracted from a length.
+D $y=v_{0y}t-\tfrac12gt^2=60.0-44.1=15.9\ \text{m}$
 
 # 3.11 | 2 | Leaping the river
-S A ramp at 53.0° throws a motorcycle over a river 40.0 m wide. The far bank is 15.0 m lower than the ramp top; the water is 100 m below it.
+S A ramp at 53.0° above the horizontal throws a motorcycle over a river 40.0 m wide. The far bank is 15.0 m lower than the top of the ramp, and the river is 100 m below it. $g=9.80$ m/s².
 F Z 4;r -8 -14 8 12 rock;b -5 -2 0 1.6;r 16 -14 7 9.6 rock;r 0 -14 16 2 water;T moto;i moto {16*T} {1.6+21.2*T-27.2*T*T} {at(21.2-54.4*T,16)};v 1.4 3 2.6 3.45 $\vec v_0$;e 0 1.6 0 53 53°;m 0 -10.6 16 -10.6 40.0 m;m 19.4 -4.4 19.4 1.6 ~15.0 m
-Q Time to cross 40 m? ;; $\dfrac{40}{v_0\cos53°}$ | $\dfrac{40}{v_0\sin53°}$ | $\dfrac{40}{v_0}$ | $\dfrac{40\cos53°}{v_0}$ ;; Horizontal motion is uniform.
-Q Put $t$ into $y$. With $y=-15$ m: ;; $-15=40\tan53°-4.9t^2$ | $15=40\tan53°-4.9t^2$ | $-15=40\sin53°-4.9t^2$ | $-15=-4.9t^2$ ;; $v_0\sin53°\,t=40\tan53°=53.1$ m.
-Q So $t$ is… ;; 3.73 s | 2.79 s | 1.75 s | 13.9 s ;; $\sqrt{68.1/4.9}$.
-Q And $v_0$ is… ;; 17.8 m/s | 13.4 m/s | 10.7 m/s | 35.6 m/s ;; $40/(3.73\times0.602)$.
-Q At half that speed, does he reach the far bank? ;; No, he falls into the river | Yes, just | He lands on the near bank | Yes, on the lower part of the bank face ;; In 40 m he would need twice the time and drop far below the bank.
-Q After falling 100 m (5.3 s) at $v_x=5.36$ m/s, he lands… ;; 28.4 m from the near bank | 40 m away | 14.2 m away | 20 m away ;; $5.36\times5.30$.
+Q Origin at the top of the ramp, $Oy$ up. Time to cross 40.0 m? ;; $\dfrac{40}{v_0\cos53°}$ | $\dfrac{40}{v_0\sin53°}$ | $\dfrac{40}{v_0}$ | $\dfrac{40\cos53°}{v_0}$ ;; The horizontal velocity $v_0\cos53.0°$ is constant.
+X The sine gives the vertical component. | Only the horizontal component carries it across. | The cosine divides: a smaller horizontal velocity takes more time.
+D $x=v_0\cos\alpha\,t=40.0\ \Rightarrow\ t=\dfrac{40.0}{v_0\cos53.0°}$
+Q Put this into $y=v_0\sin\alpha\,t-\frac12gt^2$. The far bank is at $y=-15.0$ m, so… ;; $-15.0=40.0\tan53°-4.90t^2$ | $15.0=40.0\tan53°-4.90t^2$ | $-15.0=40.0\sin53°-4.90t^2$ | $-15.0=-4.90t^2$ ;; $v_0\sin\alpha\,t=40.0\dfrac{\sin\alpha}{\cos\alpha}=40.0\tan\alpha=53.1$ m. The speed $v_0$ disappears.
+X The bank is below the origin and the axis points up. | $\sin\alpha/\cos\alpha$ is a tangent. | The ramp gives a vertical velocity.
+D $-15.0=40.0\tan53.0°-4.90t^2$
+Q So $t$ is… ;; $\sqrt{\dfrac{53.1+15.0}{4.90}}=3.73$ s | $\sqrt{\dfrac{53.1-15.0}{4.90}}=2.79$ s | $\sqrt{\dfrac{15.0}{4.90}}=1.75$ s | $\dfrac{68.1}{4.90}=13.9$ s ;; $4.90t^2=53.1+15.0=68.1$, so $t=3.73$ s.
+X Sign error: the 15.0 m help the jump, they give more time. | This is a horizontal launch. | The square root is missing.
+D $t=\sqrt{\dfrac{68.1}{4.90}}=3.73\ \text{s}$
+Q And $v_0$ is… ;; $\dfrac{40.0}{t\cos53°}=17.8$ m/s | $\dfrac{40.0}{t\sin53°}=13.4$ m/s | $\dfrac{40.0}t=10.7$ m/s | $\dfrac{2\times40.0}{t\cos53°}=35.6$ m/s ;; From the first line: $v_0=\dfrac{40.0}{3.73\times0.602}=17.8$ m/s.
+X The horizontal component uses the cosine. | This is only the horizontal component. | There is no factor 2.
+D $v_0=\dfrac{40.0}{t\cos53.0°}=17.8\ \text{m/s}$
+Q Now he leaves with half of this speed, 8.92 m/s. Does he reach the far bank? ;; No, he falls into the river | Yes, just | He falls back on the ramp | Yes, on the lower part of the bank ;; With half the speed, 40.0 m take twice the time, 7.45 s. He would then be at $53.1-272=-219$ m, far below the river at $-100$ m.
+X The path is much shorter with half the speed. | He still moves forward at 5.37 m/s. | At $x=40.0$ m the parabola is at $-219$ m, below the water.
+D $x=40.0$ m needs 7.45 s, and $y$ would be $-219$ m $<-100$ m: he falls into the river.
+Q He reaches the water ($y=-100$ m) after 5.30 s. At what distance from the near bank? ;; $5.37\times5.30=28.4$ m | $40.0$ m | $\frac12\times28.4=14.2$ m | $\frac12\times40.0=20.0$ m ;; $v_x=8.92\cos53.0°=5.37$ m/s, constant during the 5.30 s.
+X He does not reach the far bank. | There is no factor $\frac12$ in a uniform motion. | Half the speed does not give half the distance.
+D $-100=7.12t-4.90t^2\ \Rightarrow\ t=5.30\ \text{s},\quad x=5.37\times5.30=28.4\ \text{m}$
 
 # 3.12 | 2 | Shot putter
-S 12.0 m/s at 51.0° above the horizontal, from above level ground. Impact after 2.08 s.
+S An athlete throws the shot at 12.0 m/s, at 51.0° above the horizontal. It leaves the hand above the level ground and hits the ground 2.08 s later. $g=9.80$ m/s².
 F Z 4;h -2 0 16 0;i stand 0 0;q 0 1 .5+14*t , 2+9*t-11*t*t;v .5 2 2.2 2.7 12.0 m/s;e .5 2 0 51 51°
-Q Acceleration during the flight? ;; $(0,\,-9.80)$ m/s² | $(0,\,+9.80)$ m/s² | $(-9.80,\,0)$ m/s² | $(0,\,0)$ at the top ;; Gravity only.
-Q Launch components? ;; 7.55 and 9.33 m/s | 9.33 and 7.55 m/s | 12.0 and 9.33 m/s | 7.55 and 12.0 m/s ;; $12\cos51°$ and $12\sin51°$.
-Q Velocity at impact? ;; $(7.55,\,-11.1)$ m/s | $(7.55,\,-9.33)$ m/s | $(7.55,\,0)$ m/s | $(-7.55,\,-11.1)$ m/s ;; $9.33-9.8(2.08)=-11.1$.
-Q Horizontal distance? ;; 15.7 m | 19.4 m | 14.4 m | 25.0 m ;; $7.55\times2.08$.
-Q Why not use $R=v_0^2\sin2\alpha/g$? ;; Launch and landing heights differ | The angle is not 45° | The shot is heavy | The acceleration varies ;; The impact is faster downwards than the launch was upwards, so it lands lower.
+Q Acceleration during the whole flight? ;; $-g\,\uy$ | $+g\,\uy$ | $-g\,\ux$ | $\vec0$ at the top ;; The only force is the weight, so $\vec a=\vec g$ all the time, also at the top.
+X $\uy$ points up and the weight pulls down. | There is no horizontal force. | At the top $v_y=0$, but the weight still acts.
+D $\vec a=\vec g=-g\,\uy$ during the whole flight
+Q Components of the initial velocity on $\ux$ and $\uy$? ;; $7.55$ and $9.33$ m/s | $9.33$ and $7.55$ m/s | $12.0$ and $9.33$ m/s | $7.55$ and $12.0$ m/s ;; $12.0\cos51.0°=7.55$ and $12.0\sin51.0°=9.33$ m/s. The angle is larger than 45°, so the vertical component is larger.
+X Sine and cosine have been exchanged. | 12.0 is the magnitude, not a component. | Same: no component can be equal to the magnitude here.
+D $v_{0x}=12.0\cos51.0°=7.55\ \text{m/s},\quad v_{0y}=12.0\sin51.0°=9.33\ \text{m/s}$
+Q Velocity just before the impact, in the basis $(\ux,\uy)$? ;; $(7.55,\,-11.1)$ m/s | $(7.55,\,-9.33)$ m/s | $(7.55,\,0)$ m/s | $(-7.55,\,-11.1)$ m/s ;; $v_x$ is unchanged. $v_y=9.33-9.80\times2.08=-11.1$ m/s: it goes down.
+X This would be right at the height of the hand. The ground is lower. | The impact is not the top. | $v_x$ keeps its sign: no horizontal force.
+D $\vec v=7.55\,\ux+(9.33-9.80\times2.08)\,\uy=7.55\,\ux-11.1\,\uy\ \text{m/s}$
+Q Horizontal distance of the throw? ;; $7.55\times2.08=15.7$ m | $9.33\times2.08=19.4$ m | $\dfrac{v_0^2\sin2\alpha}g=14.4$ m | $12.0\times2.08=25.0$ m ;; Uniform horizontal motion at 7.55 m/s during 2.08 s.
+X This uses the vertical component. | This formula is for equal heights at the start and the end. | This uses the magnitude instead of the component.
+D $x=v_{0x}t=7.55\times2.08=15.7\ \text{m}$
+Q Why is $R=\dfrac{v_0^2\sin2\alpha}g$ not valid here? ;; The start and the end are not at the same height | The angle is not 45° | The shot is heavy | The acceleration is not constant ;; The formula comes from $y=0$ at the end. Here the shot falls lower than the hand, so it flies longer: 15.7 m instead of 14.4 m.
+X The formula works for every angle. 45° gives the maximum. | The mass plays no role in free fall. | $\vec a=\vec g$ is constant.
+D $R=v_0^2\sin2\alpha/g$ supposes landing at the launch height: not the case here.
 
 # 3.13 | 2 | Pitching machine
-S A ball at 30 m/s must land 30 m away, at launch height.
-F Z 4;h -2.4 0 17 0;i cannon -.7 0;p A 0 0;p B 15 0;q 0 1 15*t , 5.6*t*(1-t);v 0 0 3.2 1.2 $\vec v_0$;e 0 0 0 22 $\theta$;m 0 -2 15 -2 ~30 m
-Q Range formula at equal heights? ;; $R=\dfrac{v_0^2\sin2\theta}{g}$ | $R=\dfrac{v_0^2\sin\theta}{g}$ | $R=\dfrac{v_0^2\sin2\theta}{2g}$ | $R=\dfrac{v_0\sin2\theta}{g}$ ;; From $t=2v_0\sin\theta/g$ times $v_0\cos\theta$.
-Q $\sin2\theta$ equals… ;; 0.327 | 0.033 | 0.653 | 0.980 ;; $30(9.8)/900$.
-Q $2\theta=19.1°$ or… ;; 160.9° | 70.9° | 109.1° | 340.9° ;; $\sin(180°-x)=\sin x$.
-Q The two launch angles? ;; 9.5° and 80.5° | 19.1° and 70.9° | 9.5° and 45° | 9.5° and 99.5° ;; They always add up to 90°.
+S A machine throws a ball at 30 m/s. It must land 30 m away, at its launch height. $g=9.8$ m/s².
+F Z 4;h -2.4 0 17 0;i cannon -.7 0;p A 0 0;p B 15 0;q 0 1 15*t , 5.6*t*(1-t);v 0 0 3.2 1.2 $\vec v_0$;@4 e 0 0 0 22 $\theta$;m 0 -2 15 -2 ~30 m
+Q Which formula gives the range between two points at the same height? ;; $R=\dfrac{v_0^2\sin2\theta}{g}$ | $R=\dfrac{v_0^2\sin\theta}{g}$ | $R=\dfrac{v_0^2\sin2\theta}{2g}$ | $R=\dfrac{v_0\sin2\theta}{g}$ ;; $y=0$ gives $t=\dfrac{2v_0\sin\theta}g$, then $x=v_0\cos\theta\,t$, and $2\sin\theta\cos\theta=\sin2\theta$.
+X The factor $\cos\theta$ of the horizontal velocity is missing. | The factor 2 has already been used in $\sin2\theta$. | Check the units: this is in s, not in m.
+D $t=\dfrac{2v_0\sin\theta}g,\quad R=v_0\cos\theta\,t=\dfrac{v_0^2\sin2\theta}g$
+Q So $\sin2\theta$ equals… ;; $\dfrac{gR}{v_0^2}=0.327$ | $\dfrac{R}{v_0^2}=0.033$ | $\dfrac{2gR}{v_0^2}=0.653$ | $\dfrac{gR}{10v_0}=0.980$ ;; $9.8\times30/900=0.327$. It is smaller than 1, so the target can be reached.
+X $g$ has been forgotten. | There is no factor 2. | The speed must be squared: $30^2=900$.
+D $\sin2\theta=\dfrac{gR}{v_0^2}=\dfrac{9.8\times30}{30^2}=0.327$
+Q One solution is $2\theta=19.1°$. The other one between 0 and 180° is… ;; 160.9° | 70.9° | 109.1° | 340.9° ;; $\sin(180°-x)=\sin x$, so $180°-19.1°=160.9°$.
+X $90°-19.1°$ has the cosine 0.327, not the sine. | $90°+19.1°$: same confusion. | $360°-19.1°$ has a negative sine.
+D $2\theta=19.1°\ \text{or}\ 180°-19.1°=160.9°$
+Q The two launch angles? ;; 9.5° and 80.5° | 19.1° and 70.9° | 9.5° and 45° | 9.5° and 99.5° ;; Divide both by 2. The low shot and the high shot have the same range, and their angles add up to 90°.
+X This is $2\theta$. It must still be divided by 2. | 45° gives the largest range, 92 m. | $99.5°$ would throw the ball backwards.
+D $\theta_1=9.5°,\quad\theta_2=80.5°,\quad\theta_1+\theta_2=90°$
 
 # 3.14 | 2 | Interception of two projectiles
-S At the same instant, a projectile leaves $B$ horizontally and a bullet leaves $A$ (1.8 m high) at 30° above the horizontal. They meet at $C$: 20 m horizontally from $A$, 10 m high.
+S At the same instant, a projectile leaves $B$ horizontally and a bullet leaves $A$, 1.8 m above the ground, at 30° above the horizontal. They meet at $C$, 20 m horizontally from $A$ and 10 m above the ground. Find the speed of the bullet at $A$ and the height of $B$. $g=9.8$ m/s².
 F Z 4;h -2 0 28 0;r 24.2 0 3.4 13.3 building;p A 0 1.8;p B 24 13.3;p C 20 10;q 0 1 20*t , 1.8+11.55*t-3.35*t*t;q 0 1 24-4*t , 13.3-3.35*t*t;v 0 1.8 5 2.9 $\vec v_A$;vb 24 13.3 -2.8 0 $\vec v_B$;m 0 -1.6 20 -1.6 ~20 m;m 20 0 20 10 10 m;e 0 1.8 0 30 30°
-Q Height gained by the bullet? ;; 8.2 m | 10 m | 11.8 m | 1.8 m ;; $10-1.8$.
-Q Without gravity it would gain $20\tan30°=11.5$ m. So gravity removed… ;; 3.35 m | 8.2 m | 11.5 m | 1.55 m ;; $11.55-8.2=\frac12gt^2$.
-Q Time of flight? ;; 0.83 s | 0.68 s | 1.17 s | 0.58 s ;; $\sqrt{3.35/4.9}$.
-Q Muzzle speed? ;; 28 m/s | 24 m/s | 48 m/s | 21 m/s ;; $20/(0.826\cos30°)$.
-Q Height of $B$? ;; 13.3 m | 10.0 m | 6.7 m | 21.5 m ;; $B$'s projectile falls the same $\frac12gt^2=3.35$ m from rest vertically.
+Q From $A$ to $C$, the bullet has gained a height of… ;; 8.2 m | 10 m | 11.8 m | 1.8 m ;; $10-1.8=8.2$ m: heights are measured from the ground, and $A$ is already at 1.8 m.
+X This is the height of $C$ above the ground. | $A$ is above the ground, so 1.8 m is subtracted. | This is the height of $A$.
+D $y_C-y_A=10-1.8=8.2\ \text{m}$
+Q Without gravity it would gain $20\tan30°=11.5$ m. So gravity has lowered it by… ;; $11.55-8.2=3.35$ m | $8.2$ m | $11.5$ m | $11.55-10=1.55$ m ;; $y=x\tan\alpha-\frac12gt^2$. The first term is the straight line, the second one is the fall below it.
+X This is the height really gained. | This is the height without gravity. | Compare with the height gained from $A$, 8.2 m, not with 10 m.
+D $y=x\tan30°-\tfrac12gt^2\ \Rightarrow\ \tfrac12gt^2=11.55-8.2=3.35\ \text{m}$
+Q Time of flight until $C$? ;; $\sqrt{\dfrac{2\times3.35}{g}}=0.83$ s | $\dfrac{2\times3.35}{g}=0.68$ s | $\sqrt{\dfrac{4\times3.35}{g}}=1.17$ s | $\sqrt{\dfrac{3.35}{g}}=0.58$ s ;; $\frac12gt^2=3.35$ m, so $t=\sqrt{0.683}=0.83$ s.
+X The square root is missing. | A factor 2 too much. | The factor 2 is missing.
+D $t=\sqrt{\dfrac{2\times3.35}{9.8}}=0.83\ \text{s}$
+Q Speed of the bullet at $A$? ;; $\dfrac{20}{t\cos30°}=28$ m/s | $\dfrac{20}t=24$ m/s | $\dfrac{20}{t\sin30°}=48$ m/s | $\dfrac{20\cos30°}t=21$ m/s ;; The horizontal velocity is $v_A\cos30°$ and it is constant: $v_A=\dfrac{20}{0.826\times0.866}=28$ m/s.
+X This is only the horizontal component. | The horizontal component uses the cosine. | The cosine divides here.
+D $20=v_A\cos30°\,t\ \Rightarrow\ v_A=28\ \text{m/s}$
+Q Height of $B$ above the ground? ;; $10+3.35=13.3$ m | $10.0$ m | $10-3.35=6.7$ m | $10+11.5=21.5$ m ;; The projectile from $B$ starts horizontally and flies for the same time. It falls $\frac12gt^2=3.35$ m and arrives at 10 m.
+X It has fallen during 0.83 s, so $B$ is higher than $C$. | $B$ is above $C$, not below. | 11.5 m belongs to the bullet, not to $B$.
+D $y_B=10+\tfrac12gt^2=10+3.35=13.3\ \text{m}$
 
 # 3.15 | 2 | Bird in the $xy$-plane
-S $x=2.4t$, $y=3.0-1.2t^2$ (SI).
+S A bird flies in a vertical plane with $x=2.4t$ and $y=3.0-1.2t^2$ (m, $t$ in s).
 F Z 4;vk 0 -2 0 5.8 $y$;vk -.4 0 6.2 0 $x$;q:bird 0 2 2.4*t , 3-1.2*t*t;m -.6 0 -.6 3 3.0 m
-Q $\vec v$ and $\vec a$? ;; $2.4\ux-2.4t\,\uy$ and $-2.4\uy$ | $2.4\ux-1.2t\,\uy$ and $-1.2\uy$ | $2.4\ux-2.4t\,\uy$ and $0$ | $2.4\ux$ and $-2.4\uy$ ;; Differentiate twice.
-Q $\vec v$ at 2.0 s? ;; $(2.4,\,-4.8)$: 5.4 m/s at $-63°$ | $(2.4,\,-4.8)$: 7.2 m/s at $-63°$ | $(2.4,\,-2.4)$: 3.4 m/s at $-45°$ | $(4.8,\,-4.8)$: 6.8 m/s at $-45°$ ;; $\tan^{-1}2=63°$.
-Q $\vec v\cdot\vec a=+11.5$. So the bird is… ;; Speeding up | Slowing down | At constant speed | At rest ;; A positive dot product means a tangential acceleration along the motion.
-Q And it turns… ;; Clockwise, towards $\vec a$ | Anticlockwise | Not at all | Towards $+y$ ;; $\vec a$ has a part perpendicular to $\vec v$, to its right.
+Q Velocity $\vec v$ and acceleration $\vec a$? ;; $2.4\ux-2.4t\,\uy$ and $-2.4\uy$ | $2.4\ux-1.2t\,\uy$ and $-1.2\uy$ | $2.4\ux-2.4t\,\uy$ and $0$ | $2.4\ux$ and $-2.4\uy$ ;; Differentiate once, then twice. The horizontal motion is uniform, the vertical one is uniformly accelerated.
+X The derivative of $t^2$ is $2t$. | $v_y$ depends on $t$, so its derivative is not zero. | $v_y$ is missing in the velocity.
+D $\vec v=2.4\,\ux-2.4t\,\uy,\quad\vec a=-2.4\,\uy$
+Q $\vec v$ at 2.0 s: components, magnitude and angle with $\ux$? ;; $(2.4,\,-4.8)$: 5.4 m/s at $-63°$ | $(2.4,\,-4.8)$: 7.2 m/s at $-63°$ | $(2.4,\,-2.4)$: 3.4 m/s at $-45°$ | $(4.8,\,-4.8)$: 6.8 m/s at $-45°$ ;; $\sqrt{2.4^2+4.8^2}=5.4$ m/s and $\tan\theta=-4.8/2.4=-2$, so $\theta=-63°$: below the horizontal.
+X $2.4+4.8=7.2$: components do not add as numbers. | $v_y=-2.4\times2.0=-4.8$ m/s. | $v_x$ is constant, 2.4 m/s.
+D $\vec v(2)=2.4\,\ux-4.8\,\uy,\quad|\vec v|=5.4\ \text{m/s},\quad\theta=-63°$
+Q At 2.0 s, $\vec v\cdot\vec a=(-4.8)(-2.4)=+11.5$ m²/s³. So the bird is… ;; Speeding up | Slowing down | At constant speed | At rest ;; $\dfrac{d}{dt}\left(\frac12v^2\right)=\vec v\cdot\vec a$. Positive means that the speed increases.
+X This needs a negative dot product. | This needs $\vec v\perp\vec a$, a dot product equal to zero. | Its speed is 5.4 m/s.
+D $\vec v\cdot\vec a=\dfrac{d}{dt}\left(\tfrac12v^2\right)=+11.5>0$: the speed increases.
+Q And how does its path bend? ;; Clockwise, towards $\vec a$ | Anticlockwise | Not at all | Towards $+y$ ;; The path always bends to the side where $\vec a$ points: down, so to the right of $\vec v$.
+X It would need $\vec a$ on the left side of $\vec v$. | A straight path needs $\vec a$ parallel to $\vec v$. | $\vec a$ points towards $-\uy$.
+D The part of $\vec a$ perpendicular to $\vec v$ is on its right: the path bends clockwise, downwards.
 
 # 3.16 | 2 | Particle on a parabola
-S Path $y=bx^2$, with $v_y=ct^2$. Particle at the vertex at $t=0$, moving towards $x>0$.
+S A particle moves on the parabola $y=bx^2$ with $v_y=ct^2$, where $b$ and $c$ are positive constants. At $t=0$ it is at the vertex, and it goes towards $x>0$. Find its acceleration.
 F =x .4+1.7*T**1.5;Z 4;O .5;vk -2.6 0 5.4 0 $x$;vk 0 -.3 0 5.4 $y$;u -2.2 2.2 t , t*t;p • {x} {x*x};v {x} {x*x} .35 {.7*x} ~$\vec v$;t 1.1 4 $y=bx^2$
-Q $a_y$? ;; $2ct$ | $ct$ | $\frac13ct^3$ | $2c$ ;; Differentiate $v_y$.
-Q $y(t)$? ;; $\frac13ct^3$ | $ct^3$ | $2ct$ | $\frac12ct^2$ ;; Integrate $v_y$ from 0.
-Q So $x(t)$ is… ;; $\sqrt{\frac{c}{3b}}\,t^{3/2}$ | $\sqrt{\frac{c}{3b}}\,t^{3}$ | $\frac{c}{3b}t^{3}$ | $\sqrt{\frac{3b}{c}}\,t^{3/2}$ ;; $x=\sqrt{y/b}$.
-Q $a_x$? ;; $\frac34\sqrt{\frac{c}{3b}}\,t^{-1/2}$ | $\frac32\sqrt{\frac{c}{3b}}\,t^{1/2}$ | $\frac34\sqrt{\frac{c}{3b}}\,t^{1/2}$ | 0 ;; $\frac32\times\frac12=\frac34$. It equals $\frac{\sqrt3}{4}\sqrt{\frac{c}{bt}}$, with the opposite sign if $x<0$.
+Q Start with what is given: $v_y=ct^2$. So $a_y$ is… ;; $2ct$ | $ct$ | $\frac13ct^3$ | $2c$ ;; $a_y=\dfrac{dv_y}{dt}=2ct$.
+X The derivative of $t^2$ is $2t$. | This is an integral: it is $y$, not $a_y$. | The factor $t$ has disappeared.
+D $a_y=\dfrac{dv_y}{dt}=2ct$
+Q For $a_x$ we need $x(t)$, and first $y(t)$: ;; $\frac13ct^3$ | $ct^3$ | $2ct$ | $\frac12ct^2$ ;; Integrate $v_y=ct^2$ with $y(0)=0$ (the vertex).
+X The division by 3 is missing. | This is the derivative $a_y$. | The integral of $t^2$ is $\frac13t^3$.
+D $y=\int_0^tct'^2dt'=\tfrac13ct^3$
+Q The particle stays on $y=bx^2$ with $x>0$. So $x(t)$ is… ;; $\sqrt{\frac{c}{3b}}\,t^{3/2}$ | $\sqrt{\frac{c}{3b}}\,t^{3}$ | $\frac{c}{3b}t^{3}$ | $\sqrt{\frac{3b}{c}}\,t^{3/2}$ ;; $x=+\sqrt{\dfrac yb}=\sqrt{\dfrac{ct^3}{3b}}$, and $\sqrt{t^3}=t^{3/2}$.
+X The square root also acts on $t^3$. | The square root has been forgotten. | The fraction is upside down.
+D $bx^2=\tfrac13ct^3\ \Rightarrow\ x=\sqrt{\dfrac{c}{3b}}\;t^{3/2}\quad(x>0)$
+Q Differentiate twice. $a_x$ is… ;; $\frac34\sqrt{\frac{c}{3b}}\,t^{-1/2}$ | $\frac32\sqrt{\frac{c}{3b}}\,t^{1/2}$ | $\frac34\sqrt{\frac{c}{3b}}\,t^{1/2}$ | 0 ;; $\dfrac{d^2}{dt^2}t^{3/2}=\frac32\cdot\frac12\,t^{-1/2}=\frac34t^{-1/2}$.
+X This is $v_x$, one derivative only. | Each derivative lowers the power by 1: $\frac32\to\frac12\to-\frac12$. | $v_x$ grows like $t^{1/2}$, so it is not constant.
+D $a_x=\tfrac34\sqrt{\dfrac{c}{3b}}\;t^{-1/2}$
+Q So $\vec a$ in the basis $(\ux,\uy)$, and what happens when $t\to0$? ;; $\frac34\sqrt{\frac c{3b}}\,t^{-1/2}\,\ux+2ct\,\uy$, and $a_x\to\infty$ | $2ct\,\uy$, and $\vec a\to\vec0$ | $\frac34\sqrt{\frac c{3b}}\,t^{-1/2}\,\ux$, and $a_x\to0$ | $\frac34\sqrt{\frac c{3b}}\,t^{-1/2}\,\ux+2ct\,\uy$, and $\vec a\to\vec0$ ;; Collect the two components. $t^{-1/2}$ grows without limit when $t\to0$, although $v_x\to0$: the model is not realistic at the very start.
+X The motion along $x$ is not uniform: $a_x\neq0$. | $a_y=2ct$ is missing, and $t^{-1/2}$ does not tend to 0. | $t^{-1/2}=1/\sqrt t$ tends to infinity.
+D $\vec a=\tfrac34\sqrt{\dfrac{c}{3b}}\;t^{-1/2}\,\ux+2ct\,\uy$
 
 # 3.17 | 2 | Crossing a river
-S A river 800 m wide flows south at 2.0 m/s. A boat heads east at 4.2 m/s relative to the water.
-F Z 5;r 0 -5 12 10 canal -90;T boat;i boat {1.2+10.8*T} {1.8-5.13*T} 0;vb 1.2 1.8 4.2 0 boat/water 4.2;vg 5.4 1.8 0 -2 water 2.0;v 1.2 1.8 4.2 -2 ~boat/earth;m 0 -5.9 12 -5.9 ~800 m;vk 14 -1 0 2 N
-Q Composition law? ;; $\vec v_{b/E}=\vec v_{b/w}+\vec v_{w/E}$ | $\vec v_{b/E}=\vec v_{b/w}-\vec v_{w/E}$ | $\vec v_{b/E}=\vec v_{b/w}$ | $v_{b/E}=4.2+2.0$ ;; Vectors, not numbers, are added.
-Q Velocity relative to the earth? ;; 4.7 m/s, 25° south of east | 6.2 m/s, east | 3.7 m/s, 25° south of east | 4.7 m/s, 65° south of east ;; $\sqrt{4.2^2+2^2}$ and $\tan\varphi=2/4.2$.
-Q Which speed decides the crossing time? ;; 4.2 m/s | 4.7 m/s | 2.0 m/s | 6.2 m/s ;; Only the component across the river.
-Q Time and drift? ;; 190 s and 381 m | 170 s and 340 m | 190 s and 800 m | 400 s and 800 m ;; $800/4.2$, then times 2.0.
+S A river 800 m wide flows south at 2.0 m/s. A boat keeps its nose to the east and moves at 4.2 m/s relative to the water. $\R$: the banks, $\Rp$: the water, $M$: the boat.
+F Z 5;r 0 -5 12 10 canal -90;T boat;i boat {1.2+10.8*T} {1.8-5.13*T} 0;vb 1.2 1.8 4.2 0 $\VR{M}$, 4.2;vg 5.4 1.8 0 -2 $\vec V_e$, 2.0;@2+ v 1.2 1.8 4.2 -2 ~$\VA{M}$;m 0 -5.9 12 -5.9 ~800 m;vk 14 -1 0 2 N
+Q Which law links the three velocities? ;; $\VA{M}=\VR{M}+\vec V_e$ | $\VA{M}=\VR{M}-\vec V_e$ | $\VA{M}=\VR{M}$ | $V_a=4.2+2.0$ ;; Absolute = relative + entrainment. The entrainment velocity is the velocity of the water, which carries the boat.
+X The water carries the boat with it: add. | This would be true in still water. | Vectors add, not their magnitudes. These two are perpendicular.
+D $\VA{M}=\VR{M}+\vec V_e$, with $\VR{M}=4.2$ m/s east and $\vec V_e=2.0$ m/s south.
+Q Velocity of the boat relative to the banks? ;; 4.7 m/s, 25° south of east | 6.2 m/s, east | 3.7 m/s, 25° south of east | 4.7 m/s, 65° south of east ;; Perpendicular vectors: $\sqrt{4.2^2+2.0^2}=4.7$ m/s and $\tan\varphi=2.0/4.2$, so $\varphi=25°$ to the south.
+X This adds the magnitudes. | $\sqrt{4.2^2-2.0^2}$ is for a boat that heads upstream to go straight across. | This angle is measured from the south.
+D $|\VA{M}|=\sqrt{4.2^2+2.0^2}=4.7\ \text{m/s},\quad\varphi=\arctan\dfrac{2.0}{4.2}=25°$ south of east
+Q Which velocity decides the crossing time? ;; 4.2 m/s | 4.7 m/s | 2.0 m/s | 6.2 m/s ;; The width is measured to the east. Only the east component of $\VA{M}$ counts, and it is 4.2 m/s.
+X This speed follows an inclined path, longer than 800 m. | The current is parallel to the banks: it does not help to cross. | This is not a velocity of anything.
+D East component of $\VA{M}$: 4.2 m/s. The current has no component across the river.
+Q Crossing time, and drift to the south? ;; 190 s and 381 m | 170 s and 340 m | 190 s and 800 m | 400 s and 800 m ;; $t=800/4.2=190$ s. Meanwhile the water carries the boat $2.0\times190=381$ m.
+X This divides 800 m by 4.7 m/s: the wrong path for this speed. | The drift is the current times the time, not the width. | This divides the width by the speed of the current.
+D $t=\dfrac{800}{4.2}=190\ \text{s},\quad d=2.0\times190=381\ \text{m}$
 
 # 3.18 | 2 | Bolt falling in an elevator
-S The elevator rises at a constant 2.50 m/s. A bolt drops from its ceiling, 3.00 m above the floor.
+S An elevator rises at a constant 2.50 m/s. A bolt comes loose from its ceiling, 3.00 m above its floor. $\R$: ground, $\Rp$: elevator, $M$: bolt. $g=9.80$ m/s².
 F =t .782*T;Z 4;r 0 {5*t} 5 6 cabin;h 8 0 14 0;p • 2.5 {6+5*t-9.8*t*t};v 6 {1.5+5*t} 0 2.6 2.50 m/s;m -.9 {5*t} -.9 {6+5*t} ~3.00 m;i stand 1.2 {.2+5*t};i stand 10 0;vp 12.5 6 0 -1.8 $\vec g$;t 10 4.6 landing
-Q In the elevator frame the bolt starts… ;; At rest, with $a=g$ downward | At 2.5 m/s up | At 2.5 m/s down | At rest, with $a=0$ ;; Constant velocity between frames, so the acceleration is the same.
-Q Fall time? ;; 0.782 s | 0.612 s | 1.20 s | 0.553 s ;; $\sqrt{6/9.8}$.
-Q Speed at the floor for the passenger? ;; 7.67 m/s | 5.17 m/s | 10.2 m/s | 2.50 m/s ;; $9.8\times0.782$.
-Q For the observer on the landing? ;; 5.17 m/s down | 10.2 m/s down | 7.67 m/s down | 2.50 m/s up ;; Add 2.50 up to 7.67 down.
-Q Displacement of the bolt for the observer on the landing? ;; 1.04 m down | 3.00 m down | 4.96 m down | 1.96 m down ;; The floor came up $2.5\times0.782=1.96$ m to meet it.
-Q But it first rose 0.32 m, then fell. Distance travelled? ;; 1.68 m | 1.04 m | 3.00 m | 1.36 m ;; $0.32+(0.32+1.04)$, with $2.5^2/(2g)=0.32$ m.
+Q In the frame of the elevator, the bolt starts… ;; At rest, with $a=g$ downward | At 2.5 m/s up | At 2.5 m/s down | At rest, with $a=0$ ;; The bolt had the velocity of the elevator, so it is at rest in $\Rp$. $\Rp$ moves at constant velocity, so $\vec a_e=\vec0$ and $\aR{M}=\aA{M}=\vec g$.
+X This is its velocity relative to the ground. | It does not go down faster than the elevator at the start. | A constant velocity of the frame does not remove $\vec g$.
+D $\VR{M}=\vec0$ at $t=0$, and $\aR{M}=\aA{M}-\vec a_e=\vec g$ since $\vec a_e=\vec0$.
+Q Time to reach the floor of the elevator? ;; $\sqrt{\dfrac{2\times3.00}g}=0.782$ s | $\dfrac{2\times3.00}g=0.612$ s | $\dfrac{3.00}{2.50}=1.20$ s | $\sqrt{\dfrac{3.00}g}=0.553$ s ;; In $\Rp$ the floor is at rest: free fall of 3.00 m from rest.
+X The square root is missing. | This is a uniform motion at the speed of the elevator. | The factor 2 is missing.
+D In $\Rp$: $3.00=\tfrac12gt^2\ \Rightarrow\ t=0.782\ \text{s}$
+Q Speed of the bolt at the floor, for the passenger? ;; $gt=7.67$ m/s | $gt-2.50=5.17$ m/s | $gt+2.50=10.2$ m/s | $2.50$ m/s ;; In $\Rp$ the bolt starts from rest: $9.80\times0.782=7.67$ m/s, downwards.
+X This is what the observer on the ground sees. | The velocity of the elevator does not count for the passenger. | This is the speed of the elevator.
+D $|\VR{M}|=gt=7.67\ \text{m/s}$ (downwards)
+Q And for the observer on the landing, who is at rest in $\R$? ;; 5.17 m/s down | 10.2 m/s down | 7.67 m/s down | 2.50 m/s up ;; $\VA{M}=\VR{M}+\vec V_e$: 7.67 down and 2.50 up, so 5.17 m/s down.
+X The elevator goes up, so its velocity is subtracted from the fall. | This is the relative velocity. | The bolt has reversed since the start.
+D $\VA{M}=\VR{M}+\vec V_e=(-7.67+2.50)\,\uz=-5.17\,\uz\ \text{m/s}$
+Q Displacement of the bolt for the observer on the landing? ;; $3.00-1.96=1.04$ m down | $3.00$ m down | $3.00+1.96=4.96$ m down | $1.96$ m down ;; The floor has risen $2.50\times0.782=1.96$ m to meet the bolt. Check: $2.50t-\frac12gt^2=-1.04$ m.
+X This is the displacement in the elevator. | The floor comes up, it does not go down. | This is the displacement of the elevator, upwards.
+D $\Delta z=2.50t-\tfrac12gt^2=1.96-3.00=-1.04\ \text{m}$
+Q For this observer the bolt first rises 0.32 m, then falls. Distance covered in $\R$? ;; 1.68 m | 1.04 m | 3.00 m | 1.36 m ;; Up 0.32 m, then down $0.32+1.04=1.36$ m: 1.68 m in total. The distance depends on the frame: it is 3.00 m in the elevator.
+X This is the displacement. | This is the distance in the elevator. | This is only the way down.
+D Top: $\dfrac{2.50^2}{2g}=0.32\ \text{m}$. Distance: $0.32+(0.32+1.04)=1.68\ \text{m}$
 
 # 3.19 | 2 | Crossing a moving walkway
 S A walkway of width $a$ moves at $V_t$. A player runs at speed $V$ relative to it.
