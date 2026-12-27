@@ -80,11 +80,13 @@ with sync_playwright() as p:
         if pg.evaluate("store.pts") != pts: bad.append("points twice for the same exercise")
         # filter, end of a selection, play again, reset
         pg.evaluate("()=>{store.done={};store.pts=0;store.order=queue();save();load()}")
-        ids = lambda: pg.evaluate("[run.ex.ch,run.ex.stars]")
-        pg.click(".pick"); pg.get_by_role("button", name="Relative motion").click(); pg.locator(".chipb", has_text="(*)").first.click()
+        ids = lambda: pg.evaluate("[DATA[run.ex.ch].short,run.ex.stars]")
+        # the smallest group of exercises that share a chapter and a level
+        ch, lv, many = pg.evaluate("Object.values(Object.groupBy(ALL,e=>e.ch+' '+e.stars)).map(l=>[DATA[l[0].ch].short,l[0].stars,l.length]).sort((a,b)=>a[2]-b[2])[0]")
+        pg.click(".pick"); pg.get_by_role("button", name=ch).click(); pg.locator(".chipb", has_text="(" + "*" * lv + ")").first.click()
         pg.locator("dialog .next").click(); pg.wait_for_selector("dialog", state="detached")
-        for n in range(2):
-            if ids() != [2, 1]: bad.append(f"filter shows {ids()}")
+        for n in range(many):
+            if ids() != [ch, lv]: bad.append(f"filter shows {ids()}")
             while not pg.locator(".prize").count():
                 pg.locator(".tile").first.click()
                 if pg.inner_text(".next") == "Next step": pg.click(".next")
@@ -94,7 +96,7 @@ with sync_playwright() as p:
         if "Selection finished" not in pg.inner_text("h1"): bad.append("progress lost after reload")
         pg.screenshot(path=f"/tmp/end{w}.png")
         pg.get_by_role("button", name="Play this selection again").click()
-        if ids() != [2, 1] or pg.evaluate("Object.keys(store.done).length"): bad.append("play again")
+        if ids() != [ch, lv] or pg.evaluate("Object.keys(store.done).length"): bad.append("play again")
         pg.click(".pick"); pg.screenshot(path=f"/tmp/filter{w}.png")
         if pg.evaluate("document.documentElement.scrollWidth>innerWidth"): bad.append("filter overflow")
         pg.get_by_role("button", name="Reset progress").click(); pg.screenshot(path=f"/tmp/reset{w}.png"); pg.get_by_role("button", name="Yes, erase").click(); pg.wait_for_selector("dialog", state="detached")

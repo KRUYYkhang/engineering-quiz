@@ -2,7 +2,7 @@
 
 # 2.1 | 1 | Runner on a straight track
 S A runner goes from $x=-40$ m ($t=0$) to $x=120$ m ($t=20$ s), then back to $x=30$ m ($t=35$ s).
-F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;@1 k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -30 38 145 0 0 → 20 s;@2 vb 115 62 -85 0 ~20 → 35 s
+F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -30 38 145 0 0 → 20 s;@2 vb 115 62 -85 0 ~20 → 35 s
 Q Take $Ox$ along the track. What is the total displacement $\Delta x$? ;; $x_{final}-x_{initial}=+70$ m | $160+90=+250$ m | $30-120=-90$ m | $x_{final}=+30$ m ;; Displacement compares only the last position with the first one. What happens in between does not count: $30-(-40)=+70$ m.
 X This adds the lengths of the two legs. It is the distance, not the displacement. | This is the displacement of the second leg only. | This is the final position. It equals the displacement only if the runner starts at $x=0$.
 D $\Delta x=x(35)-x(0)=30-(-40)=+70\ \text{m}$
@@ -189,7 +189,7 @@ D $d=d_1+d_2+d_3=157+1568+72\approx1.80\ \text{km}$
 
 # 2.11 | 2 | Braking and reaction distance
 S $v_0=25.0$ m/s, obstacle 95.0 m ahead, reaction time 0.750 s, then $a=-6.00$ m/s².
-F =t 2*T;=s (25*t-3*max(0,t-.75)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 {(25-6*max(0,t-.75))/4.2} 0 25 m/s||$\vec v$;r 27 0 1.6 4.4 wall;@1 m 0 -3 6 -3 ~reaction;@2 m 6 -3 20 -3 ~braking;m 0 8 27 8 95 m
+F =t 2*T;=s (25*t-3*max(0,t-.75)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 {(25-6*max(0,t-.75))/4.2} 0 25 m/s||$\vec v$;r 27 0 1.6 4.4 wall;m 0 -3 6 -3 ~reaction;@2 m 6 -3 20 -3 ~braking;m 0 8 27 8 95 m
 Q What happens during the reaction time? ;; Constant velocity, so $v_0t_r=18.75$ m are covered | The car already slows down | Constant velocity, so $v_0/t_r=33$ m are covered | The car does not move ;; The driver has not touched the brake yet, so $a=0$: the car covers $25.0\times0.750=18.75$ m.
 X Braking starts only after the reaction time. | Check the units: m/s divided by s is an acceleration. | Without braking, nothing stops the car.
 D $d_r=v_0t_r=25.0\times0.750=18.75\ \text{m}$
@@ -347,7 +347,7 @@ D $d=14.5+8.9+14.5=37.9\ \text{m}$
 
 # 2.18 | 3 | Reaction time and safe stopping
 S A car drives at $v_0=27.0$ m/s. An obstacle appears 95.0 m ahead. The reaction time is $t_r=0.850$ s, then the car brakes with $a=-6.20$ m/s².
-F =t 1.5*T;=s (27*t-3.1*max(0,t-.85)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 6 0 27 m/s||$\vec v$;r 27 0 1.6 4.4 wall;@1 m 0 -3 6 -3 ~0.85 s;m 0 8 27 8 95 m
+F =t 1.5*T;=s (27*t-3.1*max(0,t-.85)**2)*27/95;Z 4;h -4 0 32 0;i car {0+s} 0;v {3.4+s} 2 6 0 27 m/s||$\vec v$;r 27 0 1.6 4.4 wall;m 0 -3 6 -3 ~0.85 s;m 0 8 27 8 95 m
 Q During the reaction time nothing changes. Distance covered? ;; $v_0t_r=23.0$ m | $\dfrac{v_0}{t_r}=31.8$ m | $\frac12v_0t_r=11.5$ m | $27.0$ m ;; The velocity stays 27.0 m/s until the brakes act: $27.0\times0.850=22.95$ m.
 X Check the units: m/s divided by s is not a length. | The factor $\frac12$ belongs to an acceleration from rest. Here $a=0$. | 27.0 m would be covered in 1 s, not in 0.850 s.
 D $d_r=v_0t_r=27.0\times0.850=22.95\ \text{m}$
@@ -404,7 +404,7 @@ D $v_1=-32.7\ \text{m/s},\quad v_2=24.0-32.7=-8.7\ \text{m/s}$
 
 # 2.21 | 3 | Height of a cliff by ear
 S A rock is released from rest at the top of a cliff. The sound of the impact arrives at the top $T=10.0$ s after the release. Speed of sound $c=330$ m/s, $g=9.8$ m/s².
-F =s 5-10*min(1,(T/.65)**2);=q 8.5*max(0,(T-.65)/.35);Z 5;r -9 0 9 10 rock;h 0 0 12 0;i stand -1.5 10;p • 1 {5+s};v 1 9 0 -3.4 rock;@1+ vb 5 0 0 {.01+q} ~sound;m 9 0 9 10 $h=?$
+F =s 5-10*min(1,(T/.65)**2);=q 8.5*max(0,(T-.65)/.35);Z 5;r -9 0 9 10 rock;h 0 0 12 0;i stand -1.5 10;p • 1 {5+s};v 1 9 0 -3.4 rock;vb 5 0 0 {.01+q} ~sound;m 9 0 9 10 $h=?$
 Q What happens during the 10.0 s? ;; The rock falls, then the sound climbs: $t_f+t_s=T$ | The rock falls: $t_f=T$ | The rock falls twice: $2t_f=T$ | The rock falls and the sound climbs at the same time: $t_f-t_s=T$ ;; The sound starts only when the rock hits the ground. The two durations follow each other, so they add up.
 X The sound also needs time to come back. | Going up is done by the sound, at 330 m/s, not by the rock. | The sound cannot start before the impact.
 D $t_f+t_s=T=10.0\ \text{s}$

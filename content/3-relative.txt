@@ -1,95 +1,197 @@
 @ Chapter 3 | Relative motion
 
 # R1 | 1 | Rain seen from a moving car
-S A car drives at 60 km/h. Its driver sees the rain fall at 30° to the horizontal. For the ground, the rain is vertical.
-F Z 4;r -13 -1 11.4 7.8 rain;h -13 -1 6 -1;i car {-10.6+5*T} -1;v 3 5.8 0 -5.8 ground: $\vec V_a$;vg 3 5.8 -10 0 ~$-\vec V_e$;vb 3 5.8 -10 -5.8 ~driver: $\vec V_r$;p • {3-10*T} {5.8-5.8*T};?e -7 0 0 30 30°
-Q What is the entrainment velocity? ;; That of the car, 60 km/h | That of the rain | 0 | $60\cos30°$ ;; The moving frame is the car.
-Q In the velocity triangle, the 30° angle lies between… ;; The relative velocity and the horizontal 60 km/h side | The two vertical sides | The relative velocity and the vertical | The absolute velocity and the horizontal ;; The driver measures it from the horizontal.
-Q Speed of the rain relative to the ground? ;; $60\tan30°=34.6$ km/h | $60/\tan30°=104$ km/h | $60\sin30°=30$ km/h | $60\cos30°=52$ km/h ;; Opposite over adjacent.
-Q Speed relative to the car? ;; $60/\cos30°=69.3$ km/h | $60\cos30°=52$ km/h | $60/\sin30°=120$ km/h | 94.6 km/h ;; The hypotenuse.
+S A car drives at 60 km/h. For the ground, the rain falls vertically. The driver sees it fall at 30° to the horizontal. $\R$: ground, $\Rp$: car, $M$: a drop. Find the speed of the rain in each frame.
+F Z 4;r -13 -1 11.4 7.8 rain;h -13 -1 6 -1;i car {-10.6+5*T} -1;v 3 5.8 0 -5.8 $\VA{M}$;@1+ vg 3 5.8 -10 0 ~$-\vec V_e$;@2 vb 3 5.8 -10 -5.8 ~$\VR{M}$;p • {3-10*T} {5.8-5.8*T};?@2+ e -7 0 0 30 30°
+Q The entrainment velocity $\vec V_e$ is… ;; The velocity of the car relative to the ground, 60 km/h | The velocity of the rain relative to the ground | $\vec0$ | $60\cos30°$ km/h ;; $\Rp$ is attached to the car and in translation. $\vec V_e$ is the velocity, relative to $\R$, of the point of $\Rp$ that coincides with $M$: the same as the car.
+X This is the absolute velocity $\VA{M}$. | It is zero only if $\Rp$ does not move relative to $\R$. | The angle does not change the velocity of the car.
+D $\R$: ground, $\Rp$: car, in translation. $\vec V_e=\vec v(\text{car}/\R)$, horizontal, 60 km/h.
+Q $\VR{M}=\VA{M}-\vec V_e$: a vertical vector minus a horizontal one. In this triangle, the 30° angle is between… ;; $\VR{M}$ and the horizontal side, 60 km/h | $\VA{M}$ and $\vec V_e$ | $\VR{M}$ and $\VA{M}$ | $\VA{M}$ and the horizontal ;; The driver sees $\VR{M}$, and he measures the angle from the horizontal.
+X These two are perpendicular. | This angle is $90°-30°=60°$. | $\VA{M}$ is vertical.
+D Right triangle: horizontal side 60 km/h, vertical side $|\VA{M}|$, hypotenuse $|\VR{M}|$.
+Q Speed of the rain relative to the ground? ;; $60\tan30°=34.6$ km/h | $60/\tan30°=104$ km/h | $60\sin30°=30$ km/h | $60\cos30°=52$ km/h ;; $\tan30°=\dfrac{\text{opposite}}{\text{adjacent}}=\dfrac{|\VA{M}|}{60}$.
+X The vertical side is opposite to 30°: multiply by the tangent. | The sine needs the hypotenuse, not 60. | The cosine needs the hypotenuse too.
+D $|\VA{M}|=60\tan30°=34.6\ \text{km/h}$
+Q Speed relative to the car? ;; $\dfrac{60}{\cos30°}=69.3$ km/h | $60\cos30°=52$ km/h | $\dfrac{60}{\sin30°}=120$ km/h | $60+34.6=94.6$ km/h ;; $\cos30°=\dfrac{60}{|\VR{M}|}$. Check: $\sqrt{60^2+34.6^2}=69.3$ km/h. The hypotenuse is the longest side.
+X The hypotenuse cannot be shorter than a side. | 60 km/h is adjacent to the angle: cosine, not sine. | Perpendicular vectors do not add as numbers.
+D $|\VR{M}|=\dfrac{60}{\cos30°}=69.3\ \text{km/h}$
 
 # R2 | 1 | Wind seen from a moving car
-S Driving north at 50 km/h, the wind seems to blow from the east. At 80 km/h it seems to blow from the north-east. The true wind $\vec W$ is the same. ($x$ east, $y$ north.)
-F Z 4;R 0 -5 0 8;i cartop 0 {-3+5*T} 90;vg 0 {-1.6+5*T} 0 4 $\vec V_e$: car, north;t -6 3 $\vec W=?$;vk 8 0 0 2.6 N;vk 8 0 2.6 0 E;vk 8 0 -2.6 0 W
-Q What does the instrument measure? ;; $\vec W-\vec v_{car}$ | $\vec W+\vec v_{car}$ | $\vec W$ | $\vec v_{car}-\vec W$ ;; Velocity of the air relative to the car.
-Q First reading: the apparent wind goes due west. So… ;; $W_y=50$ km/h | $W_y=0$ | $W_x=-50$ km/h | $W_x=0$ ;; No north–south part: $W_y-50=0$.
-Q Second reading: from the north-east, so towards the south-west. Then… ;; $W_x=W_y-80$ | $W_x=-(W_y-80)$ | $W_x=0$ | $W_x=-80$ ;; Equal west and south parts.
-Q So $\vec W$ is… ;; $(-30,\,50)$ km/h | $(-50,\,30)$ km/h | $(30,\,50)$ km/h | $(-30,\,-30)$ km/h ;; $W_x=50-80$.
-Q Speed and direction? ;; 58.3 km/h, towards 31° west of north | 58.3 km/h, towards 31° north of west | 80 km/h, towards the west | 20 km/h, towards the north ;; $\sqrt{30^2+50^2}$, $\tan\varphi=30/50$.
+S A driver goes north. At 50 km/h, the wind seems to blow from the east. At 80 km/h, it seems to blow from the north-east. The real wind $\vec W$ is the same. $\ux$: east, $\uy$: north. $\R$: ground, $\Rp$: car. Find $\vec W$.
+F Z 4;R 0 -5 0 8;i cartop 0 {-3+5*T} 90;vg 0 {-1.6+5*T} 0 4 $\vec V_e$: car, north;@1..4+ t -6 3 $\vec W=?$;vk 8 0 0 2.6 N;vk 8 0 2.6 0 E;vk 8 0 -2.6 0 W;@4+ vk -1 -1 -1.8 3 $\vec W$
+Q What does the driver feel? ;; $\vec W-\vec v_{car}$ | $\vec W+\vec v_{car}$ | $\vec W$ | $\vec v_{car}-\vec W$ ;; The air is the moving object $M$: $\VA{M}=\vec W$ and $\vec V_e=\vec v_{car}$. He feels $\VR{M}$.
+X The velocity of the car is subtracted. | This is the wind for somebody at rest on the ground. | This is the opposite vector.
+D $M$: the air. $\VR{M}=\VA{M}-\vec V_e=\vec W-\vec v_{car}$
+Q First reading, at 50 km/h: the apparent wind goes due west. So… ;; $W_y=50$ km/h | $W_y=0$ | $W_x=-50$ km/h | $W_x=0$ ;; $\VR{M}=W_x\,\ux+(W_y-50)\,\uy$ has no north component, so $W_y-50=0$.
+X It is $W_y-50$ that is zero, not $W_y$. | This reading says nothing about the value of $W_x$, only its sign. | The apparent wind goes west: $W_x$ is not zero.
+D $\VR{M}=W_x\,\ux+(W_y-50)\,\uy\ \Rightarrow\ W_y=50\ \text{km/h}$
+Q Second reading, at 80 km/h: from the north-east means towards the south-west. So… ;; $W_x=W_y-80$ | $W_x=-(W_y-80)$ | $W_x=0$ | $W_x=-80$ ;; The two components of $\VR{M}$ are equal, and both negative: $W_x=W_y-80$.
+X This is a wind from the north-west or the south-east. | Then the apparent wind would be along the north–south line. | The equality is between $W_x$ and $W_y-80$.
+D $\VR{M}=W_x\,\ux+(W_y-80)\,\uy$ towards the south-west: $W_x=W_y-80<0$
+Q So $\vec W$ is… ;; $-30\,\ux+50\,\uy$ km/h | $-50\,\ux+30\,\uy$ km/h | $30\,\ux+50\,\uy$ km/h | $-30\,\ux-30\,\uy$ km/h ;; $W_y=50$ and $W_x=50-80=-30$.
+X The two components have been exchanged. | The first reading says that $W_x<0$. | This is the apparent wind of the second reading.
+D $\vec W=-30\,\ux+50\,\uy\ \text{km/h}$
+Q Speed and direction of the real wind? ;; 58.3 km/h, towards 31° west of north | 58.3 km/h, towards 31° north of west | 80 km/h, towards the west | 20 km/h, towards the north ;; $\sqrt{30^2+50^2}=58.3$ km/h. It goes to the north-west side: $\tan\varphi=\dfrac{30}{50}$ from the north, 31°.
+X 31° is measured from the north, not from the west. | $30+50$: components do not add as numbers. | $50-30$: same error.
+D $|\vec W|=58.3\ \text{km/h},\quad\varphi=\arctan\dfrac{30}{50}=31°$ west of north (the wind blows from the south-south-east)
 
 # R3 | 2 | Swimmer crossing a river
-S Width $L=0.25$ km, current $V=1$ km/h, swimmer $v=2$ km/h relative to the water.
-F Z 5;r -1.6 0 11 5 river 0;p A 0 0;p A' 0 5;T •;p • {2.5*T} {5*T};vb 0 0 0 3.2 ~$\vec v$;vg 4.5 2.5 2.2 0 $\vec V$;m 8 0 8 5 $L$;vk 10.8 1 1.7 0 $\vec u_x$;vk 10.8 1 0 1.7 $\vec u_y$
-Q Moving frame and entrainment velocity? ;; The water, $V\ux$ | The swimmer, $v\uy$ | The banks, $\vec0$ | The water, $v\uy$ ;; The water translates relative to the banks.
-Q He heads straight across. Absolute velocity? ;; $V\ux+v\uy$ | $v\uy$ | $(V+v)\ux$ | $v\uy-V\ux$ ;; Speed $\sqrt5=2.24$ km/h.
-Q Crossing time? ;; 7.5 min | 6.7 min | 15 min | 5.0 min ;; $0.25/2=0.125$ h.
-Q Drift, and path? ;; 125 m, straight line $x=\frac Vv\,y$ | 250 m, straight line | 125 m, parabola | 62.5 m, straight line ;; Half the width, since $V/v=\frac12$.
-Q To arrive exactly opposite, his heading is… ;; 30° upstream | 30° downstream | 26.6° upstream | 60° upstream ;; $v\sin\beta=V$, so $\sin\beta=\frac12$.
-Q Crossing time then? ;; 8.7 min | 7.5 min | 15 min | 6.5 min ;; $0.25/(2\cos30°)=0.144$ h.
-Q Heading for the shortest crossing? ;; Perpendicular to the banks | 30° upstream | 30° downstream | Along the current ;; Only the crossing component counts, and it is largest there.
+S A river of width $L=0.25$ km flows at $V=1$ km/h along $\ux$. A swimmer swims at $v=2$ km/h relative to the water. $\R$: banks, $\Rp$: water, $M$: swimmer.
+F Z 5;r -1.6 0 11 5 river 0;p A 0 0;p A' 0 5;T •;p • {2.5*T} {5*T};vb 0 0 0 3.2 ~$\vec v$;@1+ vg 4.5 2.5 2.2 0 $\vec V$;m 8 0 8 5 $L$;vk 10.8 1 1.7 0 $\vec u_x$;vk 10.8 1 0 1.7 $\vec u_y$;@2+ v 0 0 1.6 3.2 $\VA{M}$
+Q Which frame moves, and what is the entrainment velocity? ;; The water, $V\ux$ | The swimmer, $v\uy$ | The banks, $\vec0$ | The water, $v\uy$ ;; The water is in uniform translation relative to the banks: every point of it has the velocity $V\,\ux$.
+X This is the relative velocity of the swimmer. | The banks are the fixed frame $\R$. | $v$ is the speed of the swimmer, not of the water.
+D $\Rp$: water, in uniform translation. $\vec V_e=V\,\ux$
+Q First attempt: he points straight across, $\VR{M}=v\,\uy$. $\VA{M}$ is… ;; $V\ux+v\uy$ | $v\uy$ | $(V+v)\ux$ | $v\uy-V\ux$ ;; $\VA{M}=\VR{M}+\vec V_e$. Its magnitude is $\sqrt{V^2+v^2}=\sqrt5=2.24$ km/h.
+X The water carries him along $\ux$. | The two velocities are perpendicular. | The entrainment velocity is added.
+D $\VA{M}=\VR{M}+\vec V_e=V\,\ux+v\,\uy$
+Q Crossing time? ;; $\dfrac Lv=7.5$ min | $\dfrac L{\sqrt{V^2+v^2}}=6.7$ min | $\dfrac LV=15$ min | $\dfrac L{V+v}=5.0$ min ;; Only the component along $\uy$ crosses the river: $0.25/2=0.125$ h.
+X This speed goes with the inclined path, longer than $L$. | The current does not cross the river. | The two velocities do not add as numbers.
+D $y=vt=L\ \Rightarrow\ t=\dfrac Lv=0.125\ \text{h}=7.5\ \text{min}$
+Q Drift, and path in $\R$? ;; 125 m, straight line $x=\frac Vv\,y$ | 250 m, straight line | 125 m, parabola | 62.5 m, straight line ;; $x=Vt=1\times0.125=0.125$ km. Both velocities are constant, so the path is straight: $x=\dfrac Vv\,y$.
+X The current is half of his speed, so the drift is $L/2$. | A curve would need an acceleration. | The drift is $\frac VvL=\frac L2=125$ m.
+D $x=Vt,\ y=vt\ \Rightarrow\ x=\dfrac Vv\,y$, drift $\dfrac{VL}v=125$ m
+Q Second attempt: he wants to arrive exactly opposite. Angle $\beta$ of $\VR{M}$ with $\uy$? ;; $\arcsin\frac Vv=30°$ upstream | $30°$ downstream | $\arctan\frac Vv=26.6°$ upstream | $\arccos\frac Vv=60°$ upstream ;; $\VA{M}$ must have no component along $\ux$: $V-v\sin\beta=0$.
+X Then the current and his own motion add. | $v$ is the hypotenuse, so it is a sine. | 60° is the angle with the banks, not with $\uy$.
+D $V-v\sin\beta=0\ \Rightarrow\ \sin\beta=\dfrac Vv=\dfrac12\ \Rightarrow\ \beta=30°$
+Q Crossing time in this case? ;; $\dfrac L{v\cos\beta}=8.7$ min | $\dfrac Lv=7.5$ min | $\dfrac L{v\sin\beta}=15$ min | $\dfrac{L\cos\beta}v=6.5$ min ;; The component along $\uy$ is only $v\cos30°=1.73$ km/h.
+X A part of $v$ is used against the current. | The component across uses the cosine of $\beta$. | The cosine divides: the time is longer.
+D $t=\dfrac L{v\cos\beta}=\dfrac{0.25}{1.73}=0.144\ \text{h}=8.7\ \text{min}$
+Q Which heading gives the shortest crossing time? ;; Perpendicular to the banks | 30° upstream | 30° downstream | Along the current ;; $t=\dfrac L{v\cos\beta}$ is smallest for $\cos\beta=1$. The current changes the drift, not the time.
+X This is the heading for no drift. It costs 1.2 min. | A part of $v$ is lost along the banks. | He would never cross.
+D $t=\dfrac L{v\cos\beta}\ge\dfrac Lv$: shortest for $\beta=0$.
 
 # R4 | 2 | Projectiles fired at a moving target
-S A fixed gun fires projectiles at velocity $v$, one every $T$. The target flees along the same line at $v_0<v$. Find the interval $T'$ between two hits.
+S A fixed gun fires projectiles at the constant speed $v$, one every $T$. The target flees along the same line at $v_0<v$. $\R$: ground, $\Rp$: target. Find the time $T'$ between two hits.
 F Z 5;h -3 0 28 0;i cannon -1 0;p • {6+6*T} .7;p • {11+6*T} .7;i target {20+5*T} 0;v {11+6*T} .7 3.4 0 $\vec v$;v {6+6*T} .7 3.4 0 $\vec v$;vg {21.4+5*T} 2.4 3 0 $\vec v_0$;m {6+6*T} -2 {11+6*T} -2 ~?
-Q Distance between two successive projectiles? ;; $vT$ | $v_0T$ | $(v-v_0)T$ | $(v+v_0)T$ ;; Both have the same speed, so it stays constant.
-Q Speed of a projectile relative to the target? ;; $v-v_0$ | $v+v_0$ | $v$ | $v_0$ ;; Same direction.
-Q When the first one hits, the second still has $vT$ to cover in the target's frame. So… ;; $T'=\dfrac{vT}{v-v_0}$ | $T'=\dfrac{(v-v_0)T}{v}$ | $T'=T$ | $T'=\dfrac{vT}{v+v_0}$ ;; Distance over relative speed.
-Q Check: compare $T'$ with $T$. ;; $T'>T$, and $T'\to\infty$ when $v_0\to v$ | $T'<T$ | $T'=T$ always | $T'\to0$ when $v_0\to v$ ;; A Doppler effect: hits come less often on a fleeing target.
+Q In $\R$, distance between two successive projectiles? ;; $vT$ | $v_0T$ | $(v-v_0)T$ | $(v+v_0)T$ ;; When the second one leaves, the first one has already covered $vT$. They have the same speed, so this distance stays constant.
+X This is the distance covered by the target during $T$. | The target plays no role between two projectiles. | Same reason.
+D $\delta=vT$ (constant, same speed for all the projectiles)
+Q Speed of a projectile in the frame $\Rp$ of the target? ;; $v-v_0$ | $v+v_0$ | $v$ | $v_0$ ;; $\VR{M}=\VA{M}-\vec V_e$, and both go the same way: $v-v_0$.
+X This is for a target that comes towards the gun. | This is the speed in $\R$. | This is the speed of the target.
+D $\VR{M}=(v-v_0)\,\ux$, with $\vec V_e=v_0\,\ux$
+Q At the first hit, the second projectile is still at the distance $vT$. In $\Rp$ the target is at rest, so… ;; $T'=\dfrac{vT}{v-v_0}$ | $T'=\dfrac{(v-v_0)T}{v}$ | $T'=T$ | $T'=\dfrac{vT}{v+v_0}$ ;; Distance over relative speed.
+X The fraction is upside down. | This would need a target at rest. | This is a target that comes closer.
+D $T'=\dfrac{vT}{v-v_0}$
+Q Compare $T'$ with $T$: ;; $T'>T$, and $T'\to\infty$ when $v_0\to v$ | $T'<T$ | $T'=T$ always | $T'\to0$ when $v_0\to v$ ;; $\dfrac{T'}T=\dfrac1{1-v_0/v}>1$. The hits come less often on a fleeing target: this is a Doppler effect. For $v_0\to v$ the projectiles hardly catch it.
+X This happens when the target comes closer. | Only if $v_0=0$. | When $v_0\to v$ the relative speed tends to 0, so the time becomes infinite.
+D $\dfrac{T'}T=\dfrac{v}{v-v_0}>1,\quad T'\to\infty\ \text{when}\ v_0\to v$
 
 # R5 | 2 | Falling ball seen from two cars
-S A ball is dropped from height $H$ above $O$ at $t=0$. Car 1 passes $O$ at $t=0$ at constant $v_0$. Car 2 starts from $O$ at rest with constant $a_0$. Both go towards $+x$.
+S A ball $M$ is released from rest at the height $H$ above $O$ at $t=0$. Car 1 passes $O$ at $t=0$ with the constant velocity $v_0\,\ux$. Car 2 starts from $O$ at $t=0$, from rest, with the constant acceleration $a_0\,\ux$. $\uy$ points up. Describe the motion of $M$ for each driver.
 F Z 4;h -5 0 20 0;p O 0 0;T •;p • 0 {9-9*T*T};vp 0 9 0 -3.4 $\vec g$;i car {10*T} 0;vg {3.4+10*T} 1.6 5 0 $\vec v_0$ or $\vec a_0$;m -2.6 0 -2.6 9 $H$
-Q Is the frame of car 1 Galilean? ;; Yes, uniform translation | No, it moves | No, it rotates | Only at $t=0$ ;; The frame of car 2 is not: it accelerates.
-Q In car 1's frame, the ball is at… ;; $x'=-v_0t,\ y=H-\frac12gt^2$ | $x'=+v_0t,\ y=H-\frac12gt^2$ | $x'=0,\ y=H-\frac12gt^2$ | $x'=-v_0t,\ y=H$ ;; The ball seems to go backwards.
-Q Its path in that frame? ;; A parabola, $y=H-\dfrac{gx'^2}{2v_0^2}$ | A straight line | A vertical line | A circle ;; Relative acceleration $\vec g$.
-Q In car 2's frame, $x'$ is… ;; $-\frac12a_0t^2$ | $-a_0t$ | $+\frac12a_0t^2$ | 0 ;; Relative acceleration $\vec g-\vec a_0$, starting from rest.
-Q So the path in that frame is… ;; A straight line, $y=H+\dfrac g{a_0}x'$ | A parabola | A circle | A vertical line ;; $x'$ and $y-H$ are both proportional to $t^2$.
-Q Landing points relative to cars 1 and 2? ;; $-v_0\sqrt{\frac{2H}g}$ and $-\frac{a_0H}g$ | $-v_0\sqrt{\frac{2H}g}$ and $-\frac{2a_0H}g$ | 0 and 0 | $-\frac{v_0H}g$ and $-\frac{a_0H}g$ ;; In both cases it lands at $t=\sqrt{2H/g}$.
+Q Is the frame of car 1 Galilean, like the ground? ;; Yes: it is in uniform translation | No, because it moves | No, because it rotates | Only at $t=0$ ;; A frame in uniform translation relative to a Galilean frame is Galilean. The frame of car 2 is not: it accelerates.
+X To move is not a problem. To accelerate or to turn is. | The car goes straight. | Its velocity stays constant.
+D $\Rp_1$: uniform translation, $\vec a_e=\vec0$. $\Rp_2$: accelerated translation, $\vec a_e=a_0\,\ux$. In both, $\Om=\vec0$ so $\vec a_c=\vec0$.
+Q Position of the ball in the frame of car 1? ;; $x'=-v_0t,\ y=H-\frac12gt^2$ | $x'=+v_0t,\ y=H-\frac12gt^2$ | $x'=0,\ y=H-\frac12gt^2$ | $x'=-v_0t,\ y=H$ ;; In $\R$: $x=0$ and $y=H-\frac12gt^2$. The car is at $v_0t$, so $x'=0-v_0t$.
+X The ball stays behind the car: $x'<0$. | This is the position in $\R$. | The ball falls in every frame.
+D $x'=x-v_0t=-v_0t,\quad y'=H-\tfrac12gt^2$
+Q So its path for driver 1 is… ;; A parabola, $y=H-\dfrac{gx'^2}{2v_0^2}$ | A straight line | A vertical line | A circle ;; $t=-\dfrac{x'}{v_0}$ in $y'$. The relative acceleration is $\vec g$, like a ball thrown backwards at $v_0$.
+X $y'$ depends on $t^2$ and $x'$ on $t$. | This is the path in $\R$. | A parabola needs only a constant acceleration.
+D $t=-\dfrac{x'}{v_0}\ \Rightarrow\ y'=H-\dfrac{g\,x'^2}{2v_0^2}$: a parabola
+Q In the frame of car 2, $x'$ is… ;; $-\frac12a_0t^2$ | $-a_0t$ | $+\frac12a_0t^2$ | 0 ;; The car is at $\frac12a_0t^2$, and the ball stays at $x=0$.
+X This is a velocity. | The ball stays behind the car. | This is $x$ in $\R$.
+D $x'=0-\tfrac12a_0t^2,\quad y'=H-\tfrac12gt^2$
+Q So the path for driver 2 is… ;; A straight line, $y=H+\dfrac g{a_0}x'$ | A parabola | A circle | A vertical line ;; $x'$ and $y'-H$ are both proportional to $t^2$, so they are proportional to each other. The relative acceleration $\vec g-\vec a_0$ is constant and the ball starts from rest: straight line.
+X A parabola needs an initial velocity that is not parallel to the acceleration. | Nothing turns here. | This is the path in $\R$.
+D $t^2=-\dfrac{2x'}{a_0}\ \Rightarrow\ y'=H+\dfrac g{a_0}\,x'$: a straight line
+Q Where does the ball land, in the frames of car 1 and car 2? ;; $-v_0\sqrt{\frac{2H}g}$ and $-\frac{a_0H}g$ | $-v_0\sqrt{\frac{2H}g}$ and $-\frac{2a_0H}g$ | 0 and 0 | $-\frac{v_0H}g$ and $-\frac{a_0H}g$ ;; $y'=0$ at $t=\sqrt{2H/g}$ in both frames. Then $x'_1=-v_0t$ and $x'_2=-\frac12a_0t^2=-\dfrac{a_0H}g$.
+X $\frac12a_0t^2=\frac12a_0\cdot\frac{2H}g$: the factor 2 cancels. | This is the landing point in $\R$. | The time is a square root.
+D $t=\sqrt{\dfrac{2H}g}:\quad x'_1=-v_0\sqrt{\dfrac{2H}g},\quad x'_2=-\dfrac{a_0H}g$
 
 # R6 | 3 | Two cyclists on a track
-S A is on a half-circle of radius 50 m, at 40° above the horizontal: 7 m/s, gaining 0.5 m/s². B is on the straight upper lane: 8.5 m/s to the right, gaining 0.7 m/s². Both clockwise.
-F =a 60-45*T;=x 50*cd(a);=y 50*sd(a);=s -58+46*T;Z 5;O .4444;R -70 50 0 50;R 0 -50 -40 -50;A 0 0 50 -90 90;i biketop {s} 50 0;i biketop {x} {y} {a-90};d 0 0 {x} {y};d 0 0 40 0;v {x} {y} {30*sd(a)} {-30*cd(a)} $\vec v_A$;v {s} 50 30 0 $\vec v_B$;t 10 24 50 m;?e 0 0 0 40 40°
-Q Direction of $\vec v_A$? ;; $(\sin40°,\,-\cos40°)$ | $(\cos40°,\,\sin40°)$ | $(-\sin40°,\,\cos40°)$ | $(\cos40°,\,-\sin40°)$ ;; Perpendicular to the radius, clockwise.
-Q $\vec v_A=(4.5,\,-5.4)$. So $\vec v_{A/B}$ is… ;; $(-4.0,\,-5.4)$ m/s | $(13.0,\,-5.4)$ m/s | $(4.0,\,5.4)$ m/s | $(-4.0,\,0)$ m/s ;; Subtract $(8.5,\,0)$: 6.7 m/s, 53° below $-x$.
-Q $a_n$ of A? ;; 0.98 m/s² | 0.14 m/s² | 0.50 m/s² | 9.8 m/s² ;; $49/50$, towards the centre.
-Q $\vec a_A$? ;; $(-0.43,\,-1.01)$ m/s² | $(1.07,\,0.25)$ m/s² | $(0.32,\,-0.38)$ m/s² | $(-0.75,\,-0.63)$ m/s² ;; $0.5(0.64,\,-0.77)-0.98(0.77,\,0.64)$.
-Q $\vec a_{A/B}$? ;; $(-1.13,\,-1.01)$, 1.52 m/s² | $(0.27,\,-1.01)$, 1.05 m/s² | $(-0.43,\,-1.01)$, 1.10 m/s² | $(1.13,\,1.01)$, 1.52 m/s² ;; Subtract $(0.7,\,0)$.
-Q Is there a Coriolis term? ;; No, B's frame translates: $\vec\Omega=\vec0$ | Yes, because A turns | Yes, because B accelerates | No, because A is slow ;; Coriolis needs a rotating frame, not a turning object.
+S Two cyclists ride clockwise on a track. $A$ is on the half-circle of radius 50 m, at 40° above the horizontal: speed 7 m/s, increasing by 0.5 m/s². $B$ is on the straight upper lane: 8.5 m/s to the right, increasing by 0.7 m/s². $\Rp$: frame attached to $B$. Find the velocity and the acceleration of $A$ relative to $B$.
+F =a 60-45*T;=x 50*cd(a);=y 50*sd(a);=s -58+46*T;Z 5;O .4444;R -70 50 0 50;R 0 -50 -40 -50;A 0 0 50 -90 90;i biketop {s} 50 0;i biketop {x} {y} {a-90};d 0 0 {x} {y};d 0 0 40 0;@1+ v {x} {y} {30*sd(a)} {-30*cd(a)} $\vec v_A$;v {s} 50 30 0 $\vec v_B$;t 10 24 50 m;?e 0 0 0 40 40°
+Q Direction of the velocity of $A$? ;; $\sin40°\,\ux-\cos40°\,\uy$ | $\cos40°\,\ux+\sin40°\,\uy$ | $-\sin40°\,\ux+\cos40°\,\uy$ | $\cos40°\,\ux-\sin40°\,\uy$ ;; The velocity is perpendicular to the radius, in the clockwise sense: to the right and down.
+X This is the direction of the radius. | This is the anticlockwise sense. | It is not perpendicular to the radius: the dot product is not zero.
+D $\vec u_t=\sin40°\,\ux-\cos40°\,\uy$, perpendicular to $\vec{OA}$
+Q $\VA{A}=4.5\,\ux-5.4\,\uy$ m/s. So $\VR{A}$ is… ;; $-4.0\,\ux-5.4\,\uy$ m/s | $13.0\,\ux-5.4\,\uy$ m/s | $4.0\,\ux+5.4\,\uy$ m/s | $-4.0\,\ux$ m/s ;; $\Rp$ is in translation with $B$: $\vec V_e=8.5\,\ux$. Subtract it. Magnitude 6.7 m/s, 53° below $-\ux$.
+X The entrainment velocity has been added. | This is the velocity of $B$ relative to $A$. | The $\uy$ component has disappeared.
+D $\VR{A}=\VA{A}-\vec V_e=(4.5-8.5)\,\ux-5.4\,\uy=-4.0\,\ux-5.4\,\uy\ \text{m/s}$
+Q Normal acceleration of $A$? ;; $\dfrac{v_A^2}R=0.98$ m/s² | $\dfrac{v_A}R=0.14$ m/s² | $0.50$ m/s² | $9.8$ m/s² ;; $49/50=0.98$ m/s², towards the centre.
+X The speed must be squared. | This is the tangential part. | This is $g$, or a power of ten lost.
+D $a_n=\dfrac{7^2}{50}=0.98\ \text{m/s}^2$, towards $O$
+Q $\aA{A}=0.5\,\vec u_t+0.98\,\vec u_n$ is… ;; $-0.43\,\ux-1.01\,\uy$ m/s² | $1.07\,\ux+0.25\,\uy$ m/s² | $0.32\,\ux-0.38\,\uy$ m/s² | $-0.75\,\ux-0.63\,\uy$ m/s² ;; $0.5(0.643,-0.766)+0.98(-0.766,-0.643)$. The centre is down to the left of $A$.
+X Here $\vec u_n$ points away from the centre. | This is the tangential part alone. | This is the normal part alone.
+D $\aA{A}=(0.32-0.75)\,\ux+(-0.38-0.63)\,\uy=-0.43\,\ux-1.01\,\uy\ \text{m/s}^2$
+Q $\aR{A}$? ;; $-1.13\,\ux-1.01\,\uy$: 1.52 m/s² | $0.27\,\ux-1.01\,\uy$: 1.05 m/s² | $-0.43\,\ux-1.01\,\uy$: 1.10 m/s² | $1.13\,\ux+1.01\,\uy$: 1.52 m/s² ;; $\vec a_e=0.7\,\ux$, the acceleration of $B$. Subtract it.
+X $\vec a_e$ has been added. | $\vec a_e$ has been forgotten: $B$ speeds up. | This is the opposite vector.
+D $\aR{A}=\aA{A}-\vec a_e=(-0.43-0.7)\,\ux-1.01\,\uy=-1.13\,\ux-1.01\,\uy\ \text{m/s}^2$
+Q Why is there no Coriolis acceleration? ;; $\Rp$ is in translation: $\Om=\vec0$ | There is one, because $A$ turns | There is one, because $B$ accelerates | $A$ is too slow ;; $\vec a_c=2\,\Om\wedge\VR{A}$. It needs a frame that rotates. Here $\Rp$ follows $B$ on a straight lane.
+X The rotation of the object is already in $\aA{A}$. | An accelerated translation gives $\vec a_e$, not $\vec a_c$. | The reason is $\Om=\vec0$, not the size of the velocity.
+D $B$ goes straight, so $\Om=\vec0$ and $\vec a_c=2\,\Om\wedge\VR{A}=\vec0$
 
 # R7 | 3 | Circle and diameter
-S A and B have the same constant speed $v$. A rides clockwise on a circle; B rides to the right along the diameter. The radius to A makes the angle $\theta$ with the left half of the diameter.
-F =a 12+75*T;=x -5*cd(a);=y 5*sd(a);=b -4+5.6*T;Z 5;O .3;C 0 0 5;l -5 0 5 0;p A {x} {y};d 0 0 {x} {y};p B {b} 0;v {x} {y} {2.4*sd(a)} {2.4*cd(a)} ~$\vec v_A$;v {b} 0 2.4 0 ~$\vec v_B$;e 0 0 {180-a} 180 $\theta$
-Q $\vec v_A$? ;; $v(\sin\theta,\,\cos\theta)$ | $v(\cos\theta,\,\sin\theta)$ | $v(-\sin\theta,\,\cos\theta)$ | $v(\sin\theta,\,-\cos\theta)$ ;; Perpendicular to the radius. Check $\theta=0$: straight up.
-Q $\vec v_{A/B}$? ;; $v(\sin\theta-1,\,\cos\theta)$ | $v(\sin\theta+1,\,\cos\theta)$ | $v(\sin\theta,\,\cos\theta-1)$ | $v(1-\sin\theta,\,-\cos\theta)$ ;; Subtract $v\ux$.
-Q Magnitude? ;; $v\sqrt{2(1-\sin\theta)}$ | $v\sqrt{2(1+\sin\theta)}$ | $v\sqrt2$ | $v(1-\sin\theta)$ ;; $(\sin\theta-1)^2+\cos^2\theta=2-2\sin\theta$.
-Q When is it zero? ;; $\theta=90°$, A at the top | $\theta=0$ | $\theta=45°$ | Never ;; There both go to the right at speed $v$.
+S Two cyclists have the same constant speed $v$. $A$ rides clockwise on a circle. $B$ rides to the right along a diameter. $\theta$ is the angle between the left half of the diameter and the radius $OA$. $\Rp$: frame attached to $B$. Find the velocity of $A$ relative to $B$.
+F =a 12+75*T;=x -5*cd(a);=y 5*sd(a);=b -4+5.6*T;Z 5;O .3;C 0 0 5;l -5 0 5 0;p A {x} {y};d 0 0 {x} {y};p B {b} 0;@1+ v {x} {y} {2.4*sd(a)} {2.4*cd(a)} ~$\vec v_A$;v {b} 0 2.4 0 ~$\vec v_B$;e 0 0 {180-a} 180 $\theta$
+Q $\VA{A}$? ;; $v(\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\cos\theta\,\ux+\sin\theta\,\uy)$ | $v(-\sin\theta\,\ux+\cos\theta\,\uy)$ | $v(\sin\theta\,\ux-\cos\theta\,\uy)$ ;; $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)$, and the velocity is perpendicular to it. Check: at $\theta=0$, $A$ is on the left and goes straight up.
+X At $\theta=0$ this points along the radius. | At the top this would go to the left: anticlockwise. | At $\theta=0$ this goes down.
+D $\vec{OA}=R(-\cos\theta\,\ux+\sin\theta\,\uy)\ \Rightarrow\ \VA{A}=R\dot\theta(\sin\theta\,\ux+\cos\theta\,\uy),\quad R\dot\theta=v$
+Q $\VR{A}$, with $\vec V_e=v\,\ux$? ;; $v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$ | $v[(\sin\theta+1)\,\ux+\cos\theta\,\uy]$ | $v[\sin\theta\,\ux+(\cos\theta-1)\,\uy]$ | $v[(1-\sin\theta)\,\ux-\cos\theta\,\uy]$ ;; Subtract the velocity of $B$, which is along $\ux$ only.
+X $\vec V_e$ has been added. | $B$ moves along $\ux$, not $\uy$. | This is the velocity of $B$ relative to $A$.
+D $\VR{A}=\VA{A}-v\,\ux=v[(\sin\theta-1)\,\ux+\cos\theta\,\uy]$
+Q Its magnitude? ;; $v\sqrt{2(1-\sin\theta)}$ | $v\sqrt{2(1+\sin\theta)}$ | $v\sqrt2$ | $v(1-\sin\theta)$ ;; $(\sin\theta-1)^2+\cos^2\theta=2-2\sin\theta$, because $\sin^2\theta+\cos^2\theta=1$.
+X The double product is $-2\sin\theta$. | This is right only at $\theta=0$. | The $\uy$ component has been forgotten.
+D $|\VR{A}|=v\sqrt{2(1-\sin\theta)}$
+Q For which $\theta$ is it zero? ;; $\theta=90°$, A at the top | $\theta=0$ | $\theta=45°$ | Never ;; $\sin\theta=1$: $A$ is at the top. Both go to the right at the speed $v$.
+X There $A$ goes up and $B$ to the right: $v\sqrt2$. | $1-\sin45°$ is not zero. | $\sin\theta$ can be equal to 1.
+D $|\VR{A}|=0\ \Leftrightarrow\ \sin\theta=1\ \Leftrightarrow\ \theta=90°$
 
 # R8 | 3 | Two boats on circular arcs
-S A: 15 m/s up, slowing at 3 m/s², on an arc of radius 50 m centred to its left. B: 10 m/s down, gaining 2 m/s², on an arc of radius 50 m centred to its right.
+S Two boats move on circular arcs of radius 50 m. $A$: 15 m/s up, slowing down at 3 m/s², centre on its left. $B$: 10 m/s down, speeding up at 2 m/s², centre on its right. $\Rp$: frame in translation with $B$. Find the velocity and the acceleration of $A$ relative to $B$.
 F =u .35*T;Z 4;r -36 -16 72 32 water;C -20 0 14;C 20 0 14;i boat {-20+14*cos(u)} {14*sin(u)} {90+u*57.3};i boat {20-14*cos(u)} {-14*sin(u)} {-90+u*57.3};v {-20+14*cos(u)} {14*sin(u)} {-9*sin(u)} {9*cos(u)} ~15 m/s;v {20-14*cos(u)} {-14*sin(u)} {6*sin(u)} {-6*cos(u)} 10 m/s;d -20 0 -6 0;d 6 0 20 0;t -14 1.6 50 m;t 14 1.6 50 m;t -2 -3 A;t 2 3 B
-Q $\vec v_{A/B}$? ;; 25 m/s up | 5 m/s up | 25 m/s down | 5 m/s down ;; $15-(-10)$.
-Q $\vec a_A$? ;; $(-4.5,\,-3)$ m/s² | $(+4.5,\,-3)$ m/s² | $(-4.5,\,+3)$ m/s² | $(0,\,-3)$ m/s² ;; $225/50$ to the left; braking while going up, so down.
-Q $\vec a_B$? ;; $(+2,\,-2)$ m/s² | $(-2,\,-2)$ m/s² | $(+2,\,+2)$ m/s² | $(0,\,-2)$ m/s² ;; $100/50$ to the right; speeding up while going down.
-Q $\vec a_{A/B}$? ;; $(-6.5,\,-1)$, 6.6 m/s² | $(-2.5,\,-5)$, 5.6 m/s² | $(6.5,\,1)$, 6.6 m/s² | $(-6.5,\,-5)$, 8.2 m/s² ;; Subtract. No Coriolis term: the frame translates.
+Q $\vec v_{A/B}$, with $\uy$ upwards? ;; $+25\,\uy$ m/s | $+5\,\uy$ m/s | $-25\,\uy$ m/s | $-5\,\uy$ m/s ;; $\vec v_A-\vec v_B=15\,\uy-(-10\,\uy)=25\,\uy$.
+X The velocities have opposite senses, so the sizes add. | This is the velocity of $B$ relative to $A$. | Sign and size are both wrong.
+D $\vec v_{A/B}=15\,\uy-(-10\,\uy)=+25\,\uy\ \text{m/s}$
+Q $\vec a_A$? ;; $-4.5\,\ux-3\,\uy$ m/s² | $+4.5\,\ux-3\,\uy$ m/s² | $-4.5\,\ux+3\,\uy$ m/s² | $-3\,\uy$ m/s² ;; Normal: $15^2/50=4.5$ m/s² towards the centre, on the left. Tangential: $A$ goes up and slows down, so downwards.
+X The centre of $A$ is on its left. | $A$ slows down: the tangential part is opposite to its velocity. | $A$ also turns.
+D $\vec a_A=-\dfrac{15^2}{50}\,\ux-3\,\uy=-4.5\,\ux-3\,\uy\ \text{m/s}^2$
+Q $\vec a_B$? ;; $+2\,\ux-2\,\uy$ m/s² | $-2\,\ux-2\,\uy$ m/s² | $+2\,\ux+2\,\uy$ m/s² | $-2\,\uy$ m/s² ;; Normal: $10^2/50=2$ m/s² towards the right. Tangential: $B$ goes down and speeds up, so downwards.
+X The centre of $B$ is on its right. | $B$ speeds up: the tangential part has the sense of its velocity. | $B$ also turns.
+D $\vec a_B=+\dfrac{10^2}{50}\,\ux-2\,\uy=2\,\ux-2\,\uy\ \text{m/s}^2$
+Q $\vec a_{A/B}$? ;; $-6.5\,\ux-1\,\uy$: 6.6 m/s² | $-2.5\,\ux-5\,\uy$: 5.6 m/s² | $6.5\,\ux+1\,\uy$: 6.6 m/s² | $-6.5\,\ux-5\,\uy$: 8.2 m/s² ;; $-4.5-2=-6.5$ and $-3-(-2)=-1$. No Coriolis term: $\Rp$ is in translation, it does not turn with $B$.
+X The accelerations have been added. | This is $\vec a_{B/A}$. | The $\uy$ components have been added.
+D $\vec a_{A/B}=\vec a_A-\vec a_B=-6.5\,\ux-1\,\uy,\quad6.6\ \text{m/s}^2$
 
 # R9 | 3 | Three cars on a road
-S A: 25 m/s down-left at 45°, gaining 1.5 m/s². B: 15 m/s down-right, 60° below the horizontal, slowing at 2 m/s², $R_c=100$ m with its centre up-right at 30°. C: 30 m/s straight down, slowing at 3 m/s².
+S Three cars, with $\ux$ to the right and $\uy$ up on the figure. $A$: 25 m/s, down to the left at 45°, speeding up at 1.5 m/s². $B$: 15 m/s, down to the right at 60° below the horizontal, slowing down at 2 m/s², on a curve $R_c=100$ m whose centre is up to the right at 30°. $C$: 30 m/s straight down, slowing down at 3 m/s². Find the velocities and the accelerations of $A$ and $B$ relative to $C$.
 F =a 210+18*T;Z 4;R 12 -7 12 10;R 15 9.6 7 1.6;A 7.93 3 8 176 250;i cartop {11-2.4*T} {5.6-2.4*T} 225;i cartop {7.93+8*cd(a)} {3+8*sd(a)} {a+90};i cartop 12 {-3*T} -90;v {10.2-2.4*T} {4.8-2.4*T} -3.4 -3.4 ~A 25 m/s;v {7.93+8*cd(a)} {3+8*sd(a)} {-3.6*sd(a)} {3.6*cd(a)} ~B 15 m/s;v 12 {-1-3*T} 0 -4.6 C 30 m/s;d {7.93+8*cd(a)} {3+8*sd(a)} 7.93 3;t 4 2 $R_c$
-Q $\vec v_{A/C}$, with $\vec v_A=(-17.7,\,-17.7)$? ;; $(-17.7,\,12.3)$, 21.5 m/s | $(-17.7,\,-47.7)$, 50.9 m/s | $(17.7,\,-12.3)$, 21.5 m/s | $(-17.7,\,-17.7)$, 25 m/s ;; $-17.7+30$.
-Q $\vec a_C$? ;; 3 m/s² up | 3 m/s² down | 0 | 3 m/s² to the left ;; Braking while going down.
-Q $\vec a_{A/C}$? ;; $(-1.06,\,-4.06)$, 4.2 m/s² | $(-1.06,\,1.94)$, 2.2 m/s² | $(1.06,\,4.06)$, 4.2 m/s² | $(-1.5,\,-3)$, 3.4 m/s² ;; $1.5(-0.71,\,-0.71)-(0,\,3)$.
-Q $\vec v_{B/C}$, with $\vec v_B=(7.5,\,-13.0)$? ;; $(7.5,\,17.0)$, 18.6 m/s | $(7.5,\,-43)$, 43.6 m/s | $(-7.5,\,17.0)$, 18.6 m/s | $(7.5,\,-13.0)$, 15 m/s ;; $-13+30$.
-Q $\vec a_B$ = braking $(-1.0,\,1.73)$ plus normal part… ;; $2.25(\cos30°,\,\sin30°)$ | $2.25(-\cos30°,\,-\sin30°)$ | $0.15(\cos30°,\,\sin30°)$ | $2.25(\sin30°,\,-\cos30°)$ ;; $15^2/100$ towards the centre.
-Q So $\vec a_{B/C}$ is… ;; $(0.95,\,-0.14)$, 0.96 m/s² | $(0.95,\,2.86)$, 3.0 m/s² | $(0.95,\,5.86)$, 5.9 m/s² | $(-2.95,\,-2.4)$, 3.8 m/s² ;; $(0.95,\,2.86)-(0,\,3)$: almost no relative acceleration.
+Q $\vec v_A=-17.7\,\ux-17.7\,\uy$. $\vec v_{A/C}$ is… ;; $-17.7\,\ux+12.3\,\uy$: 21.5 m/s | $-17.7\,\ux-47.7\,\uy$: 50.9 m/s | $17.7\,\ux-12.3\,\uy$: 21.5 m/s | $-17.7\,\ux-17.7\,\uy$: 25 m/s ;; $\vec v_C=-30\,\uy$, so $-17.7-(-30)=+12.3$.
+X The velocities have been added. | This is $\vec v_{C/A}$. | $\vec v_C$ has been forgotten.
+D $\vec v_{A/C}=\vec v_A-\vec v_C=-17.7\,\ux+12.3\,\uy,\quad21.5\ \text{m/s}$
+Q $\vec a_C$? ;; $+3\,\uy$ m/s² | $-3\,\uy$ m/s² | $\vec0$ | $-3\,\ux$ m/s² ;; $C$ goes down and slows down: its acceleration is opposite to its velocity, so upwards.
+X Then it would go down faster and faster. | Its speed changes. | It moves along $\uy$.
+D $\vec a_C=+3\,\uy\ \text{m/s}^2$
+Q $\vec a_{A/C}$? ;; $-1.06\,\ux-4.06\,\uy$: 4.2 m/s² | $-1.06\,\ux+1.94\,\uy$: 2.2 m/s² | $1.06\,\ux+4.06\,\uy$: 4.2 m/s² | $-1.5\,\ux-3\,\uy$: 3.4 m/s² ;; $A$ goes straight and speeds up: $1.5(-0.707,-0.707)$. Then subtract $3\,\uy$.
+X $\vec a_C$ has been added. | This is $\vec a_{C/A}$. | $1.5$ must be projected on both axes.
+D $\vec a_{A/C}=(-1.06\,\ux-1.06\,\uy)-3\,\uy=-1.06\,\ux-4.06\,\uy,\quad4.2\ \text{m/s}^2$
+Q $\vec v_B=7.5\,\ux-13.0\,\uy$. $\vec v_{B/C}$ is… ;; $7.5\,\ux+17.0\,\uy$: 18.6 m/s | $7.5\,\ux-43.0\,\uy$: 43.6 m/s | $-7.5\,\ux+17.0\,\uy$: 18.6 m/s | $7.5\,\ux-13.0\,\uy$: 15 m/s ;; $-13.0-(-30)=+17.0$.
+X The velocities have been added. | The $\ux$ component keeps its sign. | $\vec v_C$ has been forgotten.
+D $\vec v_{B/C}=\vec v_B-\vec v_C=7.5\,\ux+17.0\,\uy,\quad18.6\ \text{m/s}$
+Q $\vec a_B$ = tangential part $(-1.0\,\ux+1.73\,\uy)$ + normal part. The normal part is… ;; $2.25(\cos30°\,\ux+\sin30°\,\uy)$ | $-2.25(\cos30°\,\ux+\sin30°\,\uy)$ | $0.15(\cos30°\,\ux+\sin30°\,\uy)$ | $2.25(\sin30°\,\ux-\cos30°\,\uy)$ ;; $\dfrac{v_B^2}{R_c}=\dfrac{225}{100}=2.25$ m/s², towards the centre, up to the right at 30°.
+X This points away from the centre. | The speed must be squared. | This is the direction of the velocity.
+D $\vec a_n=\dfrac{15^2}{100}(\cos30°\,\ux+\sin30°\,\uy)=1.95\,\ux+1.13\,\uy\ \text{m/s}^2$
+Q So $\vec a_{B/C}$ is… ;; $0.95\,\ux-0.14\,\uy$: 0.96 m/s² | $0.95\,\ux+2.86\,\uy$: 3.0 m/s² | $0.95\,\ux+5.86\,\uy$: 5.9 m/s² | $-2.95\,\ux-2.4\,\uy$: 3.8 m/s² ;; $\vec a_B=0.95\,\ux+2.86\,\uy$, then subtract $3\,\uy$. Almost no relative acceleration, although both cars brake.
+X $\vec a_C$ has been forgotten. | $\vec a_C$ has been added. | The normal part has been subtracted from the tangential one.
+D $\vec a_{B/C}=\vec a_B-\vec a_C=0.95\,\ux+(2.86-3)\,\uy=0.95\,\ux-0.14\,\uy\ \text{m/s}^2$
 
 # R10 | 3 | Catching a football
-S A throws at 20 m/s, 60° above the horizontal. B starts 15 m ahead and runs away at constant speed, catching the ball at launch height. $g=9.81$ m/s².
+S Player $A$ throws a ball $M$ at 20 m/s, at 60° above the horizontal. At the same moment $B$, 15 m ahead, runs away at a constant velocity and catches the ball at its launch height. $\R$: ground, $\Rp$: player $B$. $g=9.81$ m/s². Find the velocity of $B$, then the velocity and the acceleration of the ball relative to $B$.
 F =s 15+20.3*T;Z 4;h -3 0 40 0;i person 0 0;i person {s} 0;q 0 1 35.3*t , 2+61.2*t*(1-t);v 0 2 4 6.9 20 m/s;vg {s+1.6} 3 5 0 $\vec v_B$;e 0 2 0 60 60°;m 0 -3 15 -3 ~15 m
-Q Flight time? ;; $\dfrac{2(17.3)}{9.81}=3.53$ s | $\dfrac{17.3}{9.81}=1.77$ s | $\dfrac{2(20)}{9.81}=4.08$ s | $\dfrac{2(10)}{9.81}=2.04$ s ;; Up and back down.
-Q Shortcut in B's frame: horizontally the ball must gain 15 m in 3.53 s. So $10-v_B$ is… ;; 4.25 m/s | 5.75 m/s | 10 m/s | 14.2 m/s ;; $15/3.53$.
-Q So B runs at… ;; 5.75 m/s | 4.25 m/s | 10 m/s | 14.2 m/s ;; $10-4.25$.
-Q Relative velocity at the catch: $(4.25,\,-17.3)$ m/s, that is… ;; 17.8 m/s, 76° below the horizontal | 17.8 m/s, 14° below | 20 m/s, 60° below | 21.6 m/s, 76° below ;; $\tan\varphi=17.3/4.25\approx4.1$.
-Q Why is the acceleration the same for the ground and for B? ;; B moves at constant velocity, so $\vec a_e=\vec0$ and $\vec a_c=\vec0$ | The ball is light | B runs slowly | Acceleration never depends on the frame ;; Only a uniform translation keeps accelerations unchanged.
+Q $v_{0y}=20\sin60°=17.3$ m/s. Time of flight? ;; $\dfrac{2(17.3)}{9.81}=3.53$ s | $\dfrac{17.3}{9.81}=1.77$ s | $\dfrac{2(20)}{9.81}=4.08$ s | $\dfrac{2(10)}{9.81}=2.04$ s ;; Same height at the end: $0=v_{0y}t-\frac12gt^2$, so $t=\dfrac{2v_{0y}}g$.
+X This is the time to reach the top. | Only the vertical component counts, not 20 m/s. | $20\cos60°=10$ is the horizontal component.
+D $t=\dfrac{2\times17.3}{9.81}=3.53\ \text{s}$
+Q Use $\Rp$. Horizontally the ball must gain 15 m on $B$ in 3.53 s. Its relative horizontal velocity is… ;; $\dfrac{15}{3.53}=4.25$ m/s | $5.75$ m/s | $10$ m/s | $14.2$ m/s ;; In $\Rp$, $B$ is at rest 15 m ahead of the ball, and the horizontal velocity is constant.
+X This is the velocity of $B$ in $\R$. | This is the horizontal velocity of the ball in $\R$. | $10+4.25$: this adds two velocities of the same sense.
+D In $\Rp$: $(v_{0x}-v_B)\,t=15\ \Rightarrow\ v_{0x}-v_B=4.25\ \text{m/s}$
+Q $v_{0x}=20\cos60°=10$ m/s. So $B$ runs at… ;; 5.75 m/s | 4.25 m/s | 10 m/s | 14.2 m/s ;; $10-v_B=4.25$. Check: $15+5.75\times3.53=35.3$ m $=10\times3.53$.
+X This is the relative velocity. | At 10 m/s the ball would never gain on him. | At this speed he would run away from the ball.
+D $v_B=10-4.25=5.75\ \text{m/s}$
+Q At the catch, $\VR{M}=4.25\,\ux-17.3\,\uy$. Magnitude and direction? ;; 17.8 m/s, 76° below the horizontal | 17.8 m/s, 14° below | 20 m/s, 60° below | 21.6 m/s, 76° below ;; $\sqrt{4.25^2+17.3^2}=17.8$ m/s and $\tan\varphi=\dfrac{17.3}{4.25}$: steep, 76°.
+X This angle is measured from the vertical. | This is $\VA{M}$, for an observer on the ground. | $4.25+17.3$: components do not add as numbers.
+D $|\VR{M}|=17.8\ \text{m/s},\quad\varphi=\arctan\dfrac{17.3}{4.25}=76°$ below the horizontal
+Q $\aR{M}=\aA{M}=\vec g$. Why is it the same in the two frames? ;; $\Rp$ is in uniform translation: $\vec a_e=\vec0$ and $\vec a_c=\vec0$ | The ball is light | $B$ runs slowly | An acceleration never depends on the frame ;; $\aR{M}=\aA{M}-\vec a_e-\vec a_c$. $B$ has a constant velocity, so $\vec a_e=\vec0$, and $\Rp$ does not turn, so $\vec a_c=\vec0$.
+X The mass plays no role in kinematics. | The speed can be any value, if it is constant. | It does, if the frame accelerates or turns.
+D $\vec a_e=\dfrac{d\vec v_B}{dt}=\vec0,\ \Om=\vec0\ \Rightarrow\ \aR{M}=\aA{M}=-9.81\,\uy\ \text{m/s}^2$
 
 # R11 | 3 | Ball in the groove of a rotating disc
 S A horizontal disc of centre $O$ turns about its fixed vertical axis $(O,\uz)$ with $\omega=6$ rad/s and $\alpha=3$ rad/s², both along $+\uz$. A straight groove is cut along the axis $Ox$ attached to the disc. The ball $B$ is in it at $OB=0.4$ m. Relative to the disc it moves away from $O$ at 0.6 m/s, gaining 0.15 m/s². Find $\VA B$ and $\aA B$ in the basis $(\ux,\uy,\uz)$ of the disc.
@@ -125,23 +227,45 @@ X This term gives $\omega\dot x\,\uy$ once only. | These give $\alpha x\,\uy$ an
 D Check: $\dd{\VA B}{\R}=\ddot x\,\ux+\dot x\omega\,\uy+(\dot x\omega+x\alpha)\,\uy-x\omega^2\,\ux$, the same result.
 
 # R12 | 3 | Free fall on a merry-go-round
-S On a merry-go-round turning at constant $\omega$, a child at distance $r_0$ from the axis drops a marble from height $h=1.50$ m. $r_0=5$ m, $g=10$ m/s².
-F =a 60*T;Z 4;3x 5.4;3c 0 0 0 4.4 0 0 1 {a};*14 3l {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} 0 {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} .6;3b 0 0 0 0 0 2.6;3d 0 0 2.4 {-3*sd(a)} {3*cd(a)} 2.4;3b {-3*sd(a)} {3*cd(a)} 0 {-3*sd(a)} {3*cd(a)} 1.2;3i stand {-3*sd(a)} {3*cd(a)} 1.2;T •;3p • {-3.14*T} 3 {2.4-2.4*T*T};3w 0 0 3.6 .6 0 0 1 ccw $\omega$;3v 0 3 2.4 -1.8 0 0 $\vec v$;?3m 0 3.8 0 0 3.8 2.4 $h$
-Q Seen by his mother outside, the marble starts with velocity… ;; $r_0\omega$, tangent to the circle | $\vec0$ | $r_0\omega$, towards the axis | $r_0\omega$, outwards ;; It has the velocity of the seat.
-Q So for her the path is… ;; A parabola in a vertical plane | A vertical line | A spiral | A circle ;; An ordinary projectile, launched horizontally.
-Q Fall time? ;; 0.55 s | 0.39 s | 0.30 s | It depends on $\omega$ ;; $\sqrt{2h/g}=\sqrt{0.3}$. The rotation does not change it.
-Q Distance from the axis at the impact? ;; $r_0\sqrt{1+\omega^2t^2}$ | $r_0(1+\omega t)$ | $r_0$ | $r_0\,\omega t$ ;; Right angle between $r_0$ and the horizontal path $r_0\omega t$.
-Q Angle turned by the marble about the axis, and by the child? ;; $\arctan(\omega t)$ and $\omega t$ | $\omega t$ and $\arctan(\omega t)$ | $\omega t$ for both | 0 and $\omega t$ ;; $\arctan x<x$: the marble falls behind.
-Q So the child sees it go… ;; Outwards and backwards | Straight down | Outwards and forwards | Towards the axis ;; Centrifugal and Coriolis effects in his frame. Mother and child describe different paths but agree on the point of impact.
+S A child sits on a merry-go-round that turns at the constant angular velocity $\omega=2\pi N$, with $N=\dfrac18$ Hz, at the distance $r_0=5$ m from the vertical axis $Oz$. He lets a marble $M$ fall from the height $h=1.50$ m above the floor. $g=10$ m/s². $\R$: ground, $\Rp$: merry-go-round. Compare what the child and his mother, outside, see.
+F =a 60*T;Z 4;3x 5.4;3c 0 0 0 4.4 0 0 1 {a};*14 3l {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} 0 {5.6*cd(J*25.7)} {5.6*sd(J*25.7)} .6;3b 0 0 0 0 0 2.6;3d 0 0 2.4 {-3*sd(a)} {3*cd(a)} 2.4;3b {-3*sd(a)} {3*cd(a)} 0 {-3*sd(a)} {3*cd(a)} 1.2;3i stand {-3*sd(a)} {3*cd(a)} 1.2;T •;3p • {-3.14*T} 3 {2.4-2.4*T*T};3w 0 0 3.6 .6 0 0 1 ccw $\omega$;@1+ 3v 0 3 2.4 -1.8 0 0 $\vec v$;?3m 0 3.8 0 0 3.8 2.4 $h$
+Q For the mother, in $\R$, the marble starts with the velocity… ;; $r_0\omega$, tangent to the circle | $\vec0$ | $r_0\omega$, towards the axis | $r_0\omega$, outwards ;; Before the fall the marble moves with the seat: $\VR{M}=\vec0$, so $\VA{M}=\vec V_e=r_0\omega\,\uth$.
+X This is what the child sees. | The seat turns, so its velocity is tangent. | Same reason.
+D $t=0$: $\VR{M}=\vec0\ \Rightarrow\ \VA{M}=\vec V_e=r_0\omega\,\uth$, with $\omega=\dfrac{2\pi}8=0.785$ rad/s: 3.9 m/s
+Q So for her the path is… ;; A parabola, in a vertical plane | A vertical line | A spiral | A circle ;; In $\R$ (Galilean) only the weight acts: an ordinary projectile, launched horizontally.
+X The marble has a horizontal velocity. | Nothing turns the marble any more. | The seat no longer holds it.
+D In $\R$: $\aA{M}=\vec g$, horizontal launch, so a parabola in the plane tangent to the circle.
+Q Time of fall? ;; $\sqrt{\dfrac{2h}g}=0.55$ s | $\sqrt{\dfrac hg}=0.39$ s | $\dfrac{2h}g=0.30$ s | It depends on $\omega$ ;; The vertical motion is a free fall from rest: $\sqrt{0.30}=0.55$ s.
+X The factor 2 is missing. | The square root is missing. | The rotation is horizontal: it changes nothing vertically.
+D $h=\tfrac12gt^2\ \Rightarrow\ t=\sqrt{\dfrac{2h}g}=0.55\ \text{s}$
+Q Distance from the axis at the impact? ;; $r_0\sqrt{1+\omega^2t^2}=5.4$ m | $r_0(1+\omega t)=7.2$ m | $r_0=5$ m | $r_0\omega t=2.2$ m ;; The horizontal path $r_0\omega t$ is perpendicular to the radius $r_0$: Pythagoras, with $\omega t=0.43$.
+X The two lengths are perpendicular: they do not add as numbers. | The marble goes straight, it leaves the circle. | This is the horizontal path alone.
+D $r=\sqrt{r_0^2+(r_0\omega t)^2}=r_0\sqrt{1+\omega^2t^2}=5.4\ \text{m}$
+Q Angles turned around the axis during the fall, by the marble and by the child? ;; $\arctan(\omega t)=23°$ and $\omega t=25°$ | $25°$ and $23°$ | $25°$ for both | $0°$ and $25°$ ;; Marble: $\tan\alpha=\dfrac{r_0\omega t}{r_0}=\omega t$. Child: $\omega t$. And $\arctan x<x$ for $x>0$.
+X The two have been exchanged. | The marble goes along the tangent, not along the circle. | The marble moves sideways too.
+D $\alpha=\arctan(\omega t)=23.3°<\omega t=24.6°$
+Q So the child sees the marble go… ;; Outwards and backwards | Straight down | Outwards and forwards | Towards the axis ;; Farther from the axis (5.4 m) and behind him ($23°<25°$). In $\Rp$ this comes from $-\vec a_e$ (outwards) and $-\vec a_c$ (backwards). The two paths differ, but the point of impact is the same.
+X This would need a merry-go-round at rest. | The marble turns less than the child. | The distance to the axis increases.
+D In $\Rp$: $\aR{M}=\vec g-\vec a_e-\vec a_c$, so it goes outwards and backwards.
 
 # R13 | 3 | Marble on a turntable
-S A marble is placed on a plate turning at constant $\omega$, at distance $r_0$, at rest relative to the plate. It then slides without friction. Laboratory axes $X,Y$ with $X=r_0$, $Y=0$ at $t=0$.
-F =a 110*T;Z 5;3x 5.4;3c 0 0 0 4 0 0 1 {a} .4;3d 0 0 0 {4*cd(a)} {4*sd(a)} 0;T •;3p • 2.4 {3.2*T} 0;3v 2.4 {3.2*T} 0 0 1.6 0 $\vec v$;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;?3m 0 0 0 2.4 0 0 $r_0$
-Q Horizontal forces on the marble, in the laboratory? ;; None | The centrifugal force | Friction | The Coriolis force ;; No friction; weight and reaction are vertical.
-Q Initial velocity in the laboratory? ;; $r_0\omega$ along $Y$ | $\vec0$ | $r_0\omega$ along $X$ | $\omega$ along $Y$ ;; It moves with the plate at first.
-Q So in the laboratory… ;; $X=r_0,\ Y=r_0\omega t$ | $X=r_0\cos\omega t,\ Y=r_0\sin\omega t$ | $X=r_0,\ Y=0$ | $X=r_0+r_0\omega t,\ Y=0$ ;; A straight line at constant speed.
-Q To pass to the plate, multiply $X+iY$ by… ;; $e^{-i\omega t}$ | $e^{+i\omega t}$ | $i\omega$ | $e^{-\omega t}$ ;; The plate's axes have turned by $+\omega t$, so coordinates turn back.
-Q So $u=x+iy$ is… ;; $r_0(1+i\omega t)e^{-i\omega t}$ | $r_0e^{-i\omega t}$ | $r_0(1+i\omega t)$ | $r_0(1-i\omega t)e^{i\omega t}$ ;; Its modulus $r_0\sqrt{1+\omega^2t^2}$ always grows: a spiral outwards.
+S A horizontal plate turns at the constant angular velocity $\omega$. A marble $M$ is placed on it at the distance $r_0$ from the axis, at rest relative to the plate, then slides without friction. $\R$: laboratory, with $X=r_0$ and $Y=0$ at $t=0$. $\Rp$: plate, with the axes $x,y$ that coincide with $X,Y$ at $t=0$.
+F =a 110*T;Z 5;3x 5.4;3c 0 0 0 4 0 0 1 {a} .4;3d 0 0 0 {4*cd(a)} {4*sd(a)} 0;T •;3p • 2.4 {3.2*T} 0;@2+ 3v 2.4 {3.2*T} 0 0 1.6 0 $\vec v$;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;?3m 0 0 0 2.4 0 0 $r_0$
+Q Horizontal forces on the marble, in the laboratory $\R$ (Galilean)? ;; None | The centrifugal force | Friction | The Coriolis force ;; No friction. The weight and the reaction of the plate are vertical, and they balance.
+X This is an inertial force: it appears only in $\Rp$. | The statement excludes it. | This too appears only in the rotating frame.
+D In $\R$: $m\,\aA{M}=\vec P+\vec R=\vec0$, both vertical.
+Q Its initial velocity in $\R$? ;; $r_0\omega$ along $Y$ | $\vec0$ | $r_0\omega$ along $X$ | $\omega$ along $Y$ ;; $\VR{M}=\vec0$ at $t=0$, so $\VA{M}=\vec V_e=\Om\wedge\overrightarrow{OM}=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$.
+X This is its velocity in $\Rp$. | The entrainment velocity is perpendicular to the radius. | $\omega$ is not a velocity: multiply by $r_0$.
+D $\VA{M}(0)=\vec V_e=\omega\,\uz\wedge r_0\,\ux=r_0\omega\,\uy$
+Q So the motion in $\R$ is… ;; $X=r_0,\ Y=r_0\omega t$ | $X=r_0\cos\omega t,\ Y=r_0\sin\omega t$ | $X=r_0,\ Y=0$ | $X=r_0+r_0\omega t,\ Y=0$ ;; No horizontal force: a straight line at constant velocity, along $Y$.
+X This is a point fixed to the plate. Without friction, nothing makes the marble turn. | Its initial velocity is not zero. | The initial velocity is along $Y$, not $X$.
+D $\aA{M}=\vec0\ \Rightarrow\ X=r_0,\quad Y=r_0\omega t$
+Q Pass to the plate with complex numbers. $x+iy$ is $X+iY$ multiplied by… ;; $e^{-i\omega t}$ | $e^{+i\omega t}$ | $i\omega$ | $e^{-\omega t}$ ;; The axes of the plate have turned by $+\omega t$. Seen from them, everything has turned by $-\omega t$.
+X This would turn the wrong way. | This is a derivative, not a rotation. | This changes the length. A rotation keeps it.
+D $x+iy=(X+iY)\,e^{-i\omega t}$
+Q So $x+iy$ is… ;; $r_0(1+i\omega t)e^{-i\omega t}$ | $r_0e^{-i\omega t}$ | $r_0(1+i\omega t)$ | $r_0(1-i\omega t)e^{i\omega t}$ ;; $X+iY=r_0+ir_0\omega t=r_0(1+i\omega t)$. The distance to the axis is $r_0\sqrt{1+\omega^2t^2}$: it always grows.
+X This is a circle: a marble at rest in $\R$. | This is the motion in $\R$. | Both signs are wrong.
+D $x+iy=r_0(1+i\omega t)\,e^{-i\omega t},\quad|x+iy|=r_0\sqrt{1+\omega^2t^2}$: a spiral outwards
 
 # R14 | 4 | Cylindrical acceleration by change of frame
 S A point $M$ has the cylindrical coordinates $(r,\theta,z)$ in the fixed frame $\R(O;\vec e_x,\vec e_y,\vec e_z)$. Find its acceleration again by a change of frame, with $\Rp(O;\er,\eth,\ez)$, the frame of the local basis.
@@ -173,35 +297,73 @@ X $M$ still moves in $\Rp$: it goes up at $\dot z$. | The basis still turns: $\d
 D Particular case $r$ constant: $\VR M=\dot z\,\ez\parallel\Om$, so $\vec a_c=\vec0$ and $\aA M=-r\dot\theta^2\,\er+r\ddot\theta\,\eth+\ddot z\,\ez$.
 
 # R15 | 5 | Marksman on a merry-go-round
-S Shooter $A$ and target $B$ are at opposite ends of a diameter of a platform of radius $R$, turning at $\omega$. The bullet leaves at $v_0\gg R\omega$ relative to the platform. Find the small aiming angle $\alpha$.
-F Z 4;c 0 0 5;p A -5 0;p B 5 0;p O 0 0;d A B;q 0 1 -5+10*t , 3.48*t*(1-t);v -5 0 3.6 1.25 $\vec v_0$;w 0 0 ccw $\omega$;e -5 0 0 19 $\alpha$
-Q Flight time, to first order? ;; $\dfrac{2R}{v_0}$ | $\dfrac R{v_0}$ | $\dfrac{2\pi}\omega$ | $\dfrac{R\omega}{v_0}$ ;; One diameter.
-Q Method 1, Earth frame. Meanwhile the target moves sideways by… ;; $\dfrac{2R^2\omega}{v_0}$ | $\dfrac{4R^2\omega}{v_0}$ | $2R$ | 0 ;; $R\omega$ times the flight time.
-Q The bullet's sideways velocity in the Earth frame? ;; $v_0\alpha-R\omega$ | $v_0\alpha+R\omega$ | $v_0\alpha$ | $R\omega$ ;; The shooter moves the opposite way to the target.
-Q Equal sideways displacements give… ;; $\alpha=\dfrac{2R\omega}{v_0}$ | $\alpha=\dfrac{R\omega}{v_0}$ | $\alpha=0$ | $\alpha=\dfrac{4R\omega}{v_0}$ ;; $v_0\alpha-R\omega=R\omega$.
-Q Method 2, platform frame. The main deviation comes from… ;; Coriolis, acceleration $2\omega v_0$ sideways | The centrifugal effect | Gravity | Nothing ;; The centrifugal term is smaller by a factor $R\omega/v_0$.
-Q It deviates the bullet by $\frac12(2\omega v_0)t^2$: ;; $\dfrac{4R^2\omega}{v_0}$, so again $\alpha=\dfrac{2R\omega}{v_0}$ | $\dfrac{2R^2\omega}{v_0}$, so $\alpha=\dfrac{R\omega}{v_0}$ | $4R^2\omega$ | 0 ;; Divide by the distance $2R$.
-Q With $R=5$ m, $\omega=1$ rad/s, $v_0=500$ m/s? ;; $\alpha=0.02$ rad, about 1.1° | 0.02°, far too small to matter | 0.2 rad, about 11° | 1 rad ;; It misses by 20 cm without correction. Gravity drops the bullet only 2 mm in 0.02 s.
+S On a platform of radius $R$ that turns at the constant $\omega$ around $O$, a marksman $A$ aims at a target $B$ at the other end of the diameter. The bullet $M$ leaves $A$ with the speed $v_0\gg R\omega$ relative to the platform. With which small angle $\alpha$ from $AB$ must he shoot? $\R$: Earth, $\Rp$: platform. Keep only the first order in $\dfrac{R\omega}{v_0}$.
+F Z 4;c 0 0 5;p A -5 0;p B 5 0;p O 0 0;d A B;q 0 1 -5+10*t , 3.48*t*(1-t);v -5 0 3.6 1.25 $\vec v_0$;w 0 0 ccw $\omega$;@4 e -5 0 0 19 $\alpha$
+Q Time of flight, to first order? ;; $\dfrac{2R}{v_0}$ | $\dfrac R{v_0}$ | $\dfrac{2\pi}\omega$ | $\dfrac{R\omega}{v_0}$ ;; The bullet covers about the diameter $2R$ at about $v_0$. The corrections are of a higher order.
+X The bullet covers the whole diameter. | This is the period of the platform. | This is a ratio of velocities, without unit.
+D $\tau\approx\dfrac{2R}{v_0}$
+Q Method 1, in $\R$. During $\tau$ the target $B$ moves sideways by… ;; $R\omega\tau=\dfrac{2R^2\omega}{v_0}$ | $\dfrac{4R^2\omega}{v_0}$ | $2R$ | $0$ ;; $B$ turns at the speed $R\omega$, perpendicular to $AB$.
+X The factor 2 is counted once, in $\tau$. | This is the distance to the target. | It turns with the platform.
+D $d_B=R\omega\,\tau=\dfrac{2R^2\omega}{v_0}$
+Q Sideways velocity of the bullet in $\R$, counted positive in the sense of the motion of $B$? ;; $v_0\alpha-R\omega$ | $v_0\alpha+R\omega$ | $v_0\alpha$ | $R\omega$ ;; $\VA{M}=\VR{M}+\vec V_e$. Sideways, $\VR{M}$ gives $v_0\sin\alpha\approx v_0\alpha$, and the marksman $A$ moves the opposite way to $B$: $-R\omega$.
+X $A$ and $B$ are at opposite ends: their velocities are opposite. | The velocity of the marksman has been forgotten. | The aiming has been forgotten.
+D Sideways: $v_0\sin\alpha-R\omega\approx v_0\alpha-R\omega$
+Q The bullet hits if the two sideways displacements are equal: ;; $\alpha=\dfrac{2R\omega}{v_0}$ | $\alpha=\dfrac{R\omega}{v_0}$ | $\alpha=0$ | $\alpha=\dfrac{4R\omega}{v_0}$ ;; $(v_0\alpha-R\omega)\tau=R\omega\tau$, so $v_0\alpha=2R\omega$.
+X This forgets the velocity of the marksman. | Then the bullet misses the target. | $R\omega+R\omega=2R\omega$.
+D $(v_0\alpha-R\omega)\,\tau=R\omega\,\tau\ \Rightarrow\ \alpha=\dfrac{2R\omega}{v_0}$
+Q Method 2, in $\Rp$, where the target is at rest. The main deviation comes from… ;; $-\vec a_c$, of size $2\omega v_0$, sideways | $-\vec a_e$, of size $\omega^2r$ | The weight | Nothing ;; $\aR{M}=\vec g-\vec a_e-\vec a_c$ with $\vec a_c=2\,\Om\wedge\VR{M}$. The entrainment term is smaller by the factor $\dfrac{R\omega}{v_0}$.
+X It is of the second order in $\frac{R\omega}{v_0}$. | It is vertical: no sideways deviation. | $\Rp$ rotates.
+D $|\vec a_c|=2\omega v_0,\quad|\vec a_e|\le R\omega^2\ll2\omega v_0$
+Q It deviates the bullet by $\frac12(2\omega v_0)\tau^2$: ;; $\dfrac{4R^2\omega}{v_0}$, so again $\alpha=\dfrac{2R\omega}{v_0}$ | $\dfrac{2R^2\omega}{v_0}$, so $\alpha=\dfrac{R\omega}{v_0}$ | $4R^2\omega$ | 0 ;; $\omega v_0\cdot\dfrac{4R^2}{v_0^2}=\dfrac{4R^2\omega}{v_0}$. Divide by the distance $2R$ to get the angle. The two methods agree.
+X The time has been squared without the factor 4. | $v_0$ has been lost: wrong unit. | The Coriolis acceleration is not zero.
+D $\delta=\tfrac12(2\omega v_0)\left(\dfrac{2R}{v_0}\right)^2=\dfrac{4R^2\omega}{v_0},\quad\alpha=\dfrac\delta{2R}=\dfrac{2R\omega}{v_0}$
+Q With $R=5$ m, $\omega=1$ rad/s and $v_0=500$ m/s? ;; $\alpha=0.02$ rad $=1.1°$ | $\alpha=0.02°$, not important | $\alpha=0.2$ rad $=11°$ | $\alpha=1$ rad ;; $\dfrac{2\times5\times1}{500}=0.02$ rad. Without the correction he misses by $\delta=20$ cm.
+X The formula gives radians. | A power of ten is wrong. | Then $R\omega$ would not be small compared with $v_0$.
+D $\alpha=\dfrac{2\times5\times1}{500}=0.02\ \text{rad}=1.1°,\quad\delta=0.20\ \text{m}$
 
 # R16 | 4 | Ball in a circular groove
-S A plate turns with $\omega=8$ rad/s, $\alpha=5$ rad/s² about $+z$. A ball at $\vec r=0.3\uy$ m follows a circular groove centred on $O$, at 3 m/s relative to the plate, towards $+x$, gaining 1.5 m/s².
-F =a 90-40*T;=g 160*T;Z 6;3x 5.4;3c 0 0 0 4 0 0 1 {g} .4;*24 3B {2.4*cd(g+J*15)} {2.4*sd(g+J*15)} 0 {2.4*cd(g+J*15+15.5)} {2.4*sd(g+J*15+15.5)} 0;3p C {2.4*cd(a)} {2.4*sd(a)} 0;3vb {2.4*cd(a)} {2.4*sd(a)} 0 {1.8*sd(a)} {-1.8*cd(a)} 0 $\vec V_r$;3w 0 0 3.4 .6 0 0 1 ccw $\omega,\alpha$;3p O 0 0 0
-Q Entrainment velocity $8\uz\wedge0.3\uy$? ;; $-2.4\ux$ m/s | $+2.4\ux$ m/s | $+2.4\uy$ m/s | $-0.6\ux$ m/s ;; $\uz\wedge\uy=-\ux$.
-Q Absolute velocity? ;; $+0.6\ux$ m/s | $+5.4\ux$ m/s | $-0.6\ux$ m/s | $3.0\ux$ m/s ;; $3-2.4$: the plate carries the ball backwards.
-Q Relative acceleration (the groove is curved)? ;; $1.5\ux-30\uy$ | $1.5\ux$ | $1.5\ux+30\uy$ | $1.5\ux-10\uy$ ;; $a_n=9/0.3=30$, towards $O$.
-Q Entrainment acceleration? ;; $-1.5\ux-19.2\uy$ | $+1.5\ux-19.2\uy$ | $-19.2\uy$ | $-1.5\ux+19.2\uy$ ;; $5\uz\wedge0.3\uy$ and $-64(0.3)\uy$.
-Q Coriolis acceleration $2(8\uz)\wedge3\ux$? ;; $+48\uy$ | $+24\uy$ | $-48\uy$ | $+48\ux$ ;; Outwards here.
-Q Total? ;; $-1.2\uy$ m/s² | $-97.2\uy$ m/s² | $3\ux-1.2\uy$ m/s² | $+48\uy$ m/s² ;; $-30-19.2+48$. Check: a circle at 0.6 m/s gives $0.36/0.3=1.2$.
+S A horizontal plate turns about $Oz$ with $\omega=8$ rad/s and $\varepsilon=5$ rad/s². At this instant a ball $M$ is at $\overrightarrow{OM}=0.3\,\uy$ (m). It follows a circular groove of centre $O$ with 3 m/s relative to the plate, towards $+\ux$, and this speed increases at 1.5 m/s². $\R$: ground, $\Rp$: plate. Find $\VA{M}$ and $\aA{M}$.
+F =a 90-40*T;=g 160*T;Z 6;3x 5.4;3c 0 0 0 4 0 0 1 {g} .4;*24 3B {2.4*cd(g+J*15)} {2.4*sd(g+J*15)} 0 {2.4*cd(g+J*15+15.5)} {2.4*sd(g+J*15+15.5)} 0;3p M {2.4*cd(a)} {2.4*sd(a)} 0;3vb {2.4*cd(a)} {2.4*sd(a)} 0 {1.8*sd(a)} {-1.8*cd(a)} 0 $\vec V_r$;@1+ 3vg {2.4*cd(a)} {2.4*sd(a)} 0 {-1.44*sd(a)} {1.44*cd(a)} 0 $\vec V_e$;3w 0 0 3.4 .6 0 0 1 ccw $\omega,\varepsilon$;3p O 0 0 0
+Q Entrainment velocity $\vec V_e=\Om\wedge\overrightarrow{OM}$? ;; $-2.4\ux$ m/s | $+2.4\ux$ m/s | $+2.4\uy$ m/s | $-0.6\ux$ m/s ;; $8\,\uz\wedge0.3\,\uy=2.4(\uz\wedge\uy)=-2.4\,\ux$.
+X $\uz\wedge\uy=-\ux$: it is $\uy\wedge\uz$ that gives $+\ux$. | $\vec V_e$ is perpendicular to $\overrightarrow{OM}$. | $8\times0.3=2.4$, not 0.6.
+D $\Om=8\,\uz,\quad\vec V_e=8\,\uz\wedge0.3\,\uy=-2.4\,\ux\ \text{m/s}$
+Q $\VA{M}$? ;; $+0.6\ux$ m/s | $+5.4\ux$ m/s | $-0.6\ux$ m/s | $3.0\ux$ m/s ;; $\VR{M}=3\,\ux$, so $3-2.4=0.6$: the plate carries the ball backwards.
+X $\vec V_e$ points towards $-\ux$. | $3-2.4$ is positive. | This is $\VR{M}$.
+D $\VA{M}=\VR{M}+\vec V_e=3\,\ux-2.4\,\ux=+0.6\,\ux\ \text{m/s}$
+Q $\aR{M}$, on the curved groove? ;; $1.5\ux-30\uy$ | $1.5\ux$ | $1.5\ux+30\uy$ | $1.5\ux-10\uy$ ;; Tangential part $1.5\,\ux$. Normal part $\dfrac{3^2}{0.3}=30$ m/s², towards $O$, so $-\uy$.
+X The groove is curved: there is a normal part. | The normal part points towards $O$. | $3^2/0.3=30$, not 10.
+D $\aR{M}=1.5\,\ux-\dfrac{3^2}{0.3}\,\uy=1.5\,\ux-30\,\uy\ \text{m/s}^2$
+Q $\vec a_e=\Ep\wedge\overrightarrow{OM}+\Om\wedge(\Om\wedge\overrightarrow{OM})$? ;; $-1.5\ux-19.2\uy$ | $+1.5\ux-19.2\uy$ | $-19.2\uy$ | $-1.5\ux+19.2\uy$ ;; $5\,\uz\wedge0.3\,\uy=-1.5\,\ux$, and $-\omega^2\,\overrightarrow{OM}=-64\times0.3\,\uy=-19.2\,\uy$.
+X $\uz\wedge\uy=-\ux$. | $\varepsilon$ is not zero: the rotation speeds up. | The second term points to the axis.
+D $\vec a_e=5\,\uz\wedge0.3\,\uy-8^2(0.3)\,\uy=-1.5\,\ux-19.2\,\uy\ \text{m/s}^2$
+Q $\vec a_c=2\,\Om\wedge\VR{M}$? ;; $+48\uy$ | $+24\uy$ | $-48\uy$ | $+48\ux$ ;; $2(8\,\uz)\wedge3\,\ux=48(\uz\wedge\ux)=48\,\uy$: here it points outwards.
+X The factor 2 is missing. | $\uz\wedge\ux=+\uy$. | $\vec a_c$ is perpendicular to $\VR{M}$.
+D $\vec a_c=2(8\,\uz)\wedge3\,\ux=+48\,\uy\ \text{m/s}^2$
+Q $\aA{M}$? ;; $-1.2\uy$ m/s² | $-97.2\uy$ m/s² | $3\ux-1.2\uy$ m/s² | $+48\uy$ m/s² ;; $\ux$: $1.5-1.5=0$. $\uy$: $-30-19.2+48=-1.2$. Check: in $\R$ the ball turns on a circle at 0.6 m/s, and $\dfrac{0.6^2}{0.3}=1.2$ m/s².
+X $\vec a_c$ has been subtracted. | The two parts along $\ux$ have opposite signs. | This is $\vec a_c$ alone.
+D $\aA{M}=\aR{M}+\vec a_e+\vec a_c=(1.5-1.5)\,\ux+(-30-19.2+48)\,\uy=-1.2\,\uy\ \text{m/s}^2$
 
 # R17 | 4 | Ball in a straight slot
-S A plate turns at $\omega=6$ rad/s about $+z$, slowing at 1.5 rad/s². The slot goes from $A(0,\,2)$ to $B(-2,\,0)$ ft; the ball is at its midpoint $C(-1,\,1)$, moving towards $B$ at 3 ft/s, gaining 1.5 ft/s².
-F =a -10+200*T;=k .15+.7*T;=x (1-k)*4*cd(a)+k*4*cd(a+90);=y (1-k)*4*sd(a)+k*4*sd(a+90);Z 6;O .5;3x 5.6;3c 0 0 0 4.4 0 0 1 {a} .4;3B {4*cd(a)} {4*sd(a)} 0 {4*cd(a+90)} {4*sd(a+90)} 0;3p A {4*cd(a)} {4*sd(a)} 0;3p B {4*cd(a+90)} {4*sd(a+90)} 0;3p C {x} {y} 0;3w 0 0 3.4 .6 0 0 1 ccw $\omega$
-Q Unit vector from $A$ to $B$? ;; $\frac1{\sqrt2}(-1,\,-1)$ | $\frac1{\sqrt2}(1,\,1)$ | $\frac1{\sqrt2}(-1,\,1)$ | $(-1,\,-1)$ ;; So $\vec V_r=(-2.12,\,-2.12)$ ft/s.
-Q Entrainment velocity $6\uz\wedge(-1,\,1)$? ;; $(-6,\,-6)$ ft/s | $(6,\,6)$ ft/s | $(-6,\,6)$ ft/s | $(6,\,-6)$ ft/s ;; $\uz\wedge(x,\,y)=(-y,\,x)$.
-Q Absolute velocity? ;; $(-8.12,\,-8.12)$, 11.5 ft/s | $(-3.88,\,-3.88)$, 5.5 ft/s | $(-8.12,\,-8.12)$, 16.2 ft/s | $(-9,\,-9)$, 12.7 ft/s ;; Both parts are parallel.
-Q Entrainment acceleration, with $\alpha=-1.5$? ;; $(37.5,\,-34.5)$ ft/s² | $(34.5,\,-37.5)$ ft/s² | $(-37.5,\,34.5)$ ft/s² | $(36,\,-36)$ ft/s² ;; $-1.5(-1,\,-1)-36(-1,\,1)$.
-Q Coriolis: $12\uz\wedge(-2.12,\,-2.12)$? ;; $(25.5,\,-25.5)$ ft/s² | $(-25.5,\,25.5)$ ft/s² | $(12.7,\,-12.7)$ ft/s² | $(-25.5,\,-25.5)$ ft/s² ;; Perpendicular to the slot.
-Q Total, with $\vec a_r=(-1.06,\,-1.06)$? ;; $(61.9,\,-61.0)$ ft/s² | $(12.0,\,-9.0)$ ft/s² | $(36.4,\,-35.6)$ ft/s² | $(64.0,\,-61.0)$ ft/s² ;; $37.5+25.5-1.1$ and $-34.5-25.5-1.1$.
+S A horizontal plate turns about $Oz$ at $\omega=6$ rad/s and slows down at 1.5 rad/s². A straight slot goes from $A(0,2)$ to $B(-2,0)$ (ft). At this instant the ball $M$ is at the middle, $(-1,1)$. It goes towards $B$ at 3 ft/s relative to the plate, and this speed increases at 1.5 ft/s². $\R$: ground, $\Rp$: plate. Find $\VA{M}$ and $\aA{M}$.
+F =a -10+200*T;=k .15+.7*T;=x (1-k)*4*cd(a)+k*4*cd(a+90);=y (1-k)*4*sd(a)+k*4*sd(a+90);Z 6;O .5;3x 5.6;3c 0 0 0 4.4 0 0 1 {a} .4;3B {4*cd(a)} {4*sd(a)} 0 {4*cd(a+90)} {4*sd(a+90)} 0;3p A {4*cd(a)} {4*sd(a)} 0;3p B {4*cd(a+90)} {4*sd(a+90)} 0;3p M {x} {y} 0;@1+ 3vb {x} {y} 0 {1.2*(cd(a+90)-cd(a))} {1.2*(sd(a+90)-sd(a))} 0 $\vec V_r$;@2+ 3vg {x} {y} .5 {-.8*y} {.8*x} 0 $\vec V_e$;3w 0 0 3.4 .6 0 0 1 ccw $\omega$
+Q Unit vector of the slot, from $A$ to $B$? ;; $\frac1{\sqrt2}(-\ux-\uy)$ | $\frac1{\sqrt2}(\ux+\uy)$ | $\frac1{\sqrt2}(-\ux+\uy)$ | $-\ux-\uy$ ;; $\overrightarrow{AB}=-2\,\ux-2\,\uy$, divided by its length $2\sqrt2$.
+X This goes from $B$ to $A$. | The slot goes down to the left. | Its length is $\sqrt2$, not 1.
+D $\vec u=\dfrac{\overrightarrow{AB}}{AB}=\dfrac{-\ux-\uy}{\sqrt2}\ \Rightarrow\ \VR{M}=3\vec u=-2.12\,\ux-2.12\,\uy\ \text{ft/s}$
+Q $\vec V_e=6\,\uz\wedge(-\ux+\uy)$? ;; $-6\,\ux-6\,\uy$ ft/s | $6\,\ux+6\,\uy$ ft/s | $-6\,\ux+6\,\uy$ ft/s | $6\,\ux-6\,\uy$ ft/s ;; $\uz\wedge\ux=\uy$ and $\uz\wedge\uy=-\ux$: so $6(-\uy-\ux)$.
+X Both signs are reversed. | This is parallel to $\overrightarrow{OM}$. $\vec V_e$ must be perpendicular to it. | Also parallel to $\overrightarrow{OM}$.
+D $\vec V_e=\Om\wedge\overrightarrow{OM}=6\,\uz\wedge(-\ux+\uy)=-6\,\ux-6\,\uy\ \text{ft/s}$
+Q $\VA{M}$? ;; $-8.12\,\ux-8.12\,\uy$: 11.5 ft/s | $-3.88\,\ux-3.88\,\uy$: 5.5 ft/s | $-8.12\,\ux-8.12\,\uy$: 16.2 ft/s | $-9\,\ux-9\,\uy$: 12.7 ft/s ;; At the middle of the slot the two velocities are parallel: $3+6\sqrt2=11.5$ ft/s.
+X $\vec V_e$ has been subtracted. | The components have been added as numbers. | 3 ft/s must be projected on the two axes.
+D $\VA{M}=\VR{M}+\vec V_e=-8.12\,\ux-8.12\,\uy,\quad11.5\ \text{ft/s}$
+Q $\vec a_e$, with $\Ep=-1.5\,\uz$ rad/s²? ;; $37.5\,\ux-34.5\,\uy$ ft/s² | $34.5\,\ux-37.5\,\uy$ ft/s² | $-37.5\,\ux+34.5\,\uy$ ft/s² | $36\,\ux-36\,\uy$ ft/s² ;; $-1.5\,\uz\wedge(-\ux+\uy)=1.5\,\ux+1.5\,\uy$, and $-36(-\ux+\uy)=36\,\ux-36\,\uy$.
+X The plate slows down: $\varepsilon$ is opposite to $\omega$. | The centripetal part must point from $M$ to the axis. | The term in $\varepsilon$ is missing.
+D $\vec a_e=\Ep\wedge\overrightarrow{OM}-\omega^2\,\overrightarrow{OM}=(1.5+36)\,\ux+(1.5-36)\,\uy=37.5\,\ux-34.5\,\uy\ \text{ft/s}^2$
+Q $\vec a_c=2\,\Om\wedge\VR{M}=12\,\uz\wedge(-2.12\,\ux-2.12\,\uy)$? ;; $25.5\,\ux-25.5\,\uy$ ft/s² | $-25.5\,\ux+25.5\,\uy$ ft/s² | $12.7\,\ux-12.7\,\uy$ ft/s² | $-25.5\,\ux-25.5\,\uy$ ft/s² ;; $12(-2.12\,\uy+2.12\,\ux)$: perpendicular to the slot.
+X Both signs are reversed. | The factor 2 is missing. | This is parallel to $\VR{M}$.
+D $\vec a_c=2\,\Om\wedge\VR{M}=25.5\,\ux-25.5\,\uy\ \text{ft/s}^2$
+Q $\aR{M}=1.5\,\vec u=-1.06\,\ux-1.06\,\uy$. $\aA{M}$ is… ;; $61.9\,\ux-61.0\,\uy$ ft/s² | $12.0\,\ux-9.0\,\uy$ ft/s² | $36.4\,\ux-35.6\,\uy$ ft/s² | $64.0\,\ux-58.9\,\uy$ ft/s² ;; $-1.06+37.5+25.5=61.9$ and $-1.06-34.5-25.5=-61.0$. The slot is straight, so $\aR{M}$ has no normal part.
+X $\vec a_c$ has been subtracted. | $\vec a_c$ has been forgotten. | $\aR{M}$ has been subtracted.
+D $\aA{M}=\aR{M}+\vec a_e+\vec a_c=61.9\,\ux-61.0\,\uy\ \text{ft/s}^2$
 
 # R18 | 4 | Telescopic boom
 S A 60 ft boom turns at 0.02 rad/s and 0.01 rad/s² (same sense) while extending at a constant 0.5 ft/s.

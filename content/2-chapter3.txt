@@ -317,7 +317,7 @@ D Top: $\dfrac{2.50^2}{2g}=0.32\ \text{m}$. Distance: $0.32+(0.32+1.04)=1.68\ \t
 
 # 3.19 | 2 | Crossing a moving walkway
 S A moving walkway of width $a$ advances at $V_t$. A player runs across it at the constant speed $V$ relative to the walkway, with $V>V_t$. $\R$: ground, $\Rp$: walkway, $M$: player.
-F Z 4;r -1 0 12 4 walkway;p A 1 0;T person;i person {1+4*T} {4*T};@1 vb 1 0 0 2.6 ~$\vec V$;vg 6 2 2.6 0 $\vec V_t$;m 11.6 0 11.6 4 $a$
+F Z 4;r -1 0 12 4 walkway;p A 1 0;T person;i person {1+4*T} {4*T};vb 1 0 0 2.6 ~$\vec V$;vg 6 2 2.6 0 $\vec V_t$;m 11.6 0 11.6 4 $a$
 Q First attempt: $\VR{M}$ is perpendicular to the edges. Crossing time $t_1$? ;; $a/V$ | $a/V_t$ | $a/(V+V_t)$ | $a/\sqrt{V^2+V_t^2}$ ;; Only the component of the velocity across the walkway counts. $\vec V_e$ is parallel to the edges, so this component is $V$.
 X The walkway moves parallel to its edges: it does not carry the player across. | Perpendicular velocities do not add as numbers. | This is the speed on the ground, along an inclined path longer than $a$.
 D $\VA{M}=\VR{M}+\vec V_e$. Across: $V$. Along: $V_t$. So $t_1=\dfrac aV$.
@@ -419,7 +419,7 @@ D $\arctan\dfrac{a_n}{a_t}=69.2°$ from $\vec u_t$, so $69.2°-31.0°=38.2°$ ab
 
 # 3.25 | 2 | Vertical loop
 S A car goes round a vertical loop of radius $R$. The acceleration at the bottom is 4 times the acceleration at the top, and both are purely normal. Compare the speeds.
-F =a -90+360*T;Z -5;h -8 -5.3 8 -5.3;f 0 0 5;i car {4.9*cd(a)} {4.9*sd(a)} {90+a};@1 vb 1.2 4.3 -3 0 $v_{top}$;vb 2.2 -3.6 2.4 0 $v_{bottom}$;@1+ va 0 3 0 -1.1 $a$;@1+ va 0 -3 0 4.2 $4a$
+F =a -90+360*T;Z -5;h -8 -5.3 8 -5.3;f 0 0 5;i car {4.9*cd(a)} {4.9*sd(a)} {90+a};vb 1.2 4.3 -3 0 $v_{top}$;vb 2.2 -3.6 2.4 0 $v_{bottom}$;@1+ va 0 3 0 -1.1 $a$;@1+ va 0 -3 0 4.2 $4a$
 Q Purely normal means $\dfrac{dv}{dt}=0$ at that point. Then $a$ equals… ;; $\dfrac{v^2}R$ | $\dfrac vR$ | $v^2R$ | $g$ ;; $\vec a=\dfrac{dv}{dt}\,\vec u_t+\dfrac{v^2}R\,\vec u_n$, and the first term is zero.
 X This is an angular velocity. | Check the units: m³/s². | The track also pushes the car: it is not in free fall.
 D $a=\dfrac{v^2}R$ at the top and at the bottom
@@ -546,7 +546,7 @@ D $\vec a=\dfrac{dv_x}{dt}\,\ux+\dfrac{dv_z}{dt}\,\uz=\dfrac{v_0}{t_c}\,\ux$
 
 # 3.32 | 2 | Car on a circular curve
 S A car follows a circular curve of radius $r=400$ ft. At a given instant $\dot\theta=0.025$ rad/s and $\ddot\theta=-0.008$ rad/s².
-F =a 20+40*T-8*T*T;=x 6*cd(a);=y 6*sd(a);Z 5;O .56;A 0 0 6 -8 82;p O 0 0;d 0 0 {x} {y};vk 0 0 7.4 0 $x$;i cartop {x} {y} {90+a};vo {x} {y} {2*cd(a)} {2*sd(a)} $\vec u_r$;@1 vo {x} {y} {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;t 3 -.7 400 ft;?e 0 0 0 39.9 $\theta$
+F =a 20+40*T-8*T*T;=x 6*cd(a);=y 6*sd(a);Z 5;O .56;A 0 0 6 -8 82;p O 0 0;d 0 0 {x} {y};vk 0 0 7.4 0 $x$;i cartop {x} {y} {90+a};vo {x} {y} {2*cd(a)} {2*sd(a)} $\vec u_r$;vo {x} {y} {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;t 3 -.7 400 ft;?e 0 0 0 39.9 $\theta$
 Q Polar basis $(\ur,\uth)$. Values of $\dot r$ and $\ddot r$? ;; Both 0 | 400 ft/s and 0 | 0 and 10 ft/s² | 10 ft/s and 0 ;; $r=400$ ft stays constant on a circle, so all its derivatives are zero.
 X 400 ft is $r$, a length, not $\dot r$. | $\dot r=0$ all the time gives $\ddot r=0$. | 10 ft/s is $r\dot\theta$.
 D $r=400\ \text{ft}=\text{constant}\ \Rightarrow\ \dot r=0,\ \ddot r=0$
@@ -632,7 +632,7 @@ D $2R=v_0\,\dfrac{2\pi}\omega\ \Rightarrow\ v_0=\dfrac{R\omega}\pi$
 
 # 3.37 | 3 | Particle in polar coordinates
 S In the frame $\R$, a point $M$ has the polar coordinates $r=t^3+4t-4$ (m) and $\theta=t^{3/2}$ (rad). Find its velocity and its acceleration at $t=2$ s.
-F =a 25+40*T;=r 4+3*T*T;Z 4;O .4;vk 0 0 8 0 $x$;vk 0 0 0 7.6 $y$;T M;p M {r*cd(a)} {r*sd(a)};p O 0 0;l O M;@1 vo M {2*cd(a)} {2*sd(a)} $\vec u_r$;@1 vo M {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;e 0 0 0 {a} $\theta$;t {.55*r*cd(a)-.5} {.55*r*sd(a)+.5} $r$;@6+..6+ v M {2.1*cd(a)-3.3*sd(a)} {2.1*sd(a)+3.3*cd(a)} $\vec V(M/\mathcal R)$;@7+ d M {r*cd(a)-2.1*cd(a)} {r*sd(a)-2.1*sd(a)};@7+ va M {-2.1*cd(a)} {-2.1*sd(a)} $a_r<0$;@8+ va M {-2.1*cd(a)-3.7*sd(a)} {-2.1*sd(a)+3.7*cd(a)} ~$\vec a(M/\mathcal R)$
+F =a 25+40*T;=r 4+3*T*T;Z 4;O .4;vk 0 0 8 0 $x$;vk 0 0 0 7.6 $y$;T M;p M {r*cd(a)} {r*sd(a)};p O 0 0;l O M;vo M {2*cd(a)} {2*sd(a)} $\vec u_r$;vo M {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;e 0 0 0 {a} $\theta$;t {.55*r*cd(a)-.5} {.55*r*sd(a)+.5} $r$;@6+..6+ v M {2.1*cd(a)-3.3*sd(a)} {2.1*sd(a)+3.3*cd(a)} $\vec V(M/\mathcal R)$;@7+ d M {r*cd(a)-2.1*cd(a)} {r*sd(a)-2.1*sd(a)};@7+ va M {-2.1*cd(a)} {-2.1*sd(a)} $a_r<0$;@8+ va M {-2.1*cd(a)-3.7*sd(a)} {-2.1*sd(a)+3.7*cd(a)} ~$\vec a(M/\mathcal R)$
 Q Write the position vector. Which factors depend on time in $\R$? ;; $\OM=r\,\ur$: both $r$ and $\ur$ | $\OM=r\,\ur$: only $r$ | $\OM=r\,\ur+\theta\,\uth$: $r$ and $\theta$ | $\OM=r\,\ur$: only $\ur$ ;; $\ur$ always points from $O$ to $M$. When $\theta$ changes, $\ur$ turns: its length stays 1 but its direction changes in $\R$.
 X $\ur$ is a unit vector, but a unit vector can turn. A vector is constant only if its direction is constant too. | $\theta$ is an angle, not a length. $\OM$ has no component on $\uth$. | $r=t^3+4t-4$ changes as well.
 D Point $M$, frame $\R$, polar basis $(\ur,\uth)$ with $\theta$ measured from $Ox$.

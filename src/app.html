@@ -169,12 +169,12 @@ function shuffle(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a
 /*FIGURE*/
 /* ---------- one endless run: random inside a level, levels from easy to hard ---------- */
 const SHAPE=['M12 2 23 22H1Z','M12 0 24 12 12 24 0 12Z','M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Z','M2 2H22V22H2Z'];
-// store: order = all exercises, done = {id: steps right}, chs and lvs = selected chapters and levels (empty = all)
-const chosen=e=>(!store.chs.length||store.chs.includes(e.ch))&&(!store.lvs.length||store.lvs.includes(e.stars));
+// store: order = all exercises, done = {id: steps right}, chs and lvs = names of the selected chapters, and levels (empty = all)
+const chosen=e=>(!store.chs.length||store.chs.includes(DATA[e.ch].short))&&(!store.lvs.length||store.lvs.includes(e.stars));
 const isDone=e=>store.done[e.id]!=null;
 function queue(){return shuffle(ALL.slice()).sort((a,b)=>a.stars-b.stars).map(e=>e.id)}
 if(!Array.isArray(store.order)||store.order.length!==ALL.length||store.order.some(id=>!BY[id]))store={order:queue(),pts:0,paused:store.paused};
-store.done??={};store.streak??=0;store.best??=0;store.chs??=[];store.lvs??=[];
+store.done??={};store.streak??=0;store.best??=0;store.chs=(store.chs||[]).filter(n=>DATA.some(c=>c.short===n));store.lvs??=[];
 let run,clock=0,last=0;
 store.paused??=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function tick(now){
@@ -250,7 +250,7 @@ function openFilter(){
   const draw=()=>{
     const left=ALL.filter(e=>chosen(e)&&!isDone(e)).length;
     d.replaceChildren(h('h2',{},'Choose your exercises'),
-      group('Chapter','chs',DATA.map((c,i)=>[i,c.short,ALL.filter(e=>e.ch===i)])),
+      group('Chapter','chs',DATA.map((c,i)=>[c.short,c.short,ALL.filter(e=>e.ch===i)])),
       group('Difficulty','lvs',[1,2,3,4,5].map(n=>[n,`(${'*'.repeat(n)})`,ALL.filter(e=>e.stars===n)])),
       h('p.hint',{},'The small numbers are the exercises already finished.'),
       h('div.ends',{},resetButton(()=>d.close()),h('button.next',{onclick:()=>d.close()},left?`Play ${left} exercise${left>1?'s':''}`:'Close')));
