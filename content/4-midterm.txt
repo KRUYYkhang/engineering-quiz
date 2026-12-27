@@ -1,4 +1,4 @@
-@ Midterm prep | Midterm preparation sheets | The four one-page STJ midterm sheets. M1 to M3 mix kinematics and Newton's second law, M4 is kinematics of a particle.
+@ Midterm prep | Midterm preparation sheets
 
 # M1.1 | 1 | Cyclist with constant acceleration
 S A cyclist starts from rest and reaches 30 km/h after 20 m, with constant acceleration.

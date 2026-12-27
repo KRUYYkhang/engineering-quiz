@@ -63,7 +63,6 @@ main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px 
 .box p{margin:0 0 7px}.box .mine{border-left:4px solid var(--no);padding-left:11px}
 .lines{margin:9px 0;padding:8px 14px;border-left:4px solid #3d7f86;background:#f1ebdd;border-radius:0 9px 9px 0}.lines p{margin:5px 0}
 .eq>div{display:inline-block;vertical-align:middle;max-width:100%;margin-right:1.7em;overflow-x:auto;overflow-y:hidden;padding:3px 0}.eq .katex-display{margin:.15em 0;text-align:left}.eq .katex-display>.katex{text-align:left}
-.where,.note{color:var(--soft);font-size:.92rem}.where{margin-bottom:1px}.note summary{cursor:pointer;min-height:30px;padding:3px 0}.note p{margin:3px 0 6px}
 .back1{background:#ddd5c4;border-radius:9px;min-width:42px;min-height:42px;font-size:1.25rem;line-height:1;padding:0 10px}.back1:hover{background:#d0c7b3}.back1:disabled{opacity:.35;cursor:default}
 .ghost{background:#e6dfcf;border-radius:9px;padding:9px 18px;min-height:44px;margin:10px 10px 0 0}.ghost:hover{background:#d0c7b3}
 .found summary{cursor:pointer;min-height:28px}.found .lines,.sol .lines{background:none;padding:2px 0 2px 12px;margin:3px 0}
@@ -100,7 +99,7 @@ main.end{display:block;max-width:720px;margin:6vh auto 0}.end .box{padding:18px 
 .pet svg{display:block;width:100%;overflow:visible}.pet{flex:none;width:58px}
 .host{display:flex;align-items:flex-end;gap:10px;margin:-8px 0 8px}.poke{background:none;padding:0;border-radius:12px}.host .pet{width:56px}
 .quip{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:13px;padding:5px 14px;margin-bottom:13px;font-size:.95rem;color:#544e42}.quip::before{content:'';position:absolute;left:-7px;bottom:9px;width:12px;height:12px;background:var(--card);border:1px solid var(--rule);border-width:0 0 1px 1px;transform:rotate(45deg)}
-.wave{transform-origin:76px 68px;animation:wave .5s 4 alternate ease-in-out}@keyframes wave{to{transform:rotate(-20deg)}}.blink{transform-origin:60px 57px;animation:blink 4.5s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.wave{transform-origin:92px 70px;animation:wave .5s 4 alternate ease-in-out}@keyframes wave{to{transform:rotate(-20deg)}}.blink{transform-origin:60px 39px;animation:blink 4.5s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 .swing{transform-origin:60px 112px;animation:swing .45s 6 alternate ease-in-out}@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.poke .happy{animation:hop .5s 2}
 .cheer{position:relative;display:flex;align-items:center;gap:12px;margin:-2px 0 6px}.cheer p{margin:0;font-weight:700;font-size:1.08rem}
 .cheer .happy{animation:hop .55s 2}.cheer .cool{animation:hop .4s 3}.cheer .oops{animation:wob .5s 2}
@@ -127,7 +126,7 @@ main.end{display:block;max-width:720px;margin:6vh auto 0}.end .box{padding:18px 
  .fig{max-width:560px}.view{margin:4px 0 12px}.stage{padding:2px 4px 0}.tools{gap:6px;padding:4px 8px 0}.tools button{padding:4px 11px 4px 8px}
  .say summary{display:list-item;color:var(--blue);min-height:28px;cursor:pointer}
  .say.first summary{display:none}
- .tile.dim{display:none}.where{font-size:.86rem}.lines{padding:6px 10px}
+ .tile.dim{display:none}.lines{padding:6px 10px}
  .q{font-size:1.2rem;margin-bottom:10px}.tiles{gap:9px}.tile{min-height:52px;padding:8px 13px;font-size:1.02rem}
  footer{padding:8px 16px;gap:10px}.dots{gap:4px;flex:1;flex-wrap:wrap;min-width:0}.dots i{width:10px;height:10px}.chip{padding:1px 9px}.pts{font-size:.95rem}.count~.pts{margin-left:auto}.skip{padding:6px 13px}.chip,.wide{display:none}.pts .combo{margin-right:7px}
 }
@@ -231,10 +230,10 @@ function another(){
   if(pool.length){leave();start(pool[Math.random()*pool.length|0])}
 }
 function openList(){
-  const d=h('dialog.list',{'aria-label':'Choose an exercise'}),find=h('input',{type:'search',placeholder:'Search a title or a number','aria-label':'Search an exercise',oninput:()=>draw()}),out=h('div.rows',{});
-  const draw=()=>{const w=find.value.trim().toLowerCase(),hit=e=>!w||`${e.id} ${e.id.replace(/^[RM]/,'')} ${e.title}`.toLowerCase().includes(w);
+  const d=h('dialog.list',{'aria-label':'Choose an exercise'}),find=h('input',{type:'search',placeholder:'Search a title','aria-label':'Search an exercise',oninput:()=>draw()}),out=h('div.rows',{});
+  const draw=()=>{const w=find.value.trim().toLowerCase(),hit=e=>!w||e.title.toLowerCase().includes(w);
     out.replaceChildren(...DATA.map((c,i)=>[c,ALL.filter(e=>e.ch===i&&hit(e))]).filter(([,l])=>l.length).map(([c,l])=>h('details',{open:!!w||run?.ex.ch===l[0].ch},h('summary',{},c.short,h('small',{},tally(l))),
-      l.map(e=>h('button.row'+(e===run?.ex?'.now':''),{onclick:()=>{d.close();leave();start(e)}},h('span.n',{},e.id.replace(/^[RM]/,'')),h('span',{},e.title,' ',h('span.level',{},`(${'*'.repeat(e.stars)})`)),isDone(e)&&h('span.tick',{'aria-label':'finished'},'✓'))))));
+      l.map(e=>h('button.row'+(e===run?.ex?'.now':''),{onclick:()=>{d.close();leave();start(e)}},h('span',{},e.title,' ',h('span.level',{},`(${'*'.repeat(e.stars)})`)),isDone(e)&&h('span.tick',{'aria-label':'finished'},'✓'))))));
     if(!out.firstChild)out.append(h('p.hint',{},'No exercise with this title.'))};
   d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close()};
   d.append(h('h2',{tabIndex:-1,autofocus:true},'Choose an exercise'),find,out,h('div.ends',{},h('button.next',{onclick:()=>d.close()},'Close')));draw();document.body.append(d);d.showModal();
@@ -283,8 +282,8 @@ function step(){
   const title=h('p.q.wrapmath',{tabIndex:-1},q.t);
   if(i)after.append(h('details.found',{open:wide},h('summary',{},'On your paper so far'),paper(ex,i)));
   app.replaceChildren(
-    h('header',{},h('h1',{},h('div.where',{},`${DATA[ex.ch].short}, exercise ${ex.id.replace(/^[RM]/,'')}`),ex.title,' ',h('span.level',{role:'img','aria-label':`Level ${ex.stars} of 5`},'('+'*'.repeat(ex.stars)+')')),h('span.brand',{},'STJ Physics Quiz · ITC-STJ Physics'),buttons()),
-    h('main',{},h('section.scene',{},h('details.say'+(i?'':'.first'),{open:!i||wide},h('summary',{},'Show the statement'),h('p.wrapmath',{},ex.s)),run.view,h('details.note.wrapmath',{},h('summary',{},'Notation and conventions'),DATA[ex.ch].n.map(t=>h('p',{},t)))),
+    h('header',{},h('h1',{},ex.title,' ',h('span.level',{role:'img','aria-label':`Level ${ex.stars} of 5`},'('+'*'.repeat(ex.stars)+')')),h('span.brand',{},'STJ Physics Quiz · ITC-STJ Physics'),buttons()),
+    h('main',{},h('section.scene',{},h('details.say'+(i?'':'.first'),{open:!i||wide},h('summary',{},'Show the statement'),h('p.wrapmath',{},ex.s)),run.view),
       h('section.ask',{},host(pickOne(i?SAY.next:SAY.start)),title,h('div.tiles',{},tiles),after)),
     h('footer',{},h('div',{id:'prog',style:`width:${progress(i/ex.q.length)}%`}),h('button.back1',{disabled:!i,'aria-label':'Previous step',title:'Previous step',onclick:()=>{run.i--;step()}},'‹'),h('span.chip',{},`Step ${i+1}`),
       h('span.dots',{role:'img','aria-label':`Step ${i+1} of ${ex.q.length}`},ex.q.map((_,k)=>h('i'+(k===i?'.now':k<res.length?(res[k]?'.ok':'.no'):''),{}))),count,pts,h('button.skip',{onclick:forward},'Skip',h('span.wide',{},' exercise'))));

@@ -1,10 +1,4 @@
-@ Relative motion | Relative motion and composition of motion | Frames: $\R$ is fixed (the ground), $\Rp$ moves with a body. $\VA M$ is the velocity of $M$ in $\R$, the absolute velocity, also written $\vec V_{M/\R}$ or $\vec V_a$. $\VR M$ is its velocity in $\Rp$, the relative velocity $\vec V_r$. The same for $\aA M=\vec a_a$ and $\aR M=\vec a_r$.
-N Entrainment velocity: the velocity in $\R$ of the point fixed in $\Rp$ that coincides with $M$ at this instant, $\vec V_e=\vec V_{\text{entrainment}}=\vec V(O'/\R)+\Om\wedge\vv{O'M}$, where $O'$ is a point fixed in $\Rp$.
-N $\Om$ is the angular velocity of $\Rp$ relative to $\R$. $\Ep=\dd{\Om}{\R}$ is its angular acceleration. $\omega$ and $\alpha$ are their components on the axis. For a frame attached to a bar $AB$ we also write $\vec\Omega(AB/\R)$.
-N Composition: $\vec V_a=\vec V_r+\vec V_e$ and $\vec a_a=\vec a_r+\vec a_e+\vec a_c$.
-N $\vec a_e=\vec a_{\text{entrainment}}=\vec a(O'/\R)+\Ep\wedge\vv{O'M}+\Om\wedge(\Om\wedge\vv{O'M})$, and $\vec a_c=\vec a_{\text{Coriolis}}=2\,\Om\wedge\VR M$.
-N In plane figures $\uz$ points towards you, so counterclockwise is positive: $\uz\wedge\ux=\uy$ and $\uz\wedge\uy=-\ux$. A pair $(X,\,Y)$ gives the components on $(\ux,\uy)$.
-N Colours: absolute red, relative blue, entrainment green, Coriolis purple, basis vectors orange.
+@ Chapter 3 | Relative motion
 
 # R1 | 1 | Rain seen from a moving car
 S A car drives at 60 km/h. Its driver sees the rain fall at 30° to the horizontal. For the ground, the rain is vertical.

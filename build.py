@@ -2,7 +2,7 @@
 import base64, json, math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
-SHORT = ["Chapter 2", "Chapter 3", "Relative motion", "Midterm prep"]
+SHORT = ["Chapter 2", "Chapter 3", "Midterm prep"]
 
 
 def numbers(points):
@@ -109,10 +109,8 @@ def parse(path):
         tag, body = line[0], line[2:]
         need(line.count("$") % 2 == 0, "odd number of $")
         if tag == "@":
-            short, title, intro = body.split(" | ")
-            chapter = dict(short=short, title=title, n=[intro], ex=[])
-        elif tag == "N":
-            chapter["n"].append(body)
+            short, title = body.split(" | ")
+            chapter = dict(short=short, title=title, ex=[])
         elif tag == "#":
             id_, stars, title = body.split(" | ")
             need(1 <= int(stars) <= 5, "stars must be 1 to 5")
@@ -149,7 +147,12 @@ def parse(path):
 
 
 def main():
-    data = [parse(p) for p in sorted((ROOT / "content").glob("*.txt"))]
+    data = []
+    for c in (parse(p) for p in sorted((ROOT / "content").glob("*.txt"))):
+        if data and data[-1]["short"] == c["short"]:  # a chapter may be written in several files
+            data[-1]["ex"] += c["ex"]
+        else:
+            data.append(c)
     assert [c["short"] for c in data] == SHORT
     ids = [e["id"] for c in data for e in c["ex"]]
     assert len(ids) == len(set(ids)), "duplicate exercise id"

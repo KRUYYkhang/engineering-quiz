@@ -2,25 +2,29 @@
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let said;
 const pickOne=a=>{const rest=a.filter(x=>x!==said);return said=rest[Math.random()*rest.length|0]}; // never the same one twice in a row
-// Quark the duck. Poses: hi, sleep, happy, cool (a series), dance (a long one), meh (half-hearted), deny (will not admit it), oops, champ (end of an exercise).
+// Quark the duck: round, cheerful, not very bright. Poses: hi, sleep, happy, cool (a series), dance (a long one), meh (half-hearted), deny (will not admit it), oops, champ (end of an exercise).
 function duck(pose,medal='#d9a93a'){
-  const FUR='#f3cb58',BILL='#e8873a',ink=(d,w=3.2,fill='none')=>path(d,LINE,w,fill);
-  const tuft=ink('M58 31Q55 18 44 20M60 30Q58 14 64 8M62 31Q68 19 78 23',3.6),feet=ink('M48 104V110L36 115H53L50 109M72 104V110L67 115H84L72 109',2.8,BILL);
-  const body=ink('M60 29C83 29 86 48 86 62 93 88 81 107 60 107S27 88 34 62C34 48 37 29 60 29Z',3.4,FUR)+path('M60 92C74 92 76 98 72 102 66 105 54 105 48 102 44 98 46 92 60 92Z','none',0,'#fae7ab');
-  const krama=path('M33 76Q60 90 87 76L89 85Q60 101 31 85ZM74 88 86 103 77 107 67 91Z',LINE,2.6,'#f7f1e4')+path('M38 79 37 88M46 82 45 92M54 84V94M63 84 64 94M72 82 74 91M80 79 83 87M32 81Q60 96 88 81M73 95 80 92M77 101 83 98','#b5453a',2.3);
-  const ball=(x,y,r,px,py)=>circle(x,y,r,LINE,2.4,'#fff')+circle(x+px,y+py,2.7,'none',0,LINE),eyes=ball(48,48,9.5,2,1.5)+ball(71,47,7,-1.5,-1),shades=ink('M37 41H57V49Q48 58 39 51ZM61 41H81V49Q72 57 63 51ZM57 44H61',2.2,'#2e2b26');
-  const bill=ink('M41 63Q60 53 79 63 82 71 60 72 38 71 41 63Z',2.8,BILL)+path('M56 62.500h.1M64 62.500h.1',LINE,2.6),laugh=ink('M45 69Q60 92 75 69 60 74 45 69Z',2.8,'#a63f36')+path('M53 80Q60 76 67 80 60 86 53 80Z','none',0,'#ec9d92')+bill;
-  const up=(l,r)=>(l?ink('M35 70Q17 64 14 43 29 47 38 59Z',3.2,FUR):ink('M33 68Q18 82 24 97 35 93 38 80Z',3.2,FUR))+(r?ink('M85 70Q103 64 106 43 91 47 82 59Z',3.2,FUR):ink('M87 68Q102 82 96 97 85 93 82 80Z',3.2,FUR));
+  const FUR='#f7d560',BILL='#f0913e',ink=(d,w=3.2,fill='none')=>path(d,LINE,w,fill);
+  const tuft=ink('M59 15C55 6 62 1 67 5 71 9 66 13 63 10',3),limp=ink('M59 15C52 10 44 13 45 19 46 23 51 21 50 18',3);
+  const feet=ink('M46 105 39 113Q46 117 54 112L51 105ZM74 105 81 113Q74 117 66 112L69 105Z',2.6,BILL);
+  const body=ink('M60 14C80 14 91 27 91 43 91 51 88 57 84 62 95 67 101 76 100 86 98 101 82 108 60 108S22 101 20 86C19 76 25 67 36 62 32 57 29 51 29 43 29 27 40 14 60 14Z',3.4,FUR)+path('M60 74C76 74 84 82 83 90 82 99 72 103 60 103S38 99 37 90C36 82 44 74 60 74Z','none',0,'#fdedb6');
+  const blush=path('M35 53h8M77 53h8','#f2a07f',5.5);
+  // white eyes with small pupils that do not quite look the same way
+  const ball=(x,y,r,px,py)=>circle(x,y,r,LINE,2.4,'#fff')+circle(x+px,y+py,3.6,'none',0,LINE)+circle(x+px+1.2,y+py-1.3,1.2,'none',0,'#fff'),eyes=ball(45,39,9.5,-1.5,1.5)+ball(75,39,9.5,2.5,-1);
+  const wide=ball(45,38,10.5,-1,2)+ball(75,38,10.5,1,2),shut=ink('M37 41Q45 32 53 41M67 41Q75 32 83 41',3);
+  const nose=path('M56 53h.1M64 53h.1',LINE,2.4),bill=ink('M45 56C47 48 73 48 75 56 76 62 70 63 60 62.500 50 63 44 62 45 56Z',2.8,BILL)+nose;
+  const laugh=ink('M47 59Q48 76 60 76T73 59Z',2.8,'#a63f36')+path('M52 71Q60 64 68 71 60 77 52 71Z','none',0,'#f3a39b')+bill,tongue=ink('M62 61V68Q62 73 66.500 73T71 68V60Z',2.3,'#f3a39b')+bill;
+  const L=['M25 72Q11 76 10 90 22 93 28 84Z','M27 73Q9 70 6 53 21 52 32 64Z'],R=['M95 72Q109 76 110 90 98 93 92 84Z','M93 73Q111 70 114 53 99 52 88 64Z'],up=(l,r)=>ink(L[l],3.2,FUR)+ink(R[r],3.2,FUR);
   const P={
-    hi:()=>tuft+feet+up(0,0)+`<g class="wave">${ink('M85 72Q103 66 106 45 91 49 82 61Z',3.2,FUR)}</g>`+body+krama+`<g class="blink">${eyes}</g>`+bill,
-    sleep:()=>tuft+feet+up(0,0)+body+krama+ink('M39 48Q48 55 57 48M64 47Q71 53 78 47',2.8)+bill+circle(82,72,6,'#5d8fb8',1.8,'#dfedf7')+ink('M92 34H101L92 45H101M105 13H117L105 27H117',2.6),
-    happy:()=>tuft+feet+up(1,1)+body+krama+eyes+laugh,
-    cool:()=>tuft+feet+up(0,1)+body+krama+shades+bill,
-    dance:()=>`<g class="swing">${tuft+ink('M46 104 34 106 28 114H44L48 108M72 104 86 102 95 108 80 113 72 109',2.8,BILL)+up(1,0)+body+krama+shades+laugh}</g>`+ink('M104 24V10L114 7V20M8 32V19L17 16V28',2.4),
-    meh:()=>tuft+feet+up(0,0)+body+krama+eyes+path('M37 47A11 10.500 0 0 1 59 47ZM62.500 46A8.500 8 0 0 1 79.500 46Z',LINE,2.6,FUR)+bill+ink('M52 77Q60 74 68 77',2.4),
-    deny:()=>tuft+feet+up(0,0)+body+krama+ball(48,48,9.5,-5,1)+ball(71,47,7,-3.5,1)+ink('M36 36 57 43M64 42 82 33',4.4)+ink('M41 66Q52 55 79 61 81 69 62 71 40 74 41 66Z',2.8,BILL)+path('M56 62.500h.1M64 62h.1',LINE,2.6)+ink('M92 24Q100 18 108 25M95 36Q104 31 112 38',2.4),
-    oops:()=>ink('M58 31Q50 24 40 30M60 30Q60 20 52 12M62 31Q74 26 82 34',3.6)+feet+up(1,0)+body+krama+circle(48,48,9.500,LINE,2.4,'#fff')+circle(71,47,7,LINE,2.4,'#fff')+ink('M48 48q3-2 3 1-1 4-5 2-4-4 1-7 7-1 7 5M71 47q2-1 2 1-1 3-4 1-2-3 1-5 5 0 4 4',1.7)+bill+ink('M55 71Q54 84 60 84 66 83 64 71Z',2.4,'#ec9d92')+path('M98 34Q92 44 98 47 104 44 98 34Z','#5d8fb8',1.6,'#cfe2f1'),
-    champ:()=>ink('M43 33 38 13 50 22 60 6 70 22 82 13 77 33Q60 26 43 33Z',2.8,'#f0cf73')+feet+up(1,0)+body+krama+ink('M39 50Q48 40 57 50M64 49Q71 41 78 49',2.8)+laugh+circle(60,100,8,LINE,2.4,medal)+ink('M60 96V104M57 99 60 96 63 99',1.6)+ink('M3 22H23V30Q23 39 13 39T3 30ZM13 39V45M7 47H19',2.6,'#f0cf73')};
+    hi:()=>tuft+feet+ink(L[0],3.2,FUR)+`<g class="wave">${ink(R[1],3.2,FUR)}</g>`+body+blush+`<g class="blink">${eyes}</g>`+tongue,
+    sleep:()=>limp+feet+up(0,0)+body+blush+ink('M37 38Q45 45 53 38M67 38Q75 45 83 38',2.8)+bill+circle(80,63,6.5,'#5d8fb8',1.8,'#dfedf7')+ink('M97 34H106L97 45H106M108 12H119L108 26H119',2.6),
+    happy:()=>tuft+feet+up(1,1)+body+blush+shut+laugh,
+    cool:()=>tuft+feet+up(0,1)+body+blush+ink('M33 32H56V41Q46 50 35 43ZM64 32H87V43Q74 50 64 41ZM56 35H64',2.2,'#2e2b26')+path('M39 36 36 41M70 36 67 41','#8f897c',2)+laugh,
+    dance:()=>`<g class="swing">${tuft+ink('M46 105 34 108Q38 117 47 116L53 108ZM74 105 86 103Q87 113 78 115L69 110Z',2.6,BILL)+up(1,0)+body+blush+eyes+laugh}</g>`+ink('M108 30V14L118 11V25M4 34V20L13 17V29',2.4),
+    meh:()=>tuft+feet+up(0,0)+body+blush+ball(45,39,9.5,-1.5,3)+ball(75,39,9.5,2.5,3)+path('M35 39A10 10 0 0 1 55 39ZM65 39A10 10 0 0 1 85 39Z',LINE,2.6,FUR)+bill,
+    deny:()=>tuft+feet+up(0,0)+body+path('M33 55h9M78 55h9','#ee8a66',7)+ball(45,39,9.5,-5,-1)+ball(75,39,9.5,-5,-1)+ink('M34 25Q44 25 54 31M66 31Q76 25 86 25',3.2)+ink('M47 57C49 50 70 51 71 57 71 62 67 62 59 62 51 63 46 62 47 57Z',2.8,BILL)+nose+ink('M22 48Q14 44 7 49M21 58Q15 56 10 60',2.4),
+    oops:()=>limp+feet+up(1,1)+body+blush+wide+ink('M50 65Q50 75 60 75T70 65Z',2.6,'#a63f36')+bill+path('M97 24Q91 35 97 38 103 35 97 24Z','#5d8fb8',1.6,'#cfe2f1')+ink('M35 24Q41 20 46 23M74 23Q79 20 85 24',2.6),
+    champ:()=>ink('M43 18 38 1 50 9 60-5 70 9 82 1 77 18Q60 12 43 18Z',2.8,'#f3d275')+feet+up(1,0)+body+blush+shut+laugh+circle(60,92,8.5,LINE,2.4,medal)+ink('M60 88V96M57 91 60 88 63 91',1.6)+ink('M-4 34H16V42Q16 51 6 51T-4 42ZM6 51V57M0 59H12',2.6,'#f3d275')};
   return Object.assign(h('div.pet.'+pose,{'aria-hidden':'true'}),{innerHTML:`<svg viewBox="0 0 120 118" fill="none" stroke-linecap="round" stroke-linejoin="round">${P[pose]()}</svg>`});
 }
 const SAY={

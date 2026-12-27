@@ -1,4 +1,4 @@
-@ Chapter 3 | Motion in 2D and 3D | Vectors, projectiles, circular motion, polar and cylindrical components, first relative-motion problems. $x$ horizontal, $y$ up, $g=9.80$ m/s².
+@ Chapter 3 | Motion in 2D and 3D
 
 # 3.1 | 1 | Dot on a computer screen
 S $\vec r=(4.0+2.5t^2)\ux+5.0t\,\uy$ in cm, $t$ in s.

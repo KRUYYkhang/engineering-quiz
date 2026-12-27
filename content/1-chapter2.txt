@@ -1,4 +1,4 @@
-@ Chapter 2 | Straight-line motion | Position, velocity and acceleration along one axis. Right and up are positive, $g=9.80$ m/s².
+@ Chapter 2 | Straight-line motion
 
 # 2.1 | 1 | Runner on a straight track
 S A runner goes from $x=-40$ m ($t=0$) to $x=120$ m ($t=20$ s), then back to $x=30$ m ($t=35$ s).
