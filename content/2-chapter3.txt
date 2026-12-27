@@ -1,0 +1,531 @@
+@ Chapter 3 | Motion in 2D and 3D | Vectors, projectiles, circular motion, polar and cylindrical components, first relative-motion problems. $x$ horizontal, $y$ up, $g=9.80$ m/s².
+
+# 3.1 | 1 | Dot on a computer screen
+S $\vec r=(4.0+2.5t^2)\ux+5.0t\,\uy$ in cm, $t$ in s.
+F Z 5;r 0 0 16 10.5 screen;q 0 2 4+2.5*t*t , 5*t;vo .4 .4 2.4 0 $\vec u_x$;vo .4 .4 0 2.4 $\vec u_y$;t 4 -1 4.0 cm
+Q $\Delta\vec r$ between 0 and 2.0 s? ;; $10\ux+10\uy$ cm | $14\ux+10\uy$ cm | $10\ux+5\uy$ cm | $5\ux+5\uy$ cm ;; $x$ goes from 4 to 14, $y$ from 0 to 10.
+Q So the average velocity is… ;; 7.1 cm/s at 45° | 10 cm/s at 45° | 7.1 cm/s at 27° | 5.0 cm/s at 90° ;; $5\ux+5\uy$: magnitude $5\sqrt2$.
+Q Instantaneous velocity? ;; $5.0t\,\ux+5.0\uy$ | $2.5t\,\ux+5.0\uy$ | $(4+5t)\ux+5.0\uy$ | $5.0t\,\ux$ ;; Differentiate each component.
+Q Angle of $\vec v$ with $x$ at 0, 1 and 2 s? ;; 90°, 45°, 27° | 0°, 45°, 63° | 90°, 63°, 45° | 45° each time ;; $\tan\theta=5/(5t)=1/t$.
+Q Shape of the path? ;; A parabola opening towards $+x$ | A parabola opening upwards | A straight line | A circle ;; $t=y/5$ gives $x=4+0.10y^2$.
+
+# 3.2 | 1 | Squirrel in a park
+S $\vec r=(0.280t+0.0360t^2)\ux+0.0190t^3\uy$ (SI).
+F Z 5;vk 0 0 3.4 0 $x$;vk 0 0 0 2.3 $y$;q:squirrel 0 5 .28*t+.036*t*t , .019*t**3*.8;p O 0 0
+Q $v_x$ and $v_y$? ;; $0.280+0.0720t$ and $0.0570t^2$ | $0.280+0.0360t$ and $0.0190t^2$ | $0.0720t$ and $0.0570t^2$ | $0.280+0.0720t$ and $0.0380t$ ;; Power rule.
+Q Position at 5 s? ;; $(2.30,\,2.38)$ m | $(1.40,\,2.38)$ m | $(2.30,\,0.48)$ m | $(0.64,\,1.43)$ m ;; $1.40+0.90$ and $0.019\times125$.
+Q Distance from the start? ;; 3.31 m | 4.68 m | 2.34 m | 10.9 m ;; $\sqrt{2.30^2+2.38^2}$.
+Q Velocity at 5 s is $(0.64,\,1.43)$ m/s, so… ;; 1.56 m/s at 65.8° | 2.07 m/s at 65.8° | 1.56 m/s at 24.2° | 1.56 m/s at 45° ;; $\tan\theta=1.43/0.64\approx2.2$.
+
+# 3.3 | 1 | A parabolic trajectory
+S $x=t$ and $y=2t-t^2$.
+F Z 5;X -.6 2.9 x;vk 0 -.6 0 2.3 $y$ (m);q 0 2.4 t , 2*t-t*t;t 2.1 1.6 $x=t,\ y=2t-t^2$
+Q Equation of the path? ;; $y=2x-x^2$ | $y=2x$ | $y=x^2-2x$ | $y=2-x$ ;; Replace $t$ by $x$.
+Q Top of the parabola? ;; $(1,\,1)$ | $(2,\,0)$ | $(1,\,2)$ | $(0,\,0)$ ;; $y=1-(x-1)^2$.
+Q Where does it cross $y=0$? ;; $x=0$ and $x=2$ | $x=0$ and $x=1$ | $x=\pm1$ | $x=2$ only ;; $x(2-x)=0$.
+
+# 3.4 | 1 | Raindrops on a train window
+S A train goes east at 12.0 m/s. Rain falls vertically for the ground; its traces on the window are at 30.0° to the vertical.
+F Z 3;r -6 0 4.6 5 window;v 4 5 0 -5 ground: $\vec V_a$;vb 4 5 -2.89 -5 train: $\vec V_r$;vg 1.11 5 2.89 0 $\vec V_e$;e 4 5 240 270 30°;t -3.7 -.8 window of the train;t 5.6 0 
+Q Horizontal velocity of a drop relative to the earth? ;; 0 | 12.0 m/s east | 12.0 m/s west | 6.0 m/s west ;; It falls vertically.
+Q And relative to the train? ;; 12.0 m/s west | 12.0 m/s east | 0 | 24.0 m/s west ;; $\vec v_{drop}-\vec v_{train}$.
+Q In the triangle, 12 m/s faces the 30° angle. So the vertical speed is… ;; $12/\tan30°=20.8$ m/s | $12\tan30°=6.9$ m/s | $12\cos30°=10.4$ m/s | $12/\cos30°=13.9$ m/s ;; $\tan30°$ = horizontal over vertical. This is the speed relative to the earth.
+Q Speed relative to the train? ;; 24.0 m/s | 20.8 m/s | 13.9 m/s | 32.8 m/s ;; $12/\sin30°$.
+
+# 3.5 | 1 | Airplane in a crosswind
+S Airspeed 240 km/h. Wind 100 km/h from west to east.
+F Z 4;vb 0 0 0 5 ~air speed 240;vg 0 5 2.08 0 wind 100;v 0 0 2.08 5 ~ground velocity;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
+Q Heading north. Ground speed? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; Perpendicular: $\sqrt{240^2+100^2}$, a 5–12–13 triangle.
+Q Direction? ;; 22.6° east of north | 22.6° west of north | 24.6° east of north | 67.4° east of north ;; $\tan\varphi=100/240$.
+Q To really travel north, the pilot must head… ;; West of north, to cancel the wind | East of north | North | Into the south ;; The plane's west component must be 100 km/h.
+Q By what angle? ;; $\sin\beta=\frac{100}{240}$, 24.6° | $\tan\beta=\frac{100}{240}$, 22.6° | $\cos\beta=\frac{100}{240}$, 65.4° | $\sin\beta=\frac{100}{260}$, 22.6° ;; Now 240 is the hypotenuse.
+Q Ground speed then? ;; 218 km/h | 260 km/h | 240 km/h | 140 km/h ;; $\sqrt{240^2-100^2}$.
+
+# 3.6 | 1 | Batted baseball
+S $v_0=37.0$ m/s at 53.1° ($\sin=0.800$, $\cos=0.600$). Lands at launch height.
+F Z 4;h -1 0 17 0;q 0 1 15*t , 20*t*(1-t);v 0 0 2.6 3.47 37.0 m/s;e 0 0 0 53 53.1°;m 7.5 0 7.5 5 $h$;m 0 -1.4 15 -1.4 ~$R$
+Q Components of $\vec v_0$? ;; 22.2 and 29.6 m/s | 29.6 and 22.2 m/s | 37.0 and 37.0 m/s | 18.5 and 18.5 m/s ;; $37\times0.6$ and $37\times0.8$.
+Q Position at 2.00 s? ;; $(44.4,\,39.6)$ m | $(44.4,\,59.2)$ m | $(59.2,\,24.8)$ m | $(44.4,\,19.6)$ m ;; $29.6(2)-4.9(4)=39.6$.
+Q Velocity at 2.00 s? ;; $(22.2,\,10.0)$ m/s | $(22.2,\,29.6)$ m/s | $(2.6,\,10.0)$ m/s | $(22.2,\,-10.0)$ m/s ;; $29.6-19.6$; $v_x$ never changes.
+Q Time to the top and height? ;; 3.02 s and 44.7 m | 3.02 s and 89.4 m | 2.27 s and 25.1 m | 6.04 s and 44.7 m ;; $29.6/9.8$; average vertical speed 14.8 m/s.
+Q Flight time and range? ;; 6.04 s and 134 m | 6.04 s and 179 m | 3.02 s and 67 m | 6.04 s and 223 m ;; Twice the time to the top, times 22.2.
+
+# 3.7 | 1 | Curved road and carnival ride
+S (a) A car can take at most $a_n=9.4$ m/s² at 40 m/s. (b) Riders on a circle of $R=5.0$ m with period $T=4.0$ s.
+F =a 360*T;Z -6;K 0 0 5;p C 0 0;i cartop {5*cd(a)} {5*sd(a)} {90+a};v {5*cd(a)} {5*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} ~$\vec v$;va {5*cd(a)} {5*sd(a)} {-2.6*cd(a)} {-2.6*sd(a)} $\vec a_n$;d 0 0 3.5 -3.57;t 1.2 -2 $R$
+Q Centripetal acceleration? ;; $v^2/R$ | $v/R$ | $vR$ | $v^2R$ ;; Directed to the centre.
+Q Tightest radius for the car? ;; 170 m | 4.3 m | 376 m | 85 m ;; $1600/9.4$.
+Q Rider's speed? ;; 7.9 m/s | 1.25 m/s | 3.9 m/s | 31 m/s ;; $2\pi R/T=31.4/4$.
+Q Rider's acceleration? ;; 12 m/s² | 1.6 m/s² | 6.2 m/s² | 0 ;; $7.85^2/5$. The speed is constant, but the direction turns.
+
+# 3.8 | 1 | Ferris wheel
+S Radius 14.0 m, constant speed 7.00 m/s.
+F =a 360*T;Z -7;h -8 0 8 0;c 0 7 5.6 {a};b -3 0 0 7;b 3 0 0 7;*8 i gondola {5.6*cd(a+45*J)} {7+5.6*sd(a+45*J)};p • {5.6*cd(a)} {7+5.6*sd(a)};v {5.6*cd(a)} {7+5.6*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} $\vec v$;m 8 7 8 12.6 14 m
+Q Magnitude of the acceleration? ;; 3.50 m/s² | 0.50 m/s² | 9.80 m/s² | 0 ;; $49/14$.
+Q Direction at the lowest and highest points? ;; Up, then down | Down, then up | Down both times | Tangent both times ;; Always towards the centre.
+Q Time for one turn? ;; 12.6 s | 6.3 s | 2.0 s | 25 s ;; $2\pi(14)/7=4\pi$.
+
+# 3.9 | 2 | Leap from a cliff
+S A swimmer (510 N) runs horizontally off a cliff. She must clear a ledge 1.75 m wide, 9.00 m below.
+F Z 3;r -6 -1 6 10 rock;r 0 -1 1.75 2 rock;r 1.75 -1 10 1.4 water;q:person 0 1 -.4+3.6*t , 9-9*t*t;v 0 10 3.5 0 $\vec v_0$;m 0 -1.8 1.75 -1.8 ~1.75 m;m 8 1 8 9 9.00 m
+Q Is her weight needed? ;; No, free fall does not depend on it | Yes, to find $g$ | Yes, to find the time | Yes, for the range ;; 510 N is an extra number.
+Q Initial vertical velocity? ;; 0 | $v_0$ | $gt$ | 9.8 m/s ;; The leap is horizontal.
+Q Fall time over 9.00 m? ;; 1.36 s | 1.84 s | 0.92 s | 0.96 s ;; $\sqrt{18/9.8}$.
+Q Minimum speed? ;; 1.29 m/s | 2.38 m/s | 0.95 m/s | 6.64 m/s ;; $1.75/1.355$.
+
+# 3.10 | 2 | Firefighter's hose
+S Water leaves at 25.0 m/s and hits a building 45.0 m away after 3.00 s.
+F Z 4;h -1 0 14 0;r 10 0 4 8 building;q 0 1 10*t , 13.3*t-9.8*t*t;v 0 0 2.4 3.2 25.0 m/s;e 0 0 0 53 $\alpha$;m 0 -1.4 10 -1.4 ~45.0 m
+Q Horizontal velocity? ;; 15.0 m/s | 25.0 m/s | 20.0 m/s | 8.33 m/s ;; $45/3$.
+Q Elevation angle? ;; $\cos\alpha=0.60$, 53.1° | $\sin\alpha=0.60$, 36.9° | $\tan\alpha=0.60$, 31.0° | 45° ;; $15/25$.
+Q Initial vertical velocity? ;; 20.0 m/s | 15.0 m/s | 25.0 m/s | 10.0 m/s ;; A 3–4–5 triangle.
+Q Height of impact? ;; 15.9 m | 60.0 m | 44.1 m | 30.6 m ;; $20(3)-4.9(9)$.
+
+# 3.11 | 2 | Leaping the river
+S A ramp at 53.0° throws a motorcycle over a river 40.0 m wide. The far bank is 15.0 m lower than the ramp top; the water is 100 m below it.
+F Z 4;r -8 -14 8 12 rock;b -5 -2 0 1.6;r 16 -14 7 9.6 rock;r 0 -14 16 2 water;T moto;i moto {16*T} {1.6+21.2*T-27.2*T*T} {at(21.2-54.4*T,16)};v 1.4 3 2.6 3.45 $\vec v_0$;e 0 1.6 0 53 53°;m 0 -10.6 16 -10.6 40.0 m;m 19.4 -4.4 19.4 1.6 ~15.0 m
+Q Time to cross 40 m? ;; $\dfrac{40}{v_0\cos53°}$ | $\dfrac{40}{v_0\sin53°}$ | $\dfrac{40}{v_0}$ | $\dfrac{40\cos53°}{v_0}$ ;; Horizontal motion is uniform.
+Q Put $t$ into $y$. With $y=-15$ m: ;; $-15=40\tan53°-4.9t^2$ | $15=40\tan53°-4.9t^2$ | $-15=40\sin53°-4.9t^2$ | $-15=-4.9t^2$ ;; $v_0\sin53°\,t=40\tan53°=53.1$ m.
+Q So $t$ is… ;; 3.73 s | 2.79 s | 1.75 s | 13.9 s ;; $\sqrt{68.1/4.9}$.
+Q And $v_0$ is… ;; 17.8 m/s | 13.4 m/s | 10.7 m/s | 35.6 m/s ;; $40/(3.73\times0.602)$.
+Q At half that speed, does he reach the far bank? ;; No, he falls into the river | Yes, just | He lands on the near bank | Yes, on the lower part of the bank face ;; In 40 m he would need twice the time and drop far below the bank.
+Q After falling 100 m (5.3 s) at $v_x=5.36$ m/s, he lands… ;; 28.4 m from the near bank | 40 m away | 14.2 m away | 20 m away ;; $5.36\times5.30$.
+
+# 3.12 | 2 | Shot putter
+S 12.0 m/s at 51.0° above the horizontal, from above level ground. Impact after 2.08 s.
+F Z 4;h -2 0 16 0;i stand 0 0;q 0 1 .5+14*t , 2+9*t-11*t*t;v .5 2 2.2 2.7 12.0 m/s;e .5 2 0 51 51°
+Q Acceleration during the flight? ;; $(0,\,-9.80)$ m/s² | $(0,\,+9.80)$ m/s² | $(-9.80,\,0)$ m/s² | $(0,\,0)$ at the top ;; Gravity only.
+Q Launch components? ;; 7.55 and 9.33 m/s | 9.33 and 7.55 m/s | 12.0 and 9.33 m/s | 7.55 and 12.0 m/s ;; $12\cos51°$ and $12\sin51°$.
+Q Velocity at impact? ;; $(7.55,\,-11.1)$ m/s | $(7.55,\,-9.33)$ m/s | $(7.55,\,0)$ m/s | $(-7.55,\,-11.1)$ m/s ;; $9.33-9.8(2.08)=-11.1$.
+Q Horizontal distance? ;; 15.7 m | 19.4 m | 14.4 m | 25.0 m ;; $7.55\times2.08$.
+Q Why not use $R=v_0^2\sin2\alpha/g$? ;; Launch and landing heights differ | The angle is not 45° | The shot is heavy | The acceleration varies ;; The impact is faster downwards than the launch was upwards, so it lands lower.
+
+# 3.13 | 2 | Pitching machine
+S A ball at 30 m/s must land 30 m away, at launch height.
+F Z 4;h -2.4 0 17 0;i cannon -.7 0;p A 0 0;p B 15 0;q 0 1 15*t , 5.6*t*(1-t);v 0 0 3.2 1.2 $\vec v_0$;e 0 0 0 22 $\theta$;m 0 -2 15 -2 ~30 m
+Q Range formula at equal heights? ;; $R=\dfrac{v_0^2\sin2\theta}{g}$ | $R=\dfrac{v_0^2\sin\theta}{g}$ | $R=\dfrac{v_0^2\sin2\theta}{2g}$ | $R=\dfrac{v_0\sin2\theta}{g}$ ;; From $t=2v_0\sin\theta/g$ times $v_0\cos\theta$.
+Q $\sin2\theta$ equals… ;; 0.327 | 0.033 | 0.653 | 0.980 ;; $30(9.8)/900$.
+Q $2\theta=19.1°$ or… ;; 160.9° | 70.9° | 109.1° | 340.9° ;; $\sin(180°-x)=\sin x$.
+Q The two launch angles? ;; 9.5° and 80.5° | 19.1° and 70.9° | 9.5° and 45° | 9.5° and 99.5° ;; They always add up to 90°.
+
+# 3.14 | 2 | Interception of two projectiles
+S At the same instant, a projectile leaves $B$ horizontally and a bullet leaves $A$ (1.8 m high) at 30° above the horizontal. They meet at $C$: 20 m horizontally from $A$, 10 m high.
+F Z 4;h -2 0 28 0;r 24.2 0 3.4 13.3 building;p A 0 1.8;p B 24 13.3;p C 20 10;q 0 1 20*t , 1.8+11.55*t-3.35*t*t;q 0 1 24-4*t , 13.3-3.35*t*t;v 0 1.8 5 2.9 $\vec v_A$;vb 24 13.3 -2.8 0 $\vec v_B$;m 0 -1.6 20 -1.6 ~20 m;m 20 0 20 10 10 m;e 0 1.8 0 30 30°
+Q Height gained by the bullet? ;; 8.2 m | 10 m | 11.8 m | 1.8 m ;; $10-1.8$.
+Q Without gravity it would gain $20\tan30°=11.5$ m. So gravity removed… ;; 3.35 m | 8.2 m | 11.5 m | 1.55 m ;; $11.55-8.2=\frac12gt^2$.
+Q Time of flight? ;; 0.83 s | 0.68 s | 1.17 s | 0.58 s ;; $\sqrt{3.35/4.9}$.
+Q Muzzle speed? ;; 28 m/s | 24 m/s | 48 m/s | 21 m/s ;; $20/(0.826\cos30°)$.
+Q Height of $B$? ;; 13.3 m | 10.0 m | 6.7 m | 21.5 m ;; $B$'s projectile falls the same $\frac12gt^2=3.35$ m from rest vertically.
+
+# 3.15 | 2 | Bird in the $xy$-plane
+S $x=2.4t$, $y=3.0-1.2t^2$ (SI).
+F Z 4;vk 0 -2 0 5.8 $y$;vk -.4 0 6.2 0 $x$;q:bird 0 2 2.4*t , 3-1.2*t*t;m -.6 0 -.6 3 3.0 m
+Q $\vec v$ and $\vec a$? ;; $2.4\ux-2.4t\,\uy$ and $-2.4\uy$ | $2.4\ux-1.2t\,\uy$ and $-1.2\uy$ | $2.4\ux-2.4t\,\uy$ and $0$ | $2.4\ux$ and $-2.4\uy$ ;; Differentiate twice.
+Q $\vec v$ at 2.0 s? ;; $(2.4,\,-4.8)$: 5.4 m/s at $-63°$ | $(2.4,\,-4.8)$: 7.2 m/s at $-63°$ | $(2.4,\,-2.4)$: 3.4 m/s at $-45°$ | $(4.8,\,-4.8)$: 6.8 m/s at $-45°$ ;; $\tan^{-1}2=63°$.
+Q $\vec v\cdot\vec a=+11.5$. So the bird is… ;; Speeding up | Slowing down | At constant speed | At rest ;; A positive dot product means a tangential acceleration along the motion.
+Q And it turns… ;; Clockwise, towards $\vec a$ | Anticlockwise | Not at all | Towards $+y$ ;; $\vec a$ has a part perpendicular to $\vec v$, to its right.
+
+# 3.16 | 2 | Particle on a parabola
+S Path $y=bx^2$, with $v_y=ct^2$. Particle at the vertex at $t=0$, moving towards $x>0$.
+F =x .4+1.7*T**1.5;Z 4;O .5;vk -2.6 0 5.4 0 $x$;vk 0 -.3 0 5.4 $y$;u -2.2 2.2 t , t*t;p • {x} {x*x};v {x} {x*x} .35 {.7*x} ~$\vec v$;t 1.1 4 $y=bx^2$
+Q $a_y$? ;; $2ct$ | $ct$ | $\frac13ct^3$ | $2c$ ;; Differentiate $v_y$.
+Q $y(t)$? ;; $\frac13ct^3$ | $ct^3$ | $2ct$ | $\frac12ct^2$ ;; Integrate $v_y$ from 0.
+Q So $x(t)$ is… ;; $\sqrt{\frac{c}{3b}}\,t^{3/2}$ | $\sqrt{\frac{c}{3b}}\,t^{3}$ | $\frac{c}{3b}t^{3}$ | $\sqrt{\frac{3b}{c}}\,t^{3/2}$ ;; $x=\sqrt{y/b}$.
+Q $a_x$? ;; $\frac34\sqrt{\frac{c}{3b}}\,t^{-1/2}$ | $\frac32\sqrt{\frac{c}{3b}}\,t^{1/2}$ | $\frac34\sqrt{\frac{c}{3b}}\,t^{1/2}$ | 0 ;; $\frac32\times\frac12=\frac34$. It equals $\frac{\sqrt3}{4}\sqrt{\frac{c}{bt}}$, with the opposite sign if $x<0$.
+
+# 3.17 | 2 | Crossing a river
+S A river 800 m wide flows south at 2.0 m/s. A boat heads east at 4.2 m/s relative to the water.
+F Z 5;r 0 -5 12 10 canal -90;T boat;i boat {1.2+10.8*T} {1.8-5.13*T} 0;vb 1.2 1.8 4.2 0 boat/water 4.2;vg 5.4 1.8 0 -2 water 2.0;v 1.2 1.8 4.2 -2 ~boat/earth;m 0 -5.9 12 -5.9 ~800 m;vk 14 -1 0 2 N
+Q Composition law? ;; $\vec v_{b/E}=\vec v_{b/w}+\vec v_{w/E}$ | $\vec v_{b/E}=\vec v_{b/w}-\vec v_{w/E}$ | $\vec v_{b/E}=\vec v_{b/w}$ | $v_{b/E}=4.2+2.0$ ;; Vectors, not numbers, are added.
+Q Velocity relative to the earth? ;; 4.7 m/s, 25° south of east | 6.2 m/s, east | 3.7 m/s, 25° south of east | 4.7 m/s, 65° south of east ;; $\sqrt{4.2^2+2^2}$ and $\tan\varphi=2/4.2$.
+Q Which speed decides the crossing time? ;; 4.2 m/s | 4.7 m/s | 2.0 m/s | 6.2 m/s ;; Only the component across the river.
+Q Time and drift? ;; 190 s and 381 m | 170 s and 340 m | 190 s and 800 m | 400 s and 800 m ;; $800/4.2$, then times 2.0.
+
+# 3.18 | 2 | Bolt falling in an elevator
+S The elevator rises at a constant 2.50 m/s. A bolt drops from its ceiling, 3.00 m above the floor.
+F =t .782*T;Z 4;r 0 {5*t} 5 6 cabin;h 8 0 14 0;p • 2.5 {6+5*t-9.8*t*t};v 6 {1.5+5*t} 0 2.6 2.50 m/s;m -.9 {5*t} -.9 {6+5*t} ~3.00 m;i stand 1.2 {.2+5*t};i stand 10 0;vp 12.5 6 0 -1.8 $\vec g$;t 10 4.6 landing
+Q In the elevator frame the bolt starts… ;; At rest, with $a=g$ downward | At 2.5 m/s up | At 2.5 m/s down | At rest, with $a=0$ ;; Constant velocity between frames, so the acceleration is the same.
+Q Fall time? ;; 0.782 s | 0.612 s | 1.20 s | 0.553 s ;; $\sqrt{6/9.8}$.
+Q Speed at the floor for the passenger? ;; 7.67 m/s | 5.17 m/s | 10.2 m/s | 2.50 m/s ;; $9.8\times0.782$.
+Q For the observer on the landing? ;; 5.17 m/s down | 10.2 m/s down | 7.67 m/s down | 2.50 m/s up ;; Add 2.50 up to 7.67 down.
+Q Displacement of the bolt for the observer on the landing? ;; 1.04 m down | 3.00 m down | 4.96 m down | 1.96 m down ;; The floor came up $2.5\times0.782=1.96$ m to meet it.
+Q But it first rose 0.32 m, then fell. Distance travelled? ;; 1.68 m | 1.04 m | 3.00 m | 1.36 m ;; $0.32+(0.32+1.04)$, with $2.5^2/(2g)=0.32$ m.
+
+# 3.19 | 2 | Crossing a moving walkway
+S A walkway of width $a$ moves at $V_t$. A player runs at speed $V$ relative to it.
+F Z 4;r -1 0 12 4 walkway;p A 1 0;T person;i person {1+4*T} {4*T};vb 1 0 0 2.6 ~$\vec V$;vg 6 2 2.6 0 $\vec V_t$;m 11.6 0 11.6 4 $a$
+Q He runs perpendicular to the edge. Crossing time? ;; $a/V$ | $a/V_t$ | $a/(V+V_t)$ | $a/\sqrt{V^2+V_t^2}$ ;; Only the crossing component matters.
+Q Where does he arrive? ;; $aV_t/V$ downstream | $aV/V_t$ downstream | Directly opposite | $a$ downstream ;; Drift = $V_t\,t_1$.
+Q To arrive directly opposite, the angle $\theta$ between $\vec V$ and $\vec V_t$ satisfies… ;; $\cos\theta=-V_t/V$ | $\cos\theta=V_t/V$ | $\sin\theta=V_t/V$ | $\tan\theta=-V_t/V$ ;; $V\cos\theta+V_t=0$: he runs partly backwards.
+Q Crossing time then? ;; $\dfrac{a}{\sqrt{V^2-V_t^2}}$ | $\dfrac{a}{\sqrt{V^2+V_t^2}}$ | $\dfrac{a}{V-V_t}$ | $\dfrac aV$ ;; Remaining crossing component.
+Q For any $\theta$, $t_3=\dfrac{a}{V\sin\theta}$. It is shortest for… ;; $\theta=90°$, giving $t_1$ | $\theta=0$ | $\theta=45°$ | The angle of the second attempt ;; $\sin\theta\le1$, so $t_3\ge t_1$.
+
+# 3.20 | 2 | Crossing a river, second attempt
+S Same river (800 m, 2.0 m/s south) and boat (4.2 m/s on water). It must now arrive due east of its start.
+F Z 5;r 0 -4 12 8 canal -90;d 0 0 12 0;i boat {.8+11.2*T} 0 28;p • 12 0;t 12.6 .9 target;vg 6.5 2.8 0 -2 2.0 m/s;m 0 -4.9 12 -4.9 ~800 m;vk 14.5 -1 0 2 N
+Q The boat must head… ;; North of east | South of east | East | North ;; Its northward part cancels the current.
+Q Angle? ;; $\sin\theta=2.0/4.2$, 28° | $\tan\theta=2.0/4.2$, 25° | $\cos\theta=2.0/4.2$, 62° | 45° ;; 4.2 m/s is the hypotenuse.
+Q Speed relative to the earth? ;; 3.7 m/s east | 4.7 m/s east | 4.2 m/s east | 2.2 m/s east ;; $\sqrt{4.2^2-2^2}$.
+Q Crossing time? ;; 217 s | 190 s | 171 s | 400 s ;; $800/3.69$: longer than the 190 s of Exercise 3.17.
+
+# 3.21 | 2 | Airplane blown off course
+S Course due west, airspeed 220 km/h. After 0.500 h the plane is 120 km west and 20 km south.
+F Z 5;p start 0 0;p town -12 -2;d 0 0 -12 -2;vb -2 0 -8 0 course 220 km/h;m -12 -4 0 -4 ~120 km;m -13.4 -2 -13.4 0 20 km;i plane {-12*T} {-2*T} 180;vk 3 -2 0 2 N
+Q Ground velocity? ;; 240 km/h west, 40 km/h south | 120 km/h west, 20 km/h south | 60 km/h west, 10 km/h south | 220 km/h west, 40 km/h south ;; Divide by 0.5 h.
+Q Wind = ground velocity minus air velocity: ;; 20 km/h west, 40 km/h south | 460 km/h west, 40 km/h south | 20 km/h east, 40 km/h south | 240 km/h west, 40 km/h south ;; $240-220=20$.
+Q Magnitude and direction? ;; 45 km/h, 63° south of west | 60 km/h, 63° south of west | 45 km/h, 27° south of west | 45 km/h, 45° south of west ;; $\tan\varphi=40/20=2$.
+Q With a 40 km/h wind due south, to go due west she heads… ;; $\sin\theta=40/220$, 10.5° north of west | $\tan\theta=40/220$, 10.3° south of west | 10.5° south of west | 63° north of west ;; Cancel the wind; 220 is the hypotenuse.
+
+# 3.22 | 2 | A boat and a raft
+S A boat going downstream passes a raft at $A$. Half an hour later it turns back and meets the raft at $B$, 3 km downstream from $A$. The boat's speed relative to the water is constant.
+F =s 12*T;=b 9*(1-abs(2*T-1));Z 6;r -2 -2.6 20 5.2 river 0;p A 2 0;p B 14 0;i raft {2+s} -1.4;i boat {2+s+b*.6} 1.3 {0 if T<.5 else 180};vg 9.8 -.2 2.6 0 current;m 2 -3.6 14 -3.6 ~3 km
+Q The best frame is… ;; The water | The bank | The boat | Point $B$ ;; In the water's frame the raft does not move.
+Q There, the boat goes away for 0.5 h. It returns in… ;; 0.5 h | Less than 0.5 h | More than 0.5 h | It depends on its speed ;; Same distance, same speed.
+Q Total time between $A$ and $B$? ;; 1 h | 0.5 h | 1.5 h | 2 h ;; $0.5+0.5$.
+Q So the current is… ;; 3 km/h | 6 km/h | 1.5 km/h | Impossible to know ;; The raft drifts 3 km in 1 h. The boat's speed is never needed.
+
+# 3.23 | 2 | Particle on a circle
+S Path $x^2+y^2=r^2$, with $v_y=2r\cos2t$.
+F =a 20+360*T;Z -6;C 0 0 5;vk -6 0 12.8 0 $x$;vk 0 -6 0 12.6 $y$;d 0 0 {5*cd(a)} {5*sd(a)};p • {5*cd(a)} {5*sd(a)};v {5*cd(a)} {5*sd(a)} {-3*sd(a)} {3*cd(a)} ~$\vec v$
+Q $a_y$? ;; $-4r\sin2t$ | $-2r\sin2t$ | $4r\sin2t$ | $4r\cos2t$ ;; Chain rule: $2\times2$.
+Q $y(t)$? ;; $r\sin2t$ | $2r\sin2t$ | $-r\sin2t$ | $r\cos2t$ ;; The constant is zero, since $|y|\le r$.
+Q So $x(t)$ is… ;; $\pm r\cos2t$ | $\pm r\sin2t$ | $r-r\sin2t$ | $\pm2r\cos2t$ ;; $\sin^2+\cos^2=1$.
+Q Compactly, $\vec a$ equals… ;; $-4\vec r$ | $-2\vec r$ | $+4\vec r$ | $\vec0$ ;; Uniform circular motion with $\omega=2$ rad/s: $\vec a=-\omega^2\vec r$.
+
+# 3.24 | 2 | Roller coaster on a parabola
+S Track $y=x^2/100$ (m). At $x=30$ m the car descends towards smaller $x$ at 25 m/s, with $a_t=3$ m/s².
+F =x 42-36*T;Z 4;O .3333;Y -12 44 t , t*t/100;i car {x} {x*x/100} {at(x/50,1)} -1;p B 30 9;v 24 11.6 -10 -5 25 m/s;d 30 0 30 9;m 0 -2 30 -2 ~30 m;t 10 12 $y=\frac{x^2}{100}$
+Q Slope at $B$? ;; 0.60, so 31° | 0.30, so 17° | 0.90, so 42° | 6.0, so 81° ;; $y'=x/50$.
+Q Radius of curvature, with $y''=1/50$? ;; 79.3 m | 50 m | 68 m | 58.3 m ;; $50\,(1.36)^{3/2}$.
+Q $a_n$? ;; 7.88 m/s² | 0.32 m/s² | 12.5 m/s² | 3.0 m/s² ;; $625/79.3$.
+Q Magnitude? ;; 8.43 m/s² | 10.9 m/s² | 7.29 m/s² | 7.88 m/s² ;; $\sqrt{3^2+7.88^2}$.
+Q $\vec a_t$ points down-left (31° below $-x$) and $\vec a_n$ up-left. So $\vec a$ points… ;; 38° above $-x$ | 38° below $-x$ | 69° above $-x$ | 31° below $-x$ ;; $\tan^{-1}(7.88/3)=69.2°$ from the tangent, minus 31.0°.
+
+# 3.25 | 2 | Vertical loop
+S In a loop of radius $R$, $a_{bottom}=4\,a_{top}$, and both are purely radial.
+F =a -90+360*T;Z -5;h -8 -5.3 8 -5.3;f 0 0 5;i car {4.9*cd(a)} {4.9*sd(a)} {90+a};vb 1.2 4.3 -3 0 $v_{top}$;vb 2.2 -3.6 2.4 0 $v_{bottom}$;va 0 3 0 -1.1 $a$;va 0 -3 0 4.2 $4a$
+Q Radial acceleration in terms of speed? ;; $v^2/R$ | $v/R$ | $v^2R$ | $g$ ;; Same formula at both points.
+Q So $v_{bottom}^2/v_{top}^2$ is… ;; 4 | 2 | 16 | 1 ;; $R$ is the same.
+Q So $v_{bottom}$ is… ;; $2\,v_{top}$ | $4\,v_{top}$ | $\sqrt2\,v_{top}$ | $v_{top}$ ;; Square root of 4.
+
+# 3.26 | 2 | Car on a hillside
+S Path $y=16-\dfrac{x^2}{625}$ (m). Speed $v=25-0.15s$. At $B$, $s=51.5$ m; $A$ is at the foot of the hill ($y=0$, $\lvert x\rvert=100$ m) and $B$ is at $\lvert x\rvert=50$ m.
+F =x -10+9*(1.2*T-.2*T*T);Z 5;O .489;Y -10 10 t , 5-t*t/20;h -12 0 12 0;p A -10 0;i car {x} {5-x*x/20} {at(-x/10,1)};p B -5 3.75;t -9.4 2.6 $s$;m 1 0 1 5 16 m
+Q Speed at $B$? ;; 17.3 m/s | 24.9 m/s | 7.7 m/s | 25.0 m/s ;; $25-7.73$.
+Q Which formula gives $a_t$ from $v(s)$? ;; $a_t=v\,\dfrac{dv}{ds}$ | $a_t=\dfrac{dv}{ds}$ | $a_t=\dfrac{v^2}{\rho}$ | $a_t=\dfrac{v}{s}$ ;; Chain rule: $\frac{dv}{dt}=\frac{dv}{ds}\frac{ds}{dt}$.
+Q So $a_t$ is… ;; $-2.59$ m/s² | $-0.15$ m/s² | $-3.75$ m/s² | $+2.59$ m/s² ;; $17.3\times(-0.15)$.
+Q At $B$ the slope is 0.16 and $\lvert y''\rvert=2/625$. Radius of curvature? ;; 325 m | 625 m | 156 m | 50 m ;; $312.5\,(1+0.16^2)^{3/2}$: the small slope barely matters.
+Q $a_n$ and total acceleration? ;; 0.92 and 2.75 m/s² | 0.05 and 2.59 m/s² | 0.46 and 2.63 m/s² | 0.92 and 3.51 m/s² ;; $17.3^2/325$, then Pythagoras.
+
+# 3.27 | 2 | Athlete on a circular track
+S Constant 6.0 m/s on a circle of diameter 100 m, clockwise $A\to B\to C\to D$. $A$ is on the left, $B$ at the top, $C$ on the right.
+F =a 180-360*T;Z -7;K 0 0 5;p A -5 0;p B 0 5;p C 5 0;p D 0 -5;i person {5*cd(a)} {5*sd(a)-.6};v {5*cd(a)} {5*sd(a)} {2.8*sd(a)} {-2.8*cd(a)} $\vec v$;m -5 -6.6 5 -6.6 ~100 m
+Q Time for a quarter turn? ;; 13.1 s | 8.3 s | 52.4 s | 26.2 s ;; Arc $25\pi=78.5$ m at 6 m/s.
+Q Average velocity from $A$ to $B$? ;; $(3.8,\,3.8)$ m/s | $(6.0,\,6.0)$ m/s | $(4.2,\,4.2)$ m/s | $(3.8,\,-3.8)$ m/s ;; $\Delta\vec r=(50,\,50)$ m in 13.1 s.
+Q $\Delta\vec v$ from $A$ to $B$? ;; $(6,\,-6)$ m/s | $(6,\,6)$ m/s | $\vec0$ | $(-6,\,6)$ m/s ;; From $6\uy$ to $6\ux$.
+Q Average acceleration from $A$ to $B$? ;; $(0.46,\,-0.46)$ m/s² | $(0.72,\,-0.72)$ m/s² | $\vec0$ | $(0.46,\,0.46)$ m/s² ;; $6/13.1$.
+Q From $A$ to $C$? ;; $(3.8,\,0)$ m/s and $(0,\,-0.46)$ m/s² | $(3.8,\,0)$ m/s and $\vec0$ | $(6.0,\,0)$ m/s and $(0,\,-0.46)$ m/s² | $(0,\,3.8)$ m/s and $(0.46,\,0)$ m/s² ;; 100 m and $\Delta\vec v=-12\uy$ in 26.2 s.
+Q From $C$ to $D$? ;; The opposite of $A$ to $B$ | The same as $A$ to $B$ | Zero | The same as $A$ to $C$ ;; Opposite side of the circle.
+Q After one full lap? ;; Both averages are zero | Average velocity 6.0 m/s | Only the velocity average is zero | Average acceleration 0.72 m/s² ;; Back to the same position and velocity.
+
+# 3.28 | 2 | Sling
+S A stone turns on a 1.2 m cord, 1.8 m above the ground. The cord breaks and the stone lands 9.1 m away. $g=9.8$ m/s².
+F Z 3;h -5 0 14 0;q 0 1 9.1*t , 4*(1-t*t);C -1.4 4 1.4;l -1.4 4 0 4;v 0 4 3.4 0 $\vec v$;m -3.4 0 -3.4 4 1.8 m;m 0 -1.4 9.1 -1.4 ~9.1 m;n -1.4 4 0 4 1.2 m
+Q Initial velocity after the break? ;; Horizontal, tangent to the circle | Radial, outward | Vertical | Towards the centre ;; Velocity is always tangent to the path.
+Q Fall time from 1.8 m? ;; 0.61 s | 0.37 s | 0.43 s | 0.18 s ;; $\sqrt{3.6/9.8}$.
+Q Speed? ;; 15 m/s | 9.1 m/s | 5.5 m/s | 25 m/s ;; $9.1/0.606$.
+Q Centripetal acceleration before the break? ;; 188 m/s² | 12.5 m/s² | 270 m/s² | 9.8 m/s² ;; $15.0^2/1.2$, about 19 $g$.
+
+# 3.29 | 2 | Point on a circular path
+S $x=a+b\cos\omega t$ and $y=b\sin\omega t$.
+F =a 360*T;Z -6;O .125;vk -1 0 12 0 $x$;vk 0 -4 0 8.6 $y$;p C 5 0;C 5 0 3.6;p P {5+3.6*cd(a)} {3.6*sd(a)};l C P;t {5+1.8*cd(a+18)} {1.8*sd(a+18)} $b$;m 0 -4.6 5 -4.6 ~$a$;?e 5 0 0 45 $\omega t$
+Q Path? ;; Circle, centre $(a,0)$, radius $b$ | Circle, centre $(0,0)$, radius $a+b$ | Ellipse of axes $a$ and $b$ | Circle, centre $(b,0)$, radius $a$ ;; $(x-a)^2+y^2=b^2$.
+Q Speed? ;; $b\omega$ | $a\omega$ | $(a+b)\omega$ | $b\omega\cos\omega t$ ;; $\sqrt{\dot x^2+\dot y^2}$ is constant.
+Q Distance after time $t$? ;; $b\omega t$ | $a+b\omega t$ | $2b\left|\sin\frac{\omega t}2\right|$ | $a\omega t$ ;; Constant speed times time. The third choice is the straight chord.
+
+# 3.30 | 2 | Helical ascent of a drone
+S $\vec r=4\cos(0.5t)\ux+4\sin(0.5t)\uy+1.5t^2\uz$ (SI).
+F =t 9*T;Z 7;O .111;3x 6;3c 0 0 0 3 0 0 1 -1;Q:drone 0 9 3*cos(t) , 3*sin(t) , t*.55;3d {3*cos(t)} {3*sin(t)} 0 {3*cos(t)} {3*sin(t)} {t*.55};3p O 0 0 0
+Q Horizontal part of the motion? ;; Uniform circular, radius 4 m, $\omega=0.5$ rad/s | Straight line | Spiral of growing radius | Circle of radius 2 m ;; Treat it separately from $z$.
+Q Horizontal speed and $v_z$ at 2 s? ;; 2.0 and 6.0 m/s | 4.0 and 6.0 m/s | 2.0 and 3.0 m/s | 0.5 and 6.0 m/s ;; $R\omega$ and $3t$.
+Q So the speed is… ;; 6.32 m/s | 8.0 m/s | 5.66 m/s | 7.21 m/s ;; $\sqrt{4+36}$.
+Q Distance from the station at 2 s? ;; 7.21 m | 10 m | 6.0 m | 6.32 m ;; $\sqrt{4^2+6^2}$; the horizontal distance is always 4 m.
+Q Magnitude of the acceleration? ;; 3.16 m/s² | 4.0 m/s² | 3.0 m/s² | 1.0 m/s² ;; $R\omega^2=1$ and $\ddot z=3$.
+
+# 3.31 | 2 | Weather balloon
+S A balloon rises at constant $v_0$. The wind gives $v_x=z/t_c$. It starts at the origin.
+F =z .3+6*T;Z 5;O .5;vk -1 0 11 0 $x$;vk 0 -.4 0 8.2 $z$;u 0 7.2 t*t/5 , t;i balloon {z*z/5} {z};vb {z*z/5} {z} 0 1.8 ~$\vec v_0$;vg {z*z/5} {z} {z*.62} 0 $v_x$;t 8.4 1.2 wind
+Q $z(t)$? ;; $v_0t$ | $\frac12v_0t^2$ | $v_0t_c$ | $v_0t/t_c$ ;; Constant vertical velocity.
+Q So $v_x(t)$ is… ;; $v_0t/t_c$ | $v_0/t_c$ | $v_0t$ | $t/t_c$ ;; Substitute $z$.
+Q $x(t)$? ;; $\dfrac{v_0t^2}{2t_c}$ | $\dfrac{v_0t^2}{t_c}$ | $\dfrac{v_0t}{t_c}$ | $\dfrac{v_0t^3}{3t_c}$ ;; Integrate.
+Q Path? ;; $x=\dfrac{z^2}{2v_0t_c}$ | $x=\dfrac{z}{v_0t_c}$ | $z=\dfrac{x^2}{2v_0t_c}$ | $x=\dfrac{z^2}{2t_c}$ ;; $t=z/v_0$: a parabola with a horizontal axis.
+Q Acceleration? ;; $\dfrac{v_0}{t_c}\ux$ | $\vec0$ | $\dfrac{v_0}{t_c}\uz$ | $\dfrac{v_0t}{t_c}\ux$ ;; Constant and horizontal, although both components of the motion look simple.
+
+# 3.32 | 2 | Car on a circular curve
+S $r=400$ ft, $\dot\theta=0.025$ rad/s, $\ddot\theta=-0.008$ rad/s².
+F =a 20+40*T-8*T*T;=x 6*cd(a);=y 6*sd(a);Z 5;O .56;A 0 0 6 -8 82;p O 0 0;d 0 0 {x} {y};vk 0 0 7.4 0 $x$;i cartop {x} {y} {90+a};vo {x} {y} {2*cd(a)} {2*sd(a)} $\vec u_r$;vo {x} {y} {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;t 3 -.7 400 ft;?e 0 0 0 39.9 $\theta$
+Q $\dot r$ and $\ddot r$? ;; Both 0 | 400 ft/s and 0 | 0 and 10 ft/s² | 10 ft/s and 0 ;; The radius is constant.
+Q $v_r$ and $v_\theta$? ;; 0 and 10 ft/s | 10 ft/s and 0 | 0 and 16 ft/s | 0 and 0.025 ft/s ;; $r\dot\theta=400/40$.
+Q $a_r$? ;; $-0.25$ ft/s² | $-10$ ft/s² | $+0.25$ ft/s² | $-3.2$ ft/s² ;; $-r\dot\theta^2$.
+Q $a_\theta$? ;; $-3.2$ ft/s² | $+3.2$ ft/s² | $-0.25$ ft/s² | 0 ;; $r\ddot\theta$: the car is slowing down.
+
+# 3.33 | 3 | Hunter and bird
+S A bird is at height $H$, horizontal distance $D$. The hunter aims straight at it. At the shot, the bird drops in free fall.
+F Z 4;h -2 0 25 0;r 17.4 0 5.2 12.6 tree;i hunter 0 0;d .8 2 20 12;T bird;i bird 20 {12-5*T*T};p • {.8+19.2*T} {2+10*T-5*T*T};v .8 2 6 3.13 ~$\vec v_0$;m 24 0 24 12 $H$;m 0 -1.8 20 -1.8 ~$D$
+Q In the ground frame, the bullet's height at time $t$? ;; $v_0\sin\alpha\,t-\frac12gt^2$ | $v_0\sin\alpha\,t$ | $H-\frac12gt^2$ | $v_0t-\frac12gt^2$ ;; With $\tan\alpha=H/D$.
+Q It reaches the bird's vertical at… ;; $t=\dfrac{D}{v_0\cos\alpha}$ | $t=\dfrac{D}{v_0}$ | $t=\sqrt{\dfrac{2H}{g}}$ | $t=\dfrac{H}{v_0}$ ;; Horizontal motion is uniform.
+Q Its height then is… ;; $H-\frac12gt^2$, exactly the bird's height | $H$, above the bird | $\frac12gt^2$ | $0$ ;; $v_0\sin\alpha\,t=D\tan\alpha=H$.
+Q Now use the bird's frame. The bullet's acceleration there is… ;; $\vec0$ | $\vec g$ | $2\vec g$ | $-\vec g$ ;; Both have acceleration $\vec g$.
+Q So in that frame the bullet… ;; Goes in a straight line to the bird | Follows a parabola below it | Follows a parabola above it | Falls vertically ;; It was aimed at the bird, so it hits, provided this happens before the bird reaches the ground.
+
+# 3.34 | 3 | Boy on a rotating platform
+S From rest at the centre, a boy runs radially with 0.5 m/s² relative to the platform, which turns at a constant 0.2 rad/s. Study $t=3$ s.
+F =a 34*T;=s 4.4*T*T+.01;Z 4;O .6;c 0 0 5 {a};p O 0 0;l 0 0 {5*cd(a+20)} {5*sd(a+20)};d 0 0 5 0;T person;i person {s*cd(a+20)} {s*sd(a+20)};w 0 0 ccw 0.2 rad/s
+Q $\dot r$ and $r$ at 3 s? ;; 1.5 m/s and 2.25 m | 1.5 m/s and 4.5 m | 0.5 m/s and 1.5 m | 3.0 m/s and 2.25 m ;; $0.5t$ and $0.25t^2$.
+Q $v_r$ and $v_\theta$? ;; 1.5 and 0.45 m/s | 1.5 and 0.2 m/s | 0.45 and 1.5 m/s | 1.5 and 0 m/s ;; $\dot r$ and $r\dot\theta$.
+Q $a_r$? ;; 0.41 m/s² | 0.50 m/s² | 0.59 m/s² | 0.05 m/s² ;; $0.5-2.25(0.04)$.
+Q $a_\theta$? ;; 0.60 m/s² | 0.30 m/s² | 0 | 0.09 m/s² ;; $r\ddot\theta+2\dot r\dot\theta=0+2(1.5)(0.2)$.
+
+# 3.35 | 3 | Archimedean spiral
+S $r=8\theta$ ft. At $\theta=\pi/2$, $\dot\theta=4$ rad/s and stays constant.
+F Z 6;O .2094;vk 0 0 8.4 0 $x$;q 0 7.5 t*cos(t) , t*sin(t);p O 0 0;t 6 5 $r=8\,\theta$;?e 0 0 0 90 $\theta$
+Q $r$, $\dot r$ and $\ddot r$? ;; $4\pi$ ft, 32 ft/s, 0 | $4\pi$ ft, 8 ft/s, 0 | $8$ ft, 32 ft/s, 0 | $4\pi$ ft, 32 ft/s, 128 ft/s² ;; $\dot r=8\dot\theta$ and $\ddot r=8\ddot\theta$.
+Q $v_\theta$? ;; 50.3 ft/s | 12.6 ft/s | 32 ft/s | 128 ft/s ;; $r\dot\theta=16\pi$.
+Q $a_r$? ;; $-201$ ft/s² | $+201$ ft/s² | $-50.3$ ft/s² | 0 ;; $-r\dot\theta^2=-64\pi$.
+Q $a_\theta$? ;; 256 ft/s² | 128 ft/s² | 0 | 201 ft/s² ;; $2\dot r\dot\theta=2(32)(4)$.
+
+# 3.36 | 3 | Child crossing a merry-go-round
+S A child walks along a diameter $AB$ (length $2R$) at constant $v_0$ relative to a merry-go-round turning at constant $\omega$.
+F =a 25+360*T;=s -5+10*T;Z 7;c 0 0 5 {a};p O 0 0;p A {-5*cd(a)} {-5*sd(a)};p B {5*cd(a)} {5*sd(a)};l A B;T person;i person {s*cd(a)} {s*sd(a)};w 0 0 ccw ;vk 6.4 -4 2.4 0 $X$;vk 6.4 -4 0 2.4 $Y$
+Q Path seen from the merry-go-round? ;; A straight line, the diameter | A spiral | A circle | A cycloid ;; $\vec v_r$ is constant in that frame.
+Q With $r$ measured along the diameter from $O$ ($r=v_0t$ after passing $O$) and $\theta=\omega t$, the ground path is… ;; $r=\dfrac{v_0}{\omega}\theta$, a spiral | $r=v_0\omega\theta$, a spiral | $r=\dfrac{v_0}\omega$, a circle | $\theta=0$, a line ;; Eliminate $t$: an Archimedean spiral.
+Q Ground velocity? ;; $v_0\ur+r\omega\uth$ | $v_0\ur$ | $v_0\ur-r\omega\uth$ | $(v_0+r\omega)\ur$ ;; Relative plus entrainment.
+Q Ground acceleration? ;; $-r\omega^2\ur+2v_0\omega\uth$ | $-r\omega^2\ur$ | $2v_0\omega\uth$ | $r\omega^2\ur+2v_0\omega\uth$ ;; Centripetal and Coriolis parts.
+Q If the crossing lasts exactly one turn, then… ;; $v_0=\dfrac{R\omega}{\pi}$ | $v_0=R\omega$ | $v_0=2R\omega$ | $v_0=\dfrac{R\omega}{2\pi}$ ;; $2R=v_0\,\frac{2\pi}\omega$.
+
+# 3.37 | 3 | Particle in polar coordinates
+S $r=t^3+4t-4$ (m), $\theta=t^{3/2}$ (rad). Study $t=2$ s.
+F =a 25+40*T;=r 4+3*T*T;Z 4;O .4;vk 0 0 8 0 $x$;vk 0 0 0 7.6 $y$;T M;p M {r*cd(a)} {r*sd(a)};p O 0 0;l O M;vo {r*cd(a)} {r*sd(a)} {2*cd(a)} {2*sd(a)} $\vec u_r$;vo {r*cd(a)} {r*sd(a)} {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;e 0 0 0 {a} $\theta$;t {.55*r*cd(a)-.5} {.55*r*sd(a)+.5} $r$
+Q $r$, $\dot r$, $\ddot r$ at 2 s? ;; 12, 16, 12 | 12, 12, 12 | 8, 16, 12 | 12, 16, 6 ;; $\dot r=3t^2+4$, $\ddot r=6t$.
+Q $\dot\theta=\frac32\sqrt t$ and $\ddot\theta=\frac{3}{4\sqrt t}$. At 2 s? ;; 2.12 rad/s and 0.53 rad/s² | 3.0 rad/s and 0.53 rad/s² | 2.12 rad/s and 1.06 rad/s² | 1.06 rad/s and 0.38 rad/s² ;; $1.5\times1.414$ and $0.75/1.414$.
+Q $v_r$ and $v_\theta$? ;; 16 and 25.5 m/s | 16 and 2.12 m/s | 12 and 25.5 m/s | 16 and 34 m/s ;; $12\times2.12$, so $v=30.1$ m/s.
+Q $\dot\theta^2=4.5$. So $a_r$ is… ;; $-42$ m/s² | $+66$ m/s² | $-54$ m/s² | $+12$ m/s² ;; $12-12(4.5)$.
+Q $a_\theta=r\ddot\theta+2\dot r\dot\theta$? ;; 74.2 m/s² | 67.9 m/s² | 40.3 m/s² | 6.4 m/s² ;; $6.4+67.9$.
+Q Magnitude of $\vec a$? ;; 85.3 m/s² | 116 m/s² | 32.2 m/s² | 74.2 m/s² ;; $\sqrt{42^2+74.2^2}$.
+
+# 3.38 | 3 | Limaçon
+S $r=b-a\cos\theta$, with $a$, $b$ constant.
+F =a 360*T;=r 3-1.5*cd(a);Z -7;O .18;T P;vk -5 0 8.4 0 $x$;p O 0 0;p P {r*cd(a)} {r*sd(a)};l O P;t {.5*r*cd(a)-.4} {.5*r*sd(a)+.4} $r$;?e 0 0 0 64.8 $\theta$
+Q $\dot r$? ;; $a\dot\theta\sin\theta$ | $-a\dot\theta\sin\theta$ | $a\sin\theta$ | $a\dot\theta\cos\theta$ ;; Minus times minus.
+Q $\ddot r$? ;; $a\ddot\theta\sin\theta+a\dot\theta^2\cos\theta$ | $a\ddot\theta\sin\theta$ | $a\ddot\theta\cos\theta+a\dot\theta^2\sin\theta$ | $a\dot\theta^2\cos\theta$ ;; Product rule, then chain rule.
+Q $a_r=\ddot r-r\dot\theta^2$? ;; $a\ddot\theta\sin\theta+(2a\cos\theta-b)\dot\theta^2$ | $a\ddot\theta\sin\theta-b\dot\theta^2$ | $a\ddot\theta\sin\theta+(a\cos\theta-b)\dot\theta^2$ | $a\ddot\theta\sin\theta+(b-2a\cos\theta)\dot\theta^2$ ;; The two $a\cos\theta$ terms add up.
+Q $a_\theta=r\ddot\theta+2\dot r\dot\theta$? ;; $(b-a\cos\theta)\ddot\theta+2a\dot\theta^2\sin\theta$ | $(b-a\cos\theta)\ddot\theta+a\dot\theta^2\sin\theta$ | $(b-a\cos\theta)\ddot\theta$ | $b\ddot\theta-2a\dot\theta^2\sin\theta$ ;; $2\dot r\dot\theta=2a\dot\theta^2\sin\theta$.
+
+# 3.39 | 3 | Lituus
+S $r^2\theta=a^2$, with $a$ constant.
+F =t .5+7*T;=r 4*t**-.5;Z 7;O .04;T P;vk -3 0 10.4 0 $x$;p O 0 0;p P {r*cos(t)} {r*sin(t)};l O P;?e 0 0 0 44.7 $\theta$
+Q $r(\theta)$? ;; $a\,\theta^{-1/2}$ | $a\,\theta^{1/2}$ | $a^2\theta^{-1}$ | $a\,\theta^{-2}$ ;; Take the square root.
+Q $v_r=\dot r$? ;; $-\frac a2\theta^{-3/2}\dot\theta$ | $\frac a2\theta^{-1/2}\dot\theta$ | $-\frac a2\theta^{-1/2}\dot\theta$ | $-a\,\theta^{-3/2}\dot\theta$ ;; Chain rule.
+Q $v_\theta$? ;; $a\,\theta^{-1/2}\dot\theta$ | $-\frac a2\theta^{-3/2}\dot\theta$ | $a\,\dot\theta$ | $a\,\theta^{1/2}\dot\theta$ ;; $r\dot\theta$.
+Q $\ddot r$? ;; $-\frac a2\theta^{-3/2}\ddot\theta+\frac{3a}4\theta^{-5/2}\dot\theta^2$ | $-\frac a2\theta^{-3/2}\ddot\theta$ | $\frac{3a}4\theta^{-5/2}\dot\theta^2$ | $-\frac a2\theta^{-3/2}\ddot\theta-\frac{3a}4\theta^{-5/2}\dot\theta^2$ ;; $-\frac12\times-\frac32=\frac34$. Subtract $r\dot\theta^2$ to get $a_r$.
+Q $a_\theta=r\ddot\theta+2\dot r\dot\theta$? ;; $a\,\theta^{-3/2}(\theta\ddot\theta-\dot\theta^2)$ | $a\,\theta^{-3/2}(\theta\ddot\theta+\dot\theta^2)$ | $a\,\theta^{-1/2}\ddot\theta$ | $a\,\theta^{-1/2}(\ddot\theta-\dot\theta^2)$ ;; $a\theta^{-1/2}\ddot\theta-a\theta^{-3/2}\dot\theta^2$.
+
+# 3.40 | 3 | Slotted arm and spiral groove
+S A pin follows $r=1.5\theta$ (ft). From rest at $\theta=60°$, $\dot\theta=4t$ rad/s. Study $t=1$ s.
+F =t 1.047+2*T*T;Z 4;u .2 5.6 1.5*t*cos(t) , 1.5*t*sin(t);B 0 0 {6*cos(t)} {6*sin(t)};p O 0 0;p C {1.5*t*cos(t)} {1.5*t*sin(t)};vk 0 0 7 0 $x$;t 5.4 4.8 $r=1.5\,\theta$;o O;?e 0 0 0 60 60°
+Q $\theta(t)$ in radians? ;; $\frac\pi3+2t^2$ | $60+2t^2$ | $\frac\pi3+4t^2$ | $2t^2$ ;; Integrate $4t$ and use radians.
+Q At 1 s, $\theta$ and $r$? ;; 3.05 rad and 4.57 ft | 62 rad and 93 ft | 5.05 rad and 7.57 ft | 2.0 rad and 3.0 ft ;; $1.047+2$, times 1.5.
+Q $\dot r$ and $\ddot r$? ;; 6 ft/s and 6 ft/s² | 4 ft/s and 4 ft/s² | 6 ft/s and 0 | 1.5 ft/s and 1.5 ft/s² ;; $1.5\dot\theta$ and $1.5\ddot\theta$, with $\dot\theta=\ddot\theta=4$.
+Q $v_\theta$? ;; 18.3 ft/s | 4.57 ft/s | 6.0 ft/s | 73.1 ft/s ;; $4.57\times4$.
+Q $a_r$? ;; $-67.1$ ft/s² | $-73.1$ ft/s² | $+79.1$ ft/s² | $-12.3$ ft/s² ;; $6-4.57(16)$.
+Q $a_\theta$? ;; 66.3 ft/s² | 48.0 ft/s² | 18.3 ft/s² | 42.3 ft/s² ;; $4.57(4)+2(6)(4)$.
+
+# 3.41 | 3 | Lemniscate flight path
+S $r^2=2500\cos2\theta$ (km²). At $\theta=30°$: $\dot\theta=5\times10^{-3}$ rad/s, $\ddot\theta=2\times10^{-3}$ rad/s².
+F =t .15+.55*T;=r 7*sqrt(cos(2*t));Z 5;O .679;u -.78 .78 7*cos(2*t)**.5*sin(t) , 7*cos(2*t)**.5*cos(t);p O 0 0;d 0 0 0 7.8;l 0 0 {r*sin(t)} {r*cos(t)};i plane {r*sin(t)} {r*cos(t)} {-75-100*T};t .5 2.6 $\theta$;t 0 -.9 radar;h -4 0 4 0
+Q $r$ at 30°? ;; 35.4 km | 1250 km | 50 km | 46.5 km ;; $\sqrt{2500\times0.5}$.
+Q Differentiate the path: ;; $r\dot r=-2500\,\dot\theta\sin2\theta$ | $\dot r=-2500\,\dot\theta\sin2\theta$ | $2r\dot r=-2500\,\dot\theta\sin2\theta$ | $r\dot r=2500\,\dot\theta\cos2\theta$ ;; $2r\dot r=-2500(2\dot\theta)\sin2\theta$.
+Q So $v_r$ is… ;; $-306$ m/s | $+306$ m/s | $-177$ m/s | $-10.8$ m/s ;; $-10.83/35.36$ km/s.
+Q $v_\theta$? ;; 177 m/s | 306 m/s | 250 m/s | 71 m/s ;; $35.36\times5\times10^{-3}$ km/s.
+Q Differentiate once more: ;; $\dot r^2+r\ddot r=-2500(\ddot\theta\sin2\theta+2\dot\theta^2\cos2\theta)$ | $r\ddot r=-2500\,\ddot\theta\sin2\theta$ | $\dot r\ddot r=-5000\,\dot\theta^2\cos2\theta$ | $\dot r^2+r\ddot r=0$ ;; Product rule on both sides. It gives $\ddot r\approx-127$ m/s².
+Q $a_r\approx-128$ m/s². And $a_\theta=r\ddot\theta+2\dot r\dot\theta$? ;; 67.6 m/s² | 70.7 m/s² | 73.8 m/s² | $-3.1$ m/s² ;; $70.7-3.1$.
+
+# 3.42 | 3 | Airplane ride
+S $r=4$ m, $\theta=0.2t$ rad, $z=0.5\cos\theta$ m. Study $t=6$ s.
+F =a 360*T;Z -7;O .19;3x 5;3c 0 0 0 4.4 0 0 1 -1;3b 0 0 0 0 0 2.6;*6 3l 0 0 2.4 {4*cd(a+60*J)} {4*sd(a+60*J)} {1.6+.9*cd(a+60*J)};U 0 6.2832 4*cos(t) , 4*sin(t) , 1.6+.9*cos(t);*6 3i gondola {4*cd(a+60*J)} {4*sd(a+60*J)} {1.6+.9*cd(a+60*J)};3p • {4*cd(a)} {4*sd(a)} {1.6+.9*cd(a)}
+Q $\theta$ at 6 s, and $\dot\theta$? ;; 1.2 rad and 0.2 rad/s | 1.2° and 0.2 rad/s | 1.2 rad and 1.2 rad/s | 30 rad and 0.2 rad/s ;; Calculator in radians.
+Q $v_\theta$? ;; 0.80 m/s | 0.20 m/s | 4.8 m/s | 0.16 m/s ;; $4\times0.2$, with $v_r=0$.
+Q $v_z$? ;; $-0.5\,\dot\theta\sin\theta=-0.093$ m/s | $-0.5\sin\theta=-0.47$ m/s | $0.5\,\dot\theta\cos\theta=0.036$ m/s | 0 ;; Do not forget $\dot\theta$.
+Q $a_r$ and $a_\theta$? ;; $-0.16$ m/s² and 0 | 0 and $-0.16$ m/s² | $-0.80$ m/s² and 0 | $+0.16$ m/s² and 0 ;; $-r\dot\theta^2=-4(0.04)$.
+Q $a_z$? ;; $-0.5\,\dot\theta^2\cos\theta=-0.0072$ m/s² | $-0.5\cos\theta=-0.18$ m/s² | $+0.0072$ m/s² | $-0.5\,\dot\theta\cos\theta=-0.036$ m/s² ;; $0.04\times0.5\times0.362$.
+
+# 3.43 | 3 | Helical ramp
+S $r=0.5$ m, $\theta=0.5t^3$ rad, $z=2-0.2t^2$ m. Study $\theta=2\pi$, that is $t=2.32$ s.
+F Z 6;O .5464;3x 5.6;3c 0 0 0 2 0 0 1 -1;3b 0 0 0 0 0 5;Q 0 11.5 2*cos(t) , 2*sin(t) , 5-t*.42;3m 0 0 5 2 0 5 0.5 m
+Q Which formula gives $\vec v$ here? ;; $r\dot\theta\uth+\dot z\uz$ | $\dot r\ur+\dot z\uz$ | $r\dot\theta\ur+\dot z\uz$ | $\dot\theta\uth+\dot z\uz$ ;; $\dot r=0$.
+Q $\dot\theta=1.5t^2$ and $t^2=5.40$. So $\dot\theta$ is… ;; 8.1 rad/s | 3.5 rad/s | 12.6 rad/s | 5.4 rad/s ;; $1.5\times5.40$.
+Q Speed? ;; 4.16 m/s | 8.16 m/s | 4.98 m/s | 2.08 m/s ;; $v_\theta=4.05$, $v_z=-0.93$ m/s.
+Q Largest component of $\vec a$? ;; $a_r=-r\dot\theta^2=-32.9$ m/s² | $a_\theta=r\ddot\theta=3.49$ m/s² | $a_z=-0.4$ m/s² | $a_r=0$ ;; $0.5\times65.7$.
+Q Magnitude of $\vec a$? ;; 33.1 m/s² | 36.8 m/s² | 32.9 m/s² | 9.8 m/s² ;; $\sqrt{32.9^2+3.49^2+0.4^2}$.
+
+# 3.44 | 3 | Washer on a cord
+S A washer slides down a straight cord from $A$ to the origin $O$. $A$ is 700 mm high, above the point (300, 400) mm. Speed 200 mm/s, acceleration 10 mm/s², both along the cord towards $O$.
+F =k .8*T*T;Z 3;O .7906;3x 5;3p O 0 0 0;3p A 3 4 7;3l 0 0 0 3 4 7;3d 3 4 7 3 4 0;3d 0 0 0 3 4 0;3p • {3*(1-k)} {4*(1-k)} {7*(1-k)};3v {3*(1-k)} {4*(1-k)} {7*(1-k)} -.6 -.8 -1.4 $\vec v$
+Q Horizontal distance from $O$ to the foot of $A$? ;; 500 mm | 700 mm | 350 mm | 860 mm ;; A 3–4–5 triangle.
+Q Length of the cord? ;; 860 mm | 1200 mm | 740 mm | 500 mm ;; $\sqrt{500^2+700^2}$.
+Q The cord lies in a vertical plane through $Oz$, so… ;; $v_\theta=a_\theta=0$ | $v_r=a_r=0$ | $v_z=a_z=0$ | Nothing vanishes ;; $\theta$ does not change.
+Q $\vec v$? ;; $(-116,\,0,\,-163)$ mm/s | $(116,\,0,\,-163)$ mm/s | $(-163,\,0,\,-116)$ mm/s | $(-100,\,0,\,-100)$ mm/s ;; Multiply 200 by $500/860$ and $700/860$; $r$ and $z$ both decrease.
+Q $\vec a$ is then… ;; $\vec v/20$: $(-5.8,\,0,\,-8.1)$ mm/s² | $(0,\,0,\,-10)$ mm/s² | $(5.8,\,0,\,8.1)$ mm/s² | $\vec0$ ;; Same direction, 10 instead of 200.
+
+# 3.45 | 3 | Spiral ramp
+S A car goes down a spiral ramp at a constant 1.5 m/s. $r=10$ m; slope 10.81° below the horizontal.
+F Z 7;3c 0 0 0 3.2 0 0 1 -1;3b 0 0 0 0 0 6.6;Q 0 12.566 2.6*cos(t) , 2.6*sin(t) , 6.3-t*.497;3m 0 0 6.3 2.6 0 6.3 10 m;3m 0 3.6 .1 0 3.6 3.22 12 m
+Q $v_\theta$? ;; $1.5\cos10.81°=1.47$ m/s | $1.5\sin10.81°=0.28$ m/s | $1.5$ m/s | $1.5\tan10.81°=0.29$ m/s ;; Horizontal part of the velocity.
+Q Which acceleration components are zero? ;; $a_\theta$ and $a_z$ | $a_r$ and $a_z$ | $a_r$ only | All of them ;; $v_\theta$ and $v_z$ are constant.
+Q So $a$ is… ;; $v_\theta^2/r=0.22$ m/s² | $v^2/r=0.225$ m/s² | 0 | $v_\theta/r=0.15$ m/s² ;; $1.47^2/10=0.217$, towards the axis. Use $v_\theta$, not $v$.
+
+# 3.46 | 3 | Two boats leaving the shore
+S From $O$, $A$ goes at 20 ft/s at 30° from the vertical, to the left of it. $B$ goes at 15 ft/s at 45° above the shore, to the right.
+F Z 5;r -12 0 26 12 water;h -12 0 14 0;p O 0 0;i boat {-3.6-2*T} {6.2+3.46*T} 120;i boat {4.4+2.23*T} {4.4+2.23*T} 45;v {-3.6-2*T} {6.2+3.46*T} -2.4 4.2 ~20 ft/s;v {4.4+2.23*T} {4.4+2.23*T} 3.4 3.4 ~15 ft/s;d 0 0 0 8;d 0 0 -3.6 6.2;d 0 0 4.4 4.4;e 0 0 90 120 30°;e 0 0 0 45 45°
+Q $\vec v_A$? ;; $(-10,\,17.3)$ ft/s | $(-17.3,\,10)$ ft/s | $(10,\,17.3)$ ft/s | $(-10,\,10)$ ft/s ;; $20\sin30°$ and $20\cos30°$.
+Q $\vec v_{A/B}=\vec v_A-\vec v_B$ with $\vec v_B=(10.6,\,10.6)$? ;; $(-20.6,\,6.7)$ ft/s | $(0.6,\,27.9)$ ft/s | $(20.6,\,-6.7)$ ft/s | $(-20.6,\,27.9)$ ft/s ;; Subtract component by component.
+Q Relative speed? ;; 21.7 ft/s | 35 ft/s | 5 ft/s | 25 ft/s ;; At 18° above the $-x$ direction.
+Q When are they 800 ft apart? ;; 36.9 s | 22.9 s | 160 s | 32 s ;; $800/21.7$: the separation grows at the relative speed.
+
+# 3.47 | 3 | Three landings across a river
+S River 400 m wide, current 30 m/min east. Boat 100 m/min on the water, from $A$ (south bank). $B$ is directly opposite; $C$ is 75 m downstream of $B$.
+F Z 5;r -2 0 11 8 river 0;p A 0 0;p B 0 8;p C 1.5 8;vg 4.6 4 2.4 0 30 m/min;T boat;i boat {2.4*T} {.4+7*T} 90;m -1.2 0 -1.2 8 ~400 m;m 0 9.4 1.5 9.4 75 m;vk 10.6 3 0 2 N
+Q Heading straight north, crossing time? ;; 4.0 min | 3.8 min | 13.3 min | 5.3 min ;; $400/100$.
+Q Landing point and distance travelled? ;; 120 m east of $B$, 418 m | 75 m east of $B$, 407 m | 120 m east of $B$, 520 m | 30 m east of $B$, 401 m ;; $30\times4$; $\sqrt{400^2+120^2}$.
+Q Now the boat points towards $C$ (75 m east for 400 m north). It crosses in… ;; 4.07 min | 4.00 min | 3.13 min | 5.40 min ;; The direction has length 407, so the northward part is $100\times400/407=98.3$ m/min.
+Q It lands… ;; 197 m east of $B$ | 75 m east of $B$ | 122 m east of $B$ | 47 m east of $B$ ;; $75+30\times4.07$: the current adds its own drift.
+Q To really reach $C$, the boat's own east–west velocity must be… ;; Westward, since the current alone drifts too far | Eastward | Zero | Equal to the current ;; Current alone gives 120 m; only 75 m are wanted.
+Q With a heading 6.5° west of north the time is 4.03 min. Speed seen from the bank? ;; 101 m/min | 100 m/min | 104 m/min | 70 m/min ;; $407/4.03$.
+
+# 3.48 | 3 | Bolt in an accelerating elevator
+S The elevator starts from rest with $a=4.00$ m/s² upward, just as a bolt drops from its ceiling, 3.00 m above the floor.
+F =t .659*T;Z 4;r 0 {4*t*t} 5 6 cabin;h 8 0 14 0;p • 2.5 {6-9.8*t*t};va 6 {1.5+4*t*t} 0 2.6 4.00 m/s²;m -.9 {4*t*t} -.9 {6+4*t*t} ~3.00 m;i stand 1.2 {.2+4*t*t};i stand 10 0;vp 12.5 6 0 -1.8 $\vec g$;t 10 4.6 landing
+Q Acceleration of the bolt relative to the elevator? ;; 13.8 m/s² down | 5.8 m/s² down | 9.8 m/s² down | 4.0 m/s² down ;; $-9.8-(+4.0)$.
+Q Fall time? ;; 0.659 s | 0.782 s | 1.02 s | 0.435 s ;; $\sqrt{6/13.8}$.
+Q Speed at the floor, seen from the elevator? ;; 9.10 m/s | 6.46 m/s | 7.67 m/s | 3.82 m/s ;; $13.8\times0.659$.
+Q Seen from the landing? ;; 6.46 m/s | 9.10 m/s | 2.64 m/s | 11.7 m/s ;; In this frame it is a plain fall from rest: $9.8\times0.659$.
+Q Distance fallen for each observer? ;; 3.00 m inside, 2.13 m outside | 3.00 m for both | 2.13 m inside, 3.00 m outside | 3.00 m inside, 3.87 m outside ;; $4.9\times0.659^2$. The floor rises the other 0.87 m.
+
+# 3.49 | 3 | Two cars, relative velocity
+S Car A: 25 m/s, 30° below the horizontal. Car B: 15 m/s on a curve ($\rho=200$ m), 15° below the horizontal. Both to the right.
+F Z 4;R -2 1.15 8.6 -4.97;R 7 1.54 16 -.87;i cartop {5*T} {-2.89*T} -30;i cartop {9+3.6*T} {1-.96*T} -15;v {1+5*T} {-.58-2.89*T} 5.4 -3.1 $\vec v_A$, 25 m/s;v {10+3.6*T} {.73-.96*T} 3.9 -1.04 $\vec v_B$, 15 m/s;d 0 0 5 0;d 9 1 14 1
+Q $\vec v_A$? ;; $(21.7,\,-12.5)$ m/s | $(12.5,\,-21.7)$ m/s | $(21.7,\,12.5)$ m/s | $(25,\,-12.5)$ m/s ;; $25\cos30°$ and $-25\sin30°$.
+Q $\vec v_B$? ;; $(14.5,\,-3.9)$ m/s | $(3.9,\,-14.5)$ m/s | $(15,\,-3.9)$ m/s | $(13.0,\,-7.5)$ m/s ;; $15\cos15°$ and $-15\sin15°$.
+Q $\vec v_{B/A}$? ;; $(-7.2,\,+8.6)$ m/s | $(+7.2,\,-8.6)$ m/s | $(36.1,\,-16.4)$ m/s | $(-7.2,\,-16.4)$ m/s ;; $\vec v_B-\vec v_A$.
+Q Magnitude and angle from $+x$? ;; 11.2 m/s at 130° | 11.2 m/s at 50° | 10 m/s at 15° | 15.8 m/s at 130° ;; Up and to the left. $\rho$ is not needed for the velocity.
+
+# 3.50 | 3 | Rescue of a windsurfer
+S A windsurfer at $N$ moves with constant velocity $\vec v$, at angle $\alpha$ from $\overrightarrow{NP}$. The rescue boat leaves $P$ at speed $u$, at angle $\beta$ from $PN$.
+F =s 1.6*T;Z 4;r -6 1 16 9 water;p N 0 8;p P 0 1;d N P;i sail {2.8*s} {8-1.7*s};i boat {2.8*s} {1+2.6*s} 43;v 0 8 2.8 -1.7 $\vec v$;vb 0 1 2.8 2.6 ~$\vec u$;e 0 8 270 329 $\alpha$;e 0 1 43 90 $\beta$;h -6 1 10 1
+Q Best frame? ;; The windsurfer's | The rescue post's | The boat's | The sea bed's ;; There the target is at rest.
+Q In that frame, the boat reaches $N$ if its relative velocity is… ;; Along $PN$ | Perpendicular to $PN$ | Along $\vec v$ | Zero ;; It must go straight at a fixed target.
+Q So the parts perpendicular to $PN$ satisfy… ;; $u\sin\beta=v\sin\alpha$ | $u\cos\beta=v\cos\alpha$ | $u\sin\beta=v\cos\alpha$ | $u\beta=v\alpha$ ;; They must cancel.
+Q A solution exists if… ;; $u\ge v\sin\alpha$ | $u\ge v$ always | $u\ge v\cos\alpha$ | $u\le v\sin\alpha$ ;; $\sin\beta\le1$. When $u<v$ there can be two values of $\beta$.
+Q Which $\beta$ is quickest? ;; The acute one, since $u\cos\beta$ helps the approach | The obtuse one | $\beta=0$ | Both take the same time ;; Approach speed along $PN$: $u\cos\beta+v\cos\alpha$.
+
+# 3.51 | 3 | Four mice
+S Four mice at the corners of a square of side $a$ each run at speed $v$ towards the next one.
+F =k 1-.96*T;=u 57.3*log(k);=r 7.07*k;Z 6;l -5 5 5 5;l 5 5 5 -5;l 5 -5 -5 -5;l -5 -5 -5 5;p A {r*cd(135+u)} {r*sd(135+u)};p B {r*cd(45+u)} {r*sd(45+u)};p C {r*cd(-45+u)} {r*sd(-45+u)};p D {r*cd(225+u)} {r*sd(225+u)};d A B;d B C;d C D;d D A;i mouse {r*cd(135+u)} {r*sd(135+u)} {u};i mouse {r*cd(45+u)} {r*sd(45+u)} {u-90};i mouse {r*cd(-45+u)} {r*sd(-45+u)} {u-180};i mouse {r*cd(225+u)} {r*sd(225+u)} {u+90};m -5 -6.6 5 -6.6 ~$a$
+Q By symmetry, at any time the mice form… ;; A smaller, rotated square | A rectangle | A circle of fixed radius | The same square ;; All four play the same role.
+Q How fast does the distance $AB$ shrink? ;; $v$ | $2v$ | $v/\sqrt2$ | 0 ;; $A$ runs straight to $B$; $B$ runs perpendicular to $AB$ and contributes nothing.
+Q So they meet after… ;; $a/v$ | $a/(2v)$ | $a\sqrt2/v$ | They never meet ;; And each one runs $L=a$.
+Q In polar coordinates about $O$, with $\vec v$ at 45° to the radius: ;; $\dot r=-\frac v{\sqrt2},\ r\dot\theta=-\frac v{\sqrt2}$ | $\dot r=-v,\ r\dot\theta=0$ | $\dot r=0,\ r\dot\theta=-v$ | $\dot r=\frac v{\sqrt2},\ r\dot\theta=\frac v{\sqrt2}$ ;; Inwards and clockwise in equal shares.
+Q Divide: $dr/r=d\theta$. So the path is… ;; $r=\dfrac a{\sqrt2}e^{\theta-3\pi/4}$ | $r=\dfrac a{\sqrt2}\left(\theta-\frac{3\pi}4\right)$ | $r=a\,e^{-\theta}$ | $r=\dfrac a{\sqrt2}$ ;; Logarithmic spiral. $\theta$ decreases, so $r$ decreases.
+
+# 3.52 | 4 | Race car
+S $R=200$ m, $v=16$ m/s at the top $A$. Then $a_t=\frac43v^{1/4}$ (SI) along a quarter circle to $B$.
+F =a 90+90*(.5*T+.5*T*T);Z 5;K 0 0 5;p A 0 5;p B -5 0;p O 0 0;d O A;d O B;i cartop {5*cd(a)} {5*sd(a)} {90+a};v {5*cd(a)} {5*sd(a)} {-(1.6+2*T)*sd(a)} {(1.6+2*T)*cd(a)} $\vec v$;t 1 2.6 $R$
+Q Arc length from $A$ to $B$? ;; 314 m | 628 m | 200 m | 157 m ;; $\frac\pi2\times200$.
+Q Which relation links $a_t$, $v$ and $s$? ;; $a_t\,ds=v\,dv$ | $a_t\,ds=dv$ | $a_t\,dt=v\,dv$ | $a_t=v^2/R$ ;; No time in it.
+Q Separate: ;; $v^{3/4}dv=\frac43ds$ | $v^{5/4}dv=\frac43ds$ | $v^{-1/4}dv=\frac43ds$ | $v^{1/4}dv=\frac43ds$ ;; $v/v^{1/4}=v^{3/4}$.
+Q Integrate, with $16^{7/4}=128$: ;; $v_B^{7/4}=128+\frac73(314)$ | $v_B^{7/4}=128+\frac43(314)$ | $v_B^{7/4}=\frac73(314)$ | $v_B^{3/4}=128+314$ ;; $\frac47$ goes across: $\frac74\times\frac43=\frac73$. It gives $v_B=47.6$ m/s.
+Q At $B$, $a_t=3.5$ and $a_n=47.6^2/200$. Magnitude? ;; 11.8 m/s² | 14.8 m/s² | 11.3 m/s² | 7.8 m/s² ;; $a_n=11.3$ m/s².
+Q For the time, separate $a_t=dv/dt$: ;; $v^{-1/4}dv=\frac43dt$, giving 10.1 s | $v^{3/4}dv=\frac43dt$, giving 550 s | $v\,dv=\frac43dt$ | $314/16=19.6$ s ;; $\frac43(v_B^{3/4}-8)=\frac43t$, so $t=18.1-8$.
+
+# 3.53 | 4 | Bicycle wheel and cycloid
+S A wheel of radius $R$ and centre $C$ rolls towards $+x$ at $v_0$. $M$ is on the rim; $\alpha$ is the angle from the downward vertical to $CM$, growing as the wheel rolls.
+F =a 6.283*T;Z 5;O .3;h -4 0 23 0;c {3*a} 3 3 {-57.3*a};p O 0 0;T M;p C {3*a} 3;p M {3*(a-sin(a))} {3*(1-cos(a))};l C M;vg {3*a} 3 4 0 $\vec v_0$
+Q Velocity of $M$ = velocity of $C$ plus… ;; The velocity of $M$ around $C$, magnitude $R\dot\alpha$ | Nothing | $R\alpha$ | $v_0$ again ;; $\vec v=v_0\ux-R\dot\alpha\uth$ (the wheel turns clockwise).
+Q No slipping means that at the contact point… ;; $\vec v(M)=\vec0$, so $\dot\alpha=v_0/R$ | $\vec v(M)=v_0\ux$ | $\dot\alpha=0$ | $\dot\alpha=2v_0/R$ ;; At the bottom the two velocities cancel.
+Q With $M$ at $O$ at $t=0$, its position is… ;; $x=R(\alpha-\sin\alpha),\ y=R(1-\cos\alpha)$ | $x=R\alpha,\ y=R$ | $x=R\sin\alpha,\ y=R\cos\alpha$ | $x=R(\alpha+\sin\alpha),\ y=R(1+\cos\alpha)$ ;; Centre $(R\alpha,\,R)$ plus $\overrightarrow{CM}=(-R\sin\alpha,\,-R\cos\alpha)$. A cycloid.
+Q Speed of $M$? ;; $2v_0\sin\frac\alpha2$ | $v_0$ | $v_0\sqrt2$ | $2v_0\cos\frac\alpha2$ ;; $v^2=2v_0^2(1-\cos\alpha)$. At the top it is $2v_0$.
+Q Acceleration of $M$? ;; $v_0^2/R$, towards $C$ | 0 | $v_0^2/R$, tangent to the rim | $2v_0^2/R$, towards $C$ ;; $C$ does not accelerate, so only the circular part remains.
+Q Length of one arch, $\int_0^{2\pi}2R\sin\frac\alpha2\,d\alpha$? ;; $8R$ | $2\pi R$ | $4R$ | $4\pi R$ ;; $4R\left[-\cos\frac\alpha2\right]_0^{2\pi}=8R$.
+
+# 3.54 | 4 | Trebuchet
+S Arm $OC=a$ at angle $\theta$, rope $CM=b$ at angle $\varphi$ from the perpendicular to $OC$. $\mathcal R_C$ is attached to $C$ and $(\ur,\uth)$; $\mathcal R_S$ is the ground.
+F =a 158-68*T*T;=b 218-128*T*T;Z 4;h -4 -4 4 -4;b -1.8 -4 0 0;b 1.8 -4 0 0;p O 0 0;p C {5.4*cd(a)} {5.4*sd(a)};p B {-2.7*cd(a)} {-2.7*sd(a)};b C B;r {-2.7*cd(a)-.7} {-2.7*sd(a)-1.7} 1.4 1.4 crate;T M;p M {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)};d C M;t {2.7*cd(a)+.7} {2.7*sd(a)+.7} $a$
+Q Motion of $\mathcal R_C$ relative to $\mathcal R_S$? ;; Rotation about $O$ at $\dot\theta$ | Translation | Rotation about $M$ | Rotation about $O$ at $\dot\varphi$ ;; The basis $(\ur,\uth)$ turns with the arm.
+Q Path of $M$ in $\mathcal R_C$, rope taut? ;; A circle of centre $C$, radius $b$ | A circle of centre $O$ | A straight line | A spiral ;; So the relative speed is $b\dot\varphi$.
+Q With $\overrightarrow{CM}=b(\sin\varphi\,\ur-\cos\varphi\,\uth)$, the relative velocity is… ;; $b\dot\varphi(\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $b\dot\varphi(\sin\varphi\,\ur-\cos\varphi\,\uth)$ | $b(\cos\varphi\,\ur+\sin\varphi\,\uth)$ | $b\dot\varphi\,\ur$ ;; Differentiate with $\ur,\uth$ fixed.
+Q Entrainment velocity $\dot\theta\uz\wedge\overrightarrow{OM}$? ;; $\dot\theta[b\cos\varphi\,\ur+(a+b\sin\varphi)\uth]$ | $a\dot\theta\,\uth$ | $\dot\theta(a+b)\uth$ | $\dot\theta[(a+b\sin\varphi)\ur-b\cos\varphi\,\uth]$ ;; $\overrightarrow{OM}=(a+b\sin\varphi)\ur-b\cos\varphi\,\uth$, and $\uz\wedge\ur=\uth$, $\uz\wedge\uth=-\ur$.
+Q At release, $\varphi=\pi/2$. Total velocity? ;; $[(a+b)\dot\theta+b\dot\varphi]\uth$ | $(a+b)\dot\theta\,\uth$ | $[a\dot\theta+b\dot\varphi]\uth$ | $b\dot\varphi\,\ur$ ;; $\cos\varphi=0$ and $\sin\varphi=1$.
+Q Gain compared with a rigid arm of length $a+b$? ;; $b\dot\varphi$ | $b\dot\theta$ | $a\dot\varphi$ | None ;; The sling adds its own rotation.
+
+# 3.55 | 4 | Curved road and straight road
+S B: 15 m/s, slowing at 2 m/s², $\rho=100$ m, centre of curvature up to the right at 30° above the horizontal; velocity down to the right. C: 30 m/s straight down, slowing at 3 m/s².
+F =a 210+14*T;Z 4;A 10 6 11.55 176 244;R 15 -7 15 9;p Z 10 6;d {10+11.55*cd(a)} {6+11.55*sd(a)} 10 6;i cartop {10+11.55*cd(a)} {6+11.55*sd(a)} {a+90};v {10+11.55*cd(a)} {6+11.55*sd(a)} {-4.4*sd(a)} {4.4*cd(a)} ~15 m/s;i cartop 15 {5-6*T} -90;v 15 {4-6*T} 0 -5.6 30 m/s;t 5.4 4.4 $\rho$
+Q $\vec v_B$? ;; $(7.5,\,-13.0)$ m/s | $(13.0,\,-7.5)$ m/s | $(7.5,\,13.0)$ m/s | $(0,\,-15)$ m/s ;; Perpendicular to the 30° line, so 60° below the horizontal.
+Q $\vec v_{B/C}$? ;; $(7.5,\,+17.0)$, 18.6 m/s | $(7.5,\,-43.0)$, 43.6 m/s | $(-7.5,\,-17.0)$, 18.6 m/s | $(7.5,\,-17.0)$, 18.6 m/s ;; $-13.0-(-30)$.
+Q $a_n$ of B? ;; 2.25 m/s² towards $Z$ | 2.25 m/s² away from $Z$ | 0.15 m/s² towards $Z$ | 9 m/s² towards $Z$ ;; $225/100$.
+Q $\vec a_B$, with $\vec a_t=2$ m/s² against $\vec v_B$? ;; $(0.95,\,2.86)$ m/s² | $(2.95,\,-0.61)$ m/s² | $(1.95,\,1.13)$ m/s² | $(-1.0,\,1.73)$ m/s² ;; $(1.95,\,1.13)+(-1.0,\,1.73)$.
+Q $\vec a_C$? ;; $(0,\,+3)$ m/s² | $(0,\,-3)$ m/s² | $\vec0$ | $(3,\,0)$ m/s² ;; It moves down and brakes, so $\vec a$ is upward.
+Q So $\vec a_{B/C}$ is… ;; $(0.95,\,-0.14)$, 0.96 m/s² | $(0.95,\,5.86)$, 5.94 m/s² | $(-0.95,\,0.14)$, 0.96 m/s² | $(0.95,\,2.86)$, 3.01 m/s² ;; $2.86-3$. The frame of C translates, so no Coriolis term.
+
+# 3.56 | 4 | Cars at a highway ramp
+S A: 70 mi/h due north, constant. B: 50 mi/h, 30° east of north, gaining 1100 mi/h², on a curve $\rho=0.7$ mi with its centre on the right. ($x$ east, $y$ north.)
+F =a 150-22*T;Z 4;R 0 -5 0 10;A 10.6 -6.2 6.45 108 196;i cartop 0 {1+4*T} 90;v 0 {2.4+4*T} 0 5 ~$\vec v_A$, 70;i cartop {10.6+6.45*cd(a)} {-6.2+6.45*sd(a)} {a-90};v {10.6+6.45*cd(a)} {-6.2+6.45*sd(a)} {3.8*sd(a)} {-3.8*cd(a)} ~$\vec v_B$, 50;?d 5 -3 10.6 -6.2;t 11 -6.9 centre;?d 5 -3 5 1.6;?e 5 -3 60 90 30°;vk 13.5 4 0 2 N
+Q $\vec v_B$? ;; $(25,\,43.3)$ mi/h | $(43.3,\,25)$ mi/h | $(25,\,50)$ mi/h | $(-25,\,43.3)$ mi/h ;; $50\sin30°$ east, $50\cos30°$ north.
+Q $\vec v_{B/A}$? ;; $(25,\,-26.7)$, 36.6 mi/h | $(25,\,113)$, 116 mi/h | $(-25,\,26.7)$, 36.6 mi/h | $(0,\,-20)$, 20 mi/h ;; $43.3-70$, so about 47° south of east.
+Q $\vec a_{B/A}$ equals… ;; $\vec a_B$, since A does not accelerate | $\vec a_B-\vec g$ | $\vec0$ | $\vec a_t$ only ;; A goes straight at constant speed.
+Q $a_n$ of B? ;; 3571 mi/h² | 71 mi/h² | 1100 mi/h² | 7000 mi/h² ;; $2500/0.7$.
+Q Unit vector towards the centre (right of the motion)? ;; $(0.866,\,-0.5)$ | $(-0.866,\,0.5)$ | $(0.5,\,0.866)$ | $(1,\,0)$ ;; Turn $(0.5,\,0.866)$ clockwise by 90°.
+Q Magnitude of $\vec a_{B/A}$? ;; 3737 mi/h² | 4671 mi/h² | 3571 mi/h² | 2471 mi/h² ;; $\sqrt{1100^2+3571^2}$, perpendicular parts.
+
+# 3.57 | 4 | Euler's dog
+S A walker goes along $Ox$ at $v_0$. His dog, at distance $d$ from the path, always runs towards him at $v$. $r$ is the distance $AM$; $\theta$ is the angle at $A$ between $-\ux$ and $AM$, equal to $\pi/2$ at the start.
+F =q dog(T);Z 5;O .35;h -2 0 10 0;i person {q[2]} 0;T dog;i dog {q[0]} {q[1]-.3};d {q[2]} 0 {q[0]} {q[1]};vg {q[2]+.4} 1.3 2.6 0 $\vec v_0$;p O 0 0;m -1 0 -1 -6 $d$;e {q[2]} 0 180 {360+at(q[1],q[0]-q[2])} $\theta$
+Q How fast does $r$ change? ;; $\dot r=-v+v_0\cos\theta$ | $\dot r=-v$ | $\dot r=-v-v_0\cos\theta$ | $\dot r=v_0\cos\theta$ ;; The dog closes at $v$; the walker escapes with his component along $MA$.
+Q And $\theta$? ;; $r\dot\theta=-v_0\sin\theta$ | $r\dot\theta=-v\sin\theta$ | $\dot\theta=0$ | $r\dot\theta=v_0\cos\theta$ ;; Only the walker's motion is perpendicular to $AM$.
+Q Divide them: ;; $\dfrac{dr}r=\left(\dfrac{\lambda}{\sin\theta}-\dfrac{\cos\theta}{\sin\theta}\right)d\theta$ with $\lambda=\dfrac v{v_0}$ | $\dfrac{dr}r=\lambda\,d\theta$ | $\dfrac{dr}r=\dfrac{\cos\theta}{\sin\theta}d\theta$ | $dr=v\,d\theta$ ;; Its solution is $r=\dfrac{d}{\sin\theta}\left(\tan\dfrac\theta2\right)^{\lambda}$.
+Q Check at the start, $\theta=\pi/2$: ;; $r=d$ | $r=0$ | $r=2d$ | $r=d/2$ ;; $\sin=1$ and $\tan\frac\pi4=1$.
+Q The dog catches him only if… ;; $v>v_0$, and then $\theta\to0$ | $v>0$ | $v=v_0$ | $v<v_0$ ;; Near $\theta=0$, $r\sim\theta^{\lambda-1}$, which goes to 0 only if $\lambda>1$.
+Q Duration of the chase? ;; $\tau=\dfrac{vd}{v^2-v_0^2}$ | $\tau=\dfrac{d}{v-v_0}$ | $\tau=\dfrac{d}{\sqrt{v^2-v_0^2}}$ | $\tau=\dfrac dv$ ;; $\tau=\frac d{v_0}\cdot\frac{\lambda}{\lambda^2-1}$. It gives $d/v$ when $v_0=0$.
+
+# 3.58 | 4 | Motion on a parabola, polar form
+S Path $r\cos^2\frac\theta2=a$. The speed is $v=kr$. $\theta=0$ at $t=0$, and $\theta$ increases.
+F =a -110+220*T;=r 2/cd(a/2)**2;Z 6;O .75;vk -6 0 10.4 0 $x$;T M;p O 0 0;p M {r*cd(a)} {r*sd(a)};l O M;t 5 5 $r\cos^2\frac{\theta}{2}=a$;?e 0 0 0 55 $\theta$
+Q With $\cos^2\frac\theta2=\frac{1+\cos\theta}2$, the path becomes… ;; $r+x=2a$ | $r-x=2a$ | $r=2ax$ | $r+x=a$ ;; $r\cos\theta=x$.
+Q So $y^2$ is… ;; $4a(a-x)$ | $4ax$ | $2a(a-x)$ | $4a(a+x)$ ;; $r^2=(2a-x)^2$: a parabola.
+Q $\dot r$ from $r=a/\cos^2\frac\theta2$? ;; $r\dot\theta\tan\frac\theta2$ | $r\dot\theta$ | $\frac12r\dot\theta\tan\frac\theta2$ | $-r\dot\theta\tan\frac\theta2$ ;; Logarithmic derivative: $\frac{\dot r}r=\tan\frac\theta2\,\dot\theta$.
+Q $v^2=\dot r^2+r^2\dot\theta^2$ gives $v$: ;; $\dfrac{r\dot\theta}{\cos\frac\theta2}$ | $r\dot\theta\cos\frac\theta2$ | $r\dot\theta$ | $\dfrac{r\dot\theta}{\cos^2\frac\theta2}$ ;; $1+\tan^2=1/\cos^2$.
+Q With $v=kr$: ;; $\dot\theta=k\cos\frac\theta2$ | $\dot\theta=k$ | $\dot\theta=\dfrac k{\cos\frac\theta2}$ | $\dot\theta=kr$ ;; $r$ cancels. So $v_\theta=\dfrac{ka}{\cos\frac\theta2}$ and $v_r=v_\theta\tan\frac\theta2$.
+Q Separate and integrate: ;; $\theta=4\arctan\left(e^{kt/2}\right)-\pi$ | $\theta=kt$ | $\theta=2\arcsin(kt)$ | $\theta=\pi(1-e^{-kt})$ ;; $2\ln\tan\left(\frac\theta4+\frac\pi4\right)=kt$. Check: $\theta=0$ at $t=0$, and $\theta\to\pi$.
+
+# 3.59 | 5 | Logarithmic spiral
+S $x=b\,e^{-kt}\cos kt$, $y=b\,e^{-kt}\sin kt$.
+F Z 6;O .15;vk -5 0 12.4 0 $x$;vk 0 -2.4 0 7.4 $y$;q 0 6 6*exp(-t*.35)*cos(t) , 6*exp(-t*.35)*sin(t);p O 0 0;t 6 .7 $b$
+Q Read $r$ and $\theta$ directly: ;; $r=be^{-kt},\ \theta=kt$ | $r=b,\ \theta=kt$ | $r=be^{-kt},\ \theta=e^{-kt}$ | $r=kt,\ \theta=be^{-kt}$ ;; Compare with $x=r\cos\theta$, $y=r\sin\theta$.
+Q Path? ;; $r=be^{-\theta}$ | $r=b\theta$ | $r=be^{\theta}$ | $r=b/\theta$ ;; Replace $kt$ by $\theta$.
+Q $v_r$ and $v_\theta$? ;; $-kr$ and $+kr$ | $-kr$ and 0 | $+kr$ and $+kr$ | $-r$ and $+kr$ ;; $\dot r=-kr$ and $r\dot\theta=kr$. So $v=\sqrt2\,kr$, always at 45° to the radius.
+Q $a_r=\ddot r-r\dot\theta^2$? ;; 0 | $-k^2r$ | $2k^2r$ | $-2k^2r$ ;; $\ddot r=k^2r$, exactly cancelled.
+Q $a_\theta=2\dot r\dot\theta$? ;; $-2k^2r$ | $+2k^2r$ | 0 | $-k^2r$ ;; $2(-kr)(k)$.
+Q $a_t=\dfrac{dv}{dt}$, and $a_n$? ;; $-\sqrt2\,k^2r$ and $\sqrt2\,k^2r$ | $-2k^2r$ and 0 | 0 and $2k^2r$ | $\sqrt2\,k^2r$ and $\sqrt2\,k^2r$ ;; $a_n=\sqrt{4-2}\,k^2r$. $P$ slows down.
+Q Radius of curvature $v^2/a_n$? ;; $\sqrt2\,r$ | $r$ | $2r$ | $r/\sqrt2$ ;; $2k^2r^2/(\sqrt2k^2r)$.
+Q Distance travelled? ;; $\sqrt2\,b(1-e^{-kt})$ | $b(1-e^{-kt})$ | $\sqrt2\,kbt$ | $\sqrt2\,be^{-kt}$ ;; Integrate $v=\sqrt2\,kb\,e^{-kt}$. The total length is only $\sqrt2\,b$.
+
+# 3.60 | 5 | Three mice
+S Three mice at the corners of an equilateral triangle of side $d$ and centre $O$ each run at $v$ towards the next one: $A\to B\to C\to A$.
+F =k 1-.96*T;=u 57.3*log(k)/1.732;=r 5.77*k;Z 6;l 0 5.77 5 -2.89;l 5 -2.89 -5 -2.89;l -5 -2.89 0 5.77;p O 0 0;p A {r*cd(90+u)} {r*sd(90+u)};p B {r*cd(-30+u)} {r*sd(-30+u)};p C {r*cd(210+u)} {r*sd(210+u)};d A B;d B C;d C A;i mouse {r*cd(90+u)} {r*sd(90+u)} {u-60};i mouse {r*cd(-30+u)} {r*sd(-30+u)} {u-180};i mouse {r*cd(210+u)} {r*sd(210+u)} {u+60};m -5 -4.6 5 -4.6 ~$d$
+Q Angle between $AB$ and $AO$? ;; 30° | 60° | 45° | 90° ;; $AO$ bisects the 60° angle.
+Q So $\dot r$ for $A$ is… ;; $-\frac{\sqrt3}2v$ | $-\frac12v$ | $-v$ | $+\frac{\sqrt3}2v$ ;; $v\cos30°$, inwards.
+Q And $|r\dot\theta|$? ;; $\frac12v$ | $\frac{\sqrt3}2v$ | $v$ | 0 ;; $v\sin30°$; here $\theta$ decreases.
+Q Initial distance $r_0=OA$? ;; $\dfrac d{\sqrt3}$ | $\dfrac d2$ | $\dfrac{\sqrt3}2d$ | $d$ ;; Two thirds of the height $\frac{\sqrt3}2d$.
+Q They meet after… ;; $\dfrac{2d}{3v}$ | $\dfrac dv$ | $\dfrac d{2v}$ | $\dfrac{d}{\sqrt3v}$ ;; $r_0\big/\left(\frac{\sqrt3}2v\right)$.
+Q Divide $dr$ by $r\,d\theta$: ;; $\dfrac{dr}r=\sqrt3\,d\theta$ | $\dfrac{dr}r=\dfrac{d\theta}{\sqrt3}$ | $\dfrac{dr}r=-\sqrt3\,d\theta$ | $dr=\sqrt3\,d\theta$ ;; $\left(-\frac{\sqrt3}2\right)\big/\left(-\frac12\right)$.
+Q With $\theta=\pi/2$ at the start, the path is… ;; $r=\dfrac d{\sqrt3}e^{\sqrt3(\theta-\pi/2)}$ | $r=\dfrac d{\sqrt3}\left(\theta-\frac\pi2\right)$ | $r=d\,e^{-\sqrt3\theta}$ | $r=\dfrac d{\sqrt3}$ ;; Logarithmic spiral: $\theta\to-\infty$ as $r\to0$, in a finite time.
