@@ -523,91 +523,199 @@ X 7.5 s is counted from $t=15$ s, not from $t=0$. | At 20 s the cyclist is at 16
 D $t=15.0+\dfrac{120}{16.0}=22.5\ \text{s},\quad x=8.00\times22.5=180\ \text{m}$
 
 # 2.27 | 3 | Stones released at different times
-S A is dropped from 78.4 m at $t=0$. B is launched up from the ground at $t=1.50$ s at 22.0 m/s.
+S Stone A is released from rest at 78.4 m above the ground at $t=0$. Stone B is thrown up from the ground at $t=1.50$ s with 22.0 m/s. Axis $Oy$ upwards, origin at the ground, $g=9.80$ m/s².
 F =t 2.8*T;=u max(0,t-1.5);Z 4;r -11 0 9.6 12 building;h -13 0 11 0;p A 0 {12-4.9*t*t*.153};p B 0 {(22*u-4.9*u*u)*.153};vp 7.6 9 0 -3 $\vec g$;v 0 {(22*u-4.9*u*u)*.153} 0 4 22 m/s, 1.5 s later;m 4.6 0 4.6 12 78.4 m
-Q When would A reach the ground? ;; 4.0 s | 2.8 s | 8.0 s | 16 s ;; $t^2=78.4/4.9=16$.
-Q $y_B(t)$ for $t\ge1.5$ s? ;; $22(t-1.5)-4.9(t-1.5)^2$ | $22t-4.9(t-1.5)^2$ | $22(t+1.5)-4.9(t+1.5)^2$ | $22(t-1.5)-4.9t^2$ ;; B's own clock reads $t-1.5$ everywhere.
-Q Setting $y_A=y_B$, the $t^2$ terms… ;; Cancel, leaving a linear equation | Add up | Leave a quadratic | Give no solution ;; Same acceleration again.
-Q It gives $36.7\,t=122.4$, so… ;; 3.34 s, before A lands: they meet | 4.5 s, too late | 3.34 s, before B starts | 1.84 s, before A lands ;; $3.34<4.0$ s.
-Q Height of the meeting? ;; 23.9 m | 54.5 m | 40.4 m | 0 m ;; $78.4-4.9(3.34)^2\approx23.9$ m.
-Q $v_A=-32.7$ m/s and $v_B=22-9.8(1.84)=+4.0$ m/s. So they move… ;; In opposite directions | Both down | Both up | At equal speed ;; B is still rising.
+Q First, how long do we have? A reaches the ground at… ;; 4.0 s | 2.8 s | 8.0 s | 16 s ;; $78.4-4.90t^2=0$ gives $t^2=16.0$, so $t=4.0$ s. A meeting in the air must happen before.
+X $\sqrt{78.4/9.80}$: the factor $\frac12$ of $\frac12gt^2$ is missing. | $78.4/9.80$ divides a length by an acceleration: this is $t^2/2$, not $t$. | This is $t^2$. Take the square root.
+D $y_A=78.4-4.90t^2=0\ \Rightarrow\ t=4.0\ \text{s}$
+Q $y_B(t)$ for $t\ge1.50$ s, on the same clock? ;; $22.0(t-1.50)-4.90(t-1.50)^2$ | $22.0t-4.90(t-1.50)^2$ | $22.0(t+1.50)-4.90(t+1.50)^2$ | $22.0(t-1.50)-4.90t^2$ ;; B has been flying for $t-1.50$ seconds, so $t-1.50$ replaces $t$ everywhere in the equation of a throw. Check: $y_B(1.50)=0$.
+X The delay counts for both terms. | This is a stone thrown 1.50 s before $t=0$. | Check at $t=1.50$ s: this gives $-11$ m instead of 0.
+D $y_B=22.0(t-1.50)-4.90(t-1.50)^2,\quad t\ge1.50\ \text{s}$
+Q Write $y_A=y_B$ and expand. The $t^2$ terms… ;; Cancel, leaving a linear equation | Add up | Leave a quadratic | Give no solution ;; $-4.90t^2$ is on both sides: same acceleration $\vec g$ for both stones. Their relative velocity is constant.
+X One is on each side of the equals sign: they do not add. | They have equal coefficients, so nothing in $t^2$ remains. | A linear equation always has a solution here. We still have to check that it is possible.
+D $78.4-4.90t^2=22.0t-33.0-4.90t^2+14.7t-11.0$
+Q It gives $36.7t=122.4$, so… ;; 3.34 s, before A lands: they meet | 4.5 s, too late | 3.34 s, before B starts | 1.84 s, before A lands ;; $t=3.34$ s satisfies both conditions: after 1.50 s (B has started) and before 4.0 s (A is still in the air).
+X $122.4/36.7=3.34$, not 4.5. | B starts at 1.50 s, which is before 3.34 s. | 1.84 s is the time of flight of B, not the time on the common clock.
+D $t=\dfrac{122.4}{36.7}=3.34\ \text{s}$, with $1.50<3.34<4.0$: the meeting is real.
+Q Height of the meeting? ;; 23.9 m | 54.5 m | 40.4 m | 0 m ;; $78.4-4.90\times3.335^2=23.9$ m above the ground.
+X 54.5 m is the length fallen by A. | $22.0\times1.84$ forgets the weight of B. | They meet before the ground.
+D $y=78.4-4.90(3.335)^2=23.9\ \text{m}$
+Q $v_A=-32.7$ m/s and $v_B=22-9.8(1.84)=+4.0$ m/s. So they move… ;; In opposite directions | Both down | Both up | At equal speed ;; $v_B>0$: B has flown 1.84 s and its top comes at $22.0/9.80=2.24$ s. A falls, so $v_A<0$.
+X B would go down only after 2.24 s of flight. | A was released from rest: it only goes down. | 32.7 and 4.0 m/s are very different.
+D $v_A=-9.80(3.34)=-32.7\ \text{m/s},\quad v_B=22.0-9.80(1.84)=+4.0\ \text{m/s}$
 
 # 2.28 | 3 | A double root
 S $v_x=12-6t+0.75t^2$ (m/s), $x(0)=5$ m, $0\le t\le8$ s.
 F =t 8*T;=s .25*((t-4)**3+64);Z 6;X -3 40 x;p • {5+(s)} 0;k 5 5 m;vb {5+(s)} 0 {.75*(t-4)**2*.6+.01} 0 $\vec v$;t 8 4.4 $v_x=12.0-6.00\,t+0.750\,t^2$
-Q Factor $v_x$: ;; $0.75(t-4)^2$ | $0.75(t-2)(t-8)$ | $0.75(t+4)^2$ | $(t-4)(0.75t+3)$ ;; $0.75(t^2-8t+16)$.
-Q So the particle at $t=4$ s… ;; Stops but does not reverse | Reverses | Is fastest | Leaves its path ;; A squared factor never becomes negative.
-Q $a_x=-6+1.5t$ at 4 s is… ;; 0 | $-6$ m/s² | $+6$ m/s² | $+1.5$ m/s² ;; At a double root both $v$ and $a$ vanish.
-Q Displacement over 0–8 s, with $\int_0^8 0.75(t-4)^2dt$? ;; 32 m | 0 | 64 m | 16 m ;; $0.25[(t-4)^3]_0^8=0.25(64+64)=32$.
-Q Distance travelled and final position? ;; 32 m and 37 m | 64 m and 37 m | 32 m and 32 m | 0 and 5 m ;; No reversal, so distance equals displacement.
+Q To find the sign of $v_x$, factor it. ;; $0.75(t-4)^2$ | $0.75(t-2)(t-8)$ | $0.75(t+4)^2$ | $(t-4)(0.75t+3)$ ;; Take out $0.75$: $0.75(t^2-8t+16)=0.75(t-4)^2$. The discriminant is zero: a double root.
+X This gives $0.75t^2-7.5t+12$. | The sign is wrong: $(t+4)^2$ gives $+8t$. | At $t=0$ this gives $-12$, not $+12$.
+D $v_x=0.75(t^2-8t+16)=0.75(t-4)^2$
+Q What does the particle do at $t=4$ s? ;; Stops but does not reverse | Reverses | Is fastest | Leaves its path ;; A square is never negative: $v_x\ge0$ before and after. The particle stops for one instant, then goes on the same way.
+X A reversal needs a change of sign of $v_x$. | It is slowest there: $v_x=0$. | A zero velocity has no effect on the path here.
+D $v_x\ge0$ for all $t$, zero only at $t=4$ s: a stop without reversal.
+Q $a_x=-6.00+1.50t$. At 4 s it is… ;; 0 | $-6$ m/s² | $+6$ m/s² | $+1.5$ m/s² ;; $a_x(4)=-6.00+6.00=0$. At a double root the function and its derivative are zero together, so $v_x$ has a minimum equal to 0 there.
+X This is $a_x(0)$. | This is $a_x(8)$. | 1.50 is the slope of $a_x$, in m/s³.
+D $a_x(4)=0$ and $v_x(4)=0$: tangent to the axis, no change of sign.
+Q Displacement from 0 to 8 s, $\displaystyle\int_0^8 0.75(t-4)^2dt$? ;; 32 m | 0 | 64 m | 16 m ;; A primitive is $0.25(t-4)^3$: $0.25[64-(-64)]=32$ m.
+X It would be zero if $v_x$ were negative during one half. A square is never negative. | $0.25\times256$: the bracket is $64+64=128$. | This is only one half of the motion.
+D $\Delta x=\left[0.25(t-4)^3\right]_0^8=0.25(64+64)=32\ \text{m}$
+Q Distance travelled and final position? ;; 32 m and 37 m | 64 m and 37 m | 32 m and 32 m | 0 and 5 m ;; No reversal, so the distance equals the displacement. The final position is $5+32=37$ m.
+X The distance would be larger than the displacement only with a reversal. | The initial position 5 m is missing in $x(8)$. | The particle never comes back.
+D $d=\Delta x=32\ \text{m},\quad x(8)=5+32=37\ \text{m}$
 
 # 2.29 | 3 | Halving the speed
-S Position and velocity are linked by $x=\dfrac{\alpha}{v}+\beta$ with $\alpha,v>0$. Find the time for $v$ to fall from $v_0$ to $v_0/2$.
+S The position and the velocity of a point on $Ox$ are linked by $x=\dfrac{\alpha}{v}+\beta$, where $\alpha>0$, $\beta$ are constants and $v>0$. Find the time $t$ for the velocity to fall from $v_0$ to $v_0/2$.
 F =s 5*(sqrt(1+3*T)-1);Z 4;X -1 12 -;p M {5+s} 0;v {5+s} 0 {3.4/sqrt(1+3*T)} 0 $\vec v$;t 6 3.6 $x=\frac{\alpha}{v}+\beta$
-Q Replace $v$ by $dx/dt$ and separate: ;; $(x-\beta)\,dx=\alpha\,dt$ | $dx/(x-\beta)=\alpha\,dt$ | $x\,dx=\beta\,dt$ | $(x-\beta)\,dt=\alpha\,dx$ ;; $v=\alpha/(x-\beta)$.
-Q Integrate: ;; $\frac12\left[(x-\beta)^2\right]=\alpha t$ | $\ln(x-\beta)=\alpha t$ | $(x-\beta)^2=\alpha t$ | $\frac1{x-\beta}=\alpha t$ ;; The bracket is taken between start and end.
-Q $x-\beta$ at the start and at the end? ;; $\alpha/v_0$ and $2\alpha/v_0$ | $\alpha/v_0$ and $\alpha/(2v_0)$ | $v_0/\alpha$ and $2v_0/\alpha$ | $0$ and $\alpha/v_0$ ;; $x-\beta=\alpha/v$: half the speed, double the distance.
-Q So $t$ is… ;; $\dfrac{3\alpha}{2v_0^2}$ | $\dfrac{\alpha}{2v_0^2}$ | $\dfrac{3\alpha^2}{2v_0}$ | $\dfrac{2\alpha}{v_0^2}$ ;; $\frac12(4-1)\alpha^2/v_0^2=\alpha t$.
-Q Dimension check: $\alpha$ is in… ;; m²/s, so $\alpha/v_0^2$ is in s | m/s | m, so $\alpha/v_0^2$ is in s | m²/s² ;; $\alpha=(x-\beta)v$.
+Q The unknown is a time, but $t$ is not in the relation. Put $v=\dfrac{dx}{dt}$ and separate the variables. ;; $(x-\beta)\,dx=\alpha\,dt$ | $dx/(x-\beta)=\alpha\,dt$ | $x\,dx=\beta\,dt$ | $(x-\beta)\,dt=\alpha\,dx$ ;; From the relation, $v=\dfrac{\alpha}{x-\beta}=\dfrac{dx}{dt}$. Then all the $x$ go with $dx$: $(x-\beta)\,dx=\alpha\,dt$.
+X $v$ is $\alpha$ divided by $(x-\beta)$, so $x-\beta$ comes up to the side of $dx$. | $\beta$ is a shift of $x$. It must stay with $x$. | This gives $v=(x-\beta)/\alpha$: the relation upside down.
+D $v=\dfrac{\alpha}{x-\beta}=\dfrac{dx}{dt}\ \Rightarrow\ (x-\beta)\,dx=\alpha\,dt$
+Q Integrate between the start ($t=0$) and the end. ;; $\frac12\left[(x-\beta)^2\right]_{start}^{end}=\alpha t$ | $\left[\ln(x-\beta)\right]_{start}^{end}=\alpha t$ | $\left[(x-\beta)^2\right]_{start}^{end}=\alpha t$ | $\left[\dfrac1{x-\beta}\right]_{start}^{end}=\alpha t$ ;; A primitive of $x-\beta$ is $\frac12(x-\beta)^2$. The constant $\alpha$ comes out of the other integral.
+X A logarithm comes from $dx/(x-\beta)$. | The factor $\frac12$ is missing. | This comes from $dx/(x-\beta)^2$.
+D $\tfrac12\left[(x-\beta)^2\right]_{start}^{end}=\alpha t$
+Q The limits are known in $v$. So $x-\beta$ at the start and at the end is… ;; $\alpha/v_0$ and $2\alpha/v_0$ | $\alpha/v_0$ and $\alpha/(2v_0)$ | $v_0/\alpha$ and $2v_0/\alpha$ | $0$ and $\alpha/v_0$ ;; $x-\beta=\alpha/v$. With $v=v_0/2$ it becomes $2\alpha/v_0$: half the velocity, double the distance to $\beta$.
+X Dividing by $v_0/2$ multiplies by 2. | This is $v/\alpha$, the inverse. | $x-\beta=\alpha/v$ is never zero.
+D Start: $x-\beta=\dfrac{\alpha}{v_0}$. End: $x-\beta=\dfrac{\alpha}{v_0/2}=\dfrac{2\alpha}{v_0}$.
+Q So $t$ is… ;; $\dfrac{3\alpha}{2v_0^2}$ | $\dfrac{\alpha}{2v_0^2}$ | $\dfrac{3\alpha^2}{2v_0}$ | $\dfrac{2\alpha}{v_0^2}$ ;; $\frac12\dfrac{\alpha^2}{v_0^2}(4-1)=\alpha t$, so $t=\dfrac{3\alpha}{2v_0^2}$.
+X The square of 2 is 4, and $4-1=3$. | One $\alpha$ simplifies, and $v_0$ stays squared. | The start must be subtracted: $4-1$, not 4.
+D $\alpha t=\tfrac12\left(\dfrac{4\alpha^2}{v_0^2}-\dfrac{\alpha^2}{v_0^2}\right)\ \Rightarrow\ t=\dfrac{3\alpha}{2v_0^2}$
+Q Check the dimensions. The unit of $\alpha$ is… ;; m²/s, so $\alpha/v_0^2$ is in s | m/s | m, so $\alpha/v_0^2$ is in s | m²/s² ;; $\alpha=(x-\beta)v$: m × m/s = m²/s. Divided by $v_0^2$ in m²/s², it gives s. The result can be a time.
+X $\alpha$ is a length times a velocity, not a velocity. | $x-\beta$ alone is a length. It is multiplied by $v$. | This would be a velocity squared.
+D $[\alpha]=\text{m}^2/\text{s},\quad\left[\dfrac{\alpha}{v_0^2}\right]=\dfrac{\text{m}^2/\text{s}}{\text{m}^2/\text{s}^2}=\text{s}$
 
 # 2.30 | 3 | Passenger train and freight train
 S A passenger train at 25.0 m/s is 200 m behind a freight train moving at a constant 15.0 m/s. It brakes at 0.100 m/s².
 F =t 3*T;Z 5;h -5 0 48 0;i train {5+25*t*.11} 0;i train {36+15*t*.11} 0;v {6+25*t*.11} 8 7 0 25 m/s;vb {37+15*t*.11} 8 5 0 15 m/s;m 9.5 -4 31.5 -4 ~200 m
-Q In the freight train's frame, the passenger train starts at… ;; 10 m/s | 25 m/s | 40 m/s | 15 m/s ;; $25-15$.
-Q How far would it travel in that frame before stopping? ;; 500 m | 50 m | 3125 m | 100 m ;; $v^2/(2a)=100/0.2$.
-Q So… ;; Collision, since $500>200$ | No collision | They just touch | We need the masses ;; It needs 500 m of relative distance but has 200 m.
-Q Which equation gives the time? ;; $10t-0.05t^2=200$ | $25t-0.05t^2=200$ | $10t-0.1t^2=200$ | $10t+0.05t^2=200$ ;; Relative distance covered equals 200 m.
-Q The roots are 22.5 s and 177 s. The collision is at… ;; 22.5 s, 538 m from the start | 177 s | 22.5 s, 338 m from the start | 22.5 s, 200 m from the start ;; The first root counts: $200+15\times22.5=538$ m.
+Q The freight train has a constant velocity, so its frame is as good as the ground. In that frame, the passenger train starts at… ;; 10 m/s | 25 m/s | 40 m/s | 15 m/s ;; Relative velocity: $25.0-15.0=10.0$ m/s. The acceleration is $-0.100$ m/s² in both frames, because the freight train does not accelerate.
+X This is its velocity on the ground. | They go the same way: subtract, do not add. | This is the velocity of the freight train.
+D Frame of the freight train: $v_r(0)=25.0-15.0=10.0\ \text{m/s},\quad a_r=-0.100\ \text{m/s}^2$
+Q In that frame, what distance does it need to stop? ;; $\dfrac{10^2}{2\times0.100}=500$ m | $\dfrac{10}{2\times0.100}=50$ m | $\dfrac{25^2}{2\times0.100}=3125$ m | $\dfrac{10}{0.100}=100$ m ;; $0-v_r^2=2a_r\Delta x$. In this frame "to stop" means to have the same velocity as the freight train.
+X The velocity must be squared. | This is the distance to stop on the ground. Here the relative velocity counts. | This is a time, 100 s.
+D $0-10.0^2=2(-0.100)\Delta x\ \Rightarrow\ \Delta x=500\ \text{m}$
+Q So… ;; Collision: it needs 500 m and has only 200 m | No collision | They just touch | We need the masses to know ;; The relative distance available is 200 m. The train would need 500 m to lose its 10.0 m/s.
+X This would need a gap larger than 500 m. | This happens for a gap of exactly 500 m. | Kinematics is enough: the accelerations are given.
+D $500\ \text{m}>200\ \text{m}$: there is a collision.
+Q Which equation gives the time of the collision? ;; $10t-0.05t^2=200$ | $25t-0.05t^2=200$ | $10t-0.1t^2=200$ | $10t+0.05t^2=200$ ;; Relative distance covered: $v_rt+\frac12a_rt^2=10t-0.0500t^2$. It must be 200 m.
+X 25 m/s is measured on the ground, but 200 m is the gap to a moving train. | The factor $\frac12$ is missing. | The train brakes: the relative acceleration is negative.
+D $10.0t-0.0500t^2=200\ \Rightarrow\ t=22.5\ \text{s or }177\ \text{s}$
+Q The roots are 22.5 s and 177 s. When, and at what distance from the start of the passenger train? ;; At 22.5 s, after 538 m | At 177 s | At 22.5 s, after 338 m | At 22.5 s, after 200 m ;; The first contact is the collision. On the ground, the passenger train covers $200+15.0\times22.5=538$ m. Check: $25.0\times22.5-0.0500\times22.5^2=537$ m.
+X After the first contact the equations no longer apply. | $15.0\times22.5=338$ m is the motion of the freight train only. | The freight train has moved during the 22.5 s.
+D $t=22.5\ \text{s},\quad x=200+15.0\times22.5=538\ \text{m}$
 
 # 2.31 | 4 | Catching the bus
 S A student runs at 5.0 m/s. When she is 40.0 m behind the bus, it leaves from rest with $a=0.170$ m/s².
 F =t 6*T;Z 5;h -3 0 26 0;i person {0+2*t} 0;i bus {18+.034*t*t} 0;v {1.4+2*t} 5 5 0 5 m/s;va {18+.034*t*t} 6 4 0 0.17 m/s²;m 0 -2.6 15 -2.6 ~40 m
-Q She reaches the bus when… ;; $5t=40+0.085t^2$ | $5t=40+0.17t^2$ | $5t+40=0.085t^2$ | $5=0.17t$ ;; Her position equals the bus's position.
-Q The roots are 9.55 s and 49.3 s. She catches it after… ;; 9.55 s and 47.8 m | 49.3 s and 246 m | 9.55 s and 40 m | 29.4 s and 147 m ;; First meeting: $5\times9.55$.
-Q Speed of the bus then? ;; 1.62 m/s | 0.81 m/s | 5.0 m/s | 8.4 m/s ;; $0.17\times9.55$.
-Q What does 49.3 s mean? ;; If she ran past it, the bus would overtake her | The bus stops | She catches it from the front | Nothing, it is an error ;; By then the bus moves at 8.4 m/s, faster than she does.
-Q At a top speed of 3.5 m/s, the discriminant $3.5^2-4(0.085)(40)$ is… ;; Negative: she misses the bus | Positive: she catches it | Zero: she just catches it | Impossible to use ;; $12.25-13.6=-1.35$.
-Q The minimum speed makes the discriminant zero: ;; $\sqrt{13.6}=3.69$ m/s | 13.6 m/s | 4.35 m/s | 3.50 m/s ;; $v^2=4(0.085)(40)$.
-Q For how long and how far must she run then? ;; 21.7 s and 80 m | 10.8 s and 40 m | 43.4 s and 160 m | 9.55 s and 35 m ;; Just touching means equal speeds: $t=3.69/0.17$, and $3.69\times21.7=80$ m.
+Q Origin at the student, $t=0$ when the bus leaves. She reaches the bus when… ;; $5.0t=40.0+0.0850t^2$ | $5.0t=40.0+0.170t^2$ | $5.0t+40.0=0.0850t^2$ | $5.0=0.170t$ ;; Student: $x_s=5.0t$. Bus: $x_b=40.0+\frac12(0.170)t^2$. Same position at the same time.
+X The factor $\frac12$ is missing. | The bus starts 40.0 m ahead, not behind. | This is the instant of equal velocities.
+D $x_s=5.0t,\quad x_b=40.0+0.0850t^2,\quad x_s=x_b$
+Q The roots are 9.55 s and 49.3 s. She catches it after… ;; 9.55 s and 47.8 m | 49.3 s and 246 m | 9.55 s and 40 m | 29.4 s and 147 m ;; $0.0850t^2-5.0t+40.0=0$. The first root is the first meeting: 9.55 s, at $5.0\times9.55=47.8$ m.
+X She gets on the bus at the first meeting. | 40 m is the initial gap. The bus has moved. | This is the middle of the two roots, when the velocities are equal.
+D $t=\dfrac{5.0-\sqrt{25.0-13.6}}{0.170}=9.55\ \text{s},\quad x=47.8\ \text{m}$
+Q Speed of the bus at that moment? ;; $0.170\times9.55=1.62$ m/s | $\frac12\times0.170\times9.55=0.81$ m/s | $5.0$ m/s | $0.170\times49.3=8.4$ m/s ;; $v_b=at$, from rest. The bus is still much slower than the student, so she can get in.
+X This is the average velocity of the bus, not its velocity at that moment. | This is the speed of the student. | This is its speed at the second root.
+D $v_b=at=0.170\times9.55=1.62\ \text{m/s}$
+Q What is the meaning of the other root, 49.3 s? ;; If she ran past it, the bus would overtake her | The bus stops | She catches it from the front | Nothing, it is an error ;; If she keeps running past the bus, the bus accelerates and catches her again at 49.3 s. Its speed is then 8.4 m/s.
+X The bus never stops accelerating in this model. | The bus is behind her at that time: it comes from behind. | A second positive root always tells something. Look for its meaning before rejecting it.
+D Second root 49.3 s: the bus, now at 8.4 m/s, would pass the student.
+Q Now her speed is only 3.5 m/s. The discriminant $3.5^2-4(0.0850)(40.0)$ is… ;; Negative: she misses the bus | Positive: she catches it | Zero: she just catches it | Impossible to use ;; $12.25-13.6=-1.35<0$: no real solution, so the two positions are never equal.
+X $4\times0.0850\times40.0=13.6$, which is larger than 12.25. | It is zero only for one special speed, which we look for next. | A negative discriminant has a clear meaning: no meeting.
+D $\Delta=3.5^2-13.6=-1.35<0$: she never reaches the bus.
+Q The minimum speed makes the discriminant zero. It is… ;; $\sqrt{13.6}=3.69$ m/s | $13.6$ m/s | $\dfrac{13.6}{3.13}=4.35$ m/s | $3.50$ m/s ;; $v^2=4\left(\frac a2\right)d=2ad$, so $v_{min}=\sqrt{2ad}=\sqrt{2\times0.170\times40.0}=3.69$ m/s.
+X This is $v^2$, in m²/s². | With 4.35 m/s she does catch the bus, but it is not the minimum. | At 3.50 m/s she misses it, as just seen.
+D $v_{min}^2=2ad\ \Rightarrow\ v_{min}=\sqrt{2(0.170)(40.0)}=3.69\ \text{m/s}$
+Q At this minimum speed, how long and how far must she run? ;; 21.7 s and 80 m | 10.8 s and 40 m | 43.4 s and 160 m | 9.55 s and 35 m ;; With a double root the velocities are equal at the meeting: $at=v_{min}$, so $t=3.69/0.170=21.7$ s. The distance is $3.69\times21.7=80$ m $=2d$.
+X $t=v/a$, without a factor $\frac12$. | $t=v/a$, without a factor 2. | 9.55 s belongs to the speed of 5.0 m/s.
+D $t=\dfrac{v_{min}}a=21.7\ \text{s},\quad x=v_{min}t=2d=80\ \text{m}$
 
 # 2.32 | 4 | Stopping before a signal
-S A cart at 16.0 m/s is 110 m from a line. For 2.00 s, $a=-kt$; afterwards $a$ keeps its value at 2 s until the cart stops.
+S A cart moves at 16.0 m/s when it is 110 m before a stop line. From $t=0$ to 2.00 s its acceleration is $a=-kt$. After that, $a$ keeps the value it had at 2.00 s until the cart stops. Which values of $k$ stop the cart before the line?
 F =t 3*T;=s (16*t-t**3/8)*.19;Z 5;h -3 0 26 0;i car {1+s} 0;v {3.6+s} 2 5 0 16 m/s||$\vec v$;i signal 23 0;d 22 0 22 6;t 20 7 stop line;m 1 -2.6 22 -2.6 ~110 m
-Q $v$ during phase 1? ;; $16-\frac12kt^2$ | $16-kt$ | $16-kt^2$ | $16-\frac16kt^3$ ;; Integrate $-kt$.
-Q $x$ during phase 1? ;; $16t-\frac16kt^3$ | $16t-\frac12kt^3$ | $16t-\frac12kt^2$ | $16t-\frac13kt^3$ ;; Integrate once more.
-Q Values at $t=2$ s? ;; $v_1=16-2k,\; x_1=32-\frac43k$ | $v_1=16-4k,\; x_1=32-\frac43k$ | $v_1=16-2k,\; x_1=32-\frac83k$ | $v_1=16-k,\; x_1=16-\frac43k$ ;; Put $t=2$ in both.
-Q Acceleration in phase 2? ;; $-2k$ | $-k$ | $-kt$ | $-4k$ ;; Frozen at its value at 2 s.
-Q Time and distance for phase 2? ;; $\frac{v_1}{2k}$ and $\frac{v_1^2}{4k}$ | $\frac{v_1}{2k}$ and $\frac{v_1^2}{2k}$ | $\frac{v_1}{k}$ and $\frac{v_1^2}{2k}$ | $\frac{2k}{v_1}$ and $\frac{4k}{v_1^2}$ ;; $v/a$ and $v^2/(2a)$ with $a=2k$.
-Q Condition on $k$? ;; $32-\frac43k+\frac{(16-2k)^2}{4k}\le110$ | $\frac{(16-2k)^2}{4k}\le110$ | $32+\frac{(16-2k)^2}{4k}\ge110$ | $16-2k\le110$ ;; Total distance at most 110 m.
-Q This gives $k_{min}=0.679$ m/s³. Is phase 1 as assumed, and when does it stop? ;; $v_1=14.6>0$, stops at 12.8 s | $v_1=14.6>0$, stops at 10.8 s | $v_1<0$, assumption fails | $v_1=16$, stops at 11.8 s ;; $v_1/(2k)\approx10.8$ s, plus the first 2 s.
+Q Phase 1: $a=-kt$ is not constant. Integrate. $v(t)$? ;; $16.0-\frac12kt^2$ | $16.0-kt$ | $16.0-kt^2$ | $16.0-\frac16kt^3$ ;; $\int-kt\,dt=-\frac12kt^2+C$, with $C=v(0)=16.0$ m/s.
+X This would be a constant acceleration $-k$. | The factor $\frac12$ is missing. | This is one integration too many.
+D $\dfrac{dv}{dt}=-kt\ \Rightarrow\ v=16.0-\tfrac12kt^2$
+Q And the position $x(t)$, from $x(0)=0$? ;; $16.0t-\frac16kt^3$ | $16.0t-\frac12kt^3$ | $16.0t-\frac12kt^2$ | $16.0t-\frac13kt^3$ ;; $\int\frac12kt^2dt=\frac12k\cdot\frac{t^3}3=\frac16kt^3$.
+X The division by 3 is missing. | This is the formula for a constant acceleration. | The factor $\frac12$ of $v(t)$ has been lost.
+D $x=16.0t-\tfrac16kt^3$
+Q Values at the end of phase 1, $t=2.00$ s? ;; $v_1=16-2k,\; x_1=32-\frac43k$ | $v_1=16-4k,\; x_1=32-\frac43k$ | $v_1=16-2k,\; x_1=32-\frac83k$ | $v_1=16-k,\; x_1=16-\frac43k$ ;; $\frac12k\times4=2k$ and $\frac16k\times8=\frac43k$. They become the initial values of phase 2.
+X In $v$: $\frac12\times2^2=2$, not 4. | In $x$: $\frac16\times8=\frac43$. | At 2 s the first term of $x$ is $16.0\times2=32$ m.
+D $v_1=16.0-2k,\quad x_1=32.0-\tfrac43k$
+Q Phase 2: the constant acceleration is… ;; $-2k$ | $-k$ | $-kt$ | $-4k$ ;; It keeps the value of $-kt$ at $t=2.00$ s, that is $-2k$.
+X This would be the value at 1 s. | It no longer depends on $t$. | $-kt$ is linear in $t$: do not square.
+D $a_2=-k\times2.00=-2k$ (constant)
+Q Duration and distance of phase 2, until the cart stops? ;; $\frac{v_1}{2k}$ and $\frac{v_1^2}{4k}$ | $\frac{v_1}{2k}$ and $\frac{v_1^2}{2k}$ | $\frac{v_1}{k}$ and $\frac{v_1^2}{2k}$ | $\frac{2k}{v_1}$ and $\frac{4k}{v_1^2}$ ;; With $|a_2|=2k$: $t_2=\dfrac{v_1}{2k}$ and $x_2=\dfrac{v_1^2}{2\times2k}=\dfrac{v_1^2}{4k}$.
+X In $v^2/(2a)$, the 2 multiplies $a=2k$. | The deceleration is $2k$, not $k$. | The fractions are upside down.
+D $t_2=\dfrac{v_1}{2k},\quad x_2=\dfrac{v_1^2}{4k}$
+Q So the condition on $k$ is… ;; $32-\frac43k+\dfrac{(16-2k)^2}{4k}\le110$ | $\dfrac{(16-2k)^2}{4k}\le110$ | $32+\dfrac{(16-2k)^2}{4k}\ge110$ | $16-2k\le110$ ;; Total distance $x_1+x_2$ at most 110 m.
+X Phase 1 has been forgotten. | The cart must stop before the line, so $\le$, and $-\frac43k$ is missing. | This compares a velocity with a length.
+D $32-\tfrac43k+\dfrac{(16-2k)^2}{4k}\le110\ \Leftrightarrow\ k\ge0.679\ \text{m/s}^3$
+Q The limit is $k_{min}=0.679$ m/s³. We supposed that the cart is still moving at 2.00 s. Is it true, and when does it stop? ;; Yes: $v_1=14.6$ m/s, it stops at 12.8 s | Yes: $v_1=14.6$ m/s, it stops at 10.8 s | No: $v_1<0$ | Yes: $v_1=16$ m/s, it stops at 11.8 s ;; $v_1=16.0-1.36=14.6$ m/s $>0$, so the assumption holds. Then $t=2.00+\dfrac{14.6}{1.36}=12.8$ s.
+X 10.8 s is the duration of phase 2 only. | $2k=1.36$ is much smaller than 16. | The cart has already lost 1.36 m/s in phase 1.
+D $v_1=14.6\ \text{m/s}>0,\quad t_{stop}=2.00+\dfrac{v_1}{2k}=12.8\ \text{s}$
 
 # 2.33 | 4 | Coasting car, drag in $v^2$
-S $a_x=-\kappa v^2$. $V_0=40.0$ m/s, and the speed halves in $\tau=32.0$ s.
+S A car coasts on a straight road. The air gives it the acceleration $a_x=-\kappa v^2$. At $t=0$ its speed is $V_0=40.0$ m/s, and it falls to half in $\tau=32.0$ s.
 F =s 5*log(1+2*T);Z 5;h -5 0 11 0;i car {0+s} 0;vb {2+s} 1.6 {4.5/(1+2*T)} 0 $\vec v$;va {-2+s} 1.6 {-2.8/(1+2*T)**2-.2} 0 ~$\vec a$
-Q Separate the variables: ;; $\dfrac{dv}{v^2}=-\kappa\,dt$ | $\dfrac{dv}{v}=-\kappa\,dt$ | $v^2dv=-\kappa\,dt$ | $dv=-\kappa v^2t$ ;; All the $v$ on one side.
-Q Integrate: ;; $\dfrac1v-\dfrac1{V_0}=\kappa t$ | $\ln\dfrac{v}{V_0}=-\kappa t$ | $\dfrac1v+\dfrac1{V_0}=\kappa t$ | $v-V_0=-\kappa t$ ;; Hence $v=\dfrac{V_0}{1+\kappa V_0t}$.
-Q Half speed means… ;; $\kappa V_0\tau=1$ | $\kappa V_0\tau=2$ | $\kappa V_0\tau=\frac12$ | $\kappa V_0\tau=\ln2$ ;; The denominator equals 2.
-Q So $\kappa$ is… ;; $7.8\times10^{-4}$ m⁻¹ | $1.3\times10^{3}$ m⁻¹ | $7.8\times10^{-4}$ s⁻¹ | $3.1\times10^{-2}$ m⁻¹ ;; $1/(40\times32)=1/1280$.
-Q $x(t)$? ;; $\frac1\kappa\ln(1+\kappa V_0t)$ | $\frac{V_0t}{1+\kappa V_0t}$ | $\frac1\kappa(1-e^{-\kappa V_0t})$ | $V_0t-\frac12\kappa V_0^2t^2$ ;; Integrate $v$; the derivative of the denominator is $\kappa V_0$.
-Q Distance while the speed halves? ;; $1280\ln2\approx887$ m | 1280 m | 640 m | 960 m ;; The bracket $1+\kappa V_0\tau$ equals 2.
-Q Distance before stopping, in this model? ;; Infinite, so the model fails at low speed | 1280 m | 2560 m | 887 m ;; $\ln$ grows without limit. In reality rolling friction stops the car.
+Q $a_x=\dfrac{dv}{dt}$ depends on $v$. Separate the variables: ;; $\dfrac{dv}{v^2}=-\kappa\,dt$ | $\dfrac{dv}{v}=-\kappa\,dt$ | $v^2dv=-\kappa\,dt$ | $dv=-\kappa v^2t$ ;; Divide by $v^2$ and multiply by $dt$: all the $v$ on one side, all the $t$ on the other.
+X The drag is in $v^2$, not in $v$. | Divide by $v^2$, do not multiply. | $v$ changes during the motion: it cannot be treated as a constant.
+D $\dfrac{dv}{dt}=-\kappa v^2\ \Rightarrow\ \dfrac{dv}{v^2}=-\kappa\,dt$
+Q Integrate from 0 to $t$: ;; $\dfrac1v-\dfrac1{V_0}=\kappa t$ | $\ln\dfrac{v}{V_0}=-\kappa t$ | $\dfrac1v+\dfrac1{V_0}=\kappa t$ | $v-V_0=-\kappa t$ ;; A primitive of $1/v^2$ is $-1/v$, so $-\dfrac1v+\dfrac1{V_0}=-\kappa t$. This gives $v=\dfrac{V_0}{1+\kappa V_0t}$.
+X The logarithm belongs to $dv/v$. | At $t=0$ this would give $2/V_0=0$. | This is a constant acceleration.
+D $\dfrac1v-\dfrac1{V_0}=\kappa t\ \Rightarrow\ v=\dfrac{V_0}{1+\kappa V_0t}$
+Q $v(\tau)=V_0/2$ means… ;; $\kappa V_0\tau=1$ | $\kappa V_0\tau=2$ | $\kappa V_0\tau=\frac12$ | $\kappa V_0\tau=\ln2$ ;; The denominator $1+\kappa V_0\tau$ must be 2.
+X The 1 of the denominator has been forgotten. | With $\frac12$ the speed is $V_0/1.5$. | $\ln2$ belongs to an exponential decay.
+D $1+\kappa V_0\tau=2\ \Rightarrow\ \kappa=\dfrac1{V_0\tau}$
+Q So $\kappa$ is… ;; $\dfrac1{40.0\times32.0}=7.8\times10^{-4}$ m⁻¹ | $40.0\times32.0=1.3\times10^{3}$ m⁻¹ | $7.8\times10^{-4}$ s⁻¹ | $\dfrac1{32.0}=3.1\times10^{-2}$ m⁻¹ ;; $\kappa=1/1280=7.8\times10^{-4}$ m⁻¹. Unit: (m/s²)/(m²/s²) = m⁻¹.
+X This is $1/\kappa=1280$, a length in metres. | The value is right. From $a=\kappa v^2$ the unit is m⁻¹. | $V_0$ is missing in the product.
+D $\kappa=\dfrac1{40.0\times32.0}=7.8\times10^{-4}\ \text{m}^{-1}$
+Q Integrate $v=\dfrac{V_0}{1+\kappa V_0t}$ to get $x(t)$: ;; $\frac1\kappa\ln(1+\kappa V_0t)$ | $\frac{V_0t}{1+\kappa V_0t}$ | $\frac1\kappa(1-e^{-\kappa V_0t})$ | $V_0t-\frac12\kappa V_0^2t^2$ ;; The derivative of $1+\kappa V_0t$ is $\kappa V_0$. So $\dfrac{V_0}{1+\kappa V_0t}$ is the derivative of $\dfrac1\kappa\ln(1+\kappa V_0t)$.
+X This is $vt$: it is right only at constant velocity. | This is the result for a drag in $v$, not in $v^2$. | This takes the acceleration as constant.
+D $x=\displaystyle\int_0^t\dfrac{V_0\,dt'}{1+\kappa V_0t'}=\dfrac1\kappa\ln(1+\kappa V_0t)$
+Q Distance covered while the speed falls to half? ;; $\dfrac1\kappa\ln2=887$ m | $V_0\tau=1280$ m | $\frac12V_0\tau=640$ m | $\frac34V_0\tau=960$ m ;; At $t=\tau$ the bracket is 2: $1280\times\ln2=887$ m.
+X This is the distance at 40.0 m/s all the time. | This is the distance at 20.0 m/s all the time. | This is for a constant deceleration. Here the speed falls quickly at first.
+D $x(\tau)=\dfrac{\ln2}{\kappa}=1280\ln2=887\ \text{m}$
+Q And the distance before the car stops, in this model? ;; Infinite, so the model fails at low speed | 1280 m | 2560 m | 887 m ;; $\ln(1+\kappa V_0t)$ grows without limit, and $v$ is never zero. At low speed the rolling friction, neglected here, stops the car.
+X This is $1/\kappa$: the speed is then $V_0/e$, not zero. | At $x=2/\kappa$ the speed is still $V_0/e^2$. | This is where the speed is $V_0/2$.
+D $x\to\infty$ when $t\to\infty$: the model $-\kappa v^2$ is not valid at low speed.
 
 # 2.34 | 4 | Following distance
-S Two cars at the same speed $V_0$, B a distance $d$ behind A. A brakes at $a$ from $t=0$; B brakes at $b$ only from $t=\varepsilon=0.6$ s.
+S Cars A and B drive at the same speed $V_0$. B follows at a distance $d$ behind A. At $t=0$, A brakes with deceleration $a$. B brakes with deceleration $b$, but only from $t=\varepsilon=0.60$ s (reaction time).
 F =t T;=a (30*t-3.75*t*t)*.3;=b (30*t-3*max(0,t-.6)**2)*.3;Z 4;h -5 0 27 0;i car {0+b} 0;i car {17+a} 0;vb {1+b} 4 4.5 0 $\vec V_0$;vb {18+a} 4 4.5 0 $\vec V_0$;t {-1.6+b} 4.4 B;t {15.4+a} 4.4 A;m 4 -2.6 13 -2.6 ~$d$
-Q Stopping distance with a delay and a deceleration $b$? ;; $V_0\varepsilon+\dfrac{V_0^2}{2b}$ | $\dfrac{V_0^2}{2b}$ | $V_0\varepsilon+\dfrac{V_0^2}{b}$ | $V_0\left(\varepsilon+\dfrac1b\right)$ ;; Reaction plus braking.
-Q With $b=7.5$ m/s²: at 54 km/h (15 m/s), then 108 km/h (30 m/s)? ;; 24 m, then 78 m | 24 m, then 48 m | 15 m, then 60 m | 39 m, then 138 m ;; $9+15$ and $18+60$. Doubling the speed doubles only the reaction part and quadruples the braking part.
-Q B stops behind A if… ;; $d>V_0\varepsilon+\dfrac{V_0^2}{2b}-\dfrac{V_0^2}{2a}$ | $d>V_0\varepsilon$ | $d>\dfrac{V_0^2}{2b}-\dfrac{V_0^2}{2a}$ | $d>V_0\varepsilon+\dfrac{V_0^2}{2a}-\dfrac{V_0^2}{2b}$ ;; Compare the two final positions.
-Q $V_0=30$ m/s, $a=7.5$, $b=6$ m/s²: ;; $d>33$ m | $d>18$ m | $d>3$ m | $d>93$ m ;; $18+75-60$.
-Q If $b>a$, is the final-position condition always enough? ;; No, they may touch before stopping | Yes, always | Yes, if $\varepsilon=0$ is false | No, because B never stops ;; B can hit A early, while A is already slower, although B would end up behind.
-Q Why is it enough for the data above ($b<a$)? ;; B is faster than A all the time, so the gap only shrinks and is smallest at the end | B is always slower than A | The gap is constant | Both stop together ;; If the smallest gap is the final one, checking the end is enough.
+Q Total distance covered by B from $t=0$ until it stops? ;; $V_0\varepsilon+\dfrac{V_0^2}{2b}$ | $\dfrac{V_0^2}{2b}$ | $V_0\varepsilon+\dfrac{V_0^2}{b}$ | $V_0\left(\varepsilon+\dfrac1b\right)$ ;; During $\varepsilon$ B keeps $V_0$. Then it brakes: $V_0^2/(2b)$.
+X The reaction time is missing. | The factor 2 is missing in the braking distance. | $V_0/b$ is a time. $V_0\times V_0/b$ would be the distance without slowing down.
+D $D_B=V_0\varepsilon+\dfrac{V_0^2}{2b}$
+Q With $b=7.5$ m/s², $D_B$ at 54 km/h (15 m/s), then at 108 km/h (30 m/s)? ;; 24 m, then 78 m | 24 m, then 48 m | 15 m, then 60 m | 39 m, then 138 m ;; At 15 m/s: $9+15=24$ m. At 30 m/s: $18+60=78$ m. The reaction part doubles, the braking part is multiplied by 4.
+X The braking distance grows with the square of the speed. | These are only the braking distances. | The factor 2 has been forgotten in $V_0^2/(2b)$.
+D $D_B(15)=9+15=24\ \text{m},\quad D_B(30)=18+60=78\ \text{m}$
+Q Origin at the initial position of B. A stops at $d+\dfrac{V_0^2}{2a}$. B stops behind A if… ;; $d>V_0\varepsilon+\dfrac{V_0^2}{2b}-\dfrac{V_0^2}{2a}$ | $d>V_0\varepsilon$ | $d>\dfrac{V_0^2}{2b}-\dfrac{V_0^2}{2a}$ | $d>V_0\varepsilon+\dfrac{V_0^2}{2a}-\dfrac{V_0^2}{2b}$ ;; $D_B<d+\dfrac{V_0^2}{2a}$, then isolate $d$.
+X This is the case $a=b$ only. | The reaction distance has been forgotten. | The two braking distances have been exchanged.
+D $V_0\varepsilon+\dfrac{V_0^2}{2b}<d+\dfrac{V_0^2}{2a}\ \Rightarrow\ d>V_0\varepsilon+\dfrac{V_0^2}{2}\left(\dfrac1b-\dfrac1a\right)$
+Q Values: $V_0=30$ m/s, $a=7.5$ m/s², $b=6.0$ m/s². The condition is… ;; $d>33$ m | $d>18$ m | $d>3$ m | $d>93$ m ;; $18+\dfrac{900}{12}-\dfrac{900}{15}=18+75-60=33$ m.
+X This is the reaction distance only: it would be right for $a=b$. | The two braking distances have been exchanged. | The braking distance of A, 60 m, must be subtracted.
+D $d>18+75-60=33\ \text{m}$
+Q Now suppose that B brakes harder than A ($b>a$). Is this condition on the final positions always enough? ;; No: they may touch before they stop | Yes, always | Yes, because B stops first | No, because B never stops ;; B is faster than A at the beginning, because of the reaction time. The gap can become zero, although B would end behind A.
+X The gap must stay positive at every instant, not only at the end. | Stopping first does not exclude an earlier contact. | B stops: its deceleration is $b$.
+D For $b>a$, the smallest gap is during the motion, when $v_A=v_B$. Check it too.
+Q Why is it enough with the data above, where $b<a$? ;; B is faster than A all the time, so the gap only shrinks and is smallest at the end | B is always slower than A | The gap is constant | Both stop together ;; The gap changes at the rate $v_A-v_B$. This is never positive here, so the gap only shrinks and is smallest at the end.
+X B starts to brake later and brakes less: it is faster than A. | The gap is constant only if the velocities are equal. | A stops after 4.0 s, B after 5.6 s.
+D $b<a$: $v_B\ge v_A$ all the time, so the smallest gap is the final one.
 
 # 2.35 | 5 | Ball thrown up with air friction
-S Up is positive. $a_y=-g-\dfrac{v_y}{\tau}$, launch speed $V_0$. Let $V_\ell=g\tau$.
+S A ball is thrown vertically upwards at $V_0$. With the axis $Oy$ upwards, the air friction gives $a_y=-g-\dfrac{v_y}{\tau}$, where $\tau$ is a constant time. We write $V_\ell=g\tau$.
 F =s 3.4*(2*T-T*T);Z 4;h -6 0 8 0;p • 0 {5+(s)};v 0 {5+(s)} 0 {4*(1-T)+.01} $\vec v$;vp 0 {5+(s)} 0 -2.6 $\vec g$;vb 3.4 6.4 0 -1.8 friction;vo -4 1 0 3 $\vec u_y$
-Q Limit velocity: set $a_y=0$. ;; $v_y=-g\tau$ | $v_y=+g\tau$ | $v_y=-g/\tau$ | $v_y=0$ ;; A constant downward velocity $-V_\ell$.
-Q Rewrite with $V_\ell$: ;; $\dfrac{dv}{v+V_\ell}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v-V_\ell}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v+V_\ell}=\dfrac{dt}{\tau}$ ;; $a_y=-(v+V_\ell)/\tau$.
-Q So $v_y(t)$ is… ;; $(V_0+V_\ell)e^{-t/\tau}-V_\ell$ | $V_0e^{-t/\tau}-V_\ell$ | $(V_0-V_\ell)e^{-t/\tau}+V_\ell$ | $V_0e^{-t/\tau}$ ;; Check: $V_0$ at $t=0$ and $-V_\ell$ at infinity.
-Q The top is where $v_y=0$: ;; $t_s=\tau\ln\left(1+\dfrac{V_0}{V_\ell}\right)$ | $t_s=\dfrac{V_0}{g}$ | $t_s=\tau\ln\dfrac{V_0}{V_\ell}$ | $t_s=\tau\left(1+\dfrac{V_0}{V_\ell}\right)$ ;; $e^{t_s/\tau}=(V_0+V_\ell)/V_\ell$.
-Q Integrating $v_y$ up to $t_s$ gives $y_s$: ;; $\tau V_0-\tau V_\ell\ln\left(1+\frac{V_0}{V_\ell}\right)$ | $\tau V_0+\tau V_\ell\ln\left(1+\frac{V_0}{V_\ell}\right)$ | $\tau V_0$ | $\dfrac{V_0^2}{2g}$ ;; Shortcut: integrate $a_y$, so $-V_0=-gt_s-y_s/\tau$.
-Q If $V_0=V_\ell$, then $y_s$ is… ;; $0.31\,\tau V_0$, against $0.50\,\tau V_0$ without friction | $0.69\,\tau V_0$, against $0.50\,\tau V_0$ | $0.31\,\tau V_0$, against $1.0\,\tau V_0$ | Exactly half the free height ;; $1-\ln2=0.307$, and $V_0^2/(2g)=\frac12\tau V_0$: about 61 % of the free height.
+Q Limit velocity: the velocity for which $a_y=0$ is… ;; $v_y=-g\tau$ | $v_y=+g\tau$ | $v_y=-g/\tau$ | $v_y=0$ ;; $-g-\dfrac{v_y}\tau=0$ gives $v_y=-g\tau=-V_\ell$. The sign is negative: the ball reaches it while falling.
+X Going up, the weight and the friction both point down: $a_y$ cannot be zero. | Check the units: $g/\tau$ is in m/s³. | At $v_y=0$, $a_y=-g$.
+D $a_y=0\ \Rightarrow\ v_y=-g\tau=-V_\ell$
+Q Use $V_\ell$ to separate the variables: ;; $\dfrac{dv}{v+V_\ell}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v-V_\ell}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v}=-\dfrac{dt}{\tau}$ | $\dfrac{dv}{v+V_\ell}=\dfrac{dt}{\tau}$ ;; $a_y=-\dfrac1\tau(v_y+g\tau)=-\dfrac{v_y+V_\ell}\tau$. Divide by $v_y+V_\ell$.
+X With $v_y-V_\ell$ the weight would push the ball up. | The weight has disappeared. | The minus sign is lost: the velocity would grow.
+D $\dfrac{dv_y}{dt}=-\dfrac{v_y+V_\ell}{\tau}\ \Rightarrow\ \dfrac{dv_y}{v_y+V_\ell}=-\dfrac{dt}{\tau}$
+Q Integrate with $v_y(0)=V_0$. $v_y(t)$ is… ;; $(V_0+V_\ell)e^{-t/\tau}-V_\ell$ | $V_0e^{-t/\tau}-V_\ell$ | $(V_0-V_\ell)e^{-t/\tau}+V_\ell$ | $V_0e^{-t/\tau}$ ;; $\ln\dfrac{v_y+V_\ell}{V_0+V_\ell}=-\dfrac t\tau$. Checks: $v_y(0)=V_0$, and $v_y\to-V_\ell$ when $t\to\infty$.
+X At $t=0$ this gives $V_0-V_\ell$ instead of $V_0$. | For $t\to\infty$ this gives $+V_\ell$: a ball going up for ever. | This is the case without weight.
+D $v_y=(V_0+V_\ell)e^{-t/\tau}-V_\ell$
+Q The top is reached when $v_y=0$, at… ;; $t_s=\tau\ln\left(1+\dfrac{V_0}{V_\ell}\right)$ | $t_s=\dfrac{V_0}{g}$ | $t_s=\tau\ln\dfrac{V_0}{V_\ell}$ | $t_s=\tau\left(1+\dfrac{V_0}{V_\ell}\right)$ ;; $e^{t_s/\tau}=\dfrac{V_0+V_\ell}{V_\ell}=1+\dfrac{V_0}{V_\ell}$, then take the logarithm.
+X This is the time without friction. With friction it is shorter. | For small $V_0$ this would be negative. The 1 is missing. | The logarithm has been forgotten.
+D $t_s=\tau\ln\left(1+\dfrac{V_0}{V_\ell}\right)$
+Q Maximum height $y_s=\displaystyle\int_0^{t_s}v_y\,dt$? ;; $\tau V_0-\tau V_\ell\ln\left(1+\frac{V_0}{V_\ell}\right)$ | $\tau V_0+\tau V_\ell\ln\left(1+\frac{V_0}{V_\ell}\right)$ | $\tau V_0$ | $\dfrac{V_0^2}{2g}$ ;; Shortcut: integrate $a_y=-g-\dfrac{v_y}\tau$ from 0 to $t_s$: $0-V_0=-gt_s-\dfrac{y_s}\tau$. So $y_s=\tau V_0-\tau gt_s$ with $\tau g=V_\ell$.
+X The weight reduces the height: the second term is subtracted. | This would be the height without weight. | This is the height without friction.
+D $-V_0=-gt_s-\dfrac{y_s}\tau\ \Rightarrow\ y_s=\tau V_0-\tau V_\ell\ln\left(1+\dfrac{V_0}{V_\ell}\right)$
+Q Take $V_0=V_\ell$ and compare with the height without friction, $\dfrac{V_0^2}{2g}$. ;; $0.31\,\tau V_0$, against $0.50\,\tau V_0$ without friction | $0.69\,\tau V_0$, against $0.50\,\tau V_0$ | $0.31\,\tau V_0$, against $1.0\,\tau V_0$ | Exactly half the free height ;; $y_s=\tau V_0(1-\ln2)=0.31\,\tau V_0$. Without friction: $\dfrac{V_0^2}{2g}=\dfrac{V_0V_\ell}{2g}=0.50\,\tau V_0$. Friction removes about 39 % of the height.
+X $0.69$ is $\ln2$. The height is $1-\ln2$. And friction cannot increase the height. | $V_0^2/(2g)$ with $V_0=g\tau$ gives $\frac12\tau V_0$. | $0.31/0.50=0.61$, not 0.50.
+D $V_0=V_\ell$: $y_s=(1-\ln2)\tau V_0=0.31\,\tau V_0<0.50\,\tau V_0$
