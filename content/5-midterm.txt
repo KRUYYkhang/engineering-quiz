@@ -229,13 +229,13 @@ D $a=0$: $m_{tot}=\dfrac{2T}g=138.6\ \text{kg}\ \Rightarrow\ 138.6-105=34\ \text
 
 # M4.1 | 3 | Point moving along a radius of a disc
 S A disc turns about $Oz$ at the constant angular velocity $\omega$. A point $P$ leaves $O$ at $t=0$ and moves along a radius of the disc with the constant relative velocity $v_0\,\ur$. $\R$: ground, $\Rp$: disc, and $\theta(0)=0$. Find the motion of $P$ in $\R$.
-F =a 300*T;=r 4*T;Z 6;O .35;3x 5.4;3c 0 0 0 4 0 0 1 {a} .4;3l 0 0 0 {4*cd(a)} {4*sd(a)} 0;3p O 0 0 0;T P;3p P {r*cd(a)} {r*sd(a)} 0;3e 0 0 0 1 1 0 0 {cd(a)} {sd(a)} 0 $\theta$||;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;@6+ 3vb {r*cd(a)} {r*sd(a)} 0 {1.3*cd(a)} {1.3*sd(a)} 0 $\vec V_r$;@6+ 3vg {r*cd(a)} {r*sd(a)} 0 {-.5*r*sd(a)-.001} {.5*r*cd(a)+.001} 0 $\vec V_e$
+F =a 300*T;=r 4*T;Z 6;O .35;3x 5.4;3c 0 0 0 4 0 0 1 {a} .4;3l 0 0 0 {4*cd(a)} {4*sd(a)} 0;3p O 0 0 0;T P;3p P {r*cd(a)} {r*sd(a)} 0;3e 0 0 0 1 1 0 0 {cd(a)} {sd(a)} 0 $\theta$||;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;@6+ 3vb {r*cd(a)} {r*sd(a)} 0 {1.3*cd(a)} {1.3*sd(a)} 0 $\VR{P}$;@6+ 3vg {r*cd(a)} {r*sd(a)} 0 {-.5*r*sd(a)-.001} {.5*r*cd(a)+.001} 0 $\vec V_e$
 Q Motion of $\Rp$ relative to $\R$? ;; Uniform rotation about $Oz$ | Uniform translation | Circular translation | Accelerated rotation ;; $O$ is fixed and $\Om=\omega\,\uz$ is constant.
 X In a translation the axes keep their directions. | In a circular translation the axes also keep their directions. | $\omega$ is constant.
 D $\Om=\omega\,\uz$ (constant), $O$ fixed, $\Ep=\vec0$
 Q Motion of $P$ in $\Rp$? ;; On a straight line, with $r=v_0t$ | On a spiral, with $r=v_0t$ | On a circle, $r$ constant | On a straight line, with $r=\frac12v_0t^2$ ;; The relative velocity is constant and along a radius.
 X This is the path in $\R$. | $P$ goes away from $O$. | This is for a constant acceleration.
-D In $\Rp$: $\vec V_r=v_0\,\ur$, so $r=v_0t$ on a fixed radius
+D In $\Rp$: $\VR{P}=v_0\,\ur$, so $r=v_0t$ on a fixed radius
 Q Polar coordinates of $P$ in $\R$? ;; $r=v_0t,\ \theta=\omega t$ | $r=v_0t,\ \theta=0$ | $r=v_0,\ \theta=\omega$ | $r=\omega t,\ \theta=v_0t$ ;; The same $r$, and the angle turned by the disc.
 X The disc turns for the ground. | These are derivatives. | $r$ and $\theta$ have been exchanged.
 D In $\R$: $r=v_0t,\quad\theta=\omega t$
@@ -245,15 +245,15 @@ D $x=v_0t\cos\omega t,\quad y=v_0t\sin\omega t$
 Q Path of $P$ in $\R$? ;; The spiral $r=\dfrac{v_0}{\omega}\theta$ | The circle $r=\dfrac{v_0}{\omega}$ | The line $\theta=0$ | The spiral $r=\dfrac{\omega}{v_0}\theta$ ;; Eliminate $t=\dfrac\theta\omega$: a spiral of Archimedes.
 X $r$ grows with time. | This is the path in $\Rp$. | Check the units: $\frac{v_0}\omega$ is a length.
 D $r=\dfrac{v_0}\omega\,\theta$
-Q Absolute velocity of $P$? ;; $v_0\ur+v_0\omega t\,\uth$ | $v_0\ur$ | $v_0\ur+\omega\uth$ | $v_0\omega t\,\ur+v_0\uth$ ;; $\vec V_a=\vec V_r+\vec V_e$ with $\vec V_e=\omega\,\uz\wedge r\,\ur=r\omega\,\uth$ and $r=v_0t$.
+Q Absolute velocity of $P$? ;; $v_0\ur+v_0\omega t\,\uth$ | $v_0\ur$ | $v_0\ur+\omega\uth$ | $v_0\omega t\,\ur+v_0\uth$ ;; $\VA{P}=\VR{P}+\vec V_e$ with $\vec V_e=\omega\,\uz\wedge r\,\ur=r\omega\,\uth$ and $r=v_0t$.
 X The entrainment velocity is missing. | $\omega$ must be multiplied by $r$. | The two directions have been exchanged.
-D $\vec V_a=v_0\,\ur+v_0\omega t\,\uth$
-Q Coriolis acceleration $\vec a_c=2\,\Om\wedge\vec V_r$? ;; $2\omega v_0\uth$ | $-2\omega v_0\uth$ | $2\omega v_0\ur$ | $\omega v_0\uth$ ;; $2\omega v_0(\uz\wedge\ur)=2\omega v_0\,\uth$.
-X $\uz\wedge\ur=+\uth$. | $\vec a_c$ is perpendicular to $\vec V_r$. | The factor 2 is missing.
+D $\VA{P}=v_0\,\ur+v_0\omega t\,\uth$
+Q Coriolis acceleration $\vec a_c=2\,\Om\wedge\VR{P}$? ;; $2\omega v_0\uth$ | $-2\omega v_0\uth$ | $2\omega v_0\ur$ | $\omega v_0\uth$ ;; $2\omega v_0(\uz\wedge\ur)=2\omega v_0\,\uth$.
+X $\uz\wedge\ur=+\uth$. | $\vec a_c$ is perpendicular to $\VR{P}$. | The factor 2 is missing.
 D $\vec a_c=2\omega\,\uz\wedge v_0\,\ur=2\omega v_0\,\uth$
-Q So the absolute acceleration is… ;; $-v_0\omega^2t\,\ur+2v_0\omega\uth$ | $2v_0\omega\uth$ | $-v_0\omega^2t\,\ur$ | $v_0\omega^2t\,\ur+2v_0\omega\uth$ ;; $\vec a_r=\vec0$, $\vec a_e=-r\omega^2\,\ur=-v_0\omega^2t\,\ur$, and $\vec a_c$.
+Q So the absolute acceleration is… ;; $-v_0\omega^2t\,\ur+2v_0\omega\uth$ | $2v_0\omega\uth$ | $-v_0\omega^2t\,\ur$ | $v_0\omega^2t\,\ur+2v_0\omega\uth$ ;; $\aR{P}=\vec0$, $\vec a_e=-r\omega^2\,\ur=-v_0\omega^2t\,\ur$, and $\vec a_c$.
 X The entrainment acceleration is missing. | The Coriolis acceleration is missing. | $\vec a_e$ is centripetal: minus sign.
-D $\vec a_a=\vec a_r+\vec a_e+\vec a_c=-v_0\omega^2t\,\ur+2v_0\omega\,\uth$
+D $\aA{P}=\aR{P}+\vec a_e+\vec a_c=-v_0\omega^2t\,\ur+2v_0\omega\,\uth$
 
 # M4.2 | 3 | Ball thrown from a roof
 S A ball is thrown to the left from the roof of a building. It lands after 1.5 s, at $d=25$ m from the building, and its velocity then makes 60° with the horizontal. $g=10$ m/s². $Ox$ points left and $Oz$ up. Find how it was thrown.

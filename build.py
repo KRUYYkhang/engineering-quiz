@@ -2,7 +2,7 @@
 import base64, json, math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
-SHORT = ["Chapter 2", "Chapter 3", "Midterm prep"]
+SHORT = ["Chapter 2", "Chapter 3", "Chapter 4", "Midterm prep"]
 
 
 def numbers(points):
