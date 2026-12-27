@@ -1,0 +1,429 @@
+@ Chapter 1 | Units, physical quantities and vectors
+
+# 1.1 | 1 | Engine displacement
+S The engine of a classic 1963 Corvette Sting Ray has a displacement of 327 in³ (cubic inches). Express it in litres, using only $1\ \text{in}=2.54$ cm and $1\ \text{L}=1000$ cm³.
+F =s .8*sin(6.2832*T);Z 3;r -2 -2.6 .3 6 wall;r 1.7 -2.6 .3 6 wall;h -2 3.4 2 3.4;r -1.7 {-.4+s} 3.4 1 cabin;l 0 {-.4+s} {1*cos(6.2832*T)} -4.4;c 0 -4.4 1 {360*T};m 2.8 -.4 2.8 3.4 volume
+Q $1$ in³ in cm³ is… ;; $2.54^3=16.39$ cm³ | $2.54$ cm³ | $3\times2.54=7.62$ cm³ | $2.54^2=6.45$ cm³ ;; A cubic inch is a cube with the side 2.54 cm: cube the number and the unit together.
+X The conversion factor must be cubed too. | A cube is a product, not a sum. | This is a square inch, an area.
+D $(1\ \text{in})^3=(2.54\ \text{cm})^3=16.39\ \text{cm}^3$
+Q So the displacement in cm³ is… ;; $327\times16.39=5360$ cm³ | $\dfrac{327}{16.39}=20.0$ cm³ | $327\times2.54=831$ cm³ | $(327\times2.54)^3=5.73\times10^8$ cm³ ;; A cm³ is smaller than an in³, so the number is larger.
+X A smaller unit gives a larger number. | The factor must be cubed. | Only the unit is cubed, not 327.
+D $327\ \text{in}^3\times\dfrac{16.39\ \text{cm}^3}{1\ \text{in}^3}=5.36\times10^3\ \text{cm}^3$
+Q In litres? ;; $5.36$ L | $5360$ L | $0.536$ L | $5.36\times10^6$ L ;; Divide by 1000. Three significant figures, as in 327. The inch is exact.
+X 1 L is 1000 cm³. | The factor is 1000. | Divide, do not multiply.
+D $\dfrac{5.36\times10^3}{1000}=5.36\ \text{L}$
+
+# 1.2 | 1 | Significant figures
+S Calculate each result and round it with the rules of significant figures: (a) $756+37.2+0.83+2$; (b) $0.0032\times356.3$; (c) $5.620\times\pi$, where $\pi$ is exact.
+F S 0 0 10 0 10 1.6 0 1.6 0 0;l 0 1.6 0 .7;l 1 1.6 1 .7;l 2 1.6 2 .7;l 3 1.6 3 .7;l 4 1.6 4 .7;l 5 1.6 5 .7;l 6 1.6 6 .7;l 7 1.6 7 .7;l 8 1.6 8 .7;l 9 1.6 9 .7;l 10 1.6 10 .7;l 0.2 1.6 0.2 1.2;l 0.4 1.6 0.4 1.2;l 0.6 1.6 0.6 1.2;l 0.8 1.6 0.8 1.2;l 1.2 1.6 1.2 1.2;l 1.4 1.6 1.4 1.2;l 1.6 1.6 1.6 1.2;l 1.8 1.6 1.8 1.2;l 2.2 1.6 2.2 1.2;l 2.4 1.6 2.4 1.2;l 2.6 1.6 2.6 1.2;l 2.8 1.6 2.8 1.2;l 3.2 1.6 3.2 1.2;l 3.4 1.6 3.4 1.2;l 3.6 1.6 3.6 1.2;l 3.8 1.6 3.8 1.2;l 4.2 1.6 4.2 1.2;l 4.4 1.6 4.4 1.2;l 4.6 1.6 4.6 1.2;l 4.8 1.6 4.8 1.2;l 5.2 1.6 5.2 1.2;l 5.4 1.6 5.4 1.2;l 5.6 1.6 5.6 1.2;l 5.8 1.6 5.8 1.2;l 6.2 1.6 6.2 1.2;l 6.4 1.6 6.4 1.2;l 6.6 1.6 6.6 1.2;l 6.8 1.6 6.8 1.2;l 7.2 1.6 7.2 1.2;l 7.4 1.6 7.4 1.2;l 7.6 1.6 7.6 1.2;l 7.8 1.6 7.8 1.2;l 8.2 1.6 8.2 1.2;l 8.4 1.6 8.4 1.2;l 8.6 1.6 8.6 1.2;l 8.8 1.6 8.8 1.2;l 9.2 1.6 9.2 1.2;l 9.4 1.6 9.4 1.2;l 9.6 1.6 9.6 1.2;l 9.8 1.6 9.8 1.2;t 1 .35 1;t 2 .35 2;t 3 .35 3;t 4 .35 4;t 5 .35 5;t 6 .35 6;t 7 .35 7;t 8 .35 8;t 9 .35 9;l 0 2.6 3.74 2.6;l 3.74 1.6 3.74 3;t 5.6 3.5 reading: 3.74
+Q (a) The sum is 796.03. Which rule gives the rounding? ;; The fewest decimal places: here none, so 796 | The fewest significant figures: here one, so 800 | Keep all the digits: 796.03 | The most decimal places: here two, so 796.03 ;; For a sum, the least precise term decides: 756 and 2 are known to the unit.
+X This is the rule for products. | The decimals of 756 and 2 are unknown. | The worst term decides, not the best one.
+D Sum: limited by the term with the fewest decimal places. $796.03\to796$
+Q (b) $0.0032$ has… ;; 2 significant figures | 4 significant figures | 5 significant figures | 3 significant figures ;; Zeros on the left only give the position of the point: $3.2\times10^{-3}$.
+X These zeros are not significant. | Zeros on the left do not count. | Count from the first digit that is not zero.
+D $0.0032=3.2\times10^{-3}$: 2 significant figures
+Q So $0.0032\times356.3=1.14016$ is reported as… ;; $1.1$ | $1.14$ | $1.1402$ | $1$ ;; For a product, the fewest significant figures decide: 2.
+X This has 3 significant figures. | 356.3 has 4, but 0.0032 has only 2. | Two figures are known, not one.
+D Product: limited by the factor with the fewest significant figures. $1.14016\to1.1$
+Q (c) $5.620\times\pi=17.6558\dots$ is reported as… ;; $17.66$ | $17.7$ | $17.6558$ | $18$ ;; $5.620$ has 4 significant figures: the last zero counts. $\pi$ is exact, it does not limit anything.
+X The final zero of 5.620 is significant. | Four figures only. | $\pi$ is not a measurement with 2 figures.
+D $5.620$: 4 significant figures, $\pi$ exact. $17.6558\to17.66$
+
+# 1.3 | 1 | How many seconds in a year?
+S A handy approximation for the number of seconds in a year is $\pi\times10^7$. With 365.24 days in a year, find the absolute error and the percentage error. Is it good enough for an estimate that needs an accuracy of 0.1%?
+F Z -6;C 0 0 5;c 0 0 1 0;p Earth {5*cos(6.2832*T)} {5*sin(6.2832*T)};t 0 -1.6 Sun;w 0 0 ccw 1 year
+Q The true number of seconds is… ;; $365.24\times24\times3600=3.1557\times10^7$ s | $365.24\times24\times60=5.2595\times10^5$ s | $365.24\times3600=1.3149\times10^6$ s | $365.24\times12\times3600=1.5778\times10^7$ s ;; 24 hours in a day and 3600 seconds in an hour: 86 400 s in a day.
+X This is in minutes. | The 24 hours have been forgotten. | A day has 24 hours.
+D $N=365.24\ \text{d}\times86400\ \text{s/d}=3.1557\times10^7\ \text{s}$
+Q The absolute error is… ;; $|3.1416-3.1557|\times10^7=1.41\times10^5$ s | $3.1416\times10^7$ s | $0.446$ s | $1.41\times10^7$ s ;; $\pi\times10^7=3.1416\times10^7$ s. The error is about 39 hours.
+X This is the approximation itself. | This is close to the percentage, and it has no unit. | $0.0141\times10^7=1.41\times10^5$.
+D $|\Delta N|=|\pi\times10^7-3.1557\times10^7|=1.41\times10^5\ \text{s}$
+Q The percentage error is… ;; $\dfrac{1.41\times10^5}{3.1557\times10^7}=0.45\%$ | $\dfrac{1.41\times10^5}{3.1557\times10^7}=4.5\%$ | $0.0045\%$ | $1.4\%$ ;; Compare the error with the true value.
+X $0.0045=0.45\%$. | $0.0045$ is the fraction. Multiply by 100. | This compares with $10^7$ only.
+D $\dfrac{|\Delta N|}N=4.5\times10^{-3}=0.45\%$
+Q Is it suitable for an accuracy of 0.1%? ;; No: $0.45\%>0.1\%$ | Yes: $0.45\%>0.1\%$ | Yes: the error is only 39 hours | No: an approximation is never suitable ;; But it is excellent for an order of magnitude, and easy to remember.
+X The error must be smaller than the limit. | Compare the relative error, not the feeling. | It depends on the accuracy that is needed.
+D $0.45\%>0.1\%$: not suitable, but good for a quick estimate
+
+# 1.4 | 1 | Skater on a circle
+S A skater glides along a circular path. A point $O$ of the circle is her origin. Later she passes through a point $M$ where, she says, the distance that she has travelled since $O$ is smaller than the length of her displacement from $O$. Why is this impossible?
+F =h -90+300*T;Z 7;O .4;C 0 0 4;p O 0 -4;T M;p M {4*cd(h)} {4*sd(h)};i stand {4*cd(h)} {4*sd(h)} 0;@1+ v 0 -4 {4*cd(h)+.001} {4*sd(h)+4.001} $\vec d$
+Q Her displacement is… ;; The vector $\vv{OM}$, along the straight line | The length of the arc | The radius of the circle | The distance on the ice ;; A displacement only knows the start and the end.
+X This is the distance travelled. | $\vv{OM}$ is a chord. | This is a length along the path, not a vector.
+D Displacement: $\vec d=\vv{OM}$, a vector, along the chord
+Q Between $O$ and $M$, which path is the shortest? ;; The straight line | The arc of the circle | Both are equal | It depends on her speed ;; No path is shorter than the straight line.
+X The arc bends away from the line. | Only in the limit of a very small arc. | A length does not depend on the speed.
+D Shortest path between two points: the straight line, of length $|\vv{OM}|$
+Q So, for any path, the distance $s$ travelled satisfies… ;; $s\ge|\vec d|$ | $s\le|\vec d|$ | $s=|\vec d|$ | $s<|\vec d|$ on a circle ;; The situation described would need $s<|\vec d|$: impossible.
+X This is the reverse. | Only on a straight line without going back. | The arc is always longer than its chord.
+D $s\ge|\vec d|$, so "distance smaller than displacement" is impossible.
+Q After exactly one lap, she has… ;; $s=2\pi R$ and $\vec d=\vec0$ | $s=0$ and $\vec d=\vec0$ | $s=2\pi R$ and $|\vec d|=2\pi R$ | $s=2\pi R$ and $|\vec d|=2R$ ;; She is back at $O$, but she has travelled around the circle.
+X The distance never goes back to zero. | The displacement is measured from the start to the end. | This is the displacement after half a lap.
+D One lap: $s=2\pi R$, $\vec d=\vec0$
+
+# 1.5 | 1 | Components of a vector
+S The vector $\vec A$ has the magnitude 35.0 units. Its direction is 325° anticlockwise from the positive $x$ axis. Find its components $A_x$ and $A_y$.
+F vk -4 0 11 0 $x$;vk 0 -5 0 8 $y$;v 0 0 5.73 -4.01 $\vec A$;e 0 0 0 325 325°;@2+ d 5.73 -4.01 5.73 0;@2+ d 5.73 -4.01 0 -4.01;@3+ t 5.9 .8 $A_x$;@3+ t -1 -4 $A_y$
+Q In which quadrant is $\vec A$? ;; The fourth: $A_x>0$ and $A_y<0$ | The first: $A_x>0$ and $A_y>0$ | The second: $A_x<0$ and $A_y>0$ | The third: $A_x<0$ and $A_y<0$ ;; 325° is between 270° and 360°. It is also 35° below the $x$ axis.
+X This is between 0 and 90°. | This is between 90° and 180°. | This is between 180° and 270°.
+D $270°<325°<360°$: fourth quadrant, 35° below $Ox$
+Q $A_x$ is… ;; $35.0\cos325°=+28.7$ | $35.0\sin325°=-20.1$ | $35.0\cos325°=-28.7$ | $\dfrac{35.0}{\cos325°}=42.7$ ;; With the angle measured from $+x$ anticlockwise, $A_x=A\cos\theta$ always works, sign included.
+X This is $A_y$. | $\cos325°$ is positive. | Multiply: a component is never larger than the vector.
+D $A_x=A\cos\theta=35.0\cos325°=+28.7$ units
+Q $A_y$ is… ;; $35.0\sin325°=-20.1$ | $35.0\sin325°=+20.1$ | $35.0\cos325°=28.7$ | $35.0-28.7=6.3$ ;; Check: $\sqrt{28.7^2+20.1^2}=35.0$.
+X The vector points down. | This is $A_x$. | Components do not add like numbers.
+D $A_y=A\sin\theta=35.0\sin325°=-20.1$ units. Check: $\sqrt{A_x^2+A_y^2}=35.0$
+
+# 1.6 | 1 | A good watch
+S A watchmaker guarantees that a watch gains or loses no more than 8 s in one year (365.24 days). Express this maximum error as a percentage. What does the guarantee say about accuracy and precision?
+F Z -4;c 0 0 3 0;l 0 0 {2.3*sin(6.2832*T)} {2.3*cos(6.2832*T)};l 0 0 1.2 1;p • 0 0;t 0 -4 at most 8 s a year
+Q One year is $3.156\times10^7$ s. The relative error is… ;; $\dfrac8{3.156\times10^7}=2.5\times10^{-7}$ | $\dfrac8{365.24}=0.022$ | $8\times3.156\times10^7=2.5\times10^8$ | $\dfrac{3.156\times10^7}8=3.9\times10^6$ ;; Both times in seconds, so that the ratio has no unit.
+X The units are different: seconds and days. | Divide. | The fraction is upside down.
+D $\dfrac{8\ \text{s}}{3.156\times10^7\ \text{s}}=2.5\times10^{-7}$
+Q As a percentage? ;; $2.5\times10^{-5}\,\%$ | $2.5\times10^{-7}\,\%$ | $2.5\times10^{-9}\,\%$ | $0.25\,\%$ ;; Multiply by 100.
+X This is the fraction. | Multiply by 100, do not divide. | $10^{-7}\times100=10^{-5}$.
+D $2.5\times10^{-7}\times100\,\%=2.5\times10^{-5}\,\%$
+Q Accuracy means… ;; Being close to the true value | Giving always the same value | Showing many digits | Being small ;; Precision is the other idea: how well the measurements agree with each other.
+X This is precision (repeatability). | A display can show many wrong digits. | The size has nothing to do with it.
+D Accuracy: close to the true value. Precision: reproducible, tightly grouped.
+Q What does the guarantee establish? ;; The maximum error of time: the accuracy | The repeatability only | Both, completely | Neither ;; It limits the total error over a year. It says nothing about how the error changes from day to day.
+X Two years could give $+8$ s and $-8$ s. | The daily variations are not given. | It gives a limit to the error.
+D The guarantee limits the total error (accuracy), not the day-to-day scatter (precision).
+Q A precise but inaccurate watch is… ;; A watch that is always exactly 5 minutes late | A watch that is right on average but jumps by a minute | A broken watch | A watch that loses 8 s in a year ;; Always the same error: perfect repeatability, wrong time. A simple correction repairs it.
+X This one is accurate on average, but not precise. | It is right twice a day, and useless. | This one is accurate and precise.
+D Example: always 5 min late: precise, not accurate
+
+# 1.7 | 2 | Growing hair
+S A person's hair grows by 1/32 inch each day. Convert this rate to nanometres per second. Compare the growth in one second with a typical distance between atoms, 0.1 nm.
+F =s 2*T;Z 4;h 6 0 -6 0;*11 l {J-5} 0 {J-5} {-1.4-s};m 6.4 0 6.4 {-1.4-s} growth
+Q $\dfrac1{32}$ inch in millimetres is… ;; $\dfrac{25.4}{32}=0.794$ mm | $\dfrac{2.54}{32}=0.0794$ mm | $25.4\times32=813$ mm | $\dfrac1{32\times25.4}=1.23\times10^{-3}$ mm ;; 1 in $=2.54$ cm $=25.4$ mm.
+X This is in cm. | Divide by 32. | Multiply by 25.4, do not divide.
+D $\dfrac1{32}\ \text{in}=\dfrac{25.4}{32}=0.794\ \text{mm}=7.94\times10^5\ \text{nm}$
+Q In nm/s? ;; $\dfrac{7.94\times10^5}{86400}=9.19$ nm/s | $\dfrac{7.94\times10^5}{3600}=220$ nm/s | $\dfrac{7.94\times10^5}{24}=3.31\times10^4$ nm/s | $7.94\times10^5\times86400=6.86\times10^{10}$ nm/s ;; One day is 86 400 s, and $1\ \text{mm}=10^6$ nm.
+X This is for one hour. | This is per hour. | Divide by the time.
+D $\dfrac{7.94\times10^5\ \text{nm}}{86400\ \text{s}}=9.19\ \text{nm/s}$
+Q In one second the hair grows by about… ;; 90 layers of atoms | 1 layer of atoms | 900 layers of atoms | 0.01 layer of atoms ;; $\dfrac{9.19}{0.1}=92$. The body builds about ninety layers of atoms every second!
+X Divide 9.19 nm by 0.1 nm. | $9.19/0.1$ is 92, not 919. | The fraction is upside down.
+D $\dfrac{9.19\ \text{nm}}{0.1\ \text{nm}}\approx92$ distances between atoms
+Q Order of magnitude of the time needed to grow by 0.1 nm? ;; $10^{-2}$ s | $1$ s | $10^2$ s | $10^{-9}$ s ;; $\dfrac{0.1}{9.19}=0.011$ s.
+X In 1 s it grows by 92 times this distance. | The fraction is upside down. | $10^{-9}$ is in the definition of the nanometre, not a time.
+D $t=\dfrac{0.1}{9.19}=0.011\ \text{s}\sim10^{-2}\ \text{s}$
+
+# 1.8 | 2 | Filling a fuel tank
+S A 30.0-gallon (US) fuel tank is filled in 7.00 min. $1\ \text{gal}=231$ in³ and $1\ \text{in}=2.54$ cm, both exact. Find the flow rate in gal/s and in m³/s, then the time needed to deliver 1.00 m³ at the same rate.
+F =s 4*T;Z 5;O .6;r -3 0 6 {.2+s} water;l -3 0 -3 5;l 3 0 3 5;h -5 0 5 0;l 0 7 0 {.2+s};t 4.6 3 30.0 gal
+Q Flow rate in gal/s? ;; $\dfrac{30.0}{7.00\times60}=0.0714$ gal/s | $\dfrac{30.0}{7.00}=4.29$ gal/s | $\dfrac{7.00\times60}{30.0}=14.0$ gal/s | $30.0\times420=12\,600$ gal/s ;; Volume divided by time, with the time in seconds.
+X This is per minute. | This is the number of seconds for one gallon. | Divide by the time.
+D $Q=\dfrac{30.0\ \text{gal}}{420\ \text{s}}=0.0714\ \text{gal/s}$
+Q One gallon in m³? ;; $231\times(0.0254)^3=3.785\times10^{-3}$ m³ | $231\times0.0254=5.87$ m³ | $231\times(2.54)^3=3785$ m³ | $231\times(0.254)^3=3.785$ m³ ;; $1$ in $=0.0254$ m, and the factor is cubed. One gallon is 3.785 L.
+X The factor must be cubed. | This is in cm³. | 2.54 cm is 0.0254 m.
+D $1\ \text{gal}=231(0.0254\ \text{m})^3=3.785\times10^{-3}\ \text{m}^3$
+Q Flow rate in m³/s? ;; $0.0714\times3.785\times10^{-3}=2.70\times10^{-4}$ m³/s | $\dfrac{0.0714}{3.785\times10^{-3}}=18.9$ m³/s | $2.70\times10^{-1}$ m³/s | $1.62\times10^{-2}$ m³/s ;; About a quarter of a litre each second.
+X Multiply: each gallon is $3.785\times10^{-3}$ m³. | This is in L/s. | This is per minute.
+D $Q=0.0714(3.785\times10^{-3})=2.70\times10^{-4}\ \text{m}^3/\text{s}$
+Q Time for 1.00 m³? ;; $\dfrac{1.00}{2.70\times10^{-4}}=3700$ s $=1.03$ h | $3700$ s $=61.6$ h | $2.70\times10^{-4}$ s | $7.00$ min ;; $t=\dfrac VQ$. Check: 1 m³ is 264 gallons, about 8.8 tanks of 7 minutes.
+X Divide by 3600 for hours. | The fraction is upside down. | This is for 30 gallons only.
+D $t=\dfrac VQ=\dfrac{1.00}{2.703\times10^{-4}}=3700\ \text{s}=1.03\ \text{h}$
+
+# 1.9 | 2 | Sphere of neptunium
+S Neptunium-237 has the density 19.5 g/cm³. Its critical mass is about 60 kg. Find the radius of a sphere that has this mass, in centimetres and in metres.
+F =a 360*T;Z -8;c 0 0 3 {a};m 0 0 3 0 $r$;t 0 -4 60 kg
+Q Volume of the sphere? ;; $V=\dfrac m\rho=\dfrac{60\,000}{19.5}=3080$ cm³ | $V=m\rho=1.17\times10^6$ cm³ | $V=\dfrac{60}{19.5}=3.08$ cm³ | $V=\dfrac\rho m=3.25\times10^{-4}$ cm³ ;; $\rho=\dfrac mV$, with the mass in grams because $\rho$ is in g/cm³.
+X $\rho=m/V$, so divide. | The mass must be in grams. | The fraction is upside down.
+D $V=\dfrac m\rho=\dfrac{6.0\times10^4\ \text{g}}{19.5\ \text{g/cm}^3}=3.08\times10^3\ \text{cm}^3$
+Q $V=\frac43\pi r^3$, so $r$ is… ;; $\left(\dfrac{3V}{4\pi}\right)^{1/3}$ | $\left(\dfrac{4\pi V}3\right)^{1/3}$ | $\left(\dfrac{3V}{4\pi}\right)^{1/2}$ | $\dfrac{3V}{4\pi}$ ;; Isolate $r^3$, then take the cube root.
+X The fraction is upside down. | A cube root, not a square root. | This is $r^3$.
+D $r^3=\dfrac{3V}{4\pi}\ \Rightarrow\ r=\left(\dfrac{3V}{4\pi}\right)^{1/3}$
+Q So $r$ is… ;; $9.0$ cm $=0.090$ m | $27.1$ cm $=0.271$ m | $734$ cm $=7.34$ m | $9.0$ cm $=0.90$ m ;; $\dfrac{3(3077)}{4\pi}=734.6$ cm³, and its cube root is 9.0 cm. The size of a small melon, but 60 kg!
+X This is the square root. | The cube root has been forgotten. | 1 m is 100 cm.
+D $r=(734.6)^{1/3}=9.0\ \text{cm}=0.090\ \text{m}$
+Q If the mass is multiplied by 8, the radius is multiplied by… ;; $2$ | $8$ | $4$ | $\sqrt8$ ;; $r\propto m^{1/3}$ and $8^{1/3}=2$.
+X This is for the volume. | $r$ grows like the cube root. | A cube root, not a square root.
+D $r\propto m^{1/3}$: $8^{1/3}=2$
+
+# 1.10 | 2 | Mixed units
+S Evaluate $1.80\ \text{m}+142.5\ \text{cm}+5.34\times10^5\ \text{mm}$, and round the result with the correct rule.
+F X 0 600 100;k 534 $534$;t 300 2.4 $1.80\ \text{m}+142.5\ \text{cm}+5.34\times10^5\ \text{mm}$
+Q In metres, the three terms are… ;; $1.80,\ 1.425,\ 534$ | $1.80,\ 14.25,\ 534$ | $1.80,\ 1.425,\ 53.4$ | $1.80,\ 1.425,\ 5340$ ;; 1 m $=100$ cm $=1000$ mm.
+X Divide by 100. | $5.34\times10^5/10^3=534$. | Divide by 1000, not by 100.
+D $1.80\ \text{m},\quad142.5\ \text{cm}=1.425\ \text{m},\quad5.34\times10^5\ \text{mm}=534\ \text{m}$
+Q The sum before rounding is… ;; $537.225$ m | $537.23$ cm | $537.225$ mm | $681.8$ m ;; $1.80+1.425+534$.
+X All the terms are in metres. | All the terms are in metres. | Convert first: units cannot be mixed in a sum.
+D $1.80+1.425+534=537.225\ \text{m}$
+Q Which term limits the precision? ;; $534$ m, known to 1 m | $1.80$ m, known to 1 cm | $1.425$ m, known to 1 mm | None: keep all the digits ;; $5.34\times10^5$ has three significant figures: in metres, the last one is the unit.
+X This one is more precise. | This is the most precise term. | A digit that is not known cannot be reported.
+D Decimal places: $1.80$ (2), $1.425$ (3), $534$ (0)
+Q The result is… ;; $537$ m | $537.2$ m | $537.23$ m | $540$ m ;; Round to the unit. The other digits mean nothing here.
+X The first decimal is not known. | The second decimal is not known. | The unit is known: three figures are allowed.
+D $537.225\to537\ \text{m}$
+
+# 1.11 | 2 | Width of a river
+S A surveyor stands directly across from a tree on the other bank of a straight river. She walks $d=100$ m along the bank, then sights the tree: the angle between her path and the tree is $\theta=35.0°$. How wide is the river?
+F =s 10*T;Z 5;r -1.6 0 14 7 river;h -1.6 0 12.4 0;p tree 0 7;d 0 0 0 7;d 10 0 0 7;i person {s} 0 0;m 0 -1.4 10 -1.4 100 m;e 10 0 145 180 35.0°;@1+ m -.8 0 -.8 7 ~$w$
+Q The triangle start, end of the walk, tree has a right angle at… ;; The start, straight across from the tree | The end of the walk | The tree | Nowhere ;; Directly across means perpendicular to the bank.
+X There the angle is 35.0°. | There the angle is $90°-35.0°=55.0°$. | "Directly across" gives a right angle.
+D Right angle at the start. $d$: side next to $\theta$. $w$: side opposite to $\theta$.
+Q So the width $w$ satisfies… ;; $\tan\theta=\dfrac wd$ | $\sin\theta=\dfrac wd$ | $\cos\theta=\dfrac wd$ | $\tan\theta=\dfrac dw$ ;; Opposite over adjacent.
+X The sine needs the hypotenuse, which is the line of sight. | The cosine needs the hypotenuse too. | The fraction is upside down.
+D $\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}=\dfrac wd$
+Q The river is… ;; $100\tan35.0°=70.0$ m wide | $100\sin35.0°=57.4$ m wide | $\dfrac{100}{\tan35.0°}=143$ m wide | $100\cos35.0°=81.9$ m wide ;; Check: 35° is less than 45°, so $w<d$.
+X This would need a line of sight of 100 m. | The fraction is upside down, and $w$ must be smaller than $d$. | This is the projection of 100 m, not the width.
+D $w=d\tan\theta=100\tan35.0°=70.0\ \text{m}$
+
+# 1.12 | 2 | Newspaper route
+S A girl who delivers newspapers goes 3.00 blocks west, 4.00 blocks north, then 6.00 blocks east. Find her resultant displacement and the total distance.
+F =s 13*T;Z 6;O 0;vk -4 0 9 0 $x$ (east);vk 0 -1 0 6.6 $y$ (north);l 0 0 -3 0;l -3 0 -3 4;l -3 4 3 4;p start 0 0;p • {-min(s,3)+max(0,s-7)} {min(max(0,s-3),4)};t -1.5 -.7 3.00;t -3.8 2 4.00;t .8 4.6 6.00;@1+ v 0 0 3 4 $\vec R$;@3+ e 0 0 0 53.1 53.1°
+Q With $\ux$ east and $\uy$ north, the resultant is… ;; $\vec R=3.00\,\ux+4.00\,\uy$ | $\vec R=9.00\,\ux+4.00\,\uy$ | $\vec R=-3.00\,\ux+4.00\,\uy$ | $\vec R=3.00\,\ux-4.00\,\uy$ ;; $-3.00+6.00=+3.00$ along $\ux$, and $+4.00$ along $\uy$.
+X West is $-\ux$. | She goes 6.00 blocks back to the east. | North is $+\uy$.
+D $\vec R=-3.00\,\ux+4.00\,\uy+6.00\,\ux=3.00\,\ux+4.00\,\uy$
+Q Its magnitude is… ;; $\sqrt{3.00^2+4.00^2}=5.00$ blocks | $3.00+4.00=7.00$ blocks | $13.00$ blocks | $\sqrt{9.00^2+4.00^2}=9.85$ blocks ;; Pythagoras, with the components.
+X Perpendicular components do not add like numbers. | This is the distance travelled. | The two steps along $Ox$ are opposite.
+D $R=\sqrt{3.00^2+4.00^2}=5.00$ blocks
+Q Its direction is… ;; $\arctan\dfrac{4.00}{3.00}=53.1°$ north of east | $\arctan\dfrac{3.00}{4.00}=36.9°$ north of east | $53.1°$ north of west | $53.1°$ south of east ;; From $+\ux$ (east) towards $+\uy$ (north).
+X This is the angle from the north. | $R_x$ is positive: east. | $R_y$ is positive: north.
+D $\theta=\arctan\dfrac{R_y}{R_x}=53.1°$ north of east
+Q Total distance travelled? ;; $13.00$ blocks | $5.00$ blocks | $7.00$ blocks | $1.00$ block ;; $3.00+4.00+6.00$. The distance is a number: the directions do not matter.
+X This is the displacement. | This is $R_x+R_y$. | Lengths are never subtracted in a distance.
+D $s=3.00+4.00+6.00=13.00$ blocks, larger than $R$
+
+# 1.13 | 3 | Metal rectangle, two instruments
+S A metal rectangle is 12 mm long (measured with a wooden ruler) and 5.98 mm wide (measured with a micrometer caliper). Give its area, the ratio width/length, its perimeter, the difference length − width, and its diagonal, with the correct significant figures.
+F S 0 0 12 0 12 5.98 0 5.98 0 0;m 0 -1.2 12 -1.2 12 mm;m 13.2 0 13.2 5.98 5.98 mm;@5 d 0 0 12 5.98
+Q Why do the two values have different precisions? ;; The ruler is read to about 1 mm, the micrometer to 0.01 mm | The length is larger than the width | The metal is not uniform | One value is wrong ;; 12 mm has 2 significant figures, 5.98 mm has 3.
+X The size does not matter. The instrument does. | Nothing says that. | Both are correct, with different precisions.
+D $12$ mm: 2 significant figures, known to 1 mm. $5.98$ mm: 3 significant figures, known to 0.01 mm.
+Q Area: $12\times5.98=71.76$, reported as… ;; $72$ mm² | $71.8$ mm² | $71.76$ mm² | $70$ mm² ;; Product: the fewest significant figures, 2.
+X 12 has only 2 figures. | The digits after 71 are not known. | $72$ has two figures, keep them both.
+D $A=71.76\to72\ \text{mm}^2$ (2 significant figures)
+Q Width/length: $\dfrac{5.98}{12}=0.4983$, reported as… ;; $0.50$ | $0.5$ | $0.498$ | $0.4983$ ;; Two significant figures: the zero on the right counts.
+X This has only one significant figure. | This has three. | This has four.
+D $\dfrac{5.98}{12}=0.4983\to0.50$. In the same way $\dfrac{12}{5.98}=2.007\to2.0$
+Q Perimeter: $2(12+5.98)=35.96$, reported as… ;; $36$ mm | $35.96$ mm | $36.0$ mm | $40$ mm ;; Sum: the fewest decimal places. 12 is known to 1 mm.
+X The decimals of 12 are unknown. | The first decimal is not known. | The unit is known.
+D $35.96\to36\ \text{mm}$. In the same way $12-5.98=6.02\to6\ \text{mm}$
+Q Diagonal? ;; $\sqrt{12^2+5.98^2}=13.41$, reported as $13$ mm | $13.41$ mm | $12+5.98=18$ mm | $\sqrt{12^2-5.98^2}=10$ mm ;; $144+35.8=180$. The length limits the precision, with 2 significant figures.
+X The 12 mm do not allow four figures. | A diagonal is not a sum of sides. | Pythagoras: add the squares.
+D $\sqrt{12^2+5.98^2}=13.41\to13\ \text{mm}$, limited by the ruler
+
+# 1.14 | 3 | Walking professor
+S A professor walks 3.25 km north, then 2.90 km west, then 1.50 km south. Find the magnitude and the direction of the resultant displacement with components.
+F =s 7.65*T;Z 6;vk -4 0 6 0 $x$ (east);vk 0 -.6 0 4.6 $y$ (north);l 0 0 0 3.25;l 0 3.25 -2.9 3.25;l -2.9 3.25 -2.9 1.75;p start 0 0;p • {-min(max(0,s-3.25),2.9)} {min(s,3.25)-max(0,s-6.15)};t .7 1.6 3.25;t -1.5 3.6 2.90;t -3.5 2.5 1.50;@2+ v 0 0 -2.9 1.75 $\vec R$;@4+ e 0 0 148.9 180 31.1°
+Q With $\ux$ east and $\uy$ north, $R_x$ is… ;; $-2.90$ km | $+2.90$ km | $3.25-1.50=1.75$ km | $0$ ;; Only the second part is along $\ux$, to the west.
+X West is the negative direction. | This is $R_y$. | He goes 2.90 km to the west.
+D $R_x=0-2.90+0=-2.90\ \text{km}$
+Q And $R_y$? ;; $3.25-1.50=+1.75$ km | $3.25+1.50=4.75$ km | $1.50-3.25=-1.75$ km | $-2.90$ km ;; North is positive, south is negative.
+X South is the negative direction. | He goes farther to the north than to the south. | This is $R_x$.
+D $R_y=3.25+0-1.50=+1.75\ \text{km}$
+Q Magnitude of the resultant? ;; $\sqrt{2.90^2+1.75^2}=3.39$ km | $2.90+1.75=4.65$ km | $7.65$ km | $\sqrt{2.90^2-1.75^2}=2.31$ km ;; The components are perpendicular.
+X Use Pythagoras. | This is the distance travelled. | Add the squares.
+D $R=\sqrt{(-2.90)^2+1.75^2}=3.39\ \text{km}$
+Q Direction? ;; $\arctan\dfrac{1.75}{2.90}=31.1°$ north of west | $31.1°$ north of east | $58.9°$ north of west | $31.1°$ west of north ;; $R_x<0$ and $R_y>0$: second quadrant. A drawing to scale confirms it.
+X $R_x$ is negative. | The fraction is upside down. | The angle is measured from the west axis towards the north.
+D $\varphi=\arctan\dfrac{1.75}{2.90}=31.1°$, from west towards north
+
+# 1.15 | 3 | Two ropes
+S Two ropes in a vertical plane pull a hanging weight with forces of the same magnitude $F$. The angle between them is 86.0°. Their resultant is 372 N, vertically upwards. Find $F$.
+F l -4.5 4.83 0 0;l 4.5 4.83 0 0;h 5 4.83 -5 4.83;r -1 -2.6 2 2 crate;l 0 0 0 -.6;d 0 0 0 4.4;e 0 0 47 133 86.0°;v 0 0 1.64 1.75 $\vec F_1$;v 0 0 -1.64 1.75 ~$\vec F_2$;@2+ vk 0 0 0 3.5 $\vec R$
+Q Each rope makes with the vertical the angle… ;; $43.0°$ | $86.0°$ | $47.0°$ | $4.0°$ ;; Equal forces and a vertical resultant: the figure is symmetric. $86.0°/2$.
+X This is the angle between the ropes. | This is the angle with the horizontal. | $90°-86°$ has no meaning here.
+D Symmetry: $\dfrac{86.0°}2=43.0°$ on each side of the vertical
+Q The horizontal components… ;; Cancel: $+F\sin43.0°-F\sin43.0°=0$ | Add: $2F\sin43.0°$ | Are both zero | Give 372 N ;; This is why the resultant is vertical.
+X They point in opposite directions. | Each rope also pulls sideways. | The resultant is vertical.
+D On $\ux$: $F\sin43.0°-F\sin43.0°=0$
+Q The vertical components give… ;; $2F\cos43.0°=372$ | $2F\sin43.0°=372$ | $2F=372$ | $F\cos43.0°=372$ ;; The angle is measured from the vertical: cosine.
+X The sine gives the horizontal component. | The ropes are inclined. | There are two ropes.
+D On $\uy$: $2F\cos43.0°=372\ \text{N}$
+Q So $F$ is… ;; $254$ N | $186$ N | $273$ N | $509$ N ;; $\dfrac{372}{2\cos43.0°}$. More than half of 372 N: a part of each force is lost sideways.
+X This would need two vertical ropes. | Sine and cosine have been exchanged. | The factor 2 has been forgotten.
+D $F=\dfrac{372}{2\cos43.0°}=254\ \text{N}$
+
+# 1.16 | 3 | Airliner in a crosswind
+S A jet airliner flies at 300 mi/h to the east relative to the air. It enters a region where the wind blows at 100 mi/h, 30.0° north of east. Find its new velocity relative to the ground.
+F =s 9*T;Z 5;O .3;i plane {s-1} {.129*s} 0;vk 0 -3.6 11 0 east;?vk 0 -3.6 0 3 north;vb 0 -3.2 6 0 $\vec V_r$;vg 6 -3.2 1.73 1 $\vec V_e$;@1+ v 0 -3.2 7.73 1 ~$\vec V_a$
+Q Fixed frame: the ground. Moving frame: the air. The velocity relative to the ground is… ;; $\vec V_a=\vec V_r+\vec V_e$: airliner relative to the air, plus wind | $\vec V_a=\vec V_r-\vec V_e$ | $V_a=300+100=400$ mi/h | $\vec V_a=\vec V_r$, the engines do not change ;; The air carries the airliner with it.
+X The wind carries it in the direction of the wind. | The two velocities are not parallel: add vectors. | The engines give the velocity relative to the air.
+D $\Rp$: air, in translation at $\vec V_e$ (wind). $\vec V_a=\vec V_r+\vec V_e$
+Q Component to the east? ;; $300+100\cos30.0°=387$ mi/h | $300+100\sin30.0°=350$ mi/h | $300$ mi/h | $400$ mi/h ;; The angle is measured from the east.
+X The sine gives the component to the north. | The wind also blows to the east. | Only a part of the wind is along the east.
+D $V_x=300+100\cos30.0°=387\ \text{mi/h}$
+Q Component to the north? ;; $100\sin30.0°=50.0$ mi/h | $100\cos30.0°=86.6$ mi/h | $0$ | $100$ mi/h ;; Only the wind has a component to the north.
+X This is the component to the east. | The wind pushes it to the north. | Only a part of the wind.
+D $V_y=0+100\sin30.0°=50.0\ \text{mi/h}$
+Q New speed and direction? ;; $390$ mi/h, 7.37° north of east | $390$ mi/h, 30.0° north of east | $437$ mi/h, 7.37° north of east | $390$ mi/h, 82.6° north of east ;; $\sqrt{387^2+50.0^2}$ and $\arctan\dfrac{50.0}{387}$. The wind adds 90 mi/h, not 100.
+X This is the direction of the wind. | Use Pythagoras. | The fraction is upside down.
+D $V_a=\sqrt{386.6^2+50.0^2}=390\ \text{mi/h},\quad\arctan\dfrac{50.0}{386.6}=7.37°$
+
+# 1.17 | 3 | Vector algebra in space
+S $\vec A=3\,\ux-4\,\uy+4\,\uz$ and $\vec B=2\,\ux+3\,\uy-7\,\uz$, in metres. Find $\vec C=\vec A+\vec B$ and $\vec D=2\vec A-\vec B$, with their magnitudes.
+F Z -9;3x 6;3v 0 0 0 {3} {-4} {4} $\vec A$;3vb 0 0 0 2 3 -7 $\vec B$;@1+ 3vg 0 0 0 5 -1 -3 $\vec C$
+Q $\vec C=\vec A+\vec B$ is… ;; $5\,\ux-1\,\uy-3\,\uz$ | $5\,\ux+7\,\uy-3\,\uz$ | $1\,\ux-7\,\uy+11\,\uz$ | $5\,\ux-1\,\uy+11\,\uz$ ;; Add component by component, with the signs.
+X $-4+3=-1$. | This is $\vec A-\vec B$. | $4+(-7)=-3$.
+D $\vec C=(3+2)\ux+(-4+3)\uy+(4-7)\uz=5\,\ux-\uy-3\,\uz$ (m)
+Q Magnitude of $\vec C$? ;; $\sqrt{25+1+9}=5.92$ m | $5-1-3=1$ m | $\sqrt{25-1-9}=3.87$ m | $5+1+3=9$ m ;; Pythagoras in space: all the squares are positive.
+X Components do not add. | $(-1)^2=+1$. | Add the squares, then take the root.
+D $C=\sqrt{5^2+(-1)^2+(-3)^2}=\sqrt{35}=5.92\ \text{m}$
+Q $\vec D=2\vec A-\vec B$ is… ;; $4\,\ux-11\,\uy+15\,\uz$ | $4\,\ux-5\,\uy+1\,\uz$ | $1\,\ux-7\,\uy+11\,\uz$ | $8\,\ux-5\,\uy+1\,\uz$ ;; $6-2$, $-8-3$, $8+7$.
+X Subtract $\vec B$ on every component. | This is $\vec A-\vec B$: the 2 is missing. | This is $2\vec A+\vec B$.
+D $\vec D=(6-2)\ux+(-8-3)\uy+(8+7)\uz=4\,\ux-11\,\uy+15\,\uz$ (m)
+Q Magnitude of $\vec D$? ;; $\sqrt{16+121+225}=19.0$ m | $2(6.40)-7.87=4.93$ m | $\sqrt{30}=5.48$ m | $30$ m ;; $\sqrt{362}$. The magnitude of $2\vec A-\vec B$ is not $2A-B$.
+X Magnitudes do not follow the vector operation. | Add the squares, not the components. | Take the square root of the sum of the squares.
+D $D=\sqrt{4^2+(-11)^2+15^2}=\sqrt{362}=19.0\ \text{m}$
+
+# 1.18 | 3 | Angle between two vectors
+S $\vec A=2\,\ux+3\,\uy+\uz$ and $\vec B=-4\,\ux+2\,\uy-\uz$. Find $\vec A\cdot\vec B$, the magnitudes, and the angle $\varphi$ between the two vectors.
+F Z -9;3x 5;3v 0 0 0 2 3 1 $\vec A$;3vb 0 0 0 -4 2 -1 $\vec B$;@4 3e 0 0 0 1.2 .535 .802 .267 -.873 .436 -.218 $\varphi$
+Q $\vec A\cdot\vec B$ is… ;; $-8+6-1=-3$ | $-8\,\ux+6\,\uy-\uz$ | $8+6+1=15$ | $-8+6+1=-1$ ;; Multiply the components two by two and add: the result is a number.
+X A scalar product is not a vector. | $2\times(-4)=-8$. | $1\times(-1)=-1$.
+D $\vec A\cdot\vec B=2(-4)+3(2)+1(-1)=-3$
+Q The magnitudes are… ;; $A=\sqrt{14}$ and $B=\sqrt{21}$ | $A=\sqrt{14}$ and $B=\sqrt{11}$ | $A=6$ and $B=-3$ | $A=14$ and $B=21$ ;; $4+9+1=14$ and $16+4+1=21$.
+X $(-4)^2=+16$ and $(-1)^2=+1$. | Components do not add, and a magnitude is positive. | The square root is missing.
+D $A=\sqrt{4+9+1}=\sqrt{14}=3.74,\quad B=\sqrt{16+4+1}=\sqrt{21}=4.58$
+Q The negative sign of $\vec A\cdot\vec B$ means that… ;; $\varphi$ is larger than 90° | $\varphi$ is smaller than 90° | The vectors are perpendicular | One vector is negative ;; $\vec A\cdot\vec B=AB\cos\varphi$, and the magnitudes are positive.
+X Then the cosine is positive. | Then the product is zero. | A vector is not negative or positive.
+D $AB>0$, so the sign is that of $\cos\varphi$: $\varphi>90°$
+Q So $\varphi$ is… ;; $\arccos\dfrac{-3}{\sqrt{14}\sqrt{21}}=100°$ | $\arccos\dfrac3{\sqrt{14}\sqrt{21}}=79.9°$ | $\arccos\dfrac{-3}{35}=94.9°$ | $\arccos\dfrac{-3}{294}=90.6°$ ;; $\cos\varphi=\dfrac{-3}{17.1}=-0.175$.
+X The sign has been lost. | Multiply the magnitudes, do not add their squares. | The square roots have been forgotten.
+D $\cos\varphi=\dfrac{\vec A\cdot\vec B}{AB}=\dfrac{-3}{17.1}=-0.175\ \Rightarrow\ \varphi=100°$
+
+# 1.19 | 3 | Air conditioner on a roof
+S An air-conditioning unit of weight 520 N slides $s=1.50$ m down a roof inclined at 35.0° to the horizontal. Find the work $W=\vec F_g\cdot\vec s$ done by its weight.
+F =s 4.5*T;Z 4;y -1 0 0 0 8.6 6.02 8.61 0;e 0 0 0 35 35.0°;=x 7.1-s*.819;S {x} {.7*x} {x+1.31} {.7*x+.918} {x+.68} {.7*x+1.819} {x-.631} {.7*x+.901} {x} {.7*x};v 5.6 6.3 -2.9 -2.03 ~$\vec s$;vp {x+.34} {.7*x+.91} 0 -2.4 $\vec F_g$;@1+ t 1.6 5.4 angle 55.0°
+Q Angle between $\vec F_g$ (vertical, down) and $\vec s$ (down the slope)? ;; $90.0°-35.0°=55.0°$ | $35.0°$ | $90.0°+35.0°=125°$ | $145°$ ;; The slope is 35.0° below the horizontal, and the weight is 90.0° below it.
+X This is the angle with the horizontal. | This would be for a motion up the roof. | Both point downwards: less than 90°.
+D Angle between the vertical and the slope: $\varphi=90.0°-35.0°=55.0°$
+Q The work is the scalar product… ;; $W=F_g\,s\cos\varphi$ | $W=F_g\,s\sin\varphi$ | $W=F_g\,s$ | $W=F_g\,s\,\cos35.0°$ ;; $\varphi$ is the angle between the two vectors.
+X The scalar product uses the cosine. | Only if the force is along the displacement. | 35.0° is not the angle between the vectors.
+D $W=\vec F_g\cdot\vec s=F_g\,s\cos\varphi$
+Q So $W$ is… ;; $520(1.50)\cos55.0°=447$ J | $520(1.50)\cos35.0°=639$ J | $520(1.50)=780$ J | $-447$ J ;; Check: the unit goes down by $1.50\sin35.0°=0.860$ m, and $520\times0.860=447$ J.
+X The wrong angle has been used. | The force is not along the displacement. | The weight helps the motion: positive work.
+D $W=520(1.50)\cos55.0°=447\ \text{J}$
+Q If the unit is pulled up the roof by 1.50 m, the work of the weight is… ;; $-447$ J | $+447$ J | $0$ | $-639$ J ;; The angle becomes $125°$, and $\cos125°=-\cos55°$.
+X The weight is now opposite to the motion. | The weight has a component along the slope. | The angle is 125°, not 145°.
+D Up the roof: $\varphi=125°$, $W=-447\ \text{J}$
+
+# 1.20 | 3 | Cross product
+S $\vec A$ has the magnitude 6.00 and points along $+\ux$. $\vec B$ has the magnitude 4.00, lies in the plane $xOy$ and makes $\varphi=30.0°$ with $+\ux$. Find $\vec C=\vec A\wedge\vec B$ in two ways.
+F Z -9;3x 6;3v 0 0 0 4.5 0 0 $\vec A$;3vb 0 0 0 2.6 1.5 0 $\vec B$;3e 0 0 0 1.4 1 0 0 .866 .5 0 30.0°;@2+ 3vg 0 0 0 0 0 4.5 $\vec C$
+Q Magnitude of $\vec C$? ;; $AB\sin\varphi=12.0$ | $AB\cos\varphi=20.8$ | $AB=24.0$ | $A+B=10.0$ ;; $6.00\times4.00\times\sin30.0°$: the area of the parallelogram built on $\vec A$ and $\vec B$.
+X This is the scalar product. | Only for perpendicular vectors. | A product is not a sum.
+D $C=AB\sin\varphi=6.00(4.00)\sin30.0°=12.0$
+Q Direction of $\vec C$? ;; $+\uz$ | $-\uz$ | In the plane $xOy$ | Along $\vec B$ ;; Perpendicular to both. Right hand: turn the fingers from $\vec A$ to $\vec B$ (anticlockwise), the thumb gives $+\uz$.
+X This is $\vec B\wedge\vec A$. | A cross product is perpendicular to both vectors. | Same reason.
+D Right-hand rule, from $\vec A$ to $\vec B$: $\vec C=12.0\,\uz$
+Q With components, $\vec B$ is… ;; $3.46\,\ux+2.00\,\uy$ | $2.00\,\ux+3.46\,\uy$ | $4.00\,\ux+30.0\,\uy$ | $3.46\,\ux-2.00\,\uy$ ;; $4.00\cos30.0°$ and $4.00\sin30.0°$.
+X Sine and cosine have been exchanged. | An angle is not a component. | $\vec B$ is on the side of $+\uy$.
+D $\vec A=6.00\,\ux,\quad\vec B=4.00\cos30.0°\,\ux+4.00\sin30.0°\,\uy=3.46\,\ux+2.00\,\uy$
+Q And $C_z=A_xB_y-A_yB_x$ is… ;; $6.00(2.00)-0=12.0$ | $6.00(3.46)-0=20.8$ | $0-6.00(2.00)=-12.0$ | $6.00(2.00)+6.00(3.46)=32.8$ ;; $C_x=C_y=0$ because $A_z=B_z=0$. The two methods agree.
+X Use $B_y$, not $B_x$. | The order gives the sign. | $A_y$ is zero.
+D $\vec A\wedge\vec B=(A_xB_y-A_yB_x)\,\uz=6.00(2.00)\,\uz=12.0\,\uz$
+
+# 1.21 | 3 | Direction angles
+S The vector $\vec B$ has the components 4.00, 6.00 and 3.00 units along $x$, $y$ and $z$. Find its magnitude and the angle that it makes with each axis.
+F Z -9;3x 6;3v 0 0 0 4 6 3 $\vec B$;3d 4 6 3 4 6 0;3d 4 6 0 4 0 0;3d 4 6 0 0 6 0;3d 0 0 0 4 6 0
+Q Magnitude? ;; $\sqrt{16.0+36.0+9.00}=7.81$ | $4.00+6.00+3.00=13.0$ | $\sqrt{13.0}=3.61$ | $\sqrt{16.0+36.0}=7.21$ ;; $\sqrt{61.0}$.
+X Components do not add. | Square each component first. | The $z$ component has been forgotten.
+D $B=\sqrt{4.00^2+6.00^2+3.00^2}=\sqrt{61.0}=7.81$ units
+Q The angle $\alpha$ with the $x$ axis satisfies… ;; $\cos\alpha=\dfrac{B_x}B$ | $\sin\alpha=\dfrac{B_x}B$ | $\tan\alpha=\dfrac{B_y}{B_x}$ | $\cos\alpha=\dfrac B{B_x}$ ;; $\vec B\cdot\ux=B_x=B\cos\alpha$.
+X The projection on an axis uses the cosine. | This is the angle of the projection in the plane $xOy$. | A cosine is not larger than 1.
+D $\vec B\cdot\ux=B\cos\alpha=B_x\ \Rightarrow\ \cos\alpha=\dfrac{B_x}B$
+Q The three angles with $x$, $y$ and $z$ are… ;; $59.2°,\ 39.8°,\ 67.4°$ | $30.8°,\ 50.2°,\ 22.6°$ | $39.8°,\ 59.2°,\ 67.4°$ | $56.3°,\ 33.7°,\ 90.0°$ ;; $\arccos\dfrac{4.00}{7.81}$, $\arccos\dfrac{6.00}{7.81}$, $\arccos\dfrac{3.00}{7.81}$. The largest component has the smallest angle.
+X These are the angles from the sine. | $x$ and $y$ have been exchanged. | These are the angles in the plane $xOy$.
+D $\alpha=59.2°,\quad\beta=39.8°,\quad\gamma=67.4°$
+Q A good check is… ;; $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$ | $\alpha+\beta+\gamma=180°$ | $\alpha+\beta+\gamma=90°$ | $\cos\alpha+\cos\beta+\cos\gamma=1$ ;; $\dfrac{B_x^2+B_y^2+B_z^2}{B^2}=1$.
+X They are not the angles of a triangle: here the sum is 166°. | In the plane only, with two angles. | The squares are needed.
+D $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=0.262+0.590+0.148=1$
+
+# 1.22 | 3 | Area of a plate
+S A rectangular plate measures $(21.3\pm0.2)$ cm by $(9.8\pm0.1)$ cm. Calculate its area and its uncertainty. Use the worst case: for a product, the relative uncertainties add.
+F S 0 0 10.65 0 10.65 4.9 0 4.9 0 0;m 0 -1 10.65 -1 21.3 ± 0.2 cm;m 11.6 0 11.6 4.9 9.8 ± 0.1 cm
+Q The area is… ;; $21.3\times9.8=208.7$ cm² | $21.3+9.8=31.1$ cm² | $2(21.3+9.8)=62.2$ cm² | $21.5\times9.9=212.9$ cm² ;; First the central value, with one figure more than needed.
+X An area is a product. | This is the perimeter, in cm. | This is the largest possible area.
+D $A=ab=21.3(9.8)=208.7\ \text{cm}^2$
+Q Relative uncertainties of the two sides? ;; $0.94\%$ and $1.0\%$ | $0.2\%$ and $0.1\%$ | $9.4\%$ and $10\%$ | $1.1\%$ and $0.98\%$ ;; $\dfrac{0.2}{21.3}=0.0094$ and $\dfrac{0.1}{9.8}=0.0102$.
+X These are absolute uncertainties, in cm. | Move the point: $0.0094=0.94\%$. | Divide by the length itself.
+D $\dfrac{\Delta a}a=\dfrac{0.2}{21.3}=0.0094,\quad\dfrac{\Delta b}b=\dfrac{0.1}{9.8}=0.0102$
+Q So the absolute uncertainty $\Delta A$ is… ;; $208.7(0.0094+0.0102)=4.1$ cm² | $0.2\times0.1=0.02$ cm² | $0.2+0.1=0.3$ cm² | $208.7(0.0094)(0.0102)=0.020$ cm² ;; Differentiate: $dA=b\,da+a\,db$, so $\dfrac{\Delta A}A=\dfrac{\Delta a}a+\dfrac{\Delta b}b$.
+X This is the product of the errors: far too small. | These are lengths, not an area. | The relative uncertainties add, they do not multiply.
+D $\dfrac{\Delta A}A=0.0196\ \Rightarrow\ \Delta A=0.0196(208.7)=4.1\ \text{cm}^2$
+Q The result is written… ;; $(209\pm4)$ cm² | $(208.74\pm4.09)$ cm² | $(209\pm4.1)$ cm² | $(200\pm4)$ cm² ;; One significant figure for the uncertainty, and the value rounded at the same place.
+X Too many digits: the unit is already uncertain. | The value and the uncertainty must stop at the same decimal place. | The value has been rounded too much.
+D $A=(209\pm4)\ \text{cm}^2$
+
+# 1.23 | 4 | Radius by dimensional analysis
+S A sphere has the mass $m$ and the density $\rho$. Suppose that its radius has the form $r=C\,m^a\rho^b$, where $C$ has no dimension. Find $a$ and $b$. Why does this method not give $C$?
+F Z -8;c 0 0 3 {360*T};m 0 0 3 0 $r$;t 0 -4 $m,\ \rho$
+Q The dimension of a density is… ;; $M\,L^{-3}$ | $M\,L^3$ | $M\,L^{-2}$ | $L^{-3}$ ;; Mass divided by volume.
+X Divide by the volume. | A volume is $L^3$. | The mass has been forgotten.
+D $[r]=L,\quad[m]=M,\quad[\rho]=M\,L^{-3}$
+Q So the dimension of $m^a\rho^b$ is… ;; $M^{a+b}\,L^{-3b}$ | $M^{ab}\,L^{-3b}$ | $M^{a+b}\,L^{-3}$ | $M^{a-3b}\,L^{b}$ ;; $M^a(M\,L^{-3})^b$. Powers of the same quantity add.
+X $M^aM^b=M^{a+b}$. | The power $b$ also acts on $L^{-3}$. | $M$ and $L$ have been mixed.
+D $[m^a\rho^b]=M^a\,M^b\,L^{-3b}=M^{a+b}\,L^{-3b}$
+Q It must be equal to $L=M^0L^1$. So… ;; $a+b=0$ and $-3b=1$ | $a+b=1$ and $-3b=0$ | $a+b=0$ and $3b=1$ | $a+b=1$ and $-3b=1$ ;; One equation for each dimension.
+X This is for a mass. | The sign of the exponent has been lost. | $r$ contains no mass: $M^0$.
+D $M:\ a+b=0,\qquad L:\ -3b=1$
+Q So $r$ is… ;; $C\left(\dfrac m\rho\right)^{1/3}$ | $C\left(\dfrac\rho m\right)^{1/3}$ | $C\left(m\rho\right)^{1/3}$ | $C\,\dfrac m{\rho^3}$ ;; $b=-\frac13$ and $a=+\frac13$. Check: $\dfrac m\rho$ is a volume, and its cube root a length.
+X The radius grows with the mass. | $b$ is negative. | Check the dimension.
+D $b=-\tfrac13,\ a=\tfrac13\ \Rightarrow\ r=C\left(\dfrac m\rho\right)^{1/3}$
+Q Why can this method not give $C$? ;; $C$ has no dimension: any value satisfies the equation | $C$ is always 1 | $C$ depends on the mass | The density is not known ;; Geometry gives it: $m=\rho\frac43\pi r^3$, so $C=\left(\dfrac3{4\pi}\right)^{1/3}=0.62$.
+X For a cube of side $r$ it would be 1, for a sphere it is 0.62. | It is a constant of the shape. | The method uses only dimensions.
+D $C$ is a pure number: dimensions say nothing. Geometry: $C=\left(\dfrac3{4\pi}\right)^{1/3}=0.62$
+
+# 1.24 | 4 | The Planck length
+S The Planck length is $\ell_P=\sqrt{\dfrac{G\hbar}{c^3}}$, with $G=6.67\times10^{-11}$ m³/(kg·s²), $\hbar=1.055\times10^{-34}$ kg·m²/s and $c=3.00\times10^8$ m/s. Check that it is a length, and estimate it.
+F X -36 0 6;k -34.8 $\ell_P$;k -15 proton;k -10 atom;k 0 1 m;t -18 2.6 powers of ten, in metres
+Q The unit of $G\hbar$ is… ;; $\text{m}^5/\text{s}^3$ | $\text{m}^6/\text{s}^3$ | $\text{kg}^2\,\text{m}^5/\text{s}^3$ | $\text{m}^5/\text{s}^2$ ;; $\dfrac{\text{m}^3}{\text{kg}\cdot\text{s}^2}\cdot\dfrac{\text{kg}\cdot\text{m}^2}{\text{s}}$: the kilograms cancel.
+X $\text{m}^3\cdot\text{m}^2=\text{m}^5$: add the powers. | The kilograms cancel. | $\text{s}^2\cdot\text{s}=\text{s}^3$.
+D $[G\hbar]=\dfrac{\text{m}^3}{\text{kg}\,\text{s}^2}\cdot\dfrac{\text{kg}\,\text{m}^2}{\text{s}}=\dfrac{\text{m}^5}{\text{s}^3}$
+Q Divided by $c^3$, in $\text{m}^3/\text{s}^3$, it gives… ;; $\text{m}^2$, and its square root is a length | $\text{m}$, and its square root is not a length | $\text{m}^8/\text{s}^6$ | $\text{m}^2/\text{s}$ ;; The seconds cancel too.
+X $\text{m}^{5-3}=\text{m}^2$. | Divide, do not multiply. | $\text{s}^3$ cancels completely.
+D $\left[\dfrac{G\hbar}{c^3}\right]=\dfrac{\text{m}^5/\text{s}^3}{\text{m}^3/\text{s}^3}=\text{m}^2\ \Rightarrow\ [\ell_P]=\text{m}$
+Q $\dfrac{G\hbar}{c^3}$ is… ;; $\dfrac{7.04\times10^{-45}}{2.70\times10^{25}}=2.61\times10^{-70}$ m² | $\dfrac{7.04\times10^{-45}}{3.00\times10^8}=2.35\times10^{-53}$ m² | $\dfrac{7.04\times10^{-45}}{9.00\times10^{16}}=7.82\times10^{-62}$ m² | $2.61\times10^{-20}$ m² ;; $c^3=27.0\times10^{24}$, and $-45-25=-70$.
+X $c$ must be cubed. | This uses $c^2$. | $10^{-45}/10^{25}=10^{-70}$.
+D $\dfrac{(6.67\times10^{-11})(1.055\times10^{-34})}{(3.00\times10^8)^3}=2.61\times10^{-70}\ \text{m}^2$
+Q So $\ell_P$ is… ;; $1.6\times10^{-35}$ m: order of magnitude $10^{-35}$ m | $1.6\times10^{-70}$ m | $2.6\times10^{-35}$ m | $5.1\times10^{-36}$ m ;; The square root of $10^{-70}$ is $10^{-35}$. A proton is $10^{20}$ times larger!
+X The exponent is divided by 2. | $\sqrt{2.61}=1.6$. | $\sqrt{2.61\times10^{-70}}$: the power is even, no change is needed.
+D $\ell_P=\sqrt{2.61\times10^{-70}}=1.6\times10^{-35}\ \text{m}\sim10^{-35}\ \text{m}$
+
+# 1.25 | 4 | Uncertainty of a density
+S A uniform solid sphere has the radius $(6.50\pm0.20)$ cm and the mass $(1.85\pm0.02)$ kg. Find its density in kg/m³ with its uncertainty. Use the worst case: relative uncertainties add, and a power $n$ multiplies them by $n$.
+F =s .3*sin(6.2832*T);Z 4;O 0;c 0 0 {3.25+s} 0;m 0 0 {3.25+s} 0 6.50 ± 0.20 cm;t 0 -4.6 1.85 ± 0.02 kg
+Q Volume of the sphere? ;; $\frac43\pi(0.0650)^3=1.15\times10^{-3}$ m³ | $\frac43\pi(6.50)^3=1150$ m³ | $4\pi(0.0650)^2=0.0531$ m³ | $\frac43\pi(0.130)^3=9.20\times10^{-3}$ m³ ;; The radius in metres.
+X This is in cm³. | This is the area of the surface. | This uses the diameter.
+D $V=\tfrac43\pi r^3=\tfrac43\pi(0.0650)^3=1.150\times10^{-3}\ \text{m}^3$
+Q Density? ;; $\dfrac{1.85}{1.150\times10^{-3}}=1610$ kg/m³ | $1.85\times1.150\times10^{-3}=2.13\times10^{-3}$ kg/m³ | $\dfrac{1.150\times10^{-3}}{1.85}=6.22\times10^{-4}$ kg/m³ | $1.61$ kg/m³ ;; 1.6 times the density of water.
+X Mass divided by volume. | The fraction is upside down. | This is in g/cm³.
+D $\rho=\dfrac mV=\dfrac{1.85}{1.150\times10^{-3}}=1.61\times10^3\ \text{kg/m}^3$
+Q Relative uncertainty of $r$, then of $V$? ;; $3.1\%$, then $3\times3.1\%=9.2\%$ | $3.1\%$, then $3.1\%$ | $3.1\%$, then $(3.1\%)^3$ | $20\%$, then $60\%$ ;; $V\propto r^3$, so $\dfrac{\Delta V}V=3\dfrac{\Delta r}r$.
+X The power 3 multiplies the relative uncertainty. | A power multiplies it, it does not cube it. | $0.20/6.50=0.031$.
+D $\dfrac{\Delta r}r=\dfrac{0.20}{6.50}=0.031,\quad\dfrac{\Delta V}V=3\dfrac{\Delta r}r=0.092$
+Q Relative uncertainty of $\rho=\dfrac mV$? ;; $1.1\%+9.2\%=10.3\%$ | $9.2\%-1.1\%=8.1\%$ | $1.1\%$ | $\dfrac{1.1\%}{9.2\%}=12\%$ ;; Uncertainties add, also in a quotient. The radius is responsible for almost everything.
+X Uncertainties never compensate in the worst case. | The volume is the main source. | Relative uncertainties add.
+D $\dfrac{\Delta\rho}\rho=\dfrac{\Delta m}m+3\dfrac{\Delta r}r=0.011+0.092=0.103$
+Q The result is… ;; $(1.6\pm0.2)\times10^3$ kg/m³ | $(1608.2\pm165.8)$ kg/m³ | $(1610\pm10)$ kg/m³ | $(1.61\pm0.103)\times10^3$ kg/m³ ;; $\Delta\rho=0.103\times1610=166$ kg/m³. To improve it, measure the radius better.
+X Far too many digits. | $\Delta\rho$ is 166 kg/m³. | 0.103 is the relative uncertainty.
+D $\Delta\rho=0.103(1608)=166\ \text{kg/m}^3\ \Rightarrow\ \rho=(1.6\pm0.2)\times10^3\ \text{kg/m}^3$
+
+# 1.26 | 5 | Concrete around a pool
+S A rectangular pool is $L=(10.0\pm0.1)$ m long and $W=(17.0\pm0.1)$ m wide. A sidewalk of width $w=(1.00\pm0.01)$ m and thickness $e=(9.0\pm0.1)$ cm goes all around it. Find the volume of concrete and its uncertainty (worst case).
+F r -1 -1 12 19 rock;r 0 0 10 17 water;m 0 -3.4 10 -3.4 10.0 m;m 12 0 12 17 17.0 m;m -1 18.8 0 18.8 ~1.00 m
+Q The outside rectangle measures… ;; $(L+2w)$ by $(W+2w)$ | $(L+w)$ by $(W+w)$ | $L$ by $W$ | $(L-2w)$ by $(W-2w)$ ;; The sidewalk is on both sides.
+X There is a sidewalk on each side. | This is the pool. | The sidewalk is outside.
+D Outside: $(L+2w)(W+2w)$. Inside: $LW$.
+Q So the area of the sidewalk is… ;; $2w(L+W)+4w^2$ | $2w(L+W)$ | $2w(L+W)+w^2$ | $LW$ ;; $(L+2w)(W+2w)-LW$. The term $4w^2$ is the four corners.
+X The four corners have been forgotten. | There are four corners. | This is the pool.
+D $S=(L+2w)(W+2w)-LW=2w(L+W)+4w^2$
+Q Area and volume? ;; $S=58.0$ m² and $V=S\,e=5.22$ m³ | $S=54.0$ m² and $V=4.86$ m³ | $S=58.0$ m² and $V=522$ m³ | $S=228$ m² and $V=20.5$ m³ ;; $2(27.0)+4=58.0$, and $e=0.090$ m.
+X The corners have been forgotten. | The thickness must be in metres. | The pool must be subtracted.
+D $S=2(1.00)(27.0)+4(1.00)^2=58.0\ \text{m}^2,\quad V=58.0(0.090)=5.22\ \text{m}^3$
+Q Uncertainty of $S$: differentiate. $\Delta S=$ … ;; $2w(\Delta L+\Delta W)+\left[2(L+W)+8w\right]\Delta w$ | $2\Delta w(\Delta L+\Delta W)+4\Delta w^2$ | $2w(\Delta L+\Delta W)$ | $\left[2(L+W)+4w\right]\Delta w$ ;; $dS=2w\,dL+2w\,dW+(2L+2W+8w)\,dw$, then all the terms with a plus sign. $L$, $W$ and $w$ each appear in more than one place, so do not add simple relative uncertainties.
+X Do not replace each quantity by its uncertainty. | The uncertainty of $w$ has been forgotten. | The derivative of $4w^2$ is $8w$, and $L$, $W$ have uncertainties too.
+D $\Delta S=2w(\Delta L+\Delta W)+(2L+2W+8w)\Delta w$
+Q Its value is… ;; $0.40+0.62=1.02$ m² | $0.40$ m² | $0.62$ m² | $5.8$ m² ;; $2(1.00)(0.2)=0.40$ and $(54.0+8.0)(0.01)=0.62$.
+X Only the first part. | Only the second part. | About 2%, not 10%.
+D $\Delta S=2(1.00)(0.2)+62.0(0.01)=1.02\ \text{m}^2$
+Q For $V=S\,e$, the uncertainty is… ;; $V\left(\dfrac{\Delta S}S+\dfrac{\Delta e}e\right)=0.15$ m³ | $\Delta S\cdot\Delta e=1.0\times10^{-3}$ m³ | $V\,\dfrac{\Delta S}S=0.09$ m³ | $\Delta S+\Delta e=1.0$ m³ ;; $5.22(0.0176+0.0111)=0.15$.
+X The relative uncertainties add. | The thickness is also uncertain. | An area and a length cannot be added.
+D $\dfrac{\Delta V}V=\dfrac{1.02}{58.0}+\dfrac{0.1}{9.0}=0.0287\ \Rightarrow\ \Delta V=0.15\ \text{m}^3$
+Q The result is… ;; $V=(5.2\pm0.2)$ m³ | $V=(5.22\pm0.0287)$ m³ | $V=(5\pm1)$ m³ | $V=(5.2200\pm0.1498)$ m³ ;; One significant figure for the uncertainty, rounded up here because it is a limit. $(5.22\pm0.15)$ m³ is also accepted.
+X 0.0287 is the relative uncertainty. | The uncertainty is 0.15, not 1. | These digits have no meaning.
+D $V=(5.2\pm0.2)\ \text{m}^3$

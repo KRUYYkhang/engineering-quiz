@@ -81,4 +81,12 @@ same('4.31 end', l0**2/2/R/v0, 6.25)
 v0 = 20; n = 0
 for x in (3, 10, 20, 30, 39):
     top = max(x*tan(D(q/20))-g*x*x/2/v0**2/cos(D(q/20))**2 for q in range(1, 1799)); same(f'4.32 highest point above x = {x}', top, v0**2/2/g-g*x*x/2/v0**2)
+# 4.33: tau = 1.3, V0 = 12 at 50 deg
+tau, V0, th = 1.3, 12, D(50)
+t, y = rk(lambda t, y: [y[2], y[3], -y[2]/tau, -g-y[3]/tau], [0, 0, V0*cos(th), V0*sin(th)], 0, lambda t, y: t >= 2.1)
+E = 1-exp(-t/tau); same('4.33 x', y[0], tau*V0*cos(th)*E); same('4.33 z', y[1], -g*tau*t+tau*(V0*sin(th)+g*tau)*E); same('4.33 Vz', y[3], -g*tau+(V0*sin(th)+g*tau)*exp(-t/tau))
+# 4.34: the pendulum turns by al, then free flight up to the highest point
+for al in (100, 135, 160):
+    t, y = rk(lambda t, y: [y[1], g/l*cos(y[0])], [0, 0], 0, lambda t, y: y[0] >= D(al))
+    vx, vz = l*y[1]*sin(y[0]), -l*y[1]*cos(y[0]); same(f'4.34 h at {al} deg', l*sin(y[0])-vz*vz/2/g, l*sin(D(al))**3)
 print('wrong:', bad)

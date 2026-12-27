@@ -719,3 +719,38 @@ D $-V_0=-gt_s-\dfrac{y_s}\tau\ \Rightarrow\ y_s=\tau V_0-\tau V_\ell\ln\left(1+\
 Q Take $V_0=V_\ell$ and compare with the height without friction, $\dfrac{V_0^2}{2g}$. ;; $0.31\,\tau V_0$, against $0.50\,\tau V_0$ without friction | $0.69\,\tau V_0$, against $0.50\,\tau V_0$ | $0.31\,\tau V_0$, against $1.0\,\tau V_0$ | Exactly half the free height ;; $y_s=\tau V_0(1-\ln2)=0.31\,\tau V_0$. Without friction: $\dfrac{V_0^2}{2g}=\dfrac{V_0V_\ell}{2g}=0.50\,\tau V_0$. Friction removes about 39 % of the height.
 X $0.69$ is $\ln2$. The height is $1-\ln2$. And friction cannot increase the height. | $V_0^2/(2g)$ with $V_0=g\tau$ gives $\frac12\tau V_0$. | $0.31/0.50=0.61$, not 0.50.
 D $V_0=V_\ell$: $y_s=(1-\ln2)\tau V_0=0.31\,\tau V_0<0.50\,\tau V_0$
+
+# 2.36 | 1 | Acceleration test of a car
+S A car starts from rest and is timed: it covers $D=180$ m in 26.6 s with a constant acceleration. Then it brakes at 7 m/s². Find its acceleration, its speed at the distance $D$ and its stopping distance.
+F =s 18*T*T;Z 5;h -2 0 24 0;i car {s} 0;m 0 -1.6 18 -1.6 180 m;?vk 3 1.2 3 0 $\vec a$;d 18 0 18 3;@3+ m 18 -1.6 19.4 -1.6 ;@3+ t 19 3.6 braking
+Q First phase, from rest with a constant acceleration $a$. Which equation holds? ;; $D=\frac12at^2$ | $D=at^2$ | $D=vt$ | $D=\frac12at$ ;; Integrate $a$ twice with $v(0)=0$ and $x(0)=0$.
+X The factor $\frac12$ comes from the second integration. | The speed is not constant. | Check the units: m/s² × s is a speed.
+D From rest: $v=at,\quad x=\tfrac12at^2$
+Q So the acceleration is… ;; $\dfrac{2(180)}{26.6^2}=0.509$ m/s² | $\dfrac{180}{26.6^2}=0.254$ m/s² | $\dfrac{180}{26.6}=6.77$ m/s² | $\dfrac{2(180)}{26.6}=13.5$ m/s² ;; A weak acceleration: a real car does much better.
+X The factor 2 is missing. | This is the average speed, in m/s. | This is the final speed, in m/s.
+D $a=\dfrac{2D}{t^2}=\dfrac{2(180)}{26.6^2}=0.509\ \text{m/s}^2$
+Q Speed at the distance $D$? ;; $at=13.5$ m/s | $\dfrac Dt=6.77$ m/s | $\sqrt{aD}=9.57$ m/s | $\dfrac{a}{t}=0.0191$ m/s ;; $0.509\times26.6$, or about 49 km/h. Check: it is twice the average speed.
+X This is the average speed. | $v^2=2aD$: the factor 2 is missing. | Multiply, do not divide.
+D $v_D=at=0.509(26.6)=13.5\ \text{m/s}$
+Q Stopping distance with a deceleration of 7 m/s²? ;; $\dfrac{13.5^2}{2(7)}=13$ m | $\dfrac{13.5^2}{7}=26$ m | $\dfrac{13.5}{7}=1.93$ m | $13.5\times7=94.5$ m ;; $0-v_D^2=-2(7)d$. It brakes 14 times more strongly than it accelerates, so the distance is about 14 times shorter.
+X The factor 2 is missing. | This is the braking time, in s. | Check the units.
+D $0-v_D^2=2(-7)d\ \Rightarrow\ d=\dfrac{13.5^2}{14}=13\ \text{m}$
+
+# 2.37 | 2 | Caught by the motorcycle police
+S A driver goes at the constant speed $v_0=110$ km/h on a straight road. A police officer on a motorcycle starts from rest at the moment when the car passes him, with a constant acceleration. He reaches 90 km/h after 10 s. When and where does he catch the car, and at what speed?
+F =s 22*T;Z 5;h -2 0 27 0;i car {s} 0;i moto {22*T*T} -4;h -2 -4 27 -4;?v 2.4 1.2 3.4 0 110 km/h;d 0 -4 0 3;@3+ d 22 -4 22 3
+Q First the data in SI units. $v_0$ and the acceleration $a$ of the motorcycle are… ;; $30.6$ m/s and $\dfrac{25}{10}=2.5$ m/s² | $110$ m/s and $9$ m/s² | $30.6$ m/s and $9$ m/s² | $396$ m/s and $32.4$ m/s² ;; Divide by 3.6: $110/3.6=30.6$ and $90/3.6=25$ m/s.
+X km/h must be changed into m/s. | 90 km/h must be changed too. | Divide by 3.6, do not multiply.
+D $v_0=\dfrac{110}{3.6}=30.6\ \text{m/s},\quad a=\dfrac{25}{10}=2.5\ \text{m/s}^2$
+Q Equations of motion, with the origin where they meet first? ;; $x_{car}=v_0t$ and $x_{moto}=\frac12at^2$ | $x_{car}=v_0t$ and $x_{moto}=at$ | $x_{car}=\frac12v_0t^2$ and $x_{moto}=\frac12at^2$ | $x_{car}=v_0t$ and $x_{moto}=v_0t+\frac12at^2$ ;; Uniform motion for the car, uniformly accelerated motion from rest for the motorcycle.
+X $at$ is a speed. | The car has a constant speed. | The motorcycle starts from rest.
+D Origin: the officer. $x_{car}=v_0t,\quad x_{moto}=\tfrac12at^2$
+Q He catches the car when… ;; $x_{car}=x_{moto}$: $t=\dfrac{2v_0}a=24.4$ s | $v_{car}=v_{moto}$: $t=\dfrac{v_0}a=12.2$ s | $x_{car}=x_{moto}$: $t=\dfrac{v_0}{2a}=6.11$ s | $t=10$ s ;; $v_0t=\frac12at^2$, and $t=0$ is their first meeting.
+X At this time the gap is the largest, not zero. | Solve $v_0=\frac12at$ again. | At 10 s he is still slower than the car.
+D $v_0t=\tfrac12at^2,\ t\ne0\ \Rightarrow\ t=\dfrac{2(30.56)}{2.5}=24.4\ \text{s}$
+Q Distance covered? ;; $v_0t=747$ m | $\frac12v_0t=373$ m | $at=61.1$ m | $110\times24.4=2690$ m ;; Check: $\frac12(2.5)(24.44)^2=747$ m.
+X The car has a constant speed. | This is a speed. | Use m/s.
+D $d=v_0t=30.56(24.44)=747\ \text{m}$
+Q Speed of the motorcycle at this moment? ;; $2v_0=220$ km/h | $v_0=110$ km/h | $90$ km/h | $\dfrac{v_0}2=55$ km/h ;; $v=at=2v_0$, whatever $a$. Same average speed as the car, from rest: the final speed is the double. A dangerous chase!
+X With the same speed he would still be behind. | This is after 10 s only. | He must be faster than the car.
+D $v=at=2v_0=61.1\ \text{m/s}=220\ \text{km/h}$

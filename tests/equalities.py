@@ -119,8 +119,8 @@ def sides(math_):
 def close(a, b, sa, sb):
     """Equal within the rounding of the shorter number (one unit of its last digit, with a little room for rounded inputs)."""
     def step(s):
-        m = re.fullmatch(r"\s*[-+]?\s*(\d+(?:\\,\d{3})*)(?:\.(\d+))?\s*", re.sub(r"\\[,;! ]", "", s))
-        return 10.0 ** -len(m[2] or "") if m else math.radians(1) if "°" in s else 0
+        m = re.fullmatch(r"\s*[-+]?\s*(\d+(?:\\,\d{3})*)(?:\.(\d+))?\s*(?:\\times10\^\{?(-?\d+)\}?)?\s*", re.sub(r"\\[,;! ]", "", s))
+        return 10.0 ** (int(m[3] or 0) - len(m[2] or "")) if m else math.radians(1) if "°" in s else 0
     return abs(a - b) <= max(1.5 * max(step(sa), step(sb)), 0.012 * max(abs(a), abs(b)), 1e-9)
 
 
@@ -144,7 +144,7 @@ for path in sorted((pathlib.Path(__file__).parent.parent / "content").glob("*.tx
                     except (ValueError, IndexError, ZeroDivisionError, KeyError, OverflowError):
                         known.append(None)
                 for p, q in zip(known, known[1:]):
-                    if p and q:
+                    if p and q and p[1].strip(" \\") != "1":  # "1 in = 2.54 cm" is a change of units
                         checked += 1
                         if not close(p[0], q[0], p[1], q[1]):
                             bad += 1

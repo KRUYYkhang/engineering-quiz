@@ -682,3 +682,50 @@ D $1-\dfrac{2g}{v_0^2}\left(\dfrac{gx_C^2}{2v_0^2}+z_C\right)\ge0\ \Rightarrow\ 
 Q The points that can be reached are… ;; Under a parabola, called the parabola of safety | Inside a circle of centre $O$ | Under a straight line | The whole plane ;; $z=\dfrac{v_0^2}{2g}-\dfrac{gx^2}{2v_0^2}$. Above it, you are safe. Checks: height $\dfrac{v_0^2}{2g}$ for a vertical shot, range $\dfrac{v_0^2}g$ on the ground at 45°.
 X The limit curve is in $x^2$. | Same reason. | The speed is limited.
 D Limit curve: $z=\dfrac{v_0^2}{2g}-\dfrac{g\,x^2}{2v_0^2}$ (parabola of safety)
+
+# 4.33 | 4 | Projectile with friction $-k\vec V$
+S A projectile $M$ of mass $m$ is launched from $O$ with the velocity $\vec V_0$, at the angle $\theta$ above the horizontal $Ox$. The air exerts the force $-k\vec V$, with $k>0$. We write $\tau=\dfrac mk$. Find its velocity, its position and the shape of its path. $\uz$ points up.
+F =t 2.63*T;=e 1-exp(-t);Z 5;O .16;l -1 0 12.6 0;vk 0 0 0 6.6 $z$;p O 0 0;q 0 1.96 7*t , 9.8*t-5*t*t;u 0 2.63 7*(1-exp(-t)) , (9.8+5*2)*(1-exp(-t))-10*t;p M {7*e} {19.8*e-10*t};?v 0 0 1.4 1.96 $\vec V_0$;@1+ vp {7*e} {19.8*e-10*t} 0 -1.7 $m\vec g$;@1+ vb {7*e} {19.8*e-10*t} {-1.4*exp(-t)-.001} {-.2*(19.8*exp(-t)-10)-.001} ~$-k\vec V$;@6+ d 7 0 7 6
+Q Newton's second law, divided by $m$? ;; $\dfrac{d\vec V}{dt}+\dfrac{\vec V}\tau=\vec g$ | $\dfrac{d\vec V}{dt}-\dfrac{\vec V}\tau=\vec g$ | $\dfrac{d\vec V}{dt}+\tau\vec V=\vec g$ | $\dfrac{d\vec V}{dt}=\vec g$ ;; $m\dfrac{d\vec V}{dt}=m\vec g-k\vec V$, and $\dfrac km=\dfrac1\tau$.
+X The friction is opposite to the velocity. | $\frac km=\frac1\tau$: check the units. | The friction has been forgotten.
+D System {$M$}, frame of the ground: $m\dfrac{d\vec V}{dt}=m\vec g-k\vec V\ \Rightarrow\ \dfrac{d\vec V}{dt}+\dfrac{\vec V}\tau=\vec g$
+Q The limit velocity $\vec V_\ell$, for which the acceleration is zero, is… ;; $\tau\vec g$ | $\dfrac{\vec g}\tau$ | $-\tau\vec g$ | $\vec V_0$ ;; $\dfrac{\vec V_\ell}\tau=\vec g$. It points down: in the end the projectile falls vertically.
+X Check the units: m/s² × s is a velocity. | The weight pulls down. | It does not depend on the launch.
+D $\dfrac{d\vec V}{dt}=\vec0\ \Rightarrow\ \vec V_\ell=\tau\vec g$
+Q Solution of the differential equation, with $\vec V(0)=\vec V_0$? ;; $\vec V=\vec V_\ell+(\vec V_0-\vec V_\ell)\,e^{-t/\tau}$ | $\vec V=\vec V_\ell+\vec V_0\,e^{-t/\tau}$ | $\vec V=\vec V_0+\vec g\,t$ | $\vec V=\vec V_0\,e^{-t/\tau}$ ;; A particular solution $\vec V_\ell$ plus $\vec A\,e^{-t/\tau}$. The constant $\vec A$ is found at $t=0$, on the complete solution.
+X At $t=0$ this gives $\vec V_\ell+\vec V_0$. | This is without friction. | This is without weight.
+D $\vec V=\vec V_\ell+\vec A\,e^{-t/\tau}$, and $\vec V(0)=\vec V_0\Rightarrow\vec A=\vec V_0-\vec V_\ell$
+Q Integrate once more, with $\vv{OM}(0)=\vec0$: ;; $\vv{OM}=\vec V_\ell\,t+\tau(\vec V_0-\vec V_\ell)(1-e^{-t/\tau})$ | $\vv{OM}=\vec V_\ell\,t-\tau(\vec V_0-\vec V_\ell)\,e^{-t/\tau}$ | $\vv{OM}=\vec V_0\,t+\frac12\vec g\,t^2$ | $\vv{OM}=\vec V_\ell\,t+(\vec V_0-\vec V_\ell)(1-e^{-t/\tau})$ ;; $\int_0^te^{-t'/\tau}dt'=\tau(1-e^{-t/\tau})$.
+X At $t=0$ this is not zero. | Without friction only. | The factor $\tau$ is missing: check the units.
+D $\vv{OM}=\vec V_\ell\,t+\tau(\vec V_0-\vec V_\ell)\left(1-e^{-t/\tau}\right)$
+Q Its horizontal coordinate is… ;; $x=\tau V_0\cos\theta\,(1-e^{-t/\tau})$ | $x=V_0\cos\theta\,t$ | $x=\tau V_0\sin\theta\,(1-e^{-t/\tau})$ | $x=\tau V_0\cos\theta\,e^{-t/\tau}$ ;; $\vec V_\ell$ is vertical: it has no component on $\ux$.
+X Without friction only. | This is a part of $z$. | It must be zero at $t=0$.
+D On $\ux$: $x=\tau V_0\cos\theta\,(1-e^{-t/\tau})$. On $\uz$: $z=-g\tau t+\tau(V_0\sin\theta+g\tau)(1-e^{-t/\tau})$
+Q If the projectile could fall for a very long time, its path would… ;; Approach the vertical line $x=\tau V_0\cos\theta$ | Stay a parabola | Approach a horizontal line | Come back to $O$ ;; $x$ has a limit, while $z$ goes on decreasing at the speed $V_\ell$.
+X The parabola is for $\tau\to\infty$. | It falls: $z\to-\infty$. | $x$ never decreases.
+D $t\to\infty$: $x\to\tau V_0\cos\theta$, vertical asymptote, and $\vec V\to\vec V_\ell$
+Q Check for a very short time, $t\ll\tau$. The motion is… ;; The parabola without friction: $\vv{OM}\approx\vec V_0t+\frac12\vec g\,t^2$ to the first orders | A vertical fall | A circle | A motion at the constant velocity $\vec V_\ell$ ;; $1-e^{-t/\tau}\approx\dfrac t\tau-\dfrac{t^2}{2\tau^2}$. The friction appears only in the term $-\dfrac{\vec V_0t^2}{2\tau}$, small when $\tau$ is large.
+X This is for $t\gg\tau$. | Nothing turns. | This is for $t\gg\tau$.
+D $t\ll\tau$: $\vv{OM}\approx\vec V_0t+\left(\vec g-\dfrac{\vec V_0}\tau\right)\dfrac{t^2}2$, and $\tau\to\infty$ gives back the parabola
+
+# 4.34 | 5 | The thread of the pendulum breaks
+S A pendulum (mass $m$, light thread of length $\ell$, fixed at $O$) is released from rest at $A$, with the thread horizontal and tight. When the thread has turned by the angle $\alpha$, with $\dfrac\pi2\le\alpha\le\pi$, it breaks at the point $B$. $h$ is the vertical distance between $O$ and the highest point $S$ reached after that. Find $h$.
+F =p min(T/.62,1);=a 135*(1-cos(3.1416*p))/2*1.0;=b max(0,T-.62)/.38;=x 5*cd(180+a) if T<.62 else 3.536+5.946*.7071*.0+4.5*b;=y 5*sd(180+a) if T<.62 else -3.536+4.5*b-2.86*b*b;Z 6;O .8;h 2 0 -2 0;p O 0 0;p A -5 0;p B 3.536 -3.536;C 0 0 5;p M {x} {y};d O A;l 0 0 {min(x,3.536)} {5*sd(180+a) if T<.62 else -3.536};e 0 0 180 315 $\alpha$;d 0 0 0 -6;@2+ v 3.536 -3.536 1.7 1.7 $\vec V_B$;@4+ p S 7.077 -1.768;@4+ d 0 -1.768 8.6 -1.768;@4+ m 8.4 0 8.4 -1.768 $h$;d 0 0 9 0
+Q Before the break, only two forces act: the weight and the tension. The equation of the motion along the circle gives, with $\dot\theta=0$ at the start: ;; $V_B^2=2g\ell\sin\alpha$ | $V_B^2=2g\ell$ | $V_B^2=2g\ell\cos\alpha$ | $V_B^2=2g\ell(1-\sin\alpha)$ ;; $\ell\ddot\alpha=g\cos\alpha$. Multiply by $\dot\alpha$ and integrate: $\frac12\ell\dot\alpha^2=g\sin\alpha$. The mass is $\ell\sin\alpha$ lower than $A$.
+X Only at the lowest point, $\alpha=90°$. | $\alpha$ is measured from the horizontal: at the start $\sin\alpha=0$. | At the start the speed must be zero.
+D On $\vec u_\alpha$: $\ell\ddot\alpha=g\cos\alpha\ \Rightarrow\ \tfrac12\ell\dot\alpha^2=g\sin\alpha\ \Rightarrow\ V_B^2=2g\ell\sin\alpha$
+Q At $B$ the velocity is perpendicular to the thread. Its horizontal component has the magnitude… ;; $V_B\sin\alpha$ | $V_B\cos\alpha$ | $V_B$ | $0$ ;; Check: at $\alpha=90°$ (lowest point) the velocity is horizontal, and at $\alpha=180°$ it is vertical.
+X At $\alpha=90°$ this gives 0, but the velocity is then horizontal. | Only at the lowest point. | Only at $\alpha=180°$.
+D $\vec V_B\perp OB$: horizontal part $V_B\sin\alpha$, vertical part $V_B|\cos\alpha|$, upwards
+Q After the break, the horizontal component of the velocity… ;; Stays constant: only the weight acts | Decreases | Becomes zero at once | Increases ;; Free flight: $\vec a=\vec g$ is vertical.
+X There is no horizontal force. | A velocity does not jump. | There is no horizontal force.
+D After $B$: $\vec a=\vec g$, so $V_x=V_B\sin\alpha$ is constant
+Q The highest point $S$ is above $B$ by… ;; $\dfrac{V_B^2\cos^2\alpha}{2g}=\ell\sin\alpha\cos^2\alpha$ | $\dfrac{V_B^2}{2g}=\ell\sin\alpha$ | $\dfrac{V_B^2\sin^2\alpha}{2g}=\ell\sin^3\alpha$ | $\ell$ ;; At $S$ the vertical component is zero: $0-V_B^2\cos^2\alpha=-2g\,z$.
+X Then it would come back to the height of $O$, but at $S$ it still moves horizontally. | This uses the horizontal component. | It depends on $\alpha$.
+D $0-(V_B\cos\alpha)^2=-2g\,z_S\ \Rightarrow\ z_S=\ell\sin\alpha\cos^2\alpha$ above $B$
+Q $B$ is $\ell\sin\alpha$ below $O$. So $h$ is… ;; $\ell\sin\alpha-\ell\sin\alpha\cos^2\alpha=\ell\sin^3\alpha$ | $\ell\sin\alpha$ | $\ell\sin\alpha\cos^2\alpha$ | $\ell\sin\alpha+\ell\sin\alpha\cos^2\alpha$ ;; $1-\cos^2\alpha=\sin^2\alpha$.
+X This is the depth of $B$. | This is the height of $S$ above $B$. | $S$ is above $B$: subtract.
+D $h=\ell\sin\alpha(1-\cos^2\alpha)=\ell\sin^3\alpha$
+Q Check the two limits: ;; $\alpha=\dfrac\pi2$: $h=\ell$. $\alpha=\pi$: $h=0$ | $\alpha=\dfrac\pi2$: $h=0$. $\alpha=\pi$: $h=\ell$ | $h=0$ in both cases | $h=\ell$ in both cases ;; Broken at the lowest point, it starts horizontally: $S=B$. Broken at the height of $O$, its speed is zero, and it just falls.
+X At $\alpha=\frac\pi2$ the velocity is horizontal: it does not rise. | $\sin^3\frac\pi2=1$. | $\sin\pi=0$.
+D $\alpha=\tfrac\pi2$: $h=\ell$ ($S=B$). $\alpha=\pi$: $h=0$, $V_B=0$

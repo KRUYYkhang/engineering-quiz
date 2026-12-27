@@ -1127,3 +1127,265 @@ D $\dfrac{dr}{r\,d\theta}=\dfrac{\dot r}{r\dot\theta}=\sqrt3\ \Rightarrow\ \dfra
 Q With $\theta=\dfrac\pi2$ at the start, the path of $A$ is… ;; $r=\dfrac d{\sqrt3}e^{\sqrt3(\theta-\pi/2)}$ | $r=\dfrac d{\sqrt3}\left(\theta-\frac\pi2\right)$ | $r=d\,e^{-\sqrt3\theta}$ | $r=\dfrac d{\sqrt3}$ ;; $\ln\dfrac r{r_0}=\sqrt3\left(\theta-\frac\pi2\right)$: a logarithmic spiral. $A$ turns infinitely many times, but in the finite time $\frac{2d}{3v}$.
 X This comes from $dr=\text{const}\times d\theta$. | The initial condition is not satisfied. | $r$ is not constant.
 D $r=\dfrac d{\sqrt3}\,e^{\sqrt3\left(\theta-\pi/2\right)}$
+
+# 3.61 | 1 | Geostationary satellite
+S A geostationary satellite moves on a uniform circular orbit around the Earth, with the same period as the rotation of the Earth on itself. At the distance $r$ from the centre of the Earth its acceleration is $a=g_0\left(\dfrac Rr\right)^2$, with $R=6400$ km and $g_0=9.8$ m/s². Find the altitude of its orbit.
+F =h 40+360*T;Z -9;O 0;c 0 0 1 {h};t 0 -1.6 Earth;C 0 0 6.6;p S {6.6*cd(h)} {6.6*sd(h)};d 0 0 {6.6*cd(h)} {6.6*sd(h)};@1..3 t {3.4*cd(h)+.5} {3.4*sd(h)-.5} $r$;@4+ t {3.4*cd(h)+.9} {3.4*sd(h)-.7} 42 300 km;w 0 0 ccw $\Omega$;@3+ va {6.6*cd(h)} {6.6*sd(h)} {-2.4*cd(h)} {-2.4*sd(h)} $\vec a$
+Q Angular velocity of the Earth, with a period of 24 h? ;; $\Omega=\dfrac{2\pi}{86400}=7.27\times10^{-5}$ rad/s | $\Omega=\dfrac{2\pi}{24}=0.262$ rad/s | $\Omega=\dfrac1{86400}=1.16\times10^{-5}$ rad/s | $\Omega=2\pi\times86400=5.43\times10^5$ rad/s ;; One turn is $2\pi$ rad, and 24 h $=86400$ s.
+X This is in rad per hour. | This is the frequency, in turns per second. | Divide by the period.
+D $T=24\times3600=86400\ \text{s},\quad\Omega=\dfrac{2\pi}T=7.27\times10^{-5}\ \text{rad/s}$
+Q For the satellite, $r$ is constant and so is $\dot\theta=\Omega$. Its acceleration in polar coordinates is… ;; $-r\Omega^2\,\ur$ | $+r\Omega^2\,\ur$ | $r\Omega\,\uth$ | $\vec0$ ;; In $\vec a=(\ddot r-r\dot\theta^2)\ur+(2\dot r\dot\theta+r\ddot\theta)\uth$, only $-r\dot\theta^2$ remains.
+X It points to the centre. | This is the velocity. | The direction of the velocity changes.
+D $\dot r=\ddot r=0,\ \ddot\theta=0\ \Rightarrow\ \vec a=-r\Omega^2\,\ur$
+Q Equal magnitudes: $r\Omega^2=g_0\dfrac{R^2}{r^2}$. So $r$ is… ;; $\left(\dfrac{g_0R^2}{\Omega^2}\right)^{1/3}$ | $\left(\dfrac{g_0R^2}{\Omega^2}\right)^{1/2}$ | $\dfrac{g_0R^2}{\Omega^2}$ | $\left(\dfrac{\Omega^2}{g_0R^2}\right)^{1/3}$ ;; $r^3=\dfrac{g_0R^2}{\Omega^2}$. Units: $\dfrac{\text{m/s}^2\cdot\text{m}^2}{\text{s}^{-2}}=\text{m}^3$.
+X $r\cdot r^2=r^3$. | Take the cube root. | The fraction is upside down.
+D $r^3=\dfrac{g_0R^2}{\Omega^2}\ \Rightarrow\ r=\left(\dfrac{9.8(6.4\times10^6)^2}{(7.27\times10^{-5})^2}\right)^{1/3}=4.23\times10^7\ \text{m}$
+Q $r=42\,300$ km. The altitude above the ground is… ;; $42\,300-6400=35\,900$ km | $42\,300$ km | $42\,300+6400=48\,700$ km | $42\,300-2(6400)=29\,500$ km ;; $r$ is measured from the centre of the Earth. The usual value is 36 000 km.
+X This is the distance to the centre. | The satellite is above the ground, not below. | Remove one radius, not a diameter.
+D $z=r-R=42\,300-6400=35\,900\ \text{km}$
+
+# 3.62 | 2 | Round trip on a river
+S A rower goes from $A$ to $B$, at the distance $\ell$, then back to $A$. He rows at the constant speed $v$ relative to the water. The river flows from $A$ to $B$ at the speed $u<v$. His trainer walks along the bank at the constant speed $v$ relative to the ground, also from $A$ to $B$ and back. Who is back first at $A$?
+F =t 26.67*T;=x 1.5*min(t,6.667)-.5*max(0,t-6.667);=y min(t,10)-min(max(0,t-10),10);Z 7;r -2 -1.4 14 2.6 river;h -2 1.6 12 1.6;i boat {x} -.4 0 {1 if t<6.667 else -1};i person {y} 1.6 0 {1 if t<10 else -1};p A 0 -2.6;p B 10 -2.6;m 0 -2.6 10 -2.6 $\ell$;vg 10.6 .4 1.2 0 $\vec u$
+Q Fixed frame: the bank. Moving frame: the water. The speed of the boat relative to the bank is… ;; $v+u$ on the way out, $v-u$ on the way back | $v$ both ways | $v-u$ on the way out, $v+u$ on the way back | $v+u$ both ways ;; Composition of velocities on one axis: $V_a=V_r+V_e$, with $V_r=\pm v$ and $V_e=+u$.
+X This is his speed relative to the water. | The river flows from $A$ to $B$: it helps on the way out. | On the way back the current is against him.
+D On the axis $AB$: out $V_a=v+u$, back $V_a=-v+u$
+Q Total time of the rower? ;; $t_r=\dfrac\ell{v+u}+\dfrac\ell{v-u}=\dfrac{2\ell v}{v^2-u^2}$ | $t_r=\dfrac{2\ell}v$ | $t_r=\dfrac{2\ell}{v+u}$ | $t_r=\dfrac{2\ell u}{v^2-u^2}$ ;; The same denominator: $\dfrac{(v-u)+(v+u)}{(v+u)(v-u)}=\dfrac{2v}{v^2-u^2}$.
+X Gain and loss do not cancel. | The two ways have different speeds. | $(v-u)+(v+u)=2v$.
+D $t_r=\dfrac\ell{v+u}+\dfrac\ell{v-u}=\dfrac{2\ell v}{v^2-u^2}$
+Q Total time $t_e$ of the trainer? ;; $\dfrac{2\ell}v$ | $\dfrac\ell v$ | $\dfrac{2\ell v}{v^2-u^2}$ | $\dfrac{2\ell}{v-u}$ ;; He walks on the ground: the river does nothing to him.
+X He also comes back. | This is the rower. | He does not walk in the water.
+D $t_e=\dfrac{2\ell}v$
+Q Compare: $\dfrac{t_r}{t_e}$ is… ;; $\dfrac1{1-u^2/v^2}>1$: the trainer is first | $\dfrac1{1-u^2/v^2}>1$: the rower is first | $1$: they arrive together | $1-\dfrac{u^2}{v^2}<1$: the rower is first ;; $\dfrac{2\ell v}{v^2-u^2}\cdot\dfrac v{2\ell}=\dfrac{v^2}{v^2-u^2}$.
+X A longer time means that he arrives later. | Only without current. | The fraction is upside down.
+D $\dfrac{t_r}{t_e}=\dfrac{v^2}{v^2-u^2}=\dfrac1{1-u^2/v^2}>1$
+Q Why does the rower lose more than he gains? ;; He spends more time against the current than with it | He gets tired | The current is stronger on the way back | The way back is longer ;; The slow part lasts longer. If $u\to v$, the way back takes for ever.
+X His speed relative to the water is constant. | The current is the same. | The distance is $\ell$ both ways.
+D Limits: $u=0\Rightarrow t_r=t_e$. $u\to v\Rightarrow t_r\to\infty$
+
+# 3.63 | 2 | Lap of a velodrome
+S A velodrome has two straight parts of length $L=62$ m and two half circles of radius $R=20$ m. A cyclist starts from rest at $D$, the beginning of a straight part. His tangential acceleration $a_1$ is constant during the whole lap. He finishes the lap in 18.155 s. Find $a_1$ and his final speed.
+F =s 24.97*T*T;O .4;=x s if s<6.2 else (6.2+2*sin((s-6.2)/2) if s<12.483 else (18.683-s if s<18.683 else -2*sin((s-18.683)/2)));=y 0 if s<6.2 else (2-2*cos((s-6.2)/2) if s<12.483 else (4 if s<18.683 else 2+2*cos((s-18.683)/2)));Z 7;l 0 0 6.2 0;l 0 4 6.2 4;u -1.5708 1.5708 6.2+2*cos(t) , 2+2*sin(t);u 1.5708 4.7124 2*cos(t) , 2+2*sin(t);p D 0 0;p E 6.2 0;p M {x} {y};m 0 -1.2 6.2 -1.2 62 m;m 6.2 2 8.2 2 20 m
+Q During the first straight part, from rest. Speed at $E$, the end of it? ;; $\sqrt{2a_1L}$ | $a_1L$ | $\sqrt{a_1L}$ | $2a_1L$ ;; $v^2-0=2a_1L$.
+X Check the units: m²/s². | The factor 2 is missing. | The square root is missing.
+D On the straight part: $v_E^2=2a_1L\ \Rightarrow\ v_E=\sqrt{2a_1L}$
+Q In the bend, the acceleration is… ;; $\dfrac{dv}{dt}\,\uth-\dfrac{v^2}R\,\ur$ | $\dfrac{dv}{dt}\,\uth$ | $-\dfrac{v^2}R\,\ur$ | $\dfrac{dv}{dt}\,\ur$ ;; Circular motion that is not uniform: a tangential part and a centripetal part.
+X He turns: the centripetal part is missing. | He also speeds up. | The tangential part is along $\uth$.
+D In the bend: $\vec a=R\ddot\theta\,\uth-R\dot\theta^2\,\ur,\quad R\ddot\theta=\dfrac{dv}{dt}=a_1$
+Q Only the tangential part changes the speed, and it is $a_1$ everywhere. So the distance $s$ along the track is… ;; $s=\frac12a_1t^2$, on the bends too | $s=\frac12a_1t^2$ only on the straight parts | $s=a_1t$ | $s=\frac12\sqrt{a_1^2+\dfrac{v^4}{R^2}}\;t^2$ ;; $\dfrac{dv}{dt}=a_1$ and $v=\dfrac{ds}{dt}$. The shape of the track does not matter for $s(t)$.
+X The centripetal part only turns the velocity. | Integrate twice. | The full acceleration also turns the velocity.
+D $\dfrac{dv}{dt}=a_1,\ v=\dfrac{ds}{dt}\ \Rightarrow\ v=a_1t,\quad s=\tfrac12a_1t^2$
+Q Length of a lap? ;; $2L+2\pi R=250$ m | $2L+\pi R=187$ m | $2L+4R=204$ m | $2L=124$ m ;; $124+125.7$. So four laps are 1 km, the length of the real race.
+X Two half circles make a full circle: $2\pi R$. | The bends are arcs, not diameters. | The bends have been forgotten.
+D $s_D=2(L+\pi R)=2(62+62.8)=249.7\ \text{m}$
+Q So $a_1$ is… ;; $\dfrac{2(249.7)}{18.155^2}=1.515$ m/s² | $\dfrac{249.7}{18.155^2}=0.758$ m/s² | $\dfrac{249.7}{18.155}=13.8$ m/s² | $\dfrac{2(249.7)}{18.155}=27.5$ m/s² ;; $a_1=\dfrac{2s_D}{t^2}=\dfrac{4(L+\pi R)}{t^2}$.
+X The factor 2 is missing. | This is the average speed. | This is the final speed.
+D $a_1=\dfrac{2s_D}{t^2}=\dfrac{499.3}{329.6}=1.515\ \text{m/s}^2$
+Q His final speed in this model? ;; $a_1t=27.5$ m/s, or 99 km/h | $\dfrac{249.7}{18.155}=13.8$ m/s, or 50 km/h | $\sqrt{a_1s_D}=19.4$ m/s, or 70 km/h | $27.5$ km/h ;; The speed measured on a track is about 60 km/h. So the model is wrong: the real acceleration becomes smaller and smaller.
+X This is the average speed. | The factor 2 is missing under the root. | 27.5 is in m/s.
+D $v=a_1t=1.515(18.155)=27.5\ \text{m/s}=99\ \text{km/h}$: too large, so $a_1$ is not constant in reality.
+
+# 3.64 | 2 | Motion on an ellipse
+S A point $M$ moves on the ellipse $\left(\dfrac xa\right)^2+\left(\dfrac yb\right)^2=1$. Its coordinates are $x=\alpha\cos(\omega t+\varphi)$ and $y=\beta\sin(\omega t+\psi)$, where $\omega$ is a positive constant. At $t=0$ it is at $M_0(a,0)$. Find its velocity and its acceleration.
+F =h 50+360*T;Z -7;u 0 6.2832 5*cos(t) , 3*sin(t);vk -6 0 12.4 0 $x$;vk 0 -4 0 8.4 $y$;p O 0 0;p M₀ 5 0;p M {5*cd(h)} {3*sd(h)};l O M;n O M₀ $a$;t -.5 1.6 $b$;@3+ v {5*cd(h)} {3*sd(h)} {-2.2*sd(h)-.001} {1.32*cd(h)+.001} $\vec v$;@4+ va {5*cd(h)} {3*sd(h)} {-2.4*cd(h)-.001} {-1.44*sd(h)-.001} $\vec a$
+Q With $M_0(a,0)$ at $t=0$, the simplest choice is… ;; $\alpha=a,\ \varphi=0,\ \psi=0$ | $\alpha=b,\ \varphi=0,\ \psi=0$ | $\alpha=a,\ \varphi=\dfrac\pi2,\ \psi=\dfrac\pi2$ | $\alpha=a,\ \varphi=0,\ \psi=\dfrac\pi2$ ;; $x(0)=\alpha\cos\varphi=a$ and $y(0)=\beta\sin\psi=0$.
+X $x$ goes from $-a$ to $a$. | Then $x(0)=0$. | Then $y(0)=\beta$, not 0.
+D $x(0)=a,\ y(0)=0\ \Rightarrow\ \alpha=a,\ \varphi=0,\ \psi=0$
+Q The equation of the ellipse must hold at any time. So… ;; $\beta=b$ | $\beta=a$ | $\beta=\dfrac{b^2}a$ | $\beta=\sqrt{a^2-b^2}$ ;; $\cos^2\omega t+\dfrac{\beta^2}{b^2}\sin^2\omega t=1$ for all $t$ only if $\beta=b$.
+X Then the path would be a circle. | Put it in the equation: the sum is not 1. | This is the distance from the centre to a focus.
+D $\cos^2\omega t+\left(\dfrac\beta b\right)^2\sin^2\omega t=1\ \ \forall t\ \Rightarrow\ \beta=b$
+Q Velocity of $M$? ;; $-a\omega\sin\omega t\,\ux+b\omega\cos\omega t\,\uy$ | $a\omega\sin\omega t\,\ux+b\omega\cos\omega t\,\uy$ | $-a\sin\omega t\,\ux+b\cos\omega t\,\uy$ | $-a\omega\cos\omega t\,\ux-b\omega\sin\omega t\,\uy$ ;; $\ux$ and $\uy$ are fixed: differentiate each component.
+X $(\cos\omega t)'=-\omega\sin\omega t$. | The factor $\omega$ of the chain rule is missing. | The derivative of a cosine is a sine.
+D $\vec v=\dot x\,\ux+\dot y\,\uy=-a\omega\sin\omega t\,\ux+b\omega\cos\omega t\,\uy$
+Q Acceleration of $M$? ;; $-\omega^2\,\vv{OM}$ | $+\omega^2\,\vv{OM}$ | $-\omega\,\vv{OM}$ | $-\dfrac{v^2}a\,\vv{OM}$ ;; $\ddot x=-\omega^2x$ and $\ddot y=-\omega^2y$. It always points to the centre $O$ of the ellipse.
+X Two derivatives of a cosine give a minus sign. | $\omega$ appears twice. | Check the units.
+D $\ddot x=-\omega^2x,\ \ddot y=-\omega^2y\ \Rightarrow\ \vec a=-\omega^2\,\vv{OM}$
+Q Is $\omega t$ the polar angle $\theta=(\ux,\vv{OM})$? ;; No: $\tan\theta=\dfrac ba\tan\omega t$ | Yes, always | No: $\tan\theta=\dfrac ab\tan\omega t$ | No: $\theta=\dfrac ba\,\omega t$ ;; $\tan\theta=\dfrac yx=\dfrac{b\sin\omega t}{a\cos\omega t}$. They are equal only for a circle, $a=b$.
+X Only for a circle. | $\tan\theta=y/x$, not $x/y$. | The relation is between the tangents.
+D $\tan\theta=\dfrac yx=\dfrac ba\tan\omega t$
+
+# 3.65 | 3 | Uniform motion on a spiral
+S A point $M$ moves with the constant speed $v$ on the spiral of polar equation $r=a\theta$, where $a$ is a positive constant and $\theta$ increases. Find its velocity vector as a function of $\theta$.
+F =h 12.566*sqrt(max(T,.0004));=r .42*h;Z 7;O .3;d -5.6 0 6 0;u 0 12.566 .42*t*cos(t) , .42*t*sin(t);p O 0 0;p M {r*cos(h)} {r*sin(h)};l O M;?e 0 0 0 34 $\theta$;@1+ vo {r*cos(h)} {r*sin(h)} {1.5*cos(h)} {1.5*sin(h)} $\vec u_r$;@1+ vo {r*cos(h)} {r*sin(h)} {-1.5*sin(h)} {1.5*cos(h)} $\vec u_\theta$;@4+ v {r*cos(h)} {r*sin(h)} {2.4*(cos(h)-h*sin(h))/sqrt(1+h*h)} {2.4*(sin(h)+h*cos(h))/sqrt(1+h*h)} $\vec v$
+Q Velocity in polar coordinates? ;; $\dot r\,\ur+r\dot\theta\,\uth$ | $\dot r\,\ur+\dot\theta\,\uth$ | $r\dot\theta\,\uth$ | $\dot r\,\ur$ ;; $\vv{OM}=r\,\ur$ and $\dfrac{d\ur}{dt}=\dot\theta\,\uth$.
+X Check the units of the second term. | $r$ changes on a spiral. | $\theta$ changes too.
+D $\vv{OM}=r\,\ur\ \Rightarrow\ \vec v=\dot r\,\ur+r\dot\theta\,\uth$
+Q On this spiral, $\dot r$ is… ;; $a\dot\theta$ | $a$ | $a\theta$ | $0$ ;; $r=a\theta$ with $a$ constant.
+X This is $\dfrac{dr}{d\theta}$, not $\dfrac{dr}{dt}$. | This is $r$. | The distance to $O$ grows.
+D $r=a\theta\ \Rightarrow\ \dot r=a\dot\theta,\quad\vec v=a\dot\theta\,(\ur+\theta\,\uth)$
+Q The speed is the constant $v$. So $\dot\theta$ is… ;; $\dfrac v{a\sqrt{1+\theta^2}}$ | $\dfrac v{a(1+\theta)}$ | $\dfrac v{a\theta}$ | $\dfrac va$ ;; $v^2=a^2\dot\theta^2(1+\theta^2)$, and $\dot\theta>0$.
+X The two components are perpendicular: add the squares. | The radial component has been forgotten. | The angular velocity decreases when $M$ goes away.
+D $v^2=a^2\dot\theta^2(1+\theta^2),\ \dot\theta>0\ \Rightarrow\ \dot\theta=\dfrac v{a\sqrt{1+\theta^2}}$
+Q So the velocity vector is… ;; $\dfrac v{\sqrt{1+\theta^2}}\,(\ur+\theta\,\uth)$ | $\dfrac v{\sqrt{1+\theta^2}}\,(\theta\,\ur+\uth)$ | $v\,(\ur+\theta\,\uth)$ | $v\,\uth$ ;; Check: its magnitude is $v$, since $|\ur+\theta\,\uth|=\sqrt{1+\theta^2}$.
+X The two components have been exchanged. | Its magnitude is not $v$. | Only far from $O$, approximately.
+D $\vec v=\dfrac v{\sqrt{1+\theta^2}}\,(\ur+\theta\,\uth)$
+Q Far from $O$, when $\theta\gg1$, the velocity is almost… ;; Along $\uth$: the motion looks circular | Along $\ur$: it goes straight away | Zero | At 45° from $\ur$ ;; The component along $\ur$ is $\dfrac v{\sqrt{1+\theta^2}}\to0$.
+X This is at the start, when $\theta\approx0$. | The speed is constant. | This is for $\theta=1$ rad.
+D $\theta\to0$: $\vec v\to v\,\ur$. $\theta\to\infty$: $\vec v\to v\,\uth$
+
+# 3.66 | 3 | Circle on a sphere
+S On a sphere of centre $O$ and radius $R$, a point $M$ follows the curve $\theta=\theta_0$ of the spherical coordinates, at the constant speed $v$, starting at $\varphi=0$. $\theta$ is the angle between $Oz$ and $\vv{OM}$, and $\varphi$ turns around $Oz$. Find the position, the velocity and the acceleration of $M$.
+F =h 40+360*T;Z -8;3x 5;U 0 6.2832 4*cos(t) , 4*sin(t) , 0;U 0 6.2832 4*cos(t) , 0 , 4*sin(t);U 0 6.2832 0 , 4*cos(t) , 4*sin(t);3c 0 0 2.571 3.064 0 0 1 0 0;3p O 0 0 0;T M;3p M {3.064*cd(h)} {3.064*sd(h)} 2.571;3l O M;3d M 0 0 2.571;3e 0 0 0 1.3 0 0 1 {.766*cd(h)} {.766*sd(h)} .643 $\theta_0$;@4+ 3v {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*sd(h)} {1.8*cd(h)} 0 $\vec v$;@5+ 3va {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*cd(h)} {-1.8*sd(h)} 0 $\vec a$
+Q What is the curve $\theta=\theta_0$ on the sphere? ;; A horizontal circle of radius $R\sin\theta_0$ | A horizontal circle of radius $R\cos\theta_0$ | A vertical circle of radius $R$ | A horizontal circle of radius $R$ ;; $z=R\cos\theta_0$ is constant, and the distance to $Oz$ is $R\sin\theta_0$. On the Earth it is a parallel.
+X This is its height $z$. | This is $\varphi$ constant: a meridian. | Only at the equator, $\theta_0=90°$.
+D $z=R\cos\theta_0$ and $HM=R\sin\theta_0$ are constant: circle of axis $Oz$
+Q The speed on this circle is $v$. So $\dot\varphi$ is… ;; $\dfrac v{R\sin\theta_0}$ | $\dfrac vR$ | $vR\sin\theta_0$ | $\dfrac v{R\cos\theta_0}$ ;; Speed = radius of the circle × angular velocity.
+X The radius of the circle is not $R$. | Divide by the radius. | The radius of the circle is $R\sin\theta_0$.
+D $v=R\sin\theta_0\,\dot\varphi\ \Rightarrow\ \dot\varphi=\dfrac v{R\sin\theta_0}$
+Q With $\varphi(0)=0$, the coordinate $x$ of $M$ is… ;; $R\sin\theta_0\cos\dfrac{vt}{R\sin\theta_0}$ | $R\cos\theta_0\cos\dfrac{vt}{R\sin\theta_0}$ | $R\sin\theta_0\cos\dfrac{vt}R$ | $R\sin\theta_0\sin\dfrac{vt}{R\sin\theta_0}$ ;; $x=R\sin\theta_0\cos\varphi$, $y=R\sin\theta_0\sin\varphi$, $z=R\cos\theta_0$, with $\varphi=\dot\varphi\,t$.
+X The distance to the axis is $R\sin\theta_0$. | This uses the wrong radius for $\varphi$. | This is $y$.
+D $\varphi=\dfrac{vt}{R\sin\theta_0}:\quad x=R\sin\theta_0\cos\varphi,\ y=R\sin\theta_0\sin\varphi,\ z=R\cos\theta_0$
+Q Velocity vector? ;; $v\,\vec u_\varphi$ | $v\,\uth$ | $v\,\ur$ | $v\,\uz$ ;; It is tangent to the circle. $\vec u_\varphi$ is horizontal, and perpendicular to $\vv{OM}$.
+X $\uth$ is along the meridian. | $M$ stays on the sphere. | $z$ is constant.
+D $\vec v=R\sin\theta_0\,\dot\varphi\,\vec u_\varphi=v\,\vec u_\varphi$
+Q Acceleration? ;; $\dfrac{v^2}{R\sin\theta_0}$, horizontal, towards the axis $Oz$ | $\dfrac{v^2}R$, towards the centre $O$ of the sphere | $\dfrac{v^2}{R\sin\theta_0}$, towards $O$ | $0$, the speed is constant ;; Uniform circular motion: it points to the centre of the circle, which is on $Oz$, not at $O$.
+X The circle has the radius $R\sin\theta_0$ and its own centre. | Its direction is horizontal. | The direction of the velocity changes.
+D $\vec a=-\dfrac{v^2}{R\sin\theta_0}\,\vec e_\rho$, with $\vec e_\rho$ the horizontal unit vector from the axis to $M$ (cylindrical basis)
+
+# 3.67 | 3 | Path, hodograph and phase
+S In the plane $xOy$ a point $M$ has the constant acceleration $\vec a=a\,\uy$, with $a>0$. At $t=0$ it is at $O$ with the velocity $\vec v_0$, at the angle $\alpha$ below or above $\ux$: $(\ux,\vec v_0)=\alpha$. Find its path, its hodograph (the curve drawn by the end of $\vec v$ when its origin is fixed), and the curve $v_y(y)$.
+F =t 6*T;Z 6;O 0;vk -1 0 9.6 0 $x$;vk 0 -3.6 0 8 $y$;p O 0 0;T M;p M {1.3*t} {-2.2*t+.5*t*t};v {1.3*t} {-2.2*t+.5*t*t} 1.3 {-2.2+t} $\vec v$;@1+ va {1.3*t} {-2.2*t+.5*t*t} 0 1.4 $\vec a$;@3+ vk 12 0 3.4 0 $v_x$;@3+ vk 12 -2.8 0 7.4 $v_y$;@3+ d 13.3 -2.8 13.3 4.4;@3+ v 12 0 1.3 {-2.2+t+.001} $\vec v$;@3+ t 13.4 -3.5 hodograph
+Q Integrate $\vec a=a\,\uy$. The components of $\vec v$ are… ;; $v_x=v_0\cos\alpha$ and $v_y=at+v_0\sin\alpha$ | $v_x=at+v_0\cos\alpha$ and $v_y=v_0\sin\alpha$ | $v_x=v_0\cos\alpha$ and $v_y=at$ | $v_x=v_0\sin\alpha$ and $v_y=at+v_0\cos\alpha$ ;; The acceleration is along $\uy$ only.
+X $a_x=0$, not $a_y$. | The initial velocity along $\uy$ has been forgotten. | Sine and cosine have been exchanged.
+D $a_x=0,\ a_y=a\ \Rightarrow\ v_x=v_0\cos\alpha,\quad v_y=at+v_0\sin\alpha$
+Q The path of $M$ is… ;; The parabola $y=\dfrac{a\,x^2}{2v_0^2\cos^2\alpha}+x\tan\alpha$ | The parabola $y=\dfrac{a\,x^2}{2v_0^2}+x\tan\alpha$ | The straight line $y=x\tan\alpha$ | The parabola $x=\frac12a\,y^2$ ;; $x=v_0\cos\alpha\,t$ and $y=\frac12at^2+v_0\sin\alpha\,t$. Eliminate $t$.
+X $t=\dfrac x{v_0\cos\alpha}$: the cosine is squared too. | Without acceleration only. | $x$ is proportional to $t$, not to $t^2$.
+D $t=\dfrac x{v_0\cos\alpha}\ \Rightarrow\ y=\dfrac{a}{2v_0^2\cos^2\alpha}\,x^2+x\tan\alpha$
+Q The hodograph is the path of the point $N$ with $\vv{O'N}=\vec v$. Here it is… ;; The vertical line $v_x=v_0\cos\alpha$ | A parabola | A circle of radius $v_0$ | A single point ;; $v_x$ is constant and $v_y$ grows with time.
+X This is the path in the space of positions. | The speed is not constant. | This is for a uniform straight motion.
+D $v_x=v_0\cos\alpha$ (constant): the end of $\vec v$ moves on a line parallel to $\uy$, at the speed $a$
+Q $\vec a$ is tangent to… ;; The hodograph | The path | Both curves | Neither ;; $\vec a=\dfrac{d\vec v}{dt}$ is the velocity of the point that draws the hodograph, as $\vec v$ is tangent to the path.
+X $\vec v$ is tangent to the path. | Only if the motion is on a straight line. | The derivative of a vector is tangent to the curve that its end draws.
+D $\vec v=\dfrac{d\,\vv{OM}}{dt}$ is tangent to the path, $\vec a=\dfrac{d\vec v}{dt}$ is tangent to the hodograph.
+Q Phase curve on $Oy$: eliminate $t$ between $y$ and $v_y$. You get… ;; $y=\dfrac{v_y^2-v_0^2\sin^2\alpha}{2a}$ | $y=\dfrac{v_y-v_0\sin\alpha}a$ | $y=\dfrac{v_y^2}{2a}$ | $v_y^2+y^2=v_0^2\sin^2\alpha$ ;; This is $v_y^2-v_{0y}^2=2a\,y$: a parabola in the plane $(y,v_y)$.
+X This is the time $t$. | The initial velocity has been forgotten. | A circle: this is for an oscillation, with other units.
+D $t=\dfrac{v_y-v_0\sin\alpha}a\ \Rightarrow\ v_y^2-v_0^2\sin^2\alpha=2a\,y$
+
+# 3.68 | 3 | Parallax
+S Two observers at $O_1$ and $O_2$, with $\vv{O_1O_2}=a\,\uz$, look at the same point $M$, in the same vertical plane. They measure the angles $\theta_1$ and $\theta_2$ between $\uz$ and the direction of $M$. Find the distances $r_1=O_1M$ and $r_2=O_2M$. In a triangle, $\dfrac{\sin A}{BC}=\dfrac{\sin B}{CA}=\dfrac{\sin C}{AB}$.
+F =y 3.2+2.6*sin(6.2832*T);Z 6;p O₁ 0 0;p O₂ 0 3;p M 7 {y};l O₁ O₂;l O₁ M;l O₂ M;d O₂ 0 6.4;n O₁ O₂ ~$a$;n O₁ M $r_1$;n O₂ M $r_2$;?e 0 0 24.5 90 $\theta_1$;?e 0 3 1.6 90 $\theta_2$;vo -1.6 0 0 1.4 $\vec u_z$
+Q Angle of the triangle $O_1O_2M$ at $O_1$, and at $O_2$? ;; $\theta_1$ and $\pi-\theta_2$ | $\theta_1$ and $\theta_2$ | $\pi-\theta_1$ and $\theta_2$ | $\dfrac\pi2-\theta_1$ and $\dfrac\pi2-\theta_2$ ;; At $O_2$ the side $O_2O_1$ goes down, but $\theta_2$ is measured from the upward direction.
+X At $O_2$, the inside angle is measured from the downward direction. | The two points have been exchanged. | The angles are measured from $\uz$.
+D In the triangle: angle $\theta_1$ at $O_1$, $\pi-\theta_2$ at $O_2$
+Q So the angle at $M$ is… ;; $\theta_2-\theta_1$ | $\theta_1+\theta_2$ | $\pi-\theta_1-\theta_2$ | $\theta_1-\theta_2$ ;; The sum of the three angles is $\pi$. The upper observer sees $M$ lower, so $\theta_2>\theta_1$.
+X Use the inside angle $\pi-\theta_2$. | Same error. | An angle of a triangle is positive.
+D $\pi-\theta_1-(\pi-\theta_2)=\theta_2-\theta_1$
+Q The law of sines gives $r_1=$ … ;; $\dfrac{a\sin\theta_2}{\sin(\theta_2-\theta_1)}$ | $\dfrac{a\sin\theta_1}{\sin(\theta_2-\theta_1)}$ | $\dfrac{a\sin(\theta_2-\theta_1)}{\sin\theta_2}$ | $\dfrac a{\sin(\theta_2-\theta_1)}$ ;; $r_1=O_1M$ faces the angle at $O_2$, and $a$ faces the angle at $M$. $\sin(\pi-\theta_2)=\sin\theta_2$.
+X This is $r_2$, the side opposite to $O_1$. | The fraction is upside down. | The angle at $O_2$ has been forgotten.
+D $\dfrac{r_1}{\sin\theta_2}=\dfrac{r_2}{\sin\theta_1}=\dfrac a{\sin(\theta_2-\theta_1)}$
+Q $M$ is very far: $\theta_2=\theta_1+\varepsilon$, with $\varepsilon\ll1$ rad. Then $r_1\approx$ … ;; $\dfrac{a\sin\theta_1}\varepsilon$ | $a\,\varepsilon\sin\theta_1$ | $\dfrac a\varepsilon$ | $\dfrac{a\sin\theta_1}{\varepsilon^2}$ ;; $\sin\varepsilon\approx\varepsilon$ and $\sin\theta_2\approx\sin\theta_1$. A small angle means a large distance.
+X A small angle must give a large distance. | Only for $\theta_1=90°$. | Check the formula: $\varepsilon$ appears once.
+D $\varepsilon\ll1$: $r_1\approx\dfrac{a\sin\theta_1}\varepsilon$
+Q In astronomy this method gives the distance of near stars. Which base $a$ is used? ;; Two opposite positions of the Earth on its orbit | Two cities on the Earth | The two eyes of the astronomer | The Earth and the Moon ;; The base must be as large as possible, because $\varepsilon\approx\dfrac{a\sin\theta_1}{r_1}$. The two measurements are made six months apart.
+X The angle would be too small for a star. | Good for a few metres only. | Nobody measures from there, and the base would be 800 times smaller.
+D Base: the diameter of the Earth's orbit, two measurements six months apart
+
+# 3.69 | 4 | The quick detour
+S A walker on a straight road sees a scarecrow $B$ in a field, at the distance $d$ from the road. He leaves the road at $P$ and goes to $B$. His speed is $v_1$ on the road and $v_2<v_1$ in the field, both constant. He starts at $O$, with $OH=\ell_0$, where $H$ is the point of the road closest to $B$. Where must $P$ be to arrive as fast as possible?
+F =t 18.66*T;Z 6;t 3 4 field;l -1.2 0 11.8 0;p O 0 0;p H 10 0;p B 10 5;p P 7.113 0;d H B;l P B;n H B $d$;p M {min(t,7.113)+max(0,t-7.113)*.25} {max(0,t-7.113)*.433};m 0 -1.4 10 -1.4 $\ell_0$;m 7.113 -.7 10 -.7 $x$;v 0 0 2 0 $\vec v_1$;?v 7.113 0 .5 .866 $\vec v_2$
+Q For a given $P$, the fastest path is made of… ;; Two straight segments, $OP$ and $PB$ | An arc from $O$ to $B$ | One straight segment $OB$ | A segment and an arc ;; At constant speed, the shortest time between two points is on a straight line.
+X A curve is longer. | This does not use the road. | In the field too, the straight line is the shortest.
+D Constant speeds: $OP$ and $PB$ are straight, $t=\dfrac{OP}{v_1}+\dfrac{PB}{v_2}$
+Q With $x=PH$ as unknown, the total time is… ;; $t(x)=\dfrac{\ell_0-x}{v_1}+\dfrac{\sqrt{x^2+d^2}}{v_2}$ | $t(x)=\dfrac{\ell_0-x}{v_1}+\dfrac{x+d}{v_2}$ | $t(x)=\dfrac x{v_1}+\dfrac{\sqrt{x^2+d^2}}{v_2}$ | $t(x)=\dfrac{\ell_0-x+\sqrt{x^2+d^2}}{v_1+v_2}$ ;; $OP=\ell_0-x$ and $PB=\sqrt{x^2+d^2}$.
+X $PB$ is the hypotenuse. | $x$ is $PH$, not $OP$. | Each part has its own speed: times add, not speeds.
+D $t(x)=\dfrac{\ell_0-x}{v_1}+\dfrac{\sqrt{x^2+d^2}}{v_2}$
+Q Derivative $\dfrac{dt}{dx}$? ;; $-\dfrac1{v_1}+\dfrac x{v_2\sqrt{x^2+d^2}}$ | $-\dfrac1{v_1}+\dfrac1{2v_2\sqrt{x^2+d^2}}$ | $\dfrac1{v_1}+\dfrac x{v_2\sqrt{x^2+d^2}}$ | $-\dfrac1{v_1}+\dfrac{2x}{v_2\sqrt{x^2+d^2}}$ ;; $\dfrac{d}{dx}\sqrt{x^2+d^2}=\dfrac{2x}{2\sqrt{x^2+d^2}}$.
+X The derivative of $x^2$ has been forgotten. | The derivative of $\ell_0-x$ is $-1$. | The 2 cancels.
+D $\dfrac{dt}{dx}=-\dfrac1{v_1}+\dfrac x{v_2\sqrt{x^2+d^2}}$
+Q The minimum, $\dfrac{dt}{dx}=0$, gives $x=$ … ;; $\dfrac d{\sqrt{\dfrac{v_1^2}{v_2^2}-1}}$ | $\dfrac{d\,v_2}{v_1}$ | $\dfrac d{\sqrt{\dfrac{v_2^2}{v_1^2}-1}}$ | $d\,\sqrt{\dfrac{v_1^2}{v_2^2}-1}$ ;; $v_1x=v_2\sqrt{x^2+d^2}$. Square: $x^2(v_1^2-v_2^2)=v_2^2d^2$. It does not depend on $\ell_0$!
+X Square both sides carefully: $d$ is also under the root. | $v_2<v_1$: the root would be negative. | The fraction is upside down.
+D $v_1x=v_2\sqrt{x^2+d^2}\ \Rightarrow\ x=\dfrac{d\,v_2}{\sqrt{v_1^2-v_2^2}}$
+Q Example: $v_1=1.0$ m/s, $v_2=0.50$ m/s, $d=50$ m. $x$ is… ;; $\dfrac{50}{\sqrt{4-1}}=29$ m | $\dfrac{50}{4-1}=17$ m | $50\sqrt3=87$ m | $25$ m ;; $\dfrac{v_1}{v_2}=2$. For $\ell_0=100$ m the time is 187 s, against 200 s if he goes to $H$ first and 224 s straight from $O$.
+X The square root is missing. | Divide by $\sqrt3$. | Use the formula with the root.
+D $x=\dfrac{50}{\sqrt{2^2-1}}=28.9\ \text{m}$
+Q Check with a limit: when $v_2\to0$ (a field full of mud), $P$ goes to… ;; $H$: the shortest way in the field | $O$: straight to $B$ | Infinity | The middle of $OH$ ;; $x\to0$. When $v_2\to v_1$, $x$ becomes larger than $\ell_0$: he leaves the road at once.
+X This is for $v_2$ close to $v_1$. | $x\to0$ when $v_2\to0$. | The formula gives $x\to0$.
+D $v_2\to0\Rightarrow x\to0$. $x\ge\ell_0$: he goes straight from $O$ to $B$.
+
+# 3.70 | 4 | Lifeguard in a hurry
+S A lifeguard at $A$ on the beach must help a swimmer at $B$ in the sea. He runs at $v_1=2$ m/s on the sand and swims at $v_2=1$ m/s. He enters the water at $M$. $i_1$ and $i_2$ are the angles of $AM$ and $MB$ with the normal to the edge of the water. Which condition on $i_1$ and $i_2$ gives the shortest time?
+F =t 9.375*T;=a min(1,t/4.688);=b max(0,t-4.688)/4.687;Z 6;r -1 0 12.4 4 water;y -1 0 11.4 0 11.4 -5;t 1.4 3.2 sea;p A 0 -4;p B 10 3;p M 8.479 0;l A M;l M B;d 8.479 -3 8.479 3.4;e 8.479 0 205.3 270 $i_1$;e 8.479 0 63.1 90 $i_2$;i person {8.479*a+1.521*b} {-4+4*a+3*b}
+Q $AM$ is on the sand, $MB$ in the water. Total time? ;; $\dfrac{AM}{v_1}+\dfrac{MB}{v_2}$ | $\dfrac{AM+MB}{v_1+v_2}$ | $\dfrac{AM}{v_2}+\dfrac{MB}{v_1}$ | $\dfrac{AB}{v_1}$ ;; Two uniform motions, one after the other.
+X Times add, not speeds. | He runs on the sand, so with $v_1$. | He cannot run on the water.
+D $T=\dfrac{AM}{v_1}+\dfrac{MB}{v_2}$
+Q $M$ moves by $dx$ along the edge. With $AM=\sqrt{(x-x_A)^2+y_A^2}$, the change of $AM$ is… ;; $\sin i_1\,dx$ | $\cos i_1\,dx$ | $dx$ | $\tan i_1\,dx$ ;; $\dfrac{d(AM)}{dx}=\dfrac{x-x_A}{AM}=\sin i_1$, because $i_1$ is measured from the normal.
+X The angle is measured from the normal, not from the edge. | $AM$ is not along the edge. | Divide by $AM$, not by the distance to the edge.
+D $\dfrac{d(AM)}{dx}=\dfrac{x-x_A}{AM}=\sin i_1,\quad\dfrac{d(MB)}{dx}=-\dfrac{x_B-x}{MB}=-\sin i_2$
+Q The time is shortest when… ;; $\dfrac{\sin i_1}{v_1}=\dfrac{\sin i_2}{v_2}$ | $v_1\sin i_1=v_2\sin i_2$ | $i_1=i_2$ | $\dfrac{\cos i_1}{v_1}=\dfrac{\cos i_2}{v_2}$ ;; $\dfrac{dT}{dx}=\dfrac{\sin i_1}{v_1}-\dfrac{\sin i_2}{v_2}=0$.
+X The speeds divide. | This is the straight line $AB$. It is the shortest way, not the fastest. | The derivative gives sines.
+D $\dfrac{dT}{dx}=\dfrac{\sin i_1}{v_1}-\dfrac{\sin i_2}{v_2}=0$
+Q Compare with the straight line $AB$. The fastest path has… ;; More sand and less water | Less sand and more water | The same length | No water at all ;; $\sin i_1=2\sin i_2$, so $i_1>i_2$: he runs farther, because he runs faster than he swims.
+X He is slow in the water. | It is longer than $AB$, but faster. | $B$ is in the water.
+D $\sin i_1=2\sin i_2\ \Rightarrow\ i_1>i_2$
+Q Which other law has the same form? ;; The refraction of light: $n_1\sin i_1=n_2\sin i_2$ | The reflection of light: $i_1=i_2$ | The law of sines in a triangle | Newton's second law ;; $n=\dfrac cv$, so $\dfrac{\sin i_1}{v_1}=\dfrac{\sin i_2}{v_2}$. Light also takes a path of extreme time (Fermat).
+X In a reflection the light stays in the same medium. | There is no triangle here with these two angles. | There is no force here.
+D With $n=\dfrac cv$: $n_1\sin i_1=n_2\sin i_2$ (Snell–Descartes)
+
+# 3.71 | 4 | Doppler effect
+S A source $E$ moves with a constant velocity relative to an observer $O$. It sends short signals that travel at the speed $u$ in the frame of $O$. $v_r$ is the radial velocity of $E$, positive when it goes away from $O$. $E$ sends a signal at $t_1$, when $OE=r_1$, and the next one at $t_2$. Find the frequency received by $O$.
+F =t 9*T;Z 6;O .55;p O 0 0;p E {4+.45*t} 0;l -1 0 11 0;*8 a {4+.45*J} 0 {max(.001,min(t-J,4+.45*J))} 140 220;?v 6.23 0 2 0 $\vec v$
+Q When does $O$ receive the first signal? ;; $t_1'=t_1+\dfrac{r_1}u$ | $t_1'=t_1$ | $t_1'=t_1+\dfrac{r_1}{u+v_r}$ | $t_1'=\dfrac{r_1}u$ ;; The signal travels over $r_1$ at the speed $u$ in the frame of $O$.
+X The signal needs some time. | Its speed does not depend on the speed of the source. | It leaves at $t_1$, not at 0.
+D $t_1'=t_1+\dfrac{r_1}u$
+Q The second signal leaves at $t_2=t_1+T$, from the distance… ;; $r_2=r_1+v_rT$ | $r_2=r_1$ | $r_2=r_1+uT$ | $r_2=r_1-v_rT$ ;; $E$ goes away during $T$.
+X The source has moved. | $u$ is the speed of the signal, not of the source. | $v_r$ is positive when the source goes away.
+D $r_2=r_1+v_rT,\quad t_2'=t_2+\dfrac{r_2}u$
+Q So $O$ receives the signals with the period… ;; $T'=\left(1+\dfrac{v_r}u\right)T$ | $T'=T$ | $T'=\left(1-\dfrac{v_r}u\right)T$ | $T'=\dfrac T{1+\dfrac{v_r}u}$ ;; $T'=t_2'-t_1'=T+\dfrac{r_2-r_1}u$.
+X The second signal has a longer way. | The way of the second signal is longer, not shorter. | The factor multiplies the period.
+D $T'=t_2'-t_1'=T+\dfrac{v_rT}u=\left(1+\dfrac{v_r}u\right)T$
+Q And the frequency is $f'=\dfrac f{1+v_r/u}$. When the source comes closer… ;; $v_r<0$ and $f'>f$: a higher sound | $v_r<0$ and $f'<f$: a lower sound | $v_r>0$ and $f'>f$: a higher sound | $f'=f$ ;; This is the siren of an ambulance: high when it comes, low when it goes.
+X The denominator is smaller than 1. | $v_r$ is positive when it goes away. | Only if the source does not move along $OE$.
+D $f'=\dfrac1{T'}=\dfrac f{1+v_r/u}$: closer $\Rightarrow f'>f$, away $\Rightarrow f'<f$
+Q A spacecraft comes straight to the Moon at $v\ll c$. It sends a radio signal $f=3.0$ GHz and receives the echo. After the two ways, the frequency is about… ;; $f\left(1+\dfrac{2v}c\right)$ | $f\left(1+\dfrac vc\right)$ | $f\left(1-\dfrac{2v}c\right)$ | $f$ ;; The Moon receives $\dfrac f{1-v/c}$ and sends it back, then the spacecraft comes to meet the echo: a second factor. To first order in $\dfrac vc$, twice the effect.
+X This is one way only. | It comes closer: the frequency rises. | The spacecraft moves.
+D $f''=\dfrac f{(1-v/c)^2}\approx f\left(1+\dfrac{2v}c\right)$, to first order in $\dfrac vc$
+Q The echo is shifted by $\delta f=20$ kHz. With $c=3.0\times10^8$ m/s, the speed of the spacecraft is… ;; $\dfrac c2\dfrac{\delta f}f=1000$ m/s | $c\dfrac{\delta f}f=2000$ m/s | $\dfrac c2\dfrac{\delta f}f=1000$ km/s | $\dfrac{\delta f}f=6.7\times10^{-6}$ m/s ;; 1 km/s, or 3600 km/h. Check: $\dfrac vc=3.3\times10^{-6}\ll1$, so the approximation is excellent.
+X The signal goes and comes back. | $c$ is in m/s. | Multiply by $\frac c2$.
+D $v=\dfrac c2\dfrac{\delta f}f=\dfrac{3.0\times10^8}2\cdot\dfrac{2.0\times10^4}{3.0\times10^9}=1000\ \text{m/s}$
+
+# 3.72 | 5 | Velocity given in a mixed basis
+S A point $M$ of the plane $xOy$ has the velocity $\vec v=v_0(\ux+\uth)$, where $\uth$ belongs to the polar basis of $M$ and $v_0$ is a constant. Find its path and its hodograph.
+F =w 3.4*(2*T-1)*3;=q log(w+sqrt(w*w+1))/3;=x 2*(exp(q)-exp(-q));=y (x*x-4)/4;=h at(y,x);Z 7;O .62;vk -6 0 12.6 0 $x$;vk 0 -2 0 8.4 $y$;p O 0 0;T M;p M {x} {y};d O M;?vo {x} {y} 1.5 0 $\vec u_x$;?vo {x} {y} {-1.5*sd(h)} {1.5*cd(h)} ~$\vec u_\theta$;?v {x} {y} {1.5-1.5*sd(h)} {1.5*cd(h)} $\vec v$;@4+ vk 9 2 5 0 $v_x$;@4+ vk 9 -.6 0 5.6 $v_y$;@4+ C 11 2 2;@4+ v 9 2 {2-2*sd(h)+.001} {2*cd(h)+.001} $\vec v$
+Q First write everything in one basis. $\ux$ in the polar basis is… ;; $\cos\theta\,\ur-\sin\theta\,\uth$ | $\cos\theta\,\ur+\sin\theta\,\uth$ | $\sin\theta\,\ur+\cos\theta\,\uth$ | $\ur$ ;; Project $\ux$ on $\ur$ and on $\uth$. Check with $\theta=\dfrac\pi2$: $\ux=-\uth$.
+X At $\theta=\frac\pi2$, $\uth=-\ux$: the sign is wrong. | This is $\uy$. | Only for $\theta=0$.
+D $\ux=\cos\theta\,\ur-\sin\theta\,\uth\ \Rightarrow\ \vec v=v_0\left[\cos\theta\,\ur+(1-\sin\theta)\,\uth\right]$
+Q Compare with $\vec v=\dot r\,\ur+r\dot\theta\,\uth$. Eliminating the time: ;; $\dfrac{dr}r=\dfrac{\cos\theta}{1-\sin\theta}\,d\theta$ | $\dfrac{dr}r=\dfrac{1-\sin\theta}{\cos\theta}\,d\theta$ | $dr=\dfrac{\cos\theta}{1-\sin\theta}\,d\theta$ | $\dfrac{dr}r=\cos\theta(1-\sin\theta)\,d\theta$ ;; Divide $\dot r=v_0\cos\theta$ by $r\dot\theta=v_0(1-\sin\theta)$.
+X The fraction is upside down. | $r$ has been lost. | Divide, do not multiply.
+D $\dfrac{\dot r}{r\dot\theta}=\dfrac{dr}{r\,d\theta}=\dfrac{\cos\theta}{1-\sin\theta}$
+Q Integrate: the right side is $-d\ln(1-\sin\theta)$. The polar equation is… ;; $r=\dfrac\rho{1-\sin\theta}$, with $\rho$ constant | $r=\rho(1-\sin\theta)$ | $r=\rho\ln(1-\sin\theta)$ | $r=\dfrac\rho{1+\cos\theta}$ ;; $\ln r=-\ln(1-\sin\theta)+$ constant. $\rho$ is fixed by the initial position.
+X The minus sign in front of the logarithm gives a fraction. | Take the exponential of both sides. | The sine comes from the integration.
+D $\ln r=-\ln(1-\sin\theta)+\text{const}\ \Rightarrow\ r=\dfrac\rho{1-\sin\theta}$
+Q In Cartesian coordinates, with $r-r\sin\theta=\rho$ and $y=r\sin\theta$, the path is… ;; The parabola $y=\dfrac{x^2-\rho^2}{2\rho}$ | The circle $x^2+y^2=\rho^2$ | The parabola $y=\dfrac{x^2}{2\rho}+\rho$ | The line $y=x-\rho$ ;; $r=\rho+y$. Square: $x^2+y^2=(\rho+y)^2$. The axis is $Oy$, and $O$ is the focus.
+X $r$ is not constant. | Expand $(\rho+y)^2$ and check the constant. | $r^2=x^2+y^2$ gives a curve.
+D $r=\rho+y\ \Rightarrow\ x^2+y^2=(\rho+y)^2\ \Rightarrow\ y=\dfrac{x^2-\rho^2}{2\rho}$
+Q Hodograph: $v_x=v_0(1-\sin\theta)$ and $v_y=v_0\cos\theta$. Eliminate $\theta$: ;; The circle $(v_x-v_0)^2+v_y^2=v_0^2$ | The circle $v_x^2+v_y^2=v_0^2$ | The line $v_x=v_0$ | The parabola $v_y=v_x^2$ ;; $\cos^2\theta+\sin^2\theta=1$. Centre $(v_0,0)$, radius $v_0$.
+X The speed is not constant. | $v_x$ changes with $\theta$. | Use $\cos^2+\sin^2=1$.
+D $(v_x-v_0)^2+v_y^2=v_0^2\sin^2\theta+v_0^2\cos^2\theta=v_0^2$
+Q $\vec v$ is the sum of two vectors of the same length $v_0$. So its angle $\varphi$ with $\ux$ is… ;; $\varphi=\dfrac\theta2+\dfrac\pi4$ | $\varphi=\theta+\dfrac\pi2$ | $\varphi=\dfrac\theta2$ | $\varphi=\theta$ ;; $\uth$ makes the angle $\theta+\dfrac\pi2$ with $\ux$, and the sum of two equal lengths is on the bisector.
+X This is the direction of $\uth$. | $\uth$ is at $\theta+\frac\pi2$, not at $\theta$. | This is the direction of $\ur$.
+D $\vec v$ on the bisector of $(\ux,\uth)$: $\varphi=\dfrac12\left(\theta+\dfrac\pi2\right)$, and $v=2v_0\cos\varphi$
+
+# 3.73 | 5 | Sliding bar in space
+S A bar $AB$ of length $2b$ moves so that $A$ stays on the half-axis $Oz$ ($z\ge0$) and $B$ describes the half circle of centre $I(0,b,0)$ and radius $b$ in the plane $xOy$ ($x\ge0$), at the constant angular velocity $\omega$. At $t=0$, $B$ is at $O$. $r$ and $\theta$ are the polar coordinates of $B$, with $\theta=(\ux,\vv{OB})$. Find the motion of the midpoint $J$ of the bar.
+F =h 90*T;Z 6;O .4;3x 5.6;3p O 0 0 0;3p I 0 2.4 0;U -1.5708 1.5708 2.4*cos(t) , 2.4+2.4*sin(t) , 0;3p A 0 0 {4.8*cd(h)};3p B {4.8*sd(h)*cd(h)} {4.8*sd(h)*sd(h)} 0;3b A B;3d O B;3d I B;T J;3p J {2.4*sd(h)*cd(h)} {2.4*sd(h)*sd(h)} {2.4*cd(h)};?3e 0 0 0 1.1 1 0 0 .809 .588 0 $\theta$;@6+ 3v {2.4*sd(h)*cd(h)} {2.4*sd(h)*sd(h)} {2.4*cd(h)} {1.7*cd(2*h)+.001} {1.7*sd(2*h)+.001} {-1.7*sd(h)} $\vec v$
+Q $B$ goes over half a circle. The motion lasts… ;; $T=\dfrac\pi\omega$ | $T=\dfrac{2\pi}\omega$ | $T=\dfrac\pi{2\omega}$ | $T=\dfrac{\pi b}\omega$ ;; The radius $IB$ turns by $\pi$ at the angular velocity $\omega$.
+X This is a full circle. | This is a quarter of a circle. | Check the units: an angle divided by $\omega$.
+D $IB$ turns by $\pi$: $T=\dfrac\pi\omega$
+Q $\varphi=(\vv{IO},\vv{IB})=\omega t$ is the angle at the centre. $\theta$ is measured from the tangent at $O$. So… ;; $\theta=\dfrac{\omega t}2$ | $\theta=\omega t$ | $\theta=\dfrac\pi2-\omega t$ | $\theta=2\omega t$ ;; The angle between a tangent and a chord is half of the angle at the centre. At the end, $\theta=\dfrac\pi2$.
+X At the end $\theta$ would be $\pi$, but $B$ is then on $Oy$. | At $t=0$, $\theta=0$. | Half, not twice.
+D $\varphi=\omega t$, and $\theta=\dfrac\varphi2=\dfrac{\omega t}2$
+Q In the triangle $OIB$, with $IO=IB=b$, the distance $r=OB$ is… ;; $2b\sin\dfrac{\omega t}2$ | $2b\cos\dfrac{\omega t}2$ | $b\sin\omega t$ | $2b\sin\omega t$ ;; An isosceles triangle with the angle $\omega t$ at the top. At the end, $r=2b$: the diameter.
+X At $t=0$, $r=0$. | At the end this gives 0. | At the end this gives 0 too.
+D $r=2b\sin\dfrac{\omega t}2$
+Q Angle $\alpha=(\vv{AO},\vv{AB})$ between the vertical and the bar? ;; $\alpha=\dfrac{\omega t}2$: the bar goes from vertical to horizontal | $\alpha=\omega t$ | $\alpha=\dfrac\pi2-\dfrac{\omega t}2$ | $\alpha$ is constant ;; The triangle $AOB$ has a right angle at $O$: $\sin\alpha=\dfrac{OB}{AB}=\dfrac r{2b}$.
+X $\sin\alpha=\frac r{2b}=\sin\frac{\omega t}2$. | At $t=0$ the bar is vertical: $\alpha=0$. | $B$ goes away from $O$.
+D $\sin\alpha=\dfrac r{2b}=\sin\dfrac{\omega t}2\ \Rightarrow\ \alpha=\dfrac{\omega t}2$
+Q Coordinates of the midpoint $J$? ;; $\left(\dfrac b2\sin\omega t,\ b\sin^2\dfrac{\omega t}2,\ b\cos\dfrac{\omega t}2\right)$ | $\left(b\sin\omega t,\ 2b\sin^2\dfrac{\omega t}2,\ 2b\cos\dfrac{\omega t}2\right)$ | $\left(\dfrac b2\cos\omega t,\ b\sin^2\dfrac{\omega t}2,\ b\sin\dfrac{\omega t}2\right)$ | $\left(\dfrac b2\sin\omega t,\ b\sin^2\dfrac{\omega t}2,\ b\right)$ ;; Half of $\vv{OA}+\vv{OB}$, with $x_B=r\cos\theta$, $y_B=r\sin\theta$, $z_A=2b\cos\alpha$, and $2\sin\cos=\sin$ of the double angle.
+X The midpoint has half of these coordinates. | At $t=0$, $J$ is on $Oz$ at the height $b$. | $A$ goes down.
+D $\vv{OJ}=\tfrac12(\vv{OA}+\vv{OB}):\ X=\tfrac b2\sin\omega t,\ Y=b\sin^2\tfrac{\omega t}2,\ Z=b\cos\tfrac{\omega t}2$
+Q Speed of $J$? ;; $\dfrac{b\omega}2\sqrt{1+\sin^2\dfrac{\omega t}2}$ | $\dfrac{b\omega}2$ | $b\omega\sqrt{1+\sin^2\dfrac{\omega t}2}$ | $\dfrac{b\omega}2\left(1+\sin\dfrac{\omega t}2\right)$ ;; $\dot X=\frac{b\omega}2\cos\omega t$, $\dot Y=\frac{b\omega}2\sin\omega t$, $\dot Z=-\frac{b\omega}2\sin\frac{\omega t}2$.
+X $\dot Z$ has been forgotten. | The common factor is $\frac{b\omega}2$. | Add the squares, not the components.
+D $\vec v=\dfrac{b\omega}2\left(\cos\omega t\,\ux+\sin\omega t\,\uy-\sin\tfrac{\omega t}2\,\uz\right),\quad v=\dfrac{b\omega}2\sqrt{1+\sin^2\tfrac{\omega t}2}$
+Q Magnitude of the acceleration? ;; $\dfrac{b\omega^2}2\sqrt{1+\dfrac14\cos^2\dfrac{\omega t}2}$ | $\dfrac{b\omega^2}2\sqrt{1+\cos^2\dfrac{\omega t}2}$ | $\dfrac{b\omega^2}2$ | $\dfrac{b\omega}2\sqrt{1+\dfrac14\cos^2\dfrac{\omega t}2}$ ;; $\ddot Z=-\dfrac{b\omega^2}4\cos\dfrac{\omega t}2$: the chain rule gives a second factor $\dfrac12$.
+X The factor $\frac12$ of $\frac{\omega t}2$ appears twice in $\ddot Z$. | $\ddot Z$ has been forgotten. | Check the units: $\omega$ must be squared.
+D $\vec a=\dfrac{b\omega^2}2\left(-\sin\omega t\,\ux+\cos\omega t\,\uy-\tfrac12\cos\tfrac{\omega t}2\,\uz\right)$
