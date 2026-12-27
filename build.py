@@ -24,12 +24,13 @@ ENV = {k: getattr(math, k) for k in ("sin", "cos", "exp", "log", "sqrt", "hypot"
 ENV |= dict(abs=abs, min=min, max=max, dog=dog, cd=lambda a: math.cos(math.radians(a)), sd=lambda a: math.sin(math.radians(a)),
             at=lambda y, x: math.degrees(math.atan2(y, x)), acosd=lambda x: math.degrees(math.acos(x)))
 FRAMES = 48
+STAGE = r"(?:@[\d+.]+ )?"  # "@2 " from question 2, "@2+ " once it is answered, "@2..4 " until question 4 is answered
 
 
 def animate(src):
     """Return the figure with moving numbers written #0, #1..., their values over time, the duration, and the fraction at which the figure is the one of the statement."""
-    # "*8 command" repeats a command with J = 0 to 7
-    src = re.sub(r"(?<![^;])\*(\d+) ([^;]*)", lambda m: ";".join(re.sub(r"\bJ\b", str(j), m[2]) for j in range(int(m[1]))), src)
+    # "*8 command" repeats a command with J = 0 to 7; a stage "@2 " in front stays in front of each copy
+    src = re.sub(rf"(?<![^;])({STAGE})\*(\d+) ([^;]*)", lambda m: ";".join(m[1] + re.sub(r"\bJ\b", str(j), m[3]) for j in range(int(m[2]))), src)
     parts = src.split(";")
     defs = [c[1:].split(" ", 1) for c in parts if c[0] == "="]
     dur = next((float(c[2:]) for c in parts if c.startswith("Z ")), 0)
@@ -46,11 +47,11 @@ def animate(src):
         frames.append(figure(now, env))
 
     def trail(m):  # "T name 2": path of the second point or object of that name
-        nth = int(m[2] or 1) - 1
-        found = [re.findall(rf"(?:^|;)(3?)[pi] {re.escape(m[1])} ([^;]*)", f)[nth] for f in frames]
+        nth = int(m[3] or 1) - 1
+        found = [re.findall(rf"(?:^|;){STAGE}(3?)[pi] {re.escape(m[2])} ([^;]*)", f)[nth] for f in frames]
         dim = 3 if found[0][0] else 2
-        return found[0][0] + "j " + numbers([float(v) for v in f[1].split(" ")[:dim]] for f in found)
-    names = {m[0]: trail(m) for m in re.finditer(r"(?<![^;])T (\S+?)(?: (\d))?(?=;|$)", body)}
+        return m[1] + found[0][0] + "j " + numbers([float(v) for v in f[1].split(" ")[:dim]] for f in found)
+    names = {m[0]: trail(m) for m in re.finditer(rf"(?<![^;])({STAGE})T (\S+?)(?: (\d))?(?=;|$)", body)}
     frames = [re.split("([; ])", ";".join(names.get(c, c) for c in f.split(";"))) for f in frames]
     assert len({len(f) for f in frames}) == 1
     out, tracks, seen = [], [], {}
@@ -82,12 +83,13 @@ def figure(src, env):
         return src
     out = []
     for cmd in src.split(";"):
-        k, *a = cmd.split(" ")
+        stage = re.match(STAGE, cmd)[0]
+        k, *a = cmd[len(stage):].split(" ")
         kind, _, rider = k.partition(":")
         if kind not in ("u", "U", "q", "Q", "Y"):
             out.append(cmd)
             continue
-        d, ex = "3" if kind in "UQ" else "", " ".join(a[2:]).split(" , ")
+        d, ex = stage + ("3" if kind in "UQ" else ""), " ".join(a[2:]).split(" , ")
         out.append(f"{d}{dict(u='s', q='j', y='y')[kind.lower()]} {numbers(sample(a[0], a[1], ex))}")
         if kind in "qQ":  # a ball, or the object named after the colon, runs along the curve
             now = float(a[0]) + (float(a[1]) - float(a[0])) * env["T"]
@@ -108,7 +110,9 @@ def parse(path):
         need(line.count("$") % 2 == 0, "odd number of $")
         if tag == "@":
             short, title, intro = body.split(" | ")
-            chapter = dict(short=short, title=title, intro=intro, ex=[])
+            chapter = dict(short=short, title=title, n=[intro], ex=[])
+        elif tag == "N":
+            chapter["n"].append(body)
         elif tag == "#":
             id_, stars, title = body.split(" | ")
             need(1 <= int(stars) <= 5, "stars must be 1 to 5")
@@ -128,11 +132,19 @@ def parse(path):
             need(len(opts) == 4, f"{len(opts)} options instead of 4")
             need(len(set(opts)) == 4, "two identical options")
             ex["q"].append(dict(t=parts[0], o=opts, w=parts[2]))
+        elif tag == "X":
+            ex["q"][-1]["x"] = [x.strip() for x in body.split(" | ")]
+            need(len(ex["q"][-1]["x"]) == 3, "X needs one remark for each of the 3 wrong options")
+        elif tag == "D":
+            ex["q"][-1].setdefault("d", []).append(body)
         else:
             need(False, "unknown line type")
     for e in chapter["ex"]:
         if not e["s"] or not e.get("f") or len(e["q"]) < 3:
             sys.exit(f"{path.name}: {e['id']} needs a statement, a figure and at least 3 steps")
+        late = [m for m in re.findall(r"@(\d+)|\.\.(\d+)", e["f"]) if not 1 <= int(m[0] or m[1]) <= len(e["q"])]
+        if late:
+            sys.exit(f"{path.name}: the figure of {e['id']} names a question that does not exist: {late}")
     return chapter
 
 
@@ -154,7 +166,8 @@ def main():
         b = base64.b64encode((v / f"fonts/LM-{n}.woff").read_bytes()).decode()
         css += f"@font-face{{font-family:LM;font-style:{style};font-weight:{weight};src:url(data:font/woff;base64,{b}) format('woff')}}"
     page = (ROOT / "src/app.html").read_text(encoding="utf-8")
-    page = page.replace("/*FIGURE*/", (ROOT / "src/figure.js").read_text(encoding="utf-8"))
+    for name in ("figure", "fun"):
+        page = page.replace(f"/*{name.upper()}*/", (ROOT / f"src/{name}.js").read_text(encoding="utf-8"))
     for key, val in {
         "/*KATEX_CSS*/": css,
         "/*KATEX_JS*/": (v / "katex.min.js").read_text().replace("</script", "<\\/script"),

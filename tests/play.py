@@ -5,7 +5,7 @@ url = (pathlib.Path(__file__).parent.parent / "index.html").as_uri()
 fail = False
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
-    for w, h in ((1366, 700), (375, 740)):
+    for w, h in ((1366, 700), (820, 1180), (375, 740)):
         pg = b.new_page(viewport=dict(width=w, height=h))
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -18,23 +18,30 @@ with sync_playwright() as p:
           if(lv.some((s,i)=>i&&s<lv[i-1]))out.push('order is not easy to hard');
           if(new Set(store.order).size!==ALL.length)out.push('order misses exercises');
           for(const e of ALL){
-            start(e);if(run.fig.is3){run.fig.turn(300,-900);run.fig.turn(400,900)}
+            start(e);const seen=new Set();if(run.fig.is3){run.fig.turn(300,-900);run.fig.turn(400,900)}
             for(const T of [0,.13,.5,.77,1,-1]){
               const t0=performance.now();T<0?run.fig.original():run.fig.draw(T);slow=Math.max(slow,performance.now()-t0);
               const f=run.fig.el.innerHTML;if(/NaN|undefined|Infinity|#\\d/.test(f.replace(/#[0-9a-f]{3,8}(?=")/gi,'')))out.push(e.id+' figure value at '+T);
               const R=run.fig.el.getBoundingClientRect();for(const b of run.fig.el.querySelectorAll('b')){const r=b.getBoundingClientRect();if(r.width&&(r.left<R.left-9||r.right>R.right+9||r.top<R.top-9||r.bottom>R.bottom+9))out.push(e.id+' label outside: '+b.textContent.slice(0,20)+' '+T)}
             }
             for(let i=0;i<e.q.length;i++){
-              const tiles=$('.tile'),at=e.id+' step '+(i+1);
+              const tiles=$('.tile'),at=e.id+' step '+(i+1),fig=()=>{const f=run.fig.el.innerHTML;if(/NaN|undefined|Infinity/.test(f))out.push(at+' figure stage');return f};
+              seen.add(fig());
               if($('.katex-error').length)out.push(at+' math');
               if(document.documentElement.scrollWidth>innerWidth)out.push(at+' page overflow');
               tiles.forEach(t=>{const s=t.lastChild;if(s.scrollWidth>s.clientWidth+2)out.push(at+' wide option '+(s.scrollWidth-s.clientWidth))});
               if(new Set(tiles.map(t=>t.lastChild.textContent)).size<4)out.push(at+' same options');
-              tiles[0].click();
+              const wrong=run.ord[i].indexOf(1+i%3);tiles[i%2?wrong:run.ord[i].indexOf(0)].click();seen.add(fig());
+              if(i%2&&e.q[i].x&&!$('.mine').length)out.push(at+' no remark on the wrong choice');
+              if(e.q[i].d&&!$('.box .lines').length)out.push(at+' no written lines');
               if($('.tile.right').length!==1||$('.box .katex-error').length)out.push(at+' answer');
               if(i+1<e.q.length)$('.next')[0].click();
             }
             if(run.res.length!==e.q.length)out.push(e.id+' did not finish');
+            if(/@/.test(e.f)&&seen.size<3)out.push(e.id+' the figure does not grow with the steps');
+            // back to the first step: same choice, same figure as when it was answered
+            while(run.i)$('.back1')[0].click();
+            if($('.tile.right').length!==1||!$('.next').length)out.push(e.id+' previous step');
           }
           out.slow=slow;return [out,slow]}""")
         bad, slow = bad
@@ -63,14 +70,22 @@ with sync_playwright() as p:
         if n: bad.append('labels of the original figure stay while moving')
         pg.evaluate("store.done={}"); was = pg.evaluate("run.ex.id"); pg.click(".skip")
         if pg.evaluate("run.ex.id") == was: bad.append("skip")
+        # another random exercise, the chooser, doing an exercise again without points
+        drawn = set()
+        for n in range(6): pg.click(".again"); drawn.add(pg.evaluate("run.ex.id"))
+        if len(drawn) < 3: bad.append("random exercise")
+        pg.get_by_role("button", name="Exercises").click(); pg.fill("dialog input", "slotted bar"); pg.locator("dialog .row").first.click()
+        if pg.evaluate("run.ex.id") != "R23" or pg.locator("dialog").count(): bad.append("chooser")
+        pg.evaluate("()=>{store.done.R23=3;start(BY.R23)}"); pts = pg.evaluate("store.pts"); pg.locator(".tile").nth(pg.evaluate("run.ord[0].indexOf(0)")).click()
+        if pg.evaluate("store.pts") != pts: bad.append("points twice for the same exercise")
         # filter, end of a selection, play again, reset
         pg.evaluate("()=>{store.done={};store.pts=0;store.order=queue();save();load()}")
         ids = lambda: pg.evaluate("[run.ex.ch,run.ex.stars]")
-        pg.click(".filter"); pg.get_by_role("button", name="Relative motion").click(); pg.locator(".chipb", has_text="(*)").first.click()
+        pg.click(".pick"); pg.get_by_role("button", name="Relative motion").click(); pg.locator(".chipb", has_text="(*)").first.click()
         pg.locator("dialog .next").click(); pg.wait_for_selector("dialog", state="detached")
         for n in range(2):
             if ids() != [2, 1]: bad.append(f"filter shows {ids()}")
-            while not pg.locator(".box").count() or "Exercise finished" not in pg.inner_text(".box"):
+            while not pg.locator(".prize").count():
                 pg.locator(".tile").first.click()
                 if pg.inner_text(".next") == "Next step": pg.click(".next")
             pg.click(".next")
@@ -80,11 +95,11 @@ with sync_playwright() as p:
         pg.screenshot(path=f"/tmp/end{w}.png")
         pg.get_by_role("button", name="Play this selection again").click()
         if ids() != [2, 1] or pg.evaluate("Object.keys(store.done).length"): bad.append("play again")
-        pg.click(".filter"); pg.screenshot(path=f"/tmp/filter{w}.png")
+        pg.click(".pick"); pg.screenshot(path=f"/tmp/filter{w}.png")
         if pg.evaluate("document.documentElement.scrollWidth>innerWidth"): bad.append("filter overflow")
         pg.get_by_role("button", name="Reset progress").click(); pg.screenshot(path=f"/tmp/reset{w}.png"); pg.get_by_role("button", name="Yes, erase").click(); pg.wait_for_selector("dialog", state="detached")
         if pg.evaluate("store.pts||Object.keys(store.done).length") or pg.locator("dialog").count() or pg.locator(".tile").count() != 4: bad.append("reset")
-        pg.click(".filter"); [pg.locator(".chipb", has_text="All").nth(k).click() for k in (0, 1)]; pg.keyboard.press("Escape")
+        pg.click(".pick"); [pg.locator(".chipb", has_text="All").nth(k).click() for k in (0, 1)]; pg.keyboard.press("Escape")
         # skipping every exercise but one still brings all of them back
         pg.evaluate("()=>{ALL.forEach(e=>store.done[e.id]=1);delete store.done['2.1'];delete store.done['R44'];load()}")
         first = pg.evaluate("run.ex.id"); pg.click(".skip"); second = pg.evaluate("run.ex.id"); pg.click(".skip")

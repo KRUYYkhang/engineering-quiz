@@ -137,4 +137,3 @@ Q For $v(x)$, use $a=v\,\dfrac{dv}{dx}$: ;; $v=v_0e^{-kx}$ | $v=v_0-kx$ | $v=\df
 Q Time to cover the first distance $S$? ;; $\dfrac{e^{kS}-1}{kv_0}$ | $\dfrac{S}{v_0}$ | $\dfrac{1-e^{-kS}}{kv_0}$ | $\dfrac{e^{kS}}{kv_0}$ ;; Invert $x(t)=S$.
 Q Average velocity over $S$? ;; $\dfrac{kv_0S}{e^{kS}-1}$ | $\dfrac{v_0(1+e^{-kS})}{2}$ | $v_0e^{-kS}$ | $\dfrac{v_0S}{e^{kS}-1}$ ;; $S$ divided by the time. It tends to $v_0$ when $kS\to0$.
 Q Average acceleration over $S$? ;; $-kv_0^2e^{-kS}$ | $-kv_0^2$ | $-kv_0^2e^{-2kS}$ | $+kv_0^2e^{-kS}$ ;; $\Delta v/\Delta t=v_0(e^{-kS}-1)\cdot\dfrac{kv_0}{e^{kS}-1}$, and the ratio of brackets is $-e^{-kS}$.
-

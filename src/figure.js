@@ -79,12 +79,15 @@ function flat(p,v){
 }
 // numbers after the points: r, angle... ; a name instead of a point refers to a "p" command
 const POINTS={l:2,d:2,b:2,B:2,R:2,n:2,m:2,h:2,t:1,e:1,w:1,c:1,C:1,K:1,A:1,a:1,g:1,f:1,r:1,L:1,x:0},EXTRA={L:1,e:2,c:3,C:1,K:1,A:3,a:3,g:3,f:1,r:2,x:1};
-function read(src,still){
+// stage: 0 = question 1 is asked, 1 = it is answered, 2 = question 2 is asked... ; "@2 " = from question 2, "@2+ " = once it is answered, "@2..4 " = until question 4 is answered
+const moment=t=>2*parseInt(t)-(t.endsWith('+')?1:2);
+function read(src,still,stage=0){
   const pts={},list=[];
   for(let s of src.split(';')){
+    const on=s.match(/^@(\d+\+?)(?:\.\.(\d+\+?))? /),from=on?moment(on[1]):0,hide=stage<from||on?.[2]&&stage>moment(on[2]);if(on)s=s.slice(on[0].length);
     if(s[0]==='?'){if(!still)continue;s=s.slice(1)}
     const a=s.split(' ');let k=a.shift();const D=k[0]==='3'?3:2;if(D===3)k=k.slice(1);
-    const c={k,D,P:[],n:[]};list.push(c);
+    const c={k,D,P:[],n:[],hide,fresh:from>0&&from===stage};list.push(c);
     const nums=n=>a.splice(0,n).map(Number),point=()=>pts[a[0]]?pts[a.shift()]:nums(D);
     const rest=()=>{const t=a.join(' ').split('||');c.t=t[still?0:1]??t[0]};
     if(k==='p'){c.t=a.shift();c.P=[pts[c.t]=nums(D)]}
@@ -127,13 +130,14 @@ const arrowHead=(x,y,a,c,h)=>path(`M${r1(x)} ${r1(y)}L${r1(x-h*Math.cos(a)+h*.36
 const nice=t=>{t=t.trim();if(!t.includes('$'))t=t.replace(/-(?=\d)/g,'−');return t.replace(/^([A-Za-z])('?)$/,(_,a,q)=>`$${a}${q}$`)};
 const guess=t=>t.replace(/\\[a-z]+|[${}^_\\~,]/gi,'').length*9.5+8;
 
-function drawing(list,{T,still,b,H,view,id}){
+function drawing(list,{T,still,b,H,view,id,fade}){
   const s=fitScale(b),ox=W/2-(b[0]+b[2])/2*s,oy=H/2+5+(b[1]+b[3])/2*s;
   const px=p=>{const q=flat(p,view);return [ox+q[0]*s,oy-q[1]*s,q[2]]};
   const items=[],tags=[],walls=[],blocks=[],count={};
-  const put=(z,near,svg)=>items.push([z,near,svg]);
+  let dim=1; // opacity of what has just appeared
+  const put=(z,near,svg)=>items.push([z,near,dim<1?`<g opacity="${dim}">${svg}</g>`:svg]);
   const wall=(p,q,w)=>walls.push([p[0],p[1],q[0],q[1],w]);
-  const tag=(x,y,t,c=INK)=>{if(t&&t.trim())tags.push({x,y,t:nice(t),c})};
+  const tag=(x,y,t,c=INK)=>{if(t&&t.trim())tags.push({x,y,t:nice(t),c,dim})};
   // beside a segment, at its middle; "~" at the start of the text moves it to the other side
   const beside=(p,q,t,c,gap=0)=>{
     if(!t||!t.replace('~','').trim())return;
@@ -147,6 +151,8 @@ function drawing(list,{T,still,b,H,view,id}){
   const pins=new Set(list.filter(c=>c.k==='b'||c.k==='B').flatMap(c=>c.P.map(String))),pivots=new Set(list.filter(c=>c.k==='o').map(c=>c.t));
   const road=(d,w=38)=>{put(.5,0,path(d,'#d7d2c5',w,'none','stroke-linecap="butt"'));put(.6,0,path(d,'#faf6ed',1.8,'none','stroke-dasharray="11 9"'))};
   for(const c of list){
+    if(c.hide)continue;
+    dim=c.fresh?r1(fade):1;
     const {k,D,n,t,cw}=c,Q=c.P.map(px),[p,q]=Q,z3=D===3,near=z3&&p?Q.reduce((m,v)=>m+v[2],0)/Q.length:0,solid=z=>z3?3:z;
     if(k==='r'){const w=n[0]*s,h=n[1]*s,a=c.turn;put(0,0,`<g transform="translate(${r1(p[0])} ${r1(p[1]-h)})">${MATERIAL[t](r1(w),r1(h),T,`${id}m${items.length}`,a)}</g>`)}
     else if(k==='l'){put(solid(3),near,line(p,q,z3?EDGE:INK,2.4));wall(p,q,.6)}
@@ -184,7 +190,7 @@ function drawing(list,{T,still,b,H,view,id}){
     else if(k==='X'){const [x0,x1]=n;put(1,0,arrow(p,[q[0]+14,q[1]],INK,2.2));wall(p,q,.5);tag(q[0]+6,q[1]-18,t==='-'?'$x$':'$x$ (m)',INK);
       if(t!=='-'){const st=nearStep((x1-x0)/9);let d='';for(let v=Math.ceil(x0/st)*st;v<x1-st*.3;v+=st){const g=px([v,0]);d+=`M${r1(g[0])} ${r1(g[1]-5)}v10`;tag(g[0],g[1]+19,String(+v.toFixed(6)),GREY)}put(1,0,path(d,INK,1.6))}}
     else if(k==='k'){put(7,0,path(`M${r1(p[0])} ${r1(p[1]-10)}v20`,TEAL,3));tag(p[0],p[1]+42,t,TEAL)}
-    else if(k==='x'){const L=n[0];[[L,0,0,'$x$'],[0,L*1.2,0,'$y$'],[0,0,L,'$z$']].forEach(([x,y,z,name])=>{const o=px([0,0,0]),e=px([x,y,z]),u=Math.hypot(e[0]-o[0],e[1]-o[1])||1;put(z?3:1.5,(o[2]+e[2])/2,arrow(o,e,INK,2));wall(o,e,.5);if(u>25)tag(e[0]+15*(e[0]-o[0])/u,e[1]+15*(e[1]-o[1])/u,name)})}
+    else if(k==='x'){const L=n[0];const axes=(t||'$x$,$y$,$z$').split(',');[[L,0,0],[0,L*1.2,0],[0,0,L]].forEach(([x,y,z],i)=>{const name=axes[i];const o=px([0,0,0]),e=px([x,y,z]),u=Math.hypot(e[0]-o[0],e[1]-o[1])||1;put(z?3:1.5,(o[2]+e[2])/2,arrow(o,e,INK,2));wall(o,e,.5);if(u>25)tag(e[0]+15*(e[0]-o[0])/u,e[1]+15*(e[1]-o[1])/u,name)})}
     else if(k==='m'){const a=Math.atan2(q[1]-p[1],q[0]-p[0]),e=v=>`M${r1(v[0]+7*Math.sin(a))} ${r1(v[1]-7*Math.cos(a))}L${r1(v[0]-7*Math.sin(a))} ${r1(v[1]+7*Math.cos(a))}`;
       put(6,0,line(p,q,TEAL,2)+path(e(p)+e(q),TEAL,2)+(Math.hypot(q[0]-p[0],q[1]-p[1])>44?arrowHead(p[0],p[1],a+Math.PI,TEAL,9)+arrowHead(q[0],q[1],a,TEAL,9):''));wall(p,q,.7);beside(p,q,t,TEAL)}
     else if(k==='n')beside(p,q,t,TEAL,5);
@@ -264,7 +270,7 @@ function figure(ex){
   const id='f'+figures++,f=h('div.fig',{role:'img','aria-label':'Sketch of the situation in the statement'}),isGraph=/^g /i.test(ex.f),is3=/(^|;)\??3/.test(ex.f);
   const at=T=>{const u=T*48,i=Math.min(u|0,47),w=u-i;return ex.f.replace(/#(\d+)/g,(_,k)=>{const a=ex.k[k],d=a[i+1]-a[i];return a[i]+d*(w<1&&Math.abs(d)>170?0:w)})};
   const [from,mode]=ex.o.split(' '),view={...VIEW,o:[0,0,0]},home={...view};
-  const empty=()=>[1/0,1/0,-1/0,-1/0],wide=empty();let near=wide,H=430,now=[+from,true],els=[],gs=[];
+  const empty=()=>[1/0,1/0,-1/0,-1/0],wide=empty();let near=wide,H=430,now=[+from,true],els=[],gs=[],stage=0,fade=1;
   if(!isGraph){
     const all=Array.from({length:ex.k.length?25:1},(_,i)=>read(at(i/24),true).flatMap(extent)),mine=read(at(+from),true).flatMap(extent);
     if(is3){const lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];all.flat().forEach(p=>p.forEach((v,i)=>{lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)}));home.o=view.o=lo.map((v,i)=>(v+hi[i])/2)}
@@ -277,7 +283,7 @@ function figure(ex){
   const svg=f.firstChild;svg.setAttribute('viewBox',`0 0 640 ${H}`);f.style.aspectRatio=`640/${H}`;
   function draw(T,still,smooth){
     now=[T,still];
-    const d=isGraph?graph(ex.f,T,still,id):drawing(read(at(T),still),{T,still,b:still?near:wide,H,view,id}),unit=W/(f.clientWidth||W);
+    const d=isGraph?graph(ex.f,T,still,id):drawing(read(at(T),still,stage),{T,still,b:still?near:wide,H,view,id,fade}),unit=W/(f.clientWidth||W);
     d.svg.forEach((s,i)=>{let g=gs[i];if(!g){g=gs[i]={n:document.createElementNS('http://www.w3.org/2000/svg','g')};svg.append(g.n)}if(g.s!==s)g.n.innerHTML=g.s=s});
     gs.splice(d.svg.length).forEach(g=>g.n.remove());
     d.tags.forEach((g,i)=>{let e=els[i];
@@ -286,10 +292,17 @@ function figure(ex){
       g.w=e.w||guess(g.t);g.h=e.h||20;g.old=e.old});
     els.splice(d.tags.length).forEach(e=>e.b.remove());
     settle(d.tags,d,smooth);
-    d.tags.forEach((g,i)=>{const e=els[i];e.old=g.old;e.b.style.cssText=`left:${r1(g.x)/6.4}%;top:${r1(g.y)/H*100}%;color:${g.c}`});
+    d.tags.forEach((g,i)=>{const e=els[i];e.old=g.old;e.b.style.cssText=`left:${r1(g.x)/6.4}%;top:${r1(g.y)/H*100}%;color:${g.c};opacity:${g.dim??1}`});
   }
   const original=()=>{Object.assign(view,home);draw(+from,true)};
+  // Shows the figure as it is at a stage of the solution; what is new fades in.
+  function show(s){
+    if(s===stage)return;
+    stage=s;const t0=show.t0=performance.now();
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(...now);return}
+    (function grow(){if(show.t0!==t0)return;fade=clamp((performance.now()-t0)/500,.05,1);draw(...now);if(fade<1)requestAnimationFrame(grow)})();
+  }
   original();
-  return {el:f,draw,original,is3,from:+from,dur:ex.d||(isGraph?6:0),refresh:()=>draw(...now),
+  return {el:f,draw,original,show,is3,from:+from,dur:ex.d||(isGraph?6:0),refresh:()=>draw(...now),
     turn(dx,dy){view.yaw-=dx*.009;view.pitch=clamp(view.pitch+dy*.007,.06,1.45);draw(...now)}};
 }

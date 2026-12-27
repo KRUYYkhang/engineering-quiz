@@ -304,14 +304,35 @@ Q Ground acceleration? ;; $-r\omega^2\ur+2v_0\omega\uth$ | $-r\omega^2\ur$ | $2v
 Q If the crossing lasts exactly one turn, then… ;; $v_0=\dfrac{R\omega}{\pi}$ | $v_0=R\omega$ | $v_0=2R\omega$ | $v_0=\dfrac{R\omega}{2\pi}$ ;; $2R=v_0\,\frac{2\pi}\omega$.
 
 # 3.37 | 3 | Particle in polar coordinates
-S $r=t^3+4t-4$ (m), $\theta=t^{3/2}$ (rad). Study $t=2$ s.
-F =a 25+40*T;=r 4+3*T*T;Z 4;O .4;vk 0 0 8 0 $x$;vk 0 0 0 7.6 $y$;T M;p M {r*cd(a)} {r*sd(a)};p O 0 0;l O M;vo {r*cd(a)} {r*sd(a)} {2*cd(a)} {2*sd(a)} $\vec u_r$;vo {r*cd(a)} {r*sd(a)} {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;e 0 0 0 {a} $\theta$;t {.55*r*cd(a)-.5} {.55*r*sd(a)+.5} $r$
-Q $r$, $\dot r$, $\ddot r$ at 2 s? ;; 12, 16, 12 | 12, 12, 12 | 8, 16, 12 | 12, 16, 6 ;; $\dot r=3t^2+4$, $\ddot r=6t$.
-Q $\dot\theta=\frac32\sqrt t$ and $\ddot\theta=\frac{3}{4\sqrt t}$. At 2 s? ;; 2.12 rad/s and 0.53 rad/s² | 3.0 rad/s and 0.53 rad/s² | 2.12 rad/s and 1.06 rad/s² | 1.06 rad/s and 0.38 rad/s² ;; $1.5\times1.414$ and $0.75/1.414$.
-Q $v_r$ and $v_\theta$? ;; 16 and 25.5 m/s | 16 and 2.12 m/s | 12 and 25.5 m/s | 16 and 34 m/s ;; $12\times2.12$, so $v=30.1$ m/s.
-Q $\dot\theta^2=4.5$. So $a_r$ is… ;; $-42$ m/s² | $+66$ m/s² | $-54$ m/s² | $+12$ m/s² ;; $12-12(4.5)$.
-Q $a_\theta=r\ddot\theta+2\dot r\dot\theta$? ;; 74.2 m/s² | 67.9 m/s² | 40.3 m/s² | 6.4 m/s² ;; $6.4+67.9$.
-Q Magnitude of $\vec a$? ;; 85.3 m/s² | 116 m/s² | 32.2 m/s² | 74.2 m/s² ;; $\sqrt{42^2+74.2^2}$.
+S In the frame $\R$, a point $M$ has the polar coordinates $r=t^3+4t-4$ (m) and $\theta=t^{3/2}$ (rad). Find its velocity and its acceleration at $t=2$ s.
+F =a 25+40*T;=r 4+3*T*T;Z 4;O .4;vk 0 0 8 0 $x$;vk 0 0 0 7.6 $y$;T M;p M {r*cd(a)} {r*sd(a)};p O 0 0;l O M;@1 vo M {2*cd(a)} {2*sd(a)} $\vec u_r$;@1 vo M {-2*sd(a)} {2*cd(a)} $\vec u_\theta$;e 0 0 0 {a} $\theta$;t {.55*r*cd(a)-.5} {.55*r*sd(a)+.5} $r$;@6+..6+ v M {2.1*cd(a)-3.3*sd(a)} {2.1*sd(a)+3.3*cd(a)} $\vec V(M/\mathcal R)$;@7+ d M {r*cd(a)-2.1*cd(a)} {r*sd(a)-2.1*sd(a)};@7+ va M {-2.1*cd(a)} {-2.1*sd(a)} $a_r<0$;@8+ va M {-2.1*cd(a)-3.7*sd(a)} {-2.1*sd(a)+3.7*cd(a)} ~$\vec a(M/\mathcal R)$
+Q Write the position vector. Which factors depend on time in $\R$? ;; $\OM=r\,\ur$: both $r$ and $\ur$ | $\OM=r\,\ur$: only $r$ | $\OM=r\,\ur+\theta\,\uth$: $r$ and $\theta$ | $\OM=r\,\ur$: only $\ur$ ;; $\ur$ always points from $O$ to $M$. When $\theta$ changes, $\ur$ turns: its length stays 1 but its direction changes in $\R$.
+X $\ur$ is a unit vector, but a unit vector can turn. A vector is constant only if its direction is constant too. | $\theta$ is an angle, not a length. $\OM$ has no component on $\uth$. | $r=t^3+4t-4$ changes as well.
+D Point $M$, frame $\R$, polar basis $(\ur,\uth)$ with $\theta$ measured from $Ox$.
+D $\OM=r(t)\,\ur(t)$
+Q In $\R$, $\ur=\cos\theta\,\ux+\sin\theta\,\uy$. So $\dd{\ur}{\R}$ is… ;; $\dot\theta\,\uth$ | $\vec0$ | $\uth$ | $\dot\theta\,\ur$ ;; $\ux$ and $\uy$ are fixed in $\R$, so only $\cos\theta$ and $\sin\theta$ are differentiated: $\dot\theta(-\sin\theta\,\ux+\cos\theta\,\uy)$.
+X It is zero only in a frame that turns with $\ur$. Here we differentiate in $\R$. | The chain rule gives the factor $\dot\theta$. Check the unit: s$^{-1}$. | The derivative of a vector of constant length is perpendicular to it.
+D $\dd{\ur}{\R}=\dot\theta\,\uth,\qquad \dd{\uth}{\R}=-\dot\theta\,\ur$
+Q Differentiate $\OM=r\,\ur$ in $\R$. ;; $\VA M=\dot r\,\ur+r\dot\theta\,\uth$ | $\VA M=\dot r\,\ur$ | $\VA M=\dot r\,\ur+\dot\theta\,\uth$ | $\VA M=\dot r\,\ur+r\dot\theta\,\ur$ ;; Product rule: $\dot r\,\ur+r\,\dd{\ur}{\R}$. The first term changes the distance, the second one the direction.
+X This treats $\ur$ as fixed. It is the velocity seen by an observer who turns with $OM$. | Units: $\dot\theta$ alone is in s$^{-1}$, not in m/s. The factor $r$ is missing. | $\dd{\ur}{\R}$ is along $\uth$, not along $\ur$.
+D $\VA M=\dot r\,\ur+r\dot\theta\,\uth$
+Q Differentiate once more. Where does the 2 of $2\dot r\dot\theta\,\uth$ come from? ;; Two equal terms: one from $\dd{\ur}{\R}$, one from $\dfrac{d(r\dot\theta)}{dt}$ | From the derivative of $\dot\theta^2$ | It is a convention | From the two components of the velocity ;; $\dot r\,\ur$ gives $\dot r\dot\theta\,\uth$ because $\ur$ turns. $r\dot\theta\,\uth$ gives $\dot r\dot\theta\,\uth$ because $r$ changes.
+X There is no $\dot\theta^2$ to differentiate: $\dot\theta^2$ appears after the derivation, with $-r\,\ur$. | It is the result of a calculation, and you can find it again on paper. | The two components do not add: they are on different unit vectors.
+D $\aA M=\ddot r\,\ur+\dot r\dot\theta\,\uth+(\dot r\dot\theta+r\ddot\theta)\,\uth-r\dot\theta^2\,\ur$
+D $\aA M=(\ddot r-r\dot\theta^2)\,\ur+(r\ddot\theta+2\dot r\dot\theta)\,\uth$
+Q Now the values at 2 s: $r$, $\dot r$, $\ddot r$? ;; 12 m, 16 m/s, 12 m/s² | 12 m, 6 m/s, 0 | 12 m, 12 m/s, 12 m/s² | 12 m, 16 m/s, 6 m/s² ;; Differentiate the functions first: $\dot r=3t^2+4$ and $\ddot r=6t$. Replace $t$ by 2 only at the end.
+X $r/t$ is an average rate from $t=0$. The derivative is needed. | The derivative of $4t$ is 4: do not lose it. | $\ddot r=6t$, so 12 at 2 s.
+D At $t=2$ s: $r=12$ m, $\dot r=16$ m/s, $\ddot r=12$ m/s².
+D $\dot\theta=\tfrac32\sqrt t=2.12\ \text{rad/s},\qquad \ddot\theta=\dfrac3{4\sqrt t}=0.530\ \text{rad/s}^2$
+Q Velocity at 2 s, on $(\ur,\uth)$? ;; $(16,\,25.5)$ m/s, so 30.1 m/s | $(16,\,2.12)$ m/s, so 16.1 m/s | $(16,\,25.5)$ m/s, so 41.5 m/s | $(12,\,25.5)$ m/s, so 28.1 m/s ;; $r\dot\theta=12\times2.12=25.5$ m/s. The basis is orthonormal, so Pythagoras gives the speed.
+X $\dot\theta$ has to be multiplied by $r$ to be a velocity. | Perpendicular components are not added: use Pythagoras. | $\dot r=16$ m/s. The 12 is $r$ in metres.
+D $\VA M=16\,\ur+25.5\,\uth\ \text{(m/s)},\qquad \lVert\VA M\rVert=30.1\ \text{m/s}$
+Q Radial acceleration at 2 s, and what does its sign mean? ;; $12-12(4.5)=-42$ m/s²: the path curves towards $O$ faster than $r$ speeds up | $+12$ m/s²: $r$ is speeding up | $12+54=66$ m/s²: both effects push outwards | $-42$ m/s²: $M$ is getting closer to $O$ ;; $a_r=\ddot r-r\dot\theta^2$, with $\dot\theta^2=4.5$ s$^{-2}$. The term $-r\dot\theta^2$ is the centripetal one: it always points towards $O$.
+X $\ddot r$ is only one part of $a_r$. The turning adds $-r\dot\theta^2$. | The derivative of $\uth$ is $-\dot\theta\,\ur$: the minus sign points towards $O$. | $\dot r=+16$ m/s: $M$ moves away from $O$. The sign of $a_r$ does not give the sense of the motion.
+D $a_r=\ddot r-r\dot\theta^2=12-12(4.5)=-42\ \text{m/s}^2$
+Q Acceleration on $\uth$, then its magnitude? ;; $6.4+67.9=74.2$, so $\lVert\vec a\rVert=85.3$ m/s² | $6.4+33.9=40.3$, so 58.2 m/s² | $6.4$, so 42.5 m/s² | $74.2$, so 116 m/s² ;; $a_\theta=r\ddot\theta+2\dot r\dot\theta$ with $2(16)(2.12)=67.9$. Here the large part comes from moving outwards while turning.
+X The factor 2 is missing: both changes, of $\ur$ and of $r$, count. | This removes $2\dot r\dot\theta$. It would be right only if $\dot r=0$ or $\dot\theta=0$. | Perpendicular components: $\sqrt{42^2+74.2^2}$, not $42+74.2$.
+D $a_\theta=r\ddot\theta+2\dot r\dot\theta=74.2\ \text{m/s}^2,\qquad \lVert\aA M\rVert=\sqrt{42^2+74.2^2}=85.3\ \text{m/s}^2$
 
 # 3.38 | 3 | Limaçon
 S $r=b-a\cos\theta$, with $a$, $b$ constant.

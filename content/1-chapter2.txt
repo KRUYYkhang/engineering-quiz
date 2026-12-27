@@ -99,14 +99,33 @@ Q To stop exactly at the obstacle, what distance is available for braking? ;; 76
 Q So the minimum braking magnitude is… ;; 4.10 m/s² | 3.29 m/s² | 8.20 m/s² | 6.00 m/s² ;; $625/(2\times76.25)\approx4.10$.
 
 # 2.12 | 2 | Ball thrown up from a roof
-S Thrown up at 18.0 m/s from a roof 32.0 m above the ground ($y=0$ at the ground).
-F =t 4.98*T;=s (18*t-4.9*t*t)*9/32;Z 5;r 0 0 5.2 9 building;h -4 0 14 0;p • 6 {9+s};v 6 {9+s} 0 {(18-9.8*t)/5+.01} 18 m/s||$\vec v$;vp 11 9 0 -3 $\vec g$;m -1.5 0 -1.5 9 ~32 m
-Q What is true at the highest point? ;; $v_y=0$ and $a_y=-g$ | $v_y=0$ and $a_y=0$ | $v_y=-g$ and $a_y=0$ | $v_y=18$ m/s and $a_y=0$ ;; Gravity never switches off.
-Q Time to reach the top? ;; 1.84 s | 3.67 s | 0.92 s | 1.36 s ;; $18/9.8$.
-Q Maximum height above the ground? ;; 48.5 m | 16.5 m | 65.1 m | 40.3 m ;; It rises $18^2/(2g)=16.5$ m above the roof: $32+16.5$.
-Q When is it back at roof level? ;; 3.67 s | 1.84 s | 5.0 s | 4.41 s ;; By symmetry, twice the time to the top. It is also there at $t=0$.
-Q Which equation gives the time of impact? ;; $32+18t-4.9t^2=0$ | $32-18t-4.9t^2=0$ | $18t-4.9t^2=0$ | $18-9.8t=0$ ;; Set $y=0$. The positive root is $t\approx4.98$ s.
-Q Impact velocity? ;; $-30.8$ m/s | $-18.0$ m/s | $-25.0$ m/s | $+30.8$ m/s ;; $v^2=18^2+2g(32)\approx951$; downward, so negative.
+S A ball is thrown vertically upwards at 18.0 m/s from a roof 32.0 m above the ground. It just misses the roof on its way down. Air resistance is neglected, $g=9.80$ m/s².
+F =t 4.98*T;=s (18*t-4.9*t*t)*9/32;Z 5;r 0 0 5.2 9 building;h -4 0 14 0;p • 6 {9+s};v 6 {9+s} 0 {(18-9.8*t)/5+.01} 18 m/s||$\vec v$;@1+ vp 11 9 0 -3 $\vec a=\vec g$;m -1.5 0 -1.5 9 ~32 m;@2 vk 8.4 0 0 15.4 $y$;@4+ d 6 13.64 11 13.64;@5+ m 11.6 0 11.6 13.64 $y_{max}$;@6 d 0 9 8 9
+Q Take $Oy$ upwards. What is $a_y$ during the flight? ;; $-g$ from the throw to the impact | $-g$ going up, $+g$ going down | $-g$, except at the top where it is 0 | $+g$, because $g$ is positive ;; Once the ball has left the hand, its weight is the only force. The acceleration is therefore $\vec g$: vertical, downwards, the same going up, at the top and going down.
+X The sign of $a_y$ depends on the axis, not on the sense of the motion. The axis does not change on the way down. | If $\vec a$ were zero at the top, the velocity would stay zero and the ball would stay there. | $g$ is a magnitude, so it is positive. But $\vec g$ points down and the axis points up.
+D System: the ball, a point, in the frame of the ground. Axis $Oy$ upwards, origin at the ground, $t=0$ at the throw.
+D $a_y=-g\ \text{(constant)}$
+Q Integrate $\dfrac{dv_y}{dt}=-g$. What is $v_y(t)$? ;; $v_y=v_0-gt$ | $v_y=-gt$ | $v_y=v_0+gt$ | $v_y=v_0t-\frac12gt^2$ ;; An integration gives a constant. The initial condition $v_y(0)=v_0$ fixes it.
+X This forgets the constant of integration: it is a ball released from rest. | The minus sign of $a_y=-g$ has been lost: this ball would go up faster and faster. | This is already a length. It comes from integrating twice.
+D $\dfrac{dv_y}{dt}=-g\ \Rightarrow\ v_y=-gt+C,\quad v_y(0)=v_0\ \Rightarrow\ v_y=v_0-gt$
+Q Integrate again. What is $y(t)$, with $h$ the height of the roof? ;; $y=h+v_0t-\frac12gt^2$ | $y=v_0t-\frac12gt^2$ | $y=h+v_0t-gt^2$ | $y=h-v_0t-\frac12gt^2$ ;; The second constant is the position at $t=0$. The origin is at the ground, so $y(0)=h$.
+X This puts the origin on the roof. It is allowed, but then the ground is at $y=-h$. | The integral of $t$ is $\frac12t^2$, not $t^2$. | The ball is thrown upwards and the axis points upwards: $v_0$ counts positively.
+D $\dfrac{dy}{dt}=v_0-gt,\quad y(0)=h\ \Rightarrow\ y=h+v_0t-\tfrac12gt^2$
+Q Which condition defines the highest point? ;; $v_y=0$ | $a_y=0$ | $y=0$ | $v_y=0$ and $a_y=0$ ;; At a maximum of $y(t)$, its derivative is zero. The derivative of $y$ is $v_y$.
+X $a_y=-g$ all the time. It is because $a_y\neq0$ that $v_y$ changes sign there. | $y=0$ is the ground. | Only the first is true. With both, the ball would stop for ever.
+D Highest point: $\dfrac{dy}{dt}=0$, so $v_0-gt_1=0$ and $t_1=\dfrac{v_0}g=\dfrac{18.0}{9.80}=1.84$ s.
+Q Put $t_1=\dfrac{v_0}g$ into $y(t)$. The maximum height above the ground is… ;; $h+\dfrac{v_0^2}{2g}=48.5$ m | $\dfrac{v_0^2}{2g}=16.5$ m | $h+\dfrac{v_0^2}{g}=65.1$ m | $h+\dfrac{v_0}{2g}=32.9$ m ;; Substitute first, calculate last: $v_0\dfrac{v_0}g-\frac12g\dfrac{v_0^2}{g^2}=\dfrac{v_0^2}{2g}$.
+X This is the height above the roof. The question asks above the ground. | The term $-\frac12gt_1^2$ removes half of $v_0t_1$. | Check the units: $v_0/g$ is a time, not a length.
+D $y_{max}=h+\dfrac{v_0^2}{2g}=32.0+16.5=48.5\ \text{m}$
+Q The ball passes the roof again on its way down. Its velocity is then… ;; $v_y=-v_0$, at $t=\dfrac{2v_0}g$ | $v_y=+v_0$, at $t=\dfrac{2v_0}g$ | $v_y=0$, at $t=\dfrac{v_0}g$ | $v_y=-v_0$, at $t=\dfrac{v_0}g$ ;; Solve $y=h$: $t\left(v_0-\frac12gt\right)=0$. One root is the throw, the other is the return.
+X Same speed, but the ball now goes down: the component on $Oy$ is negative. | This is the top, not the roof. | Up takes $v_0/g$, and coming back down takes as long again.
+D $y=h\ \Rightarrow\ t\left(v_0-\tfrac12gt\right)=0\ \Rightarrow\ t=0\ \text{or}\ t_2=\dfrac{2v_0}g=3.67\ \text{s},\quad v_y(t_2)=-v_0$
+Q On the ground, $32+18t-4.9t^2=0$ has the roots 4.98 s and $-1.31$ s. Which do you keep, and why? ;; 4.98 s: the equation describes the flight only for $t\ge0$ | Both: the ball is at the ground twice | $-1.31$ s, then change its sign | 4.98 s, because it is the larger root ;; A root of the equation is a solution of the problem only if it satisfies the conditions of the model. The model starts at the throw.
+X Before the throw the ball was in the hand: the equation did not apply. | Changing a sign has no meaning. $t=+1.31$ s is not a root. | Right value, wrong reason. In another problem the larger root may be the one to reject.
+D Impact: $y=0$ with $t\ge0$ gives $t_3=\dfrac{v_0+\sqrt{v_0^2+2gh}}g=4.98$ s.
+Q Velocity just before the impact? ;; $v_y=-\sqrt{v_0^2+2gh}=-30.8$ m/s | $v_y=+30.8$ m/s | $v_y=-\sqrt{2gh}=-25.0$ m/s | $v_y=0$ ;; $v_y(t_3)=v_0-gt_3$. The ball goes down, so the component is negative. Check: if $h=0$, this gives $-v_0$, as at the roof.
+X This is the speed. The question asks for the velocity on $Oy$. | This is a ball released from rest at the roof. The upward throw makes it arrive faster. | It is zero after the impact. The equations stop just before it.
+D $v_y(t_3)=v_0-gt_3=-\sqrt{v_0^2+2gh}=-30.8\ \text{m/s}$
 
 # 2.13 | 2 | Motorbike catches a cyclist
 S At $t=0$ a cyclist passes $x=0$ at a constant 12.0 m/s, and a motorbike starts from rest at $x=-30.0$ m with $a=2.00$ m/s².
