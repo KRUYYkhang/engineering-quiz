@@ -62,8 +62,9 @@ const MATERIAL={
   rain:(w,h,T,id)=>fillWith(id,w,h,[46,58],path('M8 4V20M31 32V48','#8fb0cc',1.8),`translate(0 ${r1(T*580)})`),
   building:(w,h,T,id)=>box(w,h,'#e3ddd0')+fillWith(id,w,h,[w/Math.max(1,Math.round(w/27)),h/Math.max(1,Math.round(h/31))],`<rect x="7" y="9" width="12" height="14" fill="${GLASS}" stroke="#7b7568" stroke-width="1"/>`)+path(`M-4 0H${w+4}`,LINE,3.4),
   wall:(w,h,T,id)=>box(w,h,'#d3a183')+fillWith(id,w,h,[18,12],path('M0 .5H18M0 6.500H18M5 0V6M14 6V12','#9d6c50',1.1)),
-  crate:(w,h)=>box(w,h,'#dcbf92','#6b5030')+path(`M0 ${h*.2}H${w}M0 ${h*.8}H${w}M${w*.05} ${h*.2}L${w*.95} ${h*.8}M${w*.95} ${h*.2}L${w*.05} ${h*.8}`,'#94724a',1.8),
-  cabin:(w,h)=>path(`M${w/2} -14V-60M${w/2-5} -14V-60`,LINE,1.4)+path(`M${w*.3} 0L${w/2} -14 ${w*.7} 0`,LINE,1.6,'#c9ced6')+box(w,h,'#eaeff4',EDGE,3.4,3)+path(`M7 7H${w-7}M7 ${h-9}H${w-7}`,'#b9c4d2',1.6),
+  crate:(w,h)=>{const e=Math.min(9,w*.16,h*.16),X=`M${r1(e)} ${r1(e)}L${r1(w-e)} ${r1(h-e)}`,F=`M${r1(e/2)} ${r1(e/2)}H${r1(w-e/2)}V${r1(h-e/2)}H${r1(e/2)}Z`;
+    return box(w,h,'url(#g-wood)','#5e4323',2)+path(each(3,i=>`M${r1(w*(i+1)/4)} ${r1(e)}V${r1(h-e)}`),'#9a7340',1.2)+path(X,'#5e4323',e*1.1+2)+path(X,'#dcb985',e*1.1)+path(F,'#5e4323',e+1.6)+path(F,'#e6c795',e)+(w>34?each(4,i=>circle(i&1?w-e/2:e/2,i&2?h-e/2:e/2,1.2,'none',0,'#5e4323')):'')},
+  cabin:(w,h)=>path(`M${w/2} -14V-60M${w/2-5} -14V-60`,LINE,1.4)+path(`M${w*.3} 0L${w/2} -14 ${w*.7} 0`,LINE,1.6,'#c9ced6')+box(w,h,'#eaeff4',EDGE,3.4,3)+(h<70?'':[-.36,.01].map(k=>slab(w/2+w*k,16,w*.35,h-30,2,'#f6f8fa','#b9c4d2',1.5)).join('')+slab(w*.34,5,w*.32,6,3,'#fbeeb8','#c9b36a',1.2)+path(`M9 ${h*.62}H${w-9}`,'#8494a6',3.4)+slab(w-15,h*.36,8,20,2,'#8494a6','#5f7391',1)+circle(w-11,h*.36+6,1.8,'none',0,'#fbeeb8')+circle(w-11,h*.36+13,1.8,'none',0,'#cf6f60'))+slab(3,h-9,w-6,7,1,'#aeb8c4','#7f8fa3',1.2),
   screen:(w,h)=>`<g transform="translate(-10 -10)">${box(w+20,h+20,'#5b6470',LINE,1.8,8)}</g>`+path(`M${w/2-26} ${h+10}l-8 18h68l-8-18`,LINE,1.8,'#8d96a3')+box(w,h,'#eef2ea','#3a3f47',1.4),
   walkway:(w,h,T,id)=>box(w,h,'#dedad0')+fillWith(id,w,h,[34,34],path('M8 9l8 8-8 8','#b9b3a4',2.4),`translate(${r1(T*170)})`),
   window:(w,h,T,id)=>box(w,h,'#cfdde8',LINE,1.8,12)+`<g transform="translate(7 7)">${box(w-14,h-14,'#e6eff6','#7b8794',1.4,8)}</g>`+fillWith(id,w-9,h-9,[40,52],path('M30 6l-10 17M12 30l-10 17','#a4c3db',1.8),`translate(${r1(-T*30)} ${r1(T*52)})`),
@@ -93,10 +94,12 @@ function read(src,still,stage=0){
     if(k==='p'){c.t=a.shift();c.P=[pts[c.t]=nums(D)]}
     else if(k==='o')c.P=[pts[c.t=a[0]]];
     else if(k==='i'){c.t=a.shift();c.P=[nums(D)];c.n=nums(2)}
-    else if('sSjy'.includes(k))while(a.length)c.P.push(nums(D));
+    else if('sSjy'.includes(k)){if(isNaN(a.at(-1)))c.t=a.pop();while(a.length)c.P.push(nums(D))}
+    else if(k==='P'){c.t=a.shift();c.P=[point()];c.n=a.splice(0).map(Number)}
     else if(k==='X'||k==='k'){c.n=nums(k==='X'?2:1);c.P=c.n.map(x=>[x,0]);rest()}
-    else if(k==='h'){const [x,y,q]=nums(3);c.P=[[x,y],[q,y]]}
+    else if(k==='h'){if(isNaN(a.at(-1)))c.t=a.pop();const [x,y,q]=nums(3);c.P=[[x,y],[q,y]]}
     else if(VEC[k]){const p=point();c.P=[p,nums(D).map((v,i)=>v+p[i])];rest()}
+    else if(k==='M'){c.t=a.shift();c.n=a.splice(0).map(Number)}
     else if(D===3&&k==='e'){c.P=[point()];c.n=nums(7);rest()}
     else if(D===3&&(k==='c'||k==='E')){c.P=[point()];c.n=nums(6)}
     else if(D===3&&k==='w'){c.P=[point()];c.n=nums(4);c.cw=a.shift()==='cw';rest()}
@@ -106,7 +109,9 @@ function read(src,still,stage=0){
   return list;
 }
 // Points that must fit on the sheet.
-function extent({k,D,P,n}){
+function extent({k,D,P,n,t}){
+  if(k==='M')return corners(t,n);
+  if(k==='P'){const [x,y]=P[0],q=(REACH[t]||(()=>[0,0,0,0]))(...n.slice(1));return [[x+q[0],y+q[1]],[x+q[2],y+q[3]]]}
   if(k==='x')return [[0,0,0],[n[0],0,0],[0,n[0]*1.2,0],[0,0,n[0]]];
   if(k==='r')return [P[0],[P[0][0]+n[0],P[0][1]+n[1]]];
   if(D===2&&'cCKAagf'.includes(k)){const [[x,y]]=P,r=n[0];return [[x-r,y-r],[x+r,y+r]]}
@@ -127,13 +132,20 @@ const fitScale=b=>Math.min((W-2*MX)/(b[2]-b[0]||1),(430-2*MY)/(b[3]-b[1]||1));
 const fitHeight=b=>Math.round(Math.max(310,(b[3]-b[1]||1)*fitScale(b)+2*MY));
 const see=(b,p)=>{b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1])};
 const arrowHead=(x,y,a,c,h)=>path(`M${r1(x)} ${r1(y)}L${r1(x-h*Math.cos(a)+h*.36*Math.sin(a))} ${r1(y-h*Math.sin(a)-h*.36*Math.cos(a))}L${r1(x-h*Math.cos(a)-h*.36*Math.sin(a))} ${r1(y-h*Math.sin(a)+h*.36*Math.cos(a))}Z`,'none',0,c);
+const turned=(p,a,svg)=>`<g transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(a)})">${svg}</g>`;
 const nice=t=>{t=t.trim();if(!t.includes('$'))t=t.replace(/-(?=\d)/g,'−');return t.replace(/^([A-Za-z])('?)$/,(_,a,q)=>`$${a}${q}$`)};
 const guess=t=>t.replace(/\\[a-z]+|[${}^_\\~,]/gi,'').length*9.5+8;
 
 function drawing(list,{T,still,b,H,view,id,fade}){
   const s=fitScale(b),ox=W/2-(b[0]+b[2])/2*s,oy=H/2+5+(b[1]+b[3])/2*s;
   const px=p=>{const q=flat(p,view);return [ox+q[0]*s,oy-q[1]*s,q[2]]};
-  const items=[],tags=[],walls=[],blocks=[],count={};
+  const items=[],tags=[],walls=[],blocks=[],count={},solids={};
+  // kind of ground, from what stands on it
+  const has=(k,...l)=>list.some(c=>c.k===k&&l.includes(c.t)),outside=has('r','cabin')||list.some(c=>c.k==='h'&&c.P[1][0]<c.P[0][0])?'':has('i','train')?'rail':has('i','car','bus','moto','bike','signal')?'road':has('i','person','stand','hunter','cannon','target','balloon')||has('r','building','tower','tree','rock')?'grass':'';
+  count.view=0;
+  // roads seen from above lie in a meadow
+  if(has('i','cartop','biketop'))items.push([-2,0,`<rect x="10" y="10" width="${W-20}" height="${H-20}" rx="14" fill="#ecebc9"/>`+path(each(H/34-1|0,j=>each(15,i=>`M${i*41+(j&1?44:26)} ${j*34+40}q-1-6-4-8m4 8q0-7 1-10m-1 10q2-5 5-7`)),'#d3d5a3',1.4)]);
+  let links=list.some(c=>c.k==='B')?1:0; // links take the next colour; the slotted one is steel
   let dim=1; // opacity of what has just appeared
   const put=(z,near,svg)=>items.push([z,near,dim<1?`<g opacity="${dim}">${svg}</g>`:svg]);
   const wall=(p,q,w)=>walls.push([p[0],p[1],q[0],q[1],w]);
@@ -154,7 +166,9 @@ function drawing(list,{T,still,b,H,view,id,fade}){
     if(c.hide)continue;
     dim=c.fresh?r1(fade):1;
     const {k,D,n,t,cw}=c,Q=c.P.map(px),[p,q]=Q,z3=D===3,near=z3&&p?Q.reduce((m,v)=>m+v[2],0)/Q.length:0,solid=z=>z3?3:z;
-    if(k==='r'){const w=n[0]*s,h=n[1]*s,a=c.turn;put(0,0,`<g transform="translate(${r1(p[0])} ${r1(p[1]-h)})">${MATERIAL[t](r1(w),r1(h),T,`${id}m${items.length}`,a)}</g>`)}
+    if(k==='M'){const m=model(t,n);(solids[UNDER[t]||3.1]??=[]).push(...m);for(const f of m)if(f.G&&f.G.length===2){const [e,g]=f.G.map(q=>px(V3.mean(q.slice(1))));wall(e,g,.8)}}
+    else if(k==='r'){const w=n[0]*s,h=n[1]*s,a=c.turn;put(0,0,`<g transform="translate(${r1(p[0])} ${r1(p[1]-h)})">${MATERIAL[t](r1(w),r1(h),T,`${id}m${items.length}`,a)}</g>`)}
+    else if(k==='P')put(PROP_LAYER[t]??2.2,0,turned(p,-(n[0]||0),PROP[t](s,n.slice(1),p[0],T)));
     else if(k==='l'){put(solid(3),near,line(p,q,z3?EDGE:INK,2.4));wall(p,q,.6)}
     else if(k==='d'){put(solid(3),near,line(p,q,GREY,2,DASH));wall(p,q,.35)}
     else if(k==='R')road(poly(Q));
@@ -163,9 +177,12 @@ function drawing(list,{T,still,b,H,view,id,fade}){
     else if(k==='b'||k==='B'){
       const w=k==='B'?21:z3?12:13,cap=k==='B'?'square':'round';wall(p,q,1.2);
       if(z3&&k==='B')put(1.9,0,line(p,q,'#6b4b30',10,'stroke-linecap="butt"')+line(p,q,'#a5815c',5.5,'stroke-linecap="butt"'));
-      else put(solid(4),near+.01,line(p,q,k==='B'?EDGE:'#56657d',w,`stroke-linecap="${cap}"`)+line(p,q,k==='B'?STEEL:'#a9b7ca',w-3.4,`stroke-linecap="${cap}"`)+(k==='B'?(()=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=[(q[0]-p[0])/l,(q[1]-p[1])/l],a=[p[0]+u[0]*18,p[1]+u[1]*18],e=[q[0]-u[0]*4,q[1]-u[1]*4];return line(a,e,EDGE,8.5)+line(a,e,'#fcefe1',6)})():line([p[0],p[1]-1.6],[q[0],q[1]-1.6],'#d3dce8',2.2)))}
+      else if(z3)put(4,near+.01,line(p,q,'#56657d',w,`stroke-linecap="${cap}"`)+line(p,q,'#a9b7ca',w-3.4,`stroke-linecap="${cap}"`)+line([p[0],p[1]-1.6],[q[0],q[1]-1.6],'#d3dce8',2.2));
+      else{const m=t||(pivots.size?['steel','bronze','green'][k==='B'?0:links++%3]:'steel');put(k==='B'?3.9:4,0,turned(p,Math.atan2(q[1]-p[1],q[0]-p[0])/RAD,PART[k==='B'?'slot':BEAMS.includes(t)?t:'bar'](Math.hypot(q[0]-p[0],q[1]-p[1]),m)))}}
     else if(k==='h'){const g=Math.sign(q[0]-p[0]),x0=Math.min(p[0],q[0]),w=Math.abs(q[0]-p[0]),y=p[1],N=w/15|0;let d='';for(let i=0;i<N;i++)d+=`M${r1(x0+i*15+11)} ${r1(y)}l${-8*g} ${9*g}`;
-      put(1,0,`<rect x="${r1(x0)}" y="${r1(g>0?y:y-9)}" width="${r1(w)}" height="9" fill="#e6dcc6"/>`+path(d,GREY,1.5)+path(`M${r1(x0)} ${r1(y)}h${r1(w)}`,LINE,2.6));wall(p,q,.6)}
+      const G=g>0&&(t||outside)in GROUND&&(t||outside);
+      if(G){if(!count.view++)put(-1,0,G in {floor:1,ice:1}?'':scenery(G,x0,x0+w,y));put(1,0,GROUND[G](x0,y,w))}
+      else put(1,0,`<rect x="${r1(x0)}" y="${r1(g>0?y:y-9)}" width="${r1(w)}" height="9" fill="#e6dcc6"/>`+path(d,GREY,1.5)+path(`M${r1(x0)} ${r1(y)}h${r1(w)}`,LINE,2.6));wall(p,q,.6)}
     else if(k==='c'&&z3){
       const [r,ax,ay,az,ang=0,thick=0]=n,N=[ax,ay,az],level=Math.abs(az)>.95,wood=level&&thick,edge=wood?'#7a5a3f':EDGE;
       const d=C=>poly(ring(C,N,r,0,2*Math.PI).map(px))+'Z',low=c.P[0].map((v,i)=>v-N[i]*thick);
@@ -177,14 +194,13 @@ function drawing(list,{T,still,b,H,view,id,fade}){
     else if('cCgf'.includes(k)&&!z3){
       const r=n[0]*s,[x,y]=p,a=n[1]||0,teeth=n[2]||0,rim=arcPts(x,y,r,0,360,36);along(rim,.35);
       if(k==='C')put(2,0,circle(x,y,r,GREY,2,'none',DASH));
-      else if(k==='f')put(2,0,path(Array.from({length:60},(_,i)=>{const u=i*6*RAD;return `M${r1(x+r*Math.cos(u))} ${r1(y+r*Math.sin(u))}L${r1(x+(r+7)*Math.cos(u+.03))} ${r1(y+(r+7)*Math.sin(u+.03))}`}).join(''),'#8c9ab0',1.6)+circle(x,y,r,EDGE,3.2,'#eef1f4'));
-      else{const spokes=path([0,1,2,3,4,5,6,7].map(i=>`M0 0L${r1(r*Math.cos(i*Math.PI/4))} ${r1(r*Math.sin(i*Math.PI/4))}`).join(''),SPOKE,1.7);
-        const rimPath=k==='g'?path('M'+Array.from({length:teeth*4},(_,i)=>{const u=(i+.5)*Math.PI/2/teeth,R=i%4<2?r+4:r-4;return `${r1(R*Math.cos(u))} ${r1(R*Math.sin(u))}`}).join('L')+'Z',EDGE,2.2,STEEL):circle(0,0,r,EDGE,3,STEEL);
-        put(2,0,`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(-a)})">${rimPath}${n[2]===1?'':spokes}</g>`)}}
+      else if(k==='f')put(2,0,path(Array.from({length:60},(_,i)=>{const u=i*6*RAD;return `M${r1(x+r*Math.cos(u))} ${r1(y+r*Math.sin(u))}L${r1(x+(r+7)*Math.cos(u+.03))} ${r1(y+(r+7)*Math.sin(u+.03))}`}).join(''),'#8c9ab0',1.6)+circle(x,y,r+5,'#8494a6',12)+circle(x,y,r,'#4d5766',2,'#f3f1ea')+circle(x,y,r+11,'#4d5766',1.8));
+      else put(2,0,turned(p,-a,k==='g'?PART.gear(r,teeth):PART[t||'disc'](r,teeth===1)))}
     else if(k==='a')put(3,0,path(poly(arcPts(p[0],p[1],n[0]*s,n[1],n[2],50)),INK,2.6));
     else if(k==='s'||k==='S'){put(solid(3),near,path(poly(Q),k==='S'?EDGE:'#3d6aa8',2.8,k==='S'?STEEL:'none'));along(Q,.5)}
-    else if(k==='y'){const low=Math.max(...Q.map(v=>v[1]));put(.2,0,path(poly([...Q,[Q.at(-1)[0],low],[p[0],low]])+'Z','none',0,'#e2d3b7')+path(poly(Q),'#6d5c3f',3));along(Q,.5)}
-    else if(k==='L'){put(4.5,0,`<g transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(-n[0])})"><rect x="-17" y="-11.500" width="34" height="23" rx="3" fill="#d2d7de" stroke="${LINE}" stroke-width="2"/>${path('M-17-5.500H17M-17 5.500H17','#9aa3b0',1.3)}</g>`);blocks.push([p[0]-15,p[1]-12,p[0]+15,p[1]+12])}
+    else if(k==='y'){const low=Math.max(...Q.map(v=>v[1])),[fill,edge,top]=SOIL[t||'earth'],d=poly([...Q,[Q.at(-1)[0],low],[p[0],low]])+'Z',i2=`${id}y${items.length}`;
+      put(.2,0,`<clipPath id="${i2}"><path d="${d}"/></clipPath>`+path(d,'none',0,fill)+`<g clip-path="url(#${i2})">${path(poly(Q),top,t?26:18)}${t&&t!=='road'?'':path(Array.from({length:Math.max(0,(low-Math.min(...Q.map(v=>v[1])))/26|0)*24},(_,i)=>`M${r1(p[0]+(i%24)*27+(i/24&1)*13)} ${r1(low-8-(i/24|0)*26)}q4-4 8 0`).join(''),'#cbb288',1.6)}</g>`+path(poly(Q),edge,2.8));along(Q,.5)}
+    else if(k==='L'){put(4.5,0,turned(p,-n[0],PART.collar()));blocks.push([p[0]-15,p[1]-12,p[0]+15,p[1]+12])}
     else if(k==='j'){const m=T*(Q.length-1),i=Math.min(m|0,Q.length-2),w=m-i,e=[Q[i][0]+(Q[i+1][0]-Q[i][0])*w,Q[i][1]+(Q[i+1][1]-Q[i][1])*w];
       put(solid(3.2),near,path(poly(Q),'#d99f98',2,'none',DASH)+path(poly([...Q.slice(0,i+1),e]),RED,3));along(Q,.45)}
     else if(k==='X'){const [x0,x1]=n;put(1,0,arrow(p,[q[0]+14,q[1]],INK,2.2));wall(p,q,.5);tag(q[0]+6,q[1]-18,t==='-'?'$x$':'$x$ (m)',INK);
@@ -207,15 +223,17 @@ function drawing(list,{T,still,b,H,view,id,fade}){
       const pts=z3?ring(c.P[0],cw?n.slice(1).map(v=>-v):n.slice(1),n[0],.5,5.2,36).map(px):arcPts(p[0],p[1],33,cw?160:20,cw?20:160);
       const e=pts.at(-1),f=pts.at(-4),a=Math.atan2(e[1]-f[1],e[0]-f[0]);put(z3?6:6.5,near,path(poly(pts.slice(0,-2)),GREEN,3.2)+arrowHead(e[0]+4*Math.cos(a),e[1]+4*Math.sin(a),a,GREEN,15));along(pts,.8);
       if(z3){const x=Math.max(...pts.map(v=>v[0]));tag(x+8+guess(t)/2,p[1]-4,t,GREEN)}else tag(p[0],p[1]-48,t,GREEN)}
-    else if(k==='o')put(3.5,0,path(`M${r1(p[0]-9)} ${r1(p[1])}L${r1(p[0]-20)} ${r1(p[1]+22)}H${r1(p[0]+20)}L${r1(p[0]+9)} ${r1(p[1])}Z`,LINE,1.8,'#cdd3db')+path(`M${r1(p[0]-26)} ${r1(p[1]+22)}h52`,LINE,2.6)+path([-20,-9,2,13,24].map(u=>`M${r1(p[0]+u)} ${r1(p[1]+22)}l-6 7`).join(''),GREY,1.4)),blocks.push([p[0]-20,p[1]+4,p[0]+20,p[1]+28]);
+    else if(k==='o')put(3.5,0,turned(p,0,PART.bracket())),blocks.push([p[0]-33,p[1]+18,p[0]+33,p[1]+40],[p[0]-18,p[1]-12,p[0]+18,p[1]+18]);
     else if(k==='p'){const pin=pins.has(String(c.P[0]))||pivots.has(t);
-      put(9,near,pin?circle(p[0],p[1],6,LINE,2,'#fdfaf3')+(pivots.has(t)?circle(p[0],p[1],1.8,'none',0,LINE):''):circle(p[0],p[1],5.6,'none',0,t==='•'?'#b33a2a':INK));
+      put(9,near,pin?circle(p[0],p[1],6,LINE,2,'#fdfaf3')+(pivots.has(t)?circle(p[0],p[1],1.8,'none',0,LINE):''):t==='•'?circle(p[0],p[1],6.4,'#7d1c15',1.2,'url(#b-red2)'):circle(p[0],p[1],5.6,'none',0,INK));
       blocks.push([p[0]-6,p[1]-6,p[0]+6,p[1]+6]);if(t!=='•')tag(p[0]-(t.length>2?0:17),p[1]+18,t.length<3?`$${t}$`:t)}
     else if(VEC[k]&&Math.hypot(q[0]-p[0],q[1]-p[1])>6){const col=VEC[k],a=Math.atan2(q[1]-p[1],q[0]-p[0]);put(8,near,arrow(p,q,col,k==='vo'||k==='vk'?2.8:4));wall(p,q,1.4);
       if(k==='vo'||k==='vk'||z3)tag(q[0]+(13+guess(t.replace('~',''))/3*Math.abs(Math.cos(a)))*Math.cos(a),q[1]+17*Math.sin(a),t.replace('~',''),col);else beside(p,q,t,col)}
   }
+  for(const z in solids)items.push([+z,0,solid(solids[z],px,view,s)]);
   return {svg:items.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(i=>i[2]),tags,walls,blocks,H};
 }
+const BEAMS=['lattice','ram','arm','boom','spring'],PROP_LAYER={rocket:-.5,sky:-1.5,face:.5,town:.1,field:.1,poolside:.1,igloo:.4,watch:1.5,board:1.2,tank:1.5,trestle:3,gripper:4.2,nail:1.3,turret:4.5,strap:3.2,hook:3.2,stone:4.4,weight:3.5,ruler:.6,plate:.6,cylinder:1.5};
 const nearStep=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e};
 
 // Graph: "g x,y;x,y... | x name | y name" (G: smooth curve). Positive areas are blue, negative ones red.

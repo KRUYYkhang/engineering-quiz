@@ -2,7 +2,7 @@
 
 # 1.1 | 1 | Engine displacement
 S The engine of a classic 1963 Corvette Sting Ray has a displacement of 327 in³ (cubic inches). Express it in litres, using only $1\ \text{in}=2.54$ cm and $1\ \text{L}=1000$ cm³.
-F =s .8*sin(6.2832*T);Z 3;r -2 -2.6 .3 6 wall;r 1.7 -2.6 .3 6 wall;h -2 3.4 2 3.4;r -1.7 {-.4+s} 3.4 1 cabin;l 0 {-.4+s} {1*cos(6.2832*T)} -4.4;c 0 -4.4 1 {360*T};m 2.8 -.4 2.8 3.4 volume
+F Z 3;=u .9*cos(6.2832*T);=w -4.6+.9*sin(6.2832*T);=q w+sqrt(16-u*u);P cylinder 0 -2.6 0 3.4 6;P piston 0 {q-.45} 0 3.4 1.4;c 0 -4.6 1.25 {360*T} 0 crank;b {u} {w} 0 {q} bronze;m 3.4 0 3.4 3.4 volume
 Q $1$ in³ in cm³ is… ;; $2.54^3=16.39$ cm³ | $2.54$ cm³ | $3\times2.54=7.62$ cm³ | $2.54^2=6.45$ cm³ ;; A cubic inch is a cube with the side 2.54 cm: cube the number and the unit together.
 X The conversion factor must be cubed too. | A cube is a product, not a sum. | This is a square inch, an area.
 D $(1\ \text{in})^3=(2.54\ \text{cm})^3=16.39\ \text{cm}^3$
@@ -15,7 +15,7 @@ D $\dfrac{5.36\times10^3}{1000}=5.36\ \text{L}$
 
 # 1.2 | 1 | Significant figures
 S Calculate each result and round it with the rules of significant figures: (a) $756+37.2+0.83+2$; (b) $0.0032\times356.3$; (c) $5.620\times\pi$, where $\pi$ is exact.
-F S 0 0 10 0 10 1.6 0 1.6 0 0;l 0 1.6 0 .7;l 1 1.6 1 .7;l 2 1.6 2 .7;l 3 1.6 3 .7;l 4 1.6 4 .7;l 5 1.6 5 .7;l 6 1.6 6 .7;l 7 1.6 7 .7;l 8 1.6 8 .7;l 9 1.6 9 .7;l 10 1.6 10 .7;l 0.2 1.6 0.2 1.2;l 0.4 1.6 0.4 1.2;l 0.6 1.6 0.6 1.2;l 0.8 1.6 0.8 1.2;l 1.2 1.6 1.2 1.2;l 1.4 1.6 1.4 1.2;l 1.6 1.6 1.6 1.2;l 1.8 1.6 1.8 1.2;l 2.2 1.6 2.2 1.2;l 2.4 1.6 2.4 1.2;l 2.6 1.6 2.6 1.2;l 2.8 1.6 2.8 1.2;l 3.2 1.6 3.2 1.2;l 3.4 1.6 3.4 1.2;l 3.6 1.6 3.6 1.2;l 3.8 1.6 3.8 1.2;l 4.2 1.6 4.2 1.2;l 4.4 1.6 4.4 1.2;l 4.6 1.6 4.6 1.2;l 4.8 1.6 4.8 1.2;l 5.2 1.6 5.2 1.2;l 5.4 1.6 5.4 1.2;l 5.6 1.6 5.6 1.2;l 5.8 1.6 5.8 1.2;l 6.2 1.6 6.2 1.2;l 6.4 1.6 6.4 1.2;l 6.6 1.6 6.6 1.2;l 6.8 1.6 6.8 1.2;l 7.2 1.6 7.2 1.2;l 7.4 1.6 7.4 1.2;l 7.6 1.6 7.6 1.2;l 7.8 1.6 7.8 1.2;l 8.2 1.6 8.2 1.2;l 8.4 1.6 8.4 1.2;l 8.6 1.6 8.6 1.2;l 8.8 1.6 8.8 1.2;l 9.2 1.6 9.2 1.2;l 9.4 1.6 9.4 1.2;l 9.6 1.6 9.6 1.2;l 9.8 1.6 9.8 1.2;t 1 .35 1;t 2 .35 2;t 3 .35 3;t 4 .35 4;t 5 .35 5;t 6 .35 6;t 7 .35 7;t 8 .35 8;t 9 .35 9;l 0 2.6 3.74 2.6;l 3.74 1.6 3.74 3;t 5.6 3.5 reading: 3.74
+F P ruler 0 1.6 0 10 1.6;l 0 1.6 0 .7;l 1 1.6 1 .7;l 2 1.6 2 .7;l 3 1.6 3 .7;l 4 1.6 4 .7;l 5 1.6 5 .7;l 6 1.6 6 .7;l 7 1.6 7 .7;l 8 1.6 8 .7;l 9 1.6 9 .7;l 10 1.6 10 .7;l 0.2 1.6 0.2 1.2;l 0.4 1.6 0.4 1.2;l 0.6 1.6 0.6 1.2;l 0.8 1.6 0.8 1.2;l 1.2 1.6 1.2 1.2;l 1.4 1.6 1.4 1.2;l 1.6 1.6 1.6 1.2;l 1.8 1.6 1.8 1.2;l 2.2 1.6 2.2 1.2;l 2.4 1.6 2.4 1.2;l 2.6 1.6 2.6 1.2;l 2.8 1.6 2.8 1.2;l 3.2 1.6 3.2 1.2;l 3.4 1.6 3.4 1.2;l 3.6 1.6 3.6 1.2;l 3.8 1.6 3.8 1.2;l 4.2 1.6 4.2 1.2;l 4.4 1.6 4.4 1.2;l 4.6 1.6 4.6 1.2;l 4.8 1.6 4.8 1.2;l 5.2 1.6 5.2 1.2;l 5.4 1.6 5.4 1.2;l 5.6 1.6 5.6 1.2;l 5.8 1.6 5.8 1.2;l 6.2 1.6 6.2 1.2;l 6.4 1.6 6.4 1.2;l 6.6 1.6 6.6 1.2;l 6.8 1.6 6.8 1.2;l 7.2 1.6 7.2 1.2;l 7.4 1.6 7.4 1.2;l 7.6 1.6 7.6 1.2;l 7.8 1.6 7.8 1.2;l 8.2 1.6 8.2 1.2;l 8.4 1.6 8.4 1.2;l 8.6 1.6 8.6 1.2;l 8.8 1.6 8.8 1.2;l 9.2 1.6 9.2 1.2;l 9.4 1.6 9.4 1.2;l 9.6 1.6 9.6 1.2;l 9.8 1.6 9.8 1.2;t 1 .35 1;t 2 .35 2;t 3 .35 3;t 4 .35 4;t 5 .35 5;t 6 .35 6;t 7 .35 7;t 8 .35 8;t 9 .35 9;P pencil 0 2.35 0 3.74;d 3.74 1.6 3.74 3;t 5.6 3.5 reading: 3.74
 Q (a) The sum is 796.03. Which rule gives the rounding? ;; The fewest decimal places: here none, so 796 | The fewest significant figures: here one, so 800 | Keep all the digits: 796.03 | The most decimal places: here two, so 796.03 ;; For a sum, the least precise term decides: 756 and 2 are known to the unit.
 X This is the rule for products. | The decimals of 756 and 2 are unknown. | The worst term decides, not the best one.
 D Sum: limited by the term with the fewest decimal places. $796.03\to796$
@@ -31,7 +31,7 @@ D $5.620$: 4 significant figures, $\pi$ exact. $17.6558\to17.66$
 
 # 1.3 | 1 | How many seconds in a year?
 S A handy approximation for the number of seconds in a year is $\pi\times10^7$. With 365.24 days in a year, find the absolute error and the percentage error. Is it good enough for an estimate that needs an accuracy of 0.1%?
-F Z -6;C 0 0 5;c 0 0 1 0;p Earth {5*cos(6.2832*T)} {5*sin(6.2832*T)};t 0 -1.6 Sun;w 0 0 ccw 1 year
+F Z -6;C 0 0 5;c 0 0 1 0 0 sun;c {5*cos(6.2832*T)} {5*sin(6.2832*T)} .42 0 0 earth;t {5*cos(6.2832*T)} {5*sin(6.2832*T)-.9} Earth;t 0 -1.6 Sun;w 0 0 ccw 1 year
 Q The true number of seconds is… ;; $365.24\times24\times3600=3.1557\times10^7$ s | $365.24\times24\times60=5.2595\times10^5$ s | $365.24\times3600=1.3149\times10^6$ s | $365.24\times12\times3600=1.5778\times10^7$ s ;; 24 hours in a day and 3600 seconds in an hour: 86 400 s in a day.
 X This is in minutes. | The 24 hours have been forgotten. | A day has 24 hours.
 D $N=365.24\ \text{d}\times86400\ \text{s/d}=3.1557\times10^7\ \text{s}$
@@ -47,7 +47,7 @@ D $0.45\%>0.1\%$: not suitable, but good for a quick estimate
 
 # 1.4 | 1 | Skater on a circle
 S A skater glides along a circular path. A point $O$ of the circle is her origin. Later she passes through a point $M$ where, she says, the distance that she has travelled since $O$ is smaller than the length of her displacement from $O$. Why is this impossible?
-F =h -90+300*T;Z 7;O .4;C 0 0 4;p O 0 -4;T M;p M {4*cd(h)} {4*sd(h)};i stand {4*cd(h)} {4*sd(h)} 0;@1+ v 0 -4 {4*cd(h)+.001} {4*sd(h)+4.001} $\vec d$
+F =h -90+300*T;Z 7;O .4;c 0 0 4 0 0 ice;p O 0 -4;T M;p M {4*cd(h)} {4*sd(h)};i stand {4*cd(h)} {4*sd(h)} 0;@1+ v 0 -4 {4*cd(h)+.001} {4*sd(h)+4.001} $\vec d$
 Q Her displacement is… ;; The vector $\vv{OM}$, along the straight line | The length of the arc | The radius of the circle | The distance on the ice ;; A displacement only knows the start and the end.
 X This is the distance travelled. | $\vv{OM}$ is a chord. | This is a length along the path, not a vector.
 D Displacement: $\vec d=\vv{OM}$, a vector, along the chord
@@ -76,7 +76,7 @@ D $A_y=A\sin\theta=35.0\sin325°=-20.1$ units. Check: $\sqrt{A_x^2+A_y^2}=35.0$
 
 # 1.6 | 1 | A good watch
 S A watchmaker guarantees that a watch gains or loses no more than 8 s in one year (365.24 days). Express this maximum error as a percentage. What does the guarantee say about accuracy and precision?
-F Z -4;c 0 0 3 0;l 0 0 {2.3*sin(6.2832*T)} {2.3*cos(6.2832*T)};l 0 0 1.2 1;p • 0 0;t 0 -4 at most 8 s a year
+F Z -4;P watch 0 0 0 3;c 0 0 3 0 0 clock;l 0 0 {2.3*sin(6.2832*T)} {2.3*cos(6.2832*T)};l 0 0 1.2 1;p • 0 0;t 0 -5.9 at most 8 s a year
 Q One year is $3.156\times10^7$ s. The relative error is… ;; $\dfrac8{3.156\times10^7}=2.5\times10^{-7}$ | $\dfrac8{365.24}=0.022$ | $8\times3.156\times10^7=2.5\times10^8$ | $\dfrac{3.156\times10^7}8=3.9\times10^6$ ;; Both times in seconds, so that the ratio has no unit.
 X The units are different: seconds and days. | Divide. | The fraction is upside down.
 D $\dfrac{8\ \text{s}}{3.156\times10^7\ \text{s}}=2.5\times10^{-7}$
@@ -95,7 +95,7 @@ D Example: always 5 min late: precise, not accurate
 
 # 1.7 | 2 | Growing hair
 S A person's hair grows by 1/32 inch each day. Convert this rate to nanometres per second. Compare the growth in one second with a typical distance between atoms, 0.1 nm.
-F =s 2*T;Z 4;h 6 0 -6 0;*11 l {J-5} 0 {J-5} {-1.4-s};m 6.4 0 6.4 {-1.4-s} growth
+F =s 2*T;Z 4;P gap 7.6 0 0;P scalp -6 0 0 12;*11 P hair {J-5} 0 0 {1.4+s};m 6.4 0 6.4 {1.4+s} growth
 Q $\dfrac1{32}$ inch in millimetres is… ;; $\dfrac{25.4}{32}=0.794$ mm | $\dfrac{2.54}{32}=0.0794$ mm | $25.4\times32=813$ mm | $\dfrac1{32\times25.4}=1.23\times10^{-3}$ mm ;; 1 in $=2.54$ cm $=25.4$ mm.
 X This is in cm. | Divide by 32. | Multiply by 25.4, do not divide.
 D $\dfrac1{32}\ \text{in}=\dfrac{25.4}{32}=0.794\ \text{mm}=7.94\times10^5\ \text{nm}$
@@ -111,7 +111,7 @@ D $t=\dfrac{0.1}{9.19}=0.011\ \text{s}\sim10^{-2}\ \text{s}$
 
 # 1.8 | 2 | Filling a fuel tank
 S A 30.0-gallon (US) fuel tank is filled in 7.00 min. $1\ \text{gal}=231$ in³ and $1\ \text{in}=2.54$ cm, both exact. Find the flow rate in gal/s and in m³/s, then the time needed to deliver 1.00 m³ at the same rate.
-F =s 4*T;Z 5;O .6;r -3 0 6 {.2+s} water;l -3 0 -3 5;l 3 0 3 5;h -5 0 5 0;l 0 7 0 {.2+s};t 4.6 3 30.0 gal
+F =s 4*T;Z 5;O .6;P tank 0 0 0 6 5 {.2+s};h -4 0 4 0 floor;P nozzle 0 6.4 0;t 5 3 30.0 gal
 Q Flow rate in gal/s? ;; $\dfrac{30.0}{7.00\times60}=0.0714$ gal/s | $\dfrac{30.0}{7.00}=4.29$ gal/s | $\dfrac{7.00\times60}{30.0}=14.0$ gal/s | $30.0\times420=12\,600$ gal/s ;; Volume divided by time, with the time in seconds.
 X This is per minute. | This is the number of seconds for one gallon. | Divide by the time.
 D $Q=\dfrac{30.0\ \text{gal}}{420\ \text{s}}=0.0714\ \text{gal/s}$
@@ -127,7 +127,7 @@ D $t=\dfrac VQ=\dfrac{1.00}{2.703\times10^{-4}}=3700\ \text{s}=1.03\ \text{h}$
 
 # 1.9 | 2 | Sphere of neptunium
 S Neptunium-237 has the density 19.5 g/cm³. Its critical mass is about 60 kg. Find the radius of a sphere that has this mass, in centimetres and in metres.
-F =a 360*T;Z -8;c 0 0 3 {a};m 0 0 3 0 $r$;t 0 -4 60 kg
+F =a 360*T;Z -8;c 0 0 3 {a} 0 sphere;m 0 0 3 0 $r$;t 0 -4 60 kg
 Q Volume of the sphere? ;; $V=\dfrac m\rho=\dfrac{60\,000}{19.5}=3080$ cm³ | $V=m\rho=1.17\times10^6$ cm³ | $V=\dfrac{60}{19.5}=3.08$ cm³ | $V=\dfrac\rho m=3.25\times10^{-4}$ cm³ ;; $\rho=\dfrac mV$, with the mass in grams because $\rho$ is in g/cm³.
 X $\rho=m/V$, so divide. | The mass must be in grams. | The fraction is upside down.
 D $V=\dfrac m\rho=\dfrac{6.0\times10^4\ \text{g}}{19.5\ \text{g/cm}^3}=3.08\times10^3\ \text{cm}^3$
@@ -159,7 +159,7 @@ D $537.225\to537\ \text{m}$
 
 # 1.11 | 2 | Width of a river
 S A surveyor stands directly across from a tree on the other bank of a straight river. She walks $d=100$ m along the bank, then sights the tree: the angle between her path and the tree is $\theta=35.0°$. How wide is the river?
-F =s 10*T;Z 5;r -1.6 0 14 7 river;h -1.6 0 12.4 0;p tree 0 7;d 0 0 0 7;d 10 0 0 7;i person {s} 0 0;m 0 -1.4 10 -1.4 100 m;e 10 0 145 180 35.0°;@1+ m -.8 0 -.8 7 ~$w$
+F =s 10*T;Z 5;r -1.6 0 14 7 river;h -1.6 0 12.4 0;P bush 0 7.35 0;p tree 0 7;d 0 0 0 7;d 10 0 0 7;i person {s} 0 0;m 0 -1.4 10 -1.4 100 m;e 10 0 145 180 35.0°;@1+ m -.8 0 -.8 7 ~$w$
 Q The triangle start, end of the walk, tree has a right angle at… ;; The start, straight across from the tree | The end of the walk | The tree | Nowhere ;; Directly across means perpendicular to the bank.
 X There the angle is 35.0°. | There the angle is $90°-35.0°=55.0°$. | "Directly across" gives a right angle.
 D Right angle at the start. $d$: side next to $\theta$. $w$: side opposite to $\theta$.
@@ -172,7 +172,7 @@ D $w=d\tan\theta=100\tan35.0°=70.0\ \text{m}$
 
 # 1.12 | 2 | Newspaper route
 S A girl who delivers newspapers goes 3.00 blocks west, 4.00 blocks north, then 6.00 blocks east. Find her resultant displacement and the total distance.
-F =s 13*T;Z 6;O 0;vk -4 0 9 0 $x$ (east);vk 0 -1 0 6.6 $y$ (north);l 0 0 -3 0;l -3 0 -3 4;l -3 4 3 4;p start 0 0;p • {-min(s,3)+max(0,s-7)} {min(max(0,s-3),4)};t -1.5 -.7 3.00;t -3.8 2 4.00;t .8 4.6 6.00;@1+ v 0 0 3 4 $\vec R$;@3+ e 0 0 0 53.1 53.1°
+F =s 13*T;Z 6;O 0;P town -4 -1 0 9 7;vk -4 0 9 0 $x$ (east);vk 0 -1 0 6.6 $y$ (north);l 0 0 -3 0;l -3 0 -3 4;l -3 4 3 4;p start 0 0;p • {-min(s,3)+max(0,s-7)} {min(max(0,s-3),4)};t -1.5 -.7 3.00;t -3.8 2 4.00;t .8 4.6 6.00;@1+ v 0 0 3 4 $\vec R$;@3+ e 0 0 0 53.1 53.1°
 Q With $\ux$ east and $\uy$ north, the resultant is… ;; $\vec R=3.00\,\ux+4.00\,\uy$ | $\vec R=9.00\,\ux+4.00\,\uy$ | $\vec R=-3.00\,\ux+4.00\,\uy$ | $\vec R=3.00\,\ux-4.00\,\uy$ ;; $-3.00+6.00=+3.00$ along $\ux$, and $+4.00$ along $\uy$.
 X West is $-\ux$. | She goes 6.00 blocks back to the east. | North is $+\uy$.
 D $\vec R=-3.00\,\ux+4.00\,\uy+6.00\,\ux=3.00\,\ux+4.00\,\uy$
@@ -188,7 +188,7 @@ D $s=3.00+4.00+6.00=13.00$ blocks, larger than $R$
 
 # 1.13 | 3 | Metal rectangle, two instruments
 S A metal rectangle is 12 mm long (measured with a wooden ruler) and 5.98 mm wide (measured with a micrometer caliper). Give its area, the ratio width/length, its perimeter, the difference length − width, and its diagonal, with the correct significant figures.
-F S 0 0 12 0 12 5.98 0 5.98 0 0;m 0 -1.2 12 -1.2 12 mm;m 13.2 0 13.2 5.98 5.98 mm;@5 d 0 0 12 5.98
+F P gap 14.4 3 0;P plate 0 0 0 12 5.98;m 0 -1.2 12 -1.2 12 mm;m 13.2 0 13.2 5.98 5.98 mm;@5 d 0 0 12 5.98
 Q Why do the two values have different precisions? ;; The ruler is read to about 1 mm, the micrometer to 0.01 mm | The length is larger than the width | The metal is not uniform | One value is wrong ;; 12 mm has 2 significant figures, 5.98 mm has 3.
 X The size does not matter. The instrument does. | Nothing says that. | Both are correct, with different precisions.
 D $12$ mm: 2 significant figures, known to 1 mm. $5.98$ mm: 3 significant figures, known to 0.01 mm.
@@ -207,7 +207,7 @@ D $\sqrt{12^2+5.98^2}=13.41\to13\ \text{mm}$, limited by the ruler
 
 # 1.14 | 3 | Walking professor
 S A professor walks 3.25 km north, then 2.90 km west, then 1.50 km south. Find the magnitude and the direction of the resultant displacement with components.
-F =s 7.65*T;Z 6;vk -4 0 6 0 $x$ (east);vk 0 -.6 0 4.6 $y$ (north);l 0 0 0 3.25;l 0 3.25 -2.9 3.25;l -2.9 3.25 -2.9 1.75;p start 0 0;p • {-min(max(0,s-3.25),2.9)} {min(s,3.25)-max(0,s-6.15)};t .7 1.6 3.25;t -1.5 3.6 2.90;t -3.5 2.5 1.50;@2+ v 0 0 -2.9 1.75 $\vec R$;@4+ e 0 0 148.9 180 31.1°
+F =s 7.65*T;Z 6;P field -4 -.9 0 9.6 5.3;vk -4 0 6 0 $x$ (east);vk 0 -.6 0 4.6 $y$ (north);l 0 0 0 3.25;l 0 3.25 -2.9 3.25;l -2.9 3.25 -2.9 1.75;p start 0 0;p • {-min(max(0,s-3.25),2.9)} {min(s,3.25)-max(0,s-6.15)};t .7 1.6 3.25;t -1.5 3.6 2.90;t -3.5 2.5 1.50;@2+ v 0 0 -2.9 1.75 $\vec R$;@4+ e 0 0 148.9 180 31.1°
 Q With $\ux$ east and $\uy$ north, $R_x$ is… ;; $-2.90$ km | $+2.90$ km | $3.25-1.50=1.75$ km | $0$ ;; Only the second part is along $\ux$, to the west.
 X West is the negative direction. | This is $R_y$. | He goes 2.90 km to the west.
 D $R_x=0-2.90+0=-2.90\ \text{km}$
@@ -239,7 +239,7 @@ D $F=\dfrac{372}{2\cos43.0°}=254\ \text{N}$
 
 # 1.16 | 3 | Airliner in a crosswind
 S A jet airliner flies at 300 mi/h to the east relative to the air. It enters a region where the wind blows at 100 mi/h, 30.0° north of east. Find its new velocity relative to the ground.
-F =s 9*T;Z 5;O .3;i plane {s-1} {.129*s} 0;vk 0 -3.6 11 0 east;?vk 0 -3.6 0 3 north;vb 0 -3.2 6 0 $\vec V_r$;vg 6 -3.2 1.73 1 $\vec V_e$;@1+ v 0 -3.2 7.73 1 ~$\vec V_a$
+F =s 9*T;Z 5;O .3;P sky -1.6 -4.4 0 14.4 6.6;i plane {s-1} {.129*s} 0;vk 0 -3.6 11 0 east;?vk 0 -3.6 0 3 north;vb 0 -3.2 6 0 $\vec V_r$;vg 6 -3.2 1.73 1 $\vec V_e$;@1+ v 0 -3.2 7.73 1 ~$\vec V_a$
 Q Fixed frame: the ground. Moving frame: the air. The velocity relative to the ground is… ;; $\vec V_a=\vec V_r+\vec V_e$: airliner relative to the air, plus wind | $\vec V_a=\vec V_r-\vec V_e$ | $V_a=300+100=400$ mi/h | $\vec V_a=\vec V_r$, the engines do not change ;; The air carries the airliner with it.
 X The wind carries it in the direction of the wind. | The two velocities are not parallel: add vectors. | The engines give the velocity relative to the air.
 D $\Rp$: air, in translation at $\vec V_e$ (wind). $\vec V_a=\vec V_r+\vec V_e$
@@ -287,7 +287,7 @@ D $\cos\varphi=\dfrac{\vec A\cdot\vec B}{AB}=\dfrac{-3}{17.1}=-0.175\ \Rightarro
 
 # 1.19 | 3 | Air conditioner on a roof
 S An air-conditioning unit of weight 520 N slides $s=1.50$ m down a roof inclined at 35.0° to the horizontal. Find the work $W=\vec F_g\cdot\vec s$ done by its weight.
-F =s 4.5*T;Z 4;y -1 0 0 0 8.6 6.02 8.61 0;e 0 0 0 35 35.0°;=x 7.1-s*.819;S {x} {.7*x} {x+1.31} {.7*x+.918} {x+.68} {.7*x+1.819} {x-.631} {.7*x+.901} {x} {.7*x};v 5.6 6.3 -2.9 -2.03 ~$\vec s$;vp {x+.34} {.7*x+.91} 0 -2.4 $\vec F_g$;@1+ t 1.6 5.4 angle 55.0°
+F =s 4.5*T;Z 4;y -1 0 0 0 8.6 6.02 8.61 0 roof;e 0 0 0 35 35.0°;=x 7.1-s*.819;P aircon {x} {.7*x} 35 1.7 1.15;v 5.6 6.3 -2.9 -2.03 ~$\vec s$;vp {x+.34} {.7*x+.91} 0 -2.4 $\vec F_g$;@1+ t 1.6 5.4 angle 55.0°
 Q Angle between $\vec F_g$ (vertical, down) and $\vec s$ (down the slope)? ;; $90.0°-35.0°=55.0°$ | $35.0°$ | $90.0°+35.0°=125°$ | $145°$ ;; The slope is 35.0° below the horizontal, and the weight is 90.0° below it.
 X This is the angle with the horizontal. | This would be for a motion up the roof. | Both point downwards: less than 90°.
 D Angle between the vertical and the slope: $\varphi=90.0°-35.0°=55.0°$
@@ -335,7 +335,7 @@ D $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=0.262+0.590+0.148=1$
 
 # 1.22 | 3 | Area of a plate
 S A rectangular plate measures $(21.3\pm0.2)$ cm by $(9.8\pm0.1)$ cm. Calculate its area and its uncertainty. Use the worst case: for a product, the relative uncertainties add.
-F S 0 0 10.65 0 10.65 4.9 0 4.9 0 0;m 0 -1 10.65 -1 21.3 ± 0.2 cm;m 11.6 0 11.6 4.9 9.8 ± 0.1 cm
+F P gap 13 3 0;P plate 0 0 0 10.65 4.9;m 0 -1 10.65 -1 21.3 ± 0.2 cm;m 11.6 0 11.6 4.9 9.8 ± 0.1 cm
 Q The area is… ;; $21.3\times9.8=208.7$ cm² | $21.3+9.8=31.1$ cm² | $2(21.3+9.8)=62.2$ cm² | $21.5\times9.9=212.9$ cm² ;; First the central value, with one figure more than needed.
 X An area is a product. | This is the perimeter, in cm. | This is the largest possible area.
 D $A=ab=21.3(9.8)=208.7\ \text{cm}^2$
@@ -351,7 +351,7 @@ D $A=(209\pm4)\ \text{cm}^2$
 
 # 1.23 | 4 | Radius by dimensional analysis
 S A sphere has the mass $m$ and the density $\rho$. Suppose that its radius has the form $r=C\,m^a\rho^b$, where $C$ has no dimension. Find $a$ and $b$. Why does this method not give $C$?
-F Z -8;c 0 0 3 {360*T};m 0 0 3 0 $r$;t 0 -4 $m,\ \rho$
+F Z -8;c 0 0 3 {360*T} 0 sphere;m 0 0 3 0 $r$;t 0 -4 $m,\ \rho$
 Q The dimension of a density is… ;; $M\,L^{-3}$ | $M\,L^3$ | $M\,L^{-2}$ | $L^{-3}$ ;; Mass divided by volume.
 X Divide by the volume. | A volume is $L^3$. | The mass has been forgotten.
 D $[r]=L,\quad[m]=M,\quad[\rho]=M\,L^{-3}$
@@ -386,7 +386,7 @@ D $\ell_P=\sqrt{2.61\times10^{-70}}=1.6\times10^{-35}\ \text{m}\sim10^{-35}\ \te
 
 # 1.25 | 4 | Uncertainty of a density
 S A uniform solid sphere has the radius $(6.50\pm0.20)$ cm and the mass $(1.85\pm0.02)$ kg. Find its density in kg/m³ with its uncertainty. Use the worst case: relative uncertainties add, and a power $n$ multiplies them by $n$.
-F =s .3*sin(6.2832*T);Z 4;O 0;c 0 0 {3.25+s} 0;m 0 0 {3.25+s} 0 6.50 ± 0.20 cm;t 0 -4.6 1.85 ± 0.02 kg
+F =s .3*sin(6.2832*T);Z 4;O 0;c 0 0 {3.25+s} 0 0 sphere;m 0 0 {3.25+s} 0 6.50 ± 0.20 cm;t 0 -4.6 1.85 ± 0.02 kg
 Q Volume of the sphere? ;; $\frac43\pi(0.0650)^3=1.15\times10^{-3}$ m³ | $\frac43\pi(6.50)^3=1150$ m³ | $4\pi(0.0650)^2=0.0531$ m³ | $\frac43\pi(0.130)^3=9.20\times10^{-3}$ m³ ;; The radius in metres.
 X This is in cm³. | This is the area of the surface. | This uses the diameter.
 D $V=\tfrac43\pi r^3=\tfrac43\pi(0.0650)^3=1.150\times10^{-3}\ \text{m}^3$

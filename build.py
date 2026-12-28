@@ -169,7 +169,7 @@ def main():
         b = base64.b64encode((v / f"fonts/LM-{n}.woff").read_bytes()).decode()
         css += f"@font-face{{font-family:LM;font-style:{style};font-weight:{weight};src:url(data:font/woff;base64,{b}) format('woff')}}"
     page = (ROOT / "src/app.html").read_text(encoding="utf-8")
-    for name in ("figure", "fun"):
+    for name in ("figure", "parts", "solid", "fun"):
         page = page.replace(f"/*{name.upper()}*/", (ROOT / f"src/{name}.js").read_text(encoding="utf-8"))
     for key, val in {
         "/*KATEX_CSS*/": css,

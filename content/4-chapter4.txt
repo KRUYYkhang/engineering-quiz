@@ -2,7 +2,7 @@
 
 # 4.1 | 1 | A strap for an injured jaw
 S A patient with an injured jaw wears a strap that passes under the chin. Both sides of the strap make 75.0° with the horizontal, and the tension is the same everywhere. The strap must pull the chin upwards with a resultant force of 5.00 N. Find the tension $T$.
-F u 0 6.2832 2.3*cos(t) , 3.1+3.1*sin(t);u 0 6.2832 -.85+.22*cos(t) , 4+.3*sin(t);u 0 6.2832 .85+.22*cos(t) , 4+.3*sin(t);u 3.5 5.9 .8*cos(t) , 2.1+.5*sin(t);l 0 0 1.45 5.4;l 0 0 -1.45 5.4;d -3.4 0 3.4 0;e 0 0 0 75 75.0°;p • 0 0;@1+ v 0 0 .75 2.8 $\vec T_1$;@1+ v 0 0 -.75 2.8 ~$\vec T_2$;@3+ vk 0 0 0 4.4 $\vec F$
+F P face 0 0 0 6.2;P strap 0 0 0 1.45 5.4;d -3.4 0 3.4 0;e 0 0 0 75 75.0°;p • 0 0;@1+ v 0 0 .75 2.8 $\vec T_1$;@1+ v 0 0 -.75 2.8 ~$\vec T_2$;@3+ vk 0 0 0 4.4 $\vec F$
 Q The chin receives two forces from the strap, one on each side. What can you say about them? ;; Same magnitude $T$, directions symmetric about the vertical | Same magnitude and same direction | Different magnitudes | Opposite directions ;; A light strap that slides freely has the same tension on both sides. The two sides are at 75.0° on the left and on the right.
 X One goes to the left, the other to the right. | The tension is uniform along the strap. | Then the resultant would be zero.
 D System: the chin. Forces of the strap: $\vec T_1$ and $\vec T_2$, with $|\vec T_1|=|\vec T_2|=T$.
@@ -18,7 +18,7 @@ D $2T\sin75.0°=5.00\ \Rightarrow\ T=2.59\ \text{N}$
 
 # 4.2 | 1 | The Earth falls too
 S A student of mass $m=45$ kg jumps from a high diving board and accelerates downwards at 9.8 m/s². The mass of the Earth is $M=6.0\times10^{24}$ kg. The only force on the Earth in this model is the gravitational force exerted by the student. Find the acceleration of the Earth towards the student.
-F =s 3*T*T;Z 3;c 0 -7 5 0;t 0 -7 Earth;p student 0 {4.6-s};vp 0 {4.6-s} 0 -2 ~$\vec F$;@2+ vp 0 -2 0 2 $\vec F\,'$
+F =s 3*T*T;Z 3;c 0 -7 5 0 0 earth;t 0 -7 Earth;i stand 0 {4.6-s} 0;p student 0 {4.6-s};vp 0 {4.6-s} 0 -2 ~$\vec F$;@2+ vp 0 -2 0 2 $\vec F\,'$
 Q Force of the Earth on the student? ;; $mg=441$ N, downwards | $\dfrac mg=4.6$ N, downwards | $Mg$, downwards | $0$, because he falls freely ;; Newton's second law for the student: the only force is his weight, $45\times9.8=441$ N.
 X Multiply, do not divide: N = kg × m/s². | The mass is that of the student. | A free fall is caused by this force.
 D System {student}, frame of the ground: $\vec F_{\text{Earth/student}}=m\vec g$, $F=45\times9.8=441\ \text{N}$
@@ -31,7 +31,7 @@ D System {Earth}: $a=\dfrac F M=\dfrac{441}{6.0\times10^{24}}=7.4\times10^{-23}\
 
 # 4.3 | 2 | Vertical jump
 S A basketball player of weight 890 N reaches a standing vertical jump of 1.2 m, measured from the instant when his feet leave the floor. The push-off lasts 0.300 s. $g=9.80$ m/s². Find his take-off speed, his average acceleration during the push-off, and the average force he exerts on the floor.
-F =y 13.2*T*(1-T);Z 2;h -5 0 5 0;i person 0 {y};m 2.4 0 2.4 3.3 1.2 m;d -3 3.3 3 3.3;@3+ vg 0 0 0 4.6 ~$\vec N$;@3+ vp 0 1.4 0 -2 $m\vec g$
+F =y 13.2*T*(1-T);Z 2;h -5 0 5 0 floor;i person 0 {y};m 2.4 0 2.4 3.3 1.2 m;d -3 3.3 3 3.3;@3+ vg 0 0 0 4.6 ~$\vec N$;@3+ vp 0 1.4 0 -2 $m\vec g$
 Q After the take-off he is in free fall. His take-off speed is… ;; $\sqrt{2gh}=4.85$ m/s | $\sqrt{gh}=3.43$ m/s | $2gh=23.5$ m/s | $\dfrac{1.2}{0.300}=4.0$ m/s ;; At the top the velocity is zero: $0-v^2=-2gh$, so $v=\sqrt{23.5}=4.85$ m/s.
 X The factor 2 is missing. | The square root is missing. | The 0.300 s are the push-off, before the 1.2 m.
 D Free flight: $0-v^2=-2gh\ \Rightarrow\ v=\sqrt{2(9.80)(1.2)}=4.85\ \text{m/s}$
@@ -50,7 +50,7 @@ D $N=90.8(9.80+16.2)=2360\ \text{N}$, and $\vec F_{\text{player/floor}}=-\vec N$
 
 # 4.4 | 1 | Wrecking ball at rest
 S A wrecking ball of mass 4090 kg is held at rest by two light steel cables. Cable $A$ is horizontal. Cable $B$ makes 40° with the vertical. $g=9.80$ m/s². Find the tensions $T_A$ and $T_B$.
-F b -5 -.3 3.86 4.6;l 0 0 3.86 4.6;l 0 0 -5 0;c 0 0 .8 0;t -3.4 .5 $A$;t 1.2 2.7 $B$;d 3.86 4.6 3.86 1.4;e 3.86 4.6 230 270 40°;@1+ vp 0 0 0 -3 $m\vec g$;@1+ v 0 0 2.1 2.5 ~$\vec T_B$;@1+ v 0 0 -2 0 ~$\vec T_A$
+F b -5 -.3 3.86 4.6 lattice;l 0 0 3.86 4.6;l 0 0 -5 0;c 0 0 .8 0 0 iron;t -3.4 .5 $A$;t 1.2 2.7 $B$;d 3.86 4.6 3.86 1.4;e 3.86 4.6 230 270 40°;@1+ vp 0 0 0 -3 $m\vec g$;@1+ v 0 0 2.1 2.5 ~$\vec T_B$;@1+ v 0 0 -2 0 ~$\vec T_A$
 Q System: the ball. Which forces act on it? ;; Its weight and the two tensions | Its weight and one tension | The two tensions only | Its weight, the two tensions and $m\vec a$ ;; One force for each contact, plus the weight.
 X Two cables are attached to the ball. | The weight always acts. | $m\vec a$ is not a force. It is the result of the forces.
 D System {ball}, frame of the ground. Forces: $m\vec g$, $\vec T_A$, $\vec T_B$.
@@ -69,7 +69,7 @@ D On $\ux$: $T_B\sin40°-T_A=0\ \Rightarrow\ T_A=3.36\times10^4\ \text{N}$
 
 # 4.5 | 1 | Three connected sleds
 S Three sleds of 30.0 kg, 20.0 kg and 10.0 kg are tied in a line by light horizontal ropes on frictionless ice. Rope $B$ joins the 30.0 kg and 20.0 kg sleds, rope $A$ joins the 20.0 kg and 10.0 kg sleds. The 10.0 kg sled is pulled with a horizontal force of 125 N. Find the acceleration and the tension in each rope.
-F =s 5*T*T;Z 4;h -3 0 29 0;r {s} 0 4.4 1.7 crate;r {7+s} 0 3.8 1.5 crate;r {13.4+s} 0 3 1.3 crate;l {4.4+s} .7 {7+s} .7;l {10.8+s} .7 {13.4+s} .7;v {16.4+s} .7 4 0 125 N;t {2.2+s} 2.6 30.0 kg;t {8.9+s} 2.4 20.0 kg;t {14.9+s} 2.2 10.0 kg;t {5.7+s} -1 $B$;t {12.1+s} -1 $A$
+F =s 5*T*T;Z 4;h -3 0 29 0 ice;P sled {s} 0 0 4.4 2.6;P sled {7+s} 0 0 3.8 2.3;P sled {13.4+s} 0 0 3 2;l {4.4+s} .7 {7+s} .7;l {10.8+s} .7 {13.4+s} .7;v {16.4+s} .7 4 0 125 N;t {2.2+s} 3.5 30.0 kg;t {8.9+s} 3.2 20.0 kg;t {14.9+s} 2.9 10.0 kg;t {5.7+s} -1 $B$;t {12.1+s} -1 $A$
 Q The best system to find the acceleration is… ;; The three sleds together | The first sled | The last sled | The ropes ;; They have the same acceleration, and the tensions are internal forces: they disappear.
 X It has two unknowns: $a$ and $T_A$. | It also has two unknowns: $a$ and $T_B$. | Their mass is negligible.
 D System {three sleds}: the tensions are internal. Only horizontal external force: 125 N.
@@ -132,7 +132,7 @@ D $N=270$ N: $\mu_sN=150$ N and $\mu_kN=100$ N
 
 # 4.8 | 2 | Block on a table, block in the air
 S Block $A$ (2.25 kg) lies on a horizontal table and is tied by a light rope to the hanging block $B$ (1.30 kg). The rope passes over a light frictionless pulley. The coefficient of kinetic friction between $A$ and the table is 0.450. The blocks are released from rest. $g=9.80$ m/s². Find their speed after 3.00 cm and the tension in the rope.
-F =s 2.4*T*T;Z 3;y -8 0 2.1 0 2.1 -7;r {-6.4+s} 0 2.8 1.6 crate;l {-3.6+s} .8 2.6 .8;c 2.6 .1 .7 {-s*80};l 3.3 .1 3.3 {-2-s};r 2.4 {-3.8-s} 1.8 1.8 crate;t {-5+s} 2.3 $A$;t 5 {-2.9-s} $B$;@2+ vg {-5+s} 1.6 0 2.4 $\vec N$;@2+ vp {-5+s} .8 0 -2.6 $m_A\vec g$;@2+ v {-3.6+s} .8 2 0 $\vec T$;@2+ vb {-6.4+s} .3 -1.6 0 $\vec f$;@4+ v 3.3 {-2-s} 0 1.8 $\vec T$;@4+ vp 3.3 {-3.8-s} 0 -2 $m_B\vec g$
+F =s 2.4*T*T;Z 3;y -8 0 2.1 0 2.1 -7 table;r {-6.4+s} 0 2.8 1.6 crate;l {-3.6+s} .8 2.6 .8;c 2.6 .1 .7 {-s*80};l 3.3 .1 3.3 {-2-s};r 2.4 {-3.8-s} 1.8 1.8 crate;t {-5+s} 2.3 $A$;t 5 {-2.9-s} $B$;@2+ vg {-5+s} 1.6 0 2.4 $\vec N$;@2+ vp {-5+s} .8 0 -2.6 $m_A\vec g$;@2+ v {-3.6+s} .8 2 0 $\vec T$;@2+ vb {-6.4+s} .3 -1.6 0 $\vec f$;@4+ v 3.3 {-2-s} 0 1.8 $\vec T$;@4+ vp 3.3 {-3.8-s} 0 -2 $m_B\vec g$
 Q Which forces act on $A$? ;; Weight, normal force, friction, tension | Weight, normal force, tension | Weight, friction, weight of $B$ | Weight, normal force, friction, weight of $B$ ;; $A$ touches the table (normal force and friction) and the rope (tension).
 X The table is rough. | The normal force is missing. | The weight of $B$ acts on $B$. $A$ feels only the rope.
 D System {$A$}: $m_A\vec g$, $\vec N$, $\vec f$, $\vec T$
@@ -157,7 +157,7 @@ D $T=m_B(g-a)=1.30(9.80-0.794)=11.7\ \text{N}$
 
 # 4.9 | 3 | Giant swing with two cables
 S A seat is held by two cables. One is horizontal, 7.50 m long, and goes to the vertical axis. The other makes 40.0° with the vertical. The seat turns in a horizontal circle at 32.0 revolutions per minute. The seat weighs 255 N and carries a person of 825 N. $g=9.80$ m/s². Find the tension in each cable.
-F =a 78+360*T;Z -5;3b 0 0 0 0 0 6.4;U 0 6.2832 4*cos(t) , 4*sin(t) , 1.2;3l 0 0 5.97 {4*cd(a)} {4*sd(a)} 1.2;3l 0 0 1.2 {4*cd(a)} {4*sd(a)} 1.2;3p seat {4*cd(a)} {4*sd(a)} 1.2;?3m 0 0 .3 {4*cd(a)} {4*sd(a)} .3 7.50 m;3e 0 0 5.97 1.5 0 0 -1 {.643*cd(a)} {.643*sd(a)} -.766 40.0°;3w 0 0 6.9 .5 0 0 1 ccw ;@1+ 3v {4*cd(a)} {4*sd(a)} 1.2 {-1.4*cd(a)} {-1.4*sd(a)} 1.67 $\vec T_1$;@1+ 3v {4*cd(a)} {4*sd(a)} 1.2 {-1.7*cd(a)} {-1.7*sd(a)} 0 $\vec T_2$;@1+ 3vp {4*cd(a)} {4*sd(a)} 1.2 0 0 -1.7 $m\vec g$
+F =a 78+360*T;Z -5;3M swing {a};U 0 6.2832 4*cos(t) , 4*sin(t) , 1.2;3p seat {4*cd(a)} {4*sd(a)} 1.2;?3m 0 0 .3 {4*cd(a)} {4*sd(a)} .3 7.50 m;3e 0 0 5.97 1.5 0 0 -1 {.643*cd(a)} {.643*sd(a)} -.766 40.0°;3w 0 0 6.9 .5 0 0 1 ccw ;@1+ 3v {4*cd(a)} {4*sd(a)} 1.2 {-1.4*cd(a)} {-1.4*sd(a)} 1.67 $\vec T_1$;@1+ 3v {4*cd(a)} {4*sd(a)} 1.2 {-1.7*cd(a)} {-1.7*sd(a)} 0 $\vec T_2$;@1+ 3vp {4*cd(a)} {4*sd(a)} 1.2 0 0 -1.7 $m\vec g$
 Q System: seat + person. Which forces act on it? ;; The weight and the two tensions | The weight, the two tensions and a centrifugal force | The two tensions only | The weight, the two tensions and $m\vec a$ ;; In the frame of the ground there are only real forces: weight and cables.
 X The centrifugal force exists only in a rotating frame. | The weight always acts. | $m\vec a$ is the result, not a force.
 D System {seat + person}, frame of the ground. Forces: $m\vec g$ ($1080$ N), $\vec T_1$ (inclined), $\vec T_2$ (horizontal).
@@ -201,7 +201,7 @@ D Rope length constant: the load rises by $h$ when the hand pulls $2h$.
 
 # 4.11 | 1 | Instrument in a spacecraft
 S A 6.50 kg instrument hangs from a vertical wire inside a spacecraft. Starting from rest, the spacecraft rises 276 m in 15.0 s with constant acceleration. $g=9.80$ m/s². Find the force exerted by the wire on the instrument.
-F =s 5*T*T;Z 4;h -2 0 7 0;r 0 {s} 5 6 cabin;l 2.5 {6+s} 2.5 {3.4+s};r 1.8 {2+s} 1.4 1.4 crate;vk 6 {1+s} 0 2.4 $\vec a$;@2+ v 2.5 {3.4+s} 0 2.2 $\vec T$;@2+ vp 2.5 {2+s} 0 -1.7 $m\vec g$
+F =s 5*T*T;Z 4;h -2 0 7 0 floor;P rocket 0 {s} 0 5 6;l 2.5 {6+s} 2.5 {3.4+s};r 1.8 {2+s} 1.4 1.4 crate;vk 6 {1+s} 0 2.4 $\vec a$;@2+ v 2.5 {3.4+s} 0 2.2 $\vec T$;@2+ vp 2.5 {2+s} 0 -1.7 $m\vec g$
 Q Acceleration of the spacecraft? ;; $\dfrac{2h}{t^2}=2.45$ m/s² | $\dfrac h{t^2}=1.23$ m/s² | $\dfrac ht=18.4$ m/s² | $9.80$ m/s² ;; From rest: $h=\frac12at^2$.
 X The factor 2 is missing. | This is the average velocity, in m/s. | The engines decide, not $g$.
 D $h=\tfrac12at^2\ \Rightarrow\ a=\dfrac{2(276)}{15.0^2}=2.45\ \text{m/s}^2$
@@ -217,7 +217,7 @@ D $T=m(g+a)=6.50(9.80+2.45)=79.6\ \text{N}$
 
 # 4.12 | 2 | Hammer on a nail
 S A hammer head weighs 4.9 N. It moves down at 3.2 m/s when it hits a nail in a pine board, and stops after 0.45 cm. During the impact the person also pushes the head down with 15 N. The acceleration is constant during the contact. $g=9.80$ m/s². Find the force of the head on the nail, then the same force in hardwood, where the head stops after 0.12 cm.
-F =s .9*(2*T-T*T);Z 3;r -5 -4 10 4 crate;l 0 {-1.4-s} 0 {1.6-s};r -1.3 {1.6-s} 2.6 1.6 wall;b 1.3 {2.4-s} 6.4 {2.4-s};?v -2.6 {3.8-s} 0 -1.8 ~3.2 m/s;@2+ vg 0 {1.6-s} 0 3.4 ~$\vec N$;@2+ vp .7 {2-s} 0 -1.5 $m\vec g$;@2+ v -.7 {3.2-s} 0 -1.7 ~15 N
+F =s .9*(2*T-T*T);Z 3;P board -5 0 0 11 4;P nail 0 {1.6-s} 0 3;P hammer -1.3 {1.6-s} 0 2.6 2;?v -2.6 {3.8-s} 0 -1.8 ~3.2 m/s;@2+ vg 0 {1.6-s} 0 3.4 ~$\vec N$;@2+ vp .7 {2-s} 0 -1.5 $m\vec g$;@2+ v -.7 {3.2-s} 0 -1.7 ~15 N
 Q During the contact, the acceleration of the head is… ;; $\dfrac{v^2}{2d}=1140$ m/s², upwards | $1140$ m/s², downwards | $\dfrac{3.2^2}{2\times0.45}=11.4$ m/s², upwards | $9.80$ m/s², downwards ;; It stops while going down, so the acceleration is upwards. $d=0.0045$ m.
 X The head slows down: opposite to the velocity. | 0.45 cm must be changed into metres. | The nail stops it, much faster than $g$.
 D $0-v^2=-2ad\ \Rightarrow\ a=\dfrac{3.2^2}{2(0.0045)}=1140\ \text{m/s}^2$, upwards
@@ -239,7 +239,7 @@ D $a=\dfrac{3.2^2}{2(0.0012)}=4270\ \text{m/s}^2\ \Rightarrow\ N=0.50(4267)+19.9
 
 # 4.13 | 2 | Hot-air balloon throws cargo
 S A hot-air balloon with its basket, a passenger and some cargo has the total mass $M$. It accelerates downwards at $\dfrac g3$. Then the passenger drops some cargo, so that the balloon accelerates upwards at $\dfrac g2$. The upward lifting force $L$ stays the same. Which fraction of the initial weight must be dropped?
-F =s 2.6*T*T;Z 4;i balloon 0 {4-s};h -5 -3.4 5 -3.4;@1+ v 0 {6.4-s} 0 2.6 $\vec L$;@1+ vp 0 {4-s} 0 -3 $M\vec g$;?vk 3 {5-s} 0 -1.6 $\vec a$
+F =s 2.6*T*T;Z 4;P hotair 0 {4-s} 0 1.6;h -5 -3.4 5 -3.4 grass;@1+ v 0 {6.4-s} 0 2.6 $\vec L$;@1+ vp 0 {4-s} 0 -3 $M\vec g$;?vk 3 {5-s} 0 -1.6 $\vec a$
 Q External forces on the balloon while it goes down? ;; The lift $\vec L$ upwards and the weight $M\vec g$ downwards | The weight only | $\vec L$, $M\vec g$ and $M\vec a$ | $\vec L$ and $M\vec g$, both downwards ;; The statement neglects nothing else. The lift comes from the air around the balloon.
 X Then it would fall at $g$. | $M\vec a$ is the result, not a force. | The lift is upwards.
 D System {balloon + basket + passenger + cargo}: $\vec L$ and $M\vec g$
@@ -261,7 +261,7 @@ D $\dfrac{M-m'}M=1-\dfrac49=\dfrac59$
 
 # 4.14 | 2 | Force that grows with time
 S An object of mass 45.0 kg is at rest on a frictionless frozen lake. From $t=0$ an eastward force $F(t)=(16.8\ \text{N/s})\,t$ acts on it. Find the distance covered in the first 5.00 s.
-F =s 14*T**3;Z 4;h -3 0 24 0;r {s} 0 3.4 1.8 crate;v {3.4+s} .9 {4*T+.01} 0 $\vec F(t)$;t 1 5 $F(t)=16.8\,t$
+F =s 14*T**3;Z 4;h -3 0 24 0 ice;r {s} 0 3.4 1.8 crate;v {3.4+s} .9 {4*T+.01} 0 $\vec F(t)$;t 1 5 $F(t)=16.8\,t$
 Q Horizontal acceleration? ;; $a=\dfrac{16.8}{45.0}\,t=0.373\,t$ | $a=\dfrac{16.8}{45.0}=0.373$ m/s² | $a=16.8\,t$ | $a=\dfrac{45.0}{16.8\,t}$ ;; Newton's second law: $F=ma$. The force changes with time, so the acceleration too.
 X The factor $t$ has been lost. | Divide by the mass. | The fraction is upside down.
 D System {object}, on $\ux$ (east): $F(t)=ma\ \Rightarrow\ a=0.373\,t$ (m/s², $t$ in s)
@@ -280,7 +280,7 @@ D $x(5.00)=0.0622(5.00)^3=7.78\ \text{m}$
 
 # 4.15 | 2 | Ball held against a wall
 S A uniform ball of mass 45.0 kg and diameter 32.0 cm is held against a frictionless vertical wall by a thin wire 30.0 cm long, attached to its surface. The line of the wire passes through the centre of the ball. $g=9.80$ m/s². Find the tension in the wire and the force of the ball on the wall.
-F r 0 -3.4 1 9.4 wall;c -1.6 0 1.6 0;l -1.043 1.5 0 4.313;?d -1.6 0 -1.043 1.5;p • -1.6 0;t -1.9 3.2 30.0 cm;?m -3.2 -2.2 0 -2.2 ~32.0 cm;@1+ v -1.6 0 .85 2.3 ~$\vec T$;@1+ vp -1.6 0 0 -2.6 $m\vec g$;@1+ vg -1.6 0 -2 0 ~$\vec N$
+F r 0 -3.4 1 9.4 wall;c -1.6 0 1.6 0 0 sphere;l -1.043 1.5 0 4.313;?d -1.6 0 -1.043 1.5;p • -1.6 0;t -1.9 3.2 30.0 cm;?m -3.2 -2.2 0 -2.2 ~32.0 cm;@1+ v -1.6 0 .85 2.3 ~$\vec T$;@1+ vp -1.6 0 0 -2.6 $m\vec g$;@1+ vg -1.6 0 -2 0 ~$\vec N$
 Q Forces on the ball? ;; Weight, tension of the wire, normal force of the wall | Weight and tension | Weight, tension, normal force and friction of the wall | Weight and normal force ;; The wall has no friction, so its force is horizontal, away from the wall. The three lines meet at the centre.
 X The ball leans on the wall, and the wall pushes back. | The statement says: frictionless. | The wire holds the ball.
 D System {ball}: $m\vec g$, $\vec T$ (along the wire), $\vec N$ (horizontal, away from the wall)
@@ -346,7 +346,7 @@ D (b) System {$B$}, on $\ux$: $F=1.80+0.72=2.52\ \text{N}$
 
 # 4.18 | 3 | Motorcycle braking downhill
 S A motorcycle goes down a wet road inclined at 20°. At the top of a 40 m long slope its speed is 20 m/s, and the rider locks the wheels. The coefficients of friction are $\mu_s=0.90$ and $\mu_k=0.70$. There is a dangerous hole at the bottom. $g=9.80$ m/s². Does the motorcycle stop in time?
-F =k (2*1.9*T-.27*1.9*1.9*T*T)/2.83;Z 4;y -3 6.56 0 5.47 15 0 19 0;i moto {15*k} {5.47*(1-k)} -20;d 7 0 15 0;e 15 0 160 180 20°;m .7 7.4 15.7 1.93 40 m;p • 15 0;t 17 -1.2 hole;@2+ vp {15*k} {5.47*(1-k)+1} 0 -2.8 $m\vec g$;@2+ vg {15*k} {5.47*(1-k)} .9 2.47 $\vec N$;@2+ vb {15*k} {5.47*(1-k)} -2.1 .77 ~$\vec f$
+F =k (2*1.9*T-.27*1.9*1.9*T*T)/2.83;Z 4;y -3 6.56 0 5.47 15 0 19 0 road;i moto {15*k} {5.47*(1-k)} -20;d 7 0 15 0;e 15 0 160 180 20°;m .7 7.4 15.7 1.93 40 m;p • 15 0;t 17 -1.2 hole;@2+ vp {15*k} {5.47*(1-k)+1} 0 -2.8 $m\vec g$;@2+ vg {15*k} {5.47*(1-k)} .9 2.47 $\vec N$;@2+ vb {15*k} {5.47*(1-k)} -2.1 .77 ~$\vec f$
 Q The wheels are locked. Which coefficient is needed? ;; $\mu_k=0.70$ | $\mu_s=0.90$ | $\mu_s-\mu_k=0.20$ | Both ;; Locked wheels slide on the road: kinetic friction.
 X Static friction needs no sliding, as for wheels that roll. | The two coefficients do not subtract. | Only one kind of friction acts at a time.
 D The tyres slide: $f=\mu_kN$ with $\mu_k=0.70$
@@ -368,7 +368,7 @@ D $v_{max}=\sqrt{2|a|d}=\sqrt{2(3.095)(40)}=15.7\ \text{m/s}$
 
 # 4.19 | 3 | Box sliding on a truck
 S A 12.0 kg box is at rest on the horizontal bed of a truck, 1.80 m from the rear edge. The coefficients of friction are $\mu_s=0.19$ and $\mu_k=0.15$. The truck starts from rest with a constant acceleration of 2.20 m/s². $g=9.80$ m/s². When does the box fall off the truck, and how far has the truck gone by then?
-F =h 2.22*T;=s 1.5*1.1*h*h;=b 1.5*.735*h*h;Z 4;h -5 0 24 0;r {s} 1.2 8 .5 wall;S {8.2+s} .8 {11+s} .8 {11+s} 2.6 {10.2+s} 4 {8.2+s} 4;c {1.6+s} .7 .7 {-s*80};c {9.4+s} .7 .7 {-s*80};r {1.9+b} 1.7 1.6 1.6 crate;vk {3+s} 5.4 2.6 0 2.20 m/s²;?m 0 .2 2.7 .2 ~1.80 m;@2+ vb {3.5+b} 1.9 1.5 0 $\vec f$
+F =h 2.22*T;=s 1.5*1.1*h*h;=b 1.5*.735*h*h;Z 4;h -5 0 24 0 road;P lorry {s} 0 0 11 8 4;r {1.9+b} 2.45 1.6 1.6 crate;vk {3+s} 5.4 2.6 0 2.20 m/s²;?m 0 -1.8 2.7 -1.8 ~1.80 m;@2+ vb {3.5+b} 2.6 1.5 0 $\vec f$
 Q If the box did not slide, it would need the acceleration 2.20 m/s². Can the static friction give it? ;; No: at most $\mu_sg=1.86$ m/s² | Yes: $\mu_sg=1.86$ m/s² is enough | Yes: friction can give any acceleration | No: friction always slows things down ;; The friction of the bed is the only horizontal force on the box: $\mu_smg=ma_{max}$.
 X 1.86 is smaller than 2.20. | It is limited to $\mu_sN$. | Here the friction pulls the box forward.
 D Without sliding: $f=m(2.20)=26.4$ N, but $f_{s,max}=0.19(12.0)(9.80)=22.3$ N: the box slides.
@@ -463,7 +463,7 @@ D Constant length of the rope: $2n$ strands shorter by $h$, so $2nh$
 
 # 4.24 | 3 | Inclined plane and pulleys
 S A solid $S_1$ of mass $m_1=400$ g slides without friction on a plane inclined at $\alpha=30°$. A solid $S_2$ of mass $m_2=200$ g moves vertically. The pulleys and the wires are ideal. $g=9.8$ m/s². Part 1: a wire joins $S_1$ to $S_2$ over a fixed pulley. Part 2: a pulley $P_1$ is added between them. It moves parallel to the plane, and the wire of $S_1$ passes round it and is fixed at $A$. Find the acceleration of $S_2$ and the tensions.
-F y 0 0 10.4 6 10.41 0;e 0 0 0 30 $\alpha$;S 3.03 1.75 4.24 2.45 3.69 3.4 2.48 2.7;t 2.2 3.4 $S_1$;c 10.8 6.8 .7 0;l 10.8 6.8 10.4 6;@1..5+ l 3.97 2.93 10.45 7.4;@1..5+ l 11.5 6.8 11.5 4;@1..5+ r 10.8 2.4 1.4 1.6 crate;@1..5+ t 12.9 3.2 $S_2$;@2..5+ vp 3.36 2.58 0 -2.4 $m_1\vec g$;@2..5+ v 3.97 2.93 1.7 1 ~$\vec T$;@2..5+ vg 3.36 2.58 -1 1.7 ~$\vec R$;@6 c 7 5.36 .6 0;@6 l 3.97 2.93 7.3 4.84;@6 l 6.7 5.88 .9 2.5;@6 p A .9 2.5;@6 l .9 2.5 .2 .1;@6 l 7 5.36 10.45 7.4;@6 t 7.3 6.6 $P_1$;@6 l 11.5 6.8 11.5 4.6;@6 r 10.8 3 1.4 1.6 crate;@6 t 12.9 3.8 $S_2$
+F y 0 0 10.4 6 10.41 0 table;e 0 0 0 30 $\alpha$;P block 3.03 1.75 30 1.4 1.1;t 2.2 3.4 $S_1$;c 10.8 6.8 .7 0 1;l 10.8 6.8 10.4 6;@1..5+ l 3.97 2.93 10.45 7.4;@1..5+ l 11.5 6.8 11.5 4;@1..5+ r 10.8 2.4 1.4 1.6 crate;@1..5+ t 12.9 3.2 $S_2$;@2..5+ vp 3.36 2.58 0 -2.4 $m_1\vec g$;@2..5+ v 3.97 2.93 1.7 1 ~$\vec T$;@2..5+ vg 3.36 2.58 -1 1.7 ~$\vec R$;@6 c 7 5.36 .6 0 1;@6 l 3.97 2.93 7.3 4.84;@6 l 6.7 5.88 .9 2.5;@6 p A .9 2.5;@6 l .9 2.5 .2 .1;@6 l 7 5.36 10.45 7.4;@6 t 7.3 6.6 $P_1$;@6 l 11.5 6.8 11.5 4.6;@6 r 10.8 3 1.4 1.6 crate;@6 t 12.9 3.8 $S_2$
 Q Part 1. What links the motions of $S_1$ and $S_2$? ;; Same size of acceleration $a$: $S_1$ up the plane, $S_2$ down | $S_2$ accelerates twice as much | $S_1$ accelerates twice as much | Nothing ;; The wire does not stretch and there is one fixed pulley.
 X There is no moving pulley in part 1. | Same reason. | The wire links them.
 D Inextensible wire: $\ddot z_1=\ddot z_2=a$ ($z_1$ up the plane, $z_2$ downwards)
@@ -491,7 +491,7 @@ D $(m_2-2m_1\sin\alpha)g=(m_2+4m_1)\ddot z_2\ \Rightarrow\ \ddot z_2=\dfrac{-0.2
 
 # 4.25 | 3 | A bump in the road
 S A car, seen as a point, drives at a constant speed $v$ over a bump. The bump is made of two straight parts joined by an arc of circle of radius $R=5$ m and total angle $2\alpha$, with $\alpha=10°$. $g=10$ m/s². For which speeds does the car stay on the road?
-F =k -9+18*T;=x k;=n -57.3*max(-.1745,min(.1745,x/30));Z 5;O .5;y -10 -1.294 -5.209 -.456 -4 -.268 -3 -.15 -2 -.067 -1 -.017 0 0 1 -.017 2 -.067 3 -.15 4 -.268 5.209 -.456 10 -1.294;i car {x} {-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} {n};@1+ vp {x} {.6-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} 0 -2.6 $m\vec g$;@1+ vg {x} {-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} {3*sd(-n)} {3*cd(n)} $\vec N$;t -5.2 -1.9 $-\alpha$;t 5.2 -1.9 $\alpha$
+F =k -9+18*T;=x k;=n -57.3*max(-.1745,min(.1745,x/30));Z 5;O .5;y -10 -1.294 -5.209 -.456 -4 -.268 -3 -.15 -2 -.067 -1 -.017 0 0 1 -.017 2 -.067 3 -.15 4 -.268 5.209 -.456 10 -1.294 road;i car {x} {-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} {n};@1+ vp {x} {.6-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} 0 -2.6 $m\vec g$;@1+ vg {x} {-(x*x/60 if abs(x)<5.209 else .456+.1763*(abs(x)-5.209))} {3*sd(-n)} {3*cd(n)} $\vec N$;t -5.2 -1.9 $-\alpha$;t 5.2 -1.9 $\alpha$
 Q Forces on the car, along the normal to the road? ;; The weight and the reaction $\vec N$ of the road | The weight only | $\vec N$ only | The weight, $\vec N$ and a centrifugal force ;; Frame of the ground. $\theta$ is the angle between the vertical and the radius to the car.
 X Then it would have left the road. | The weight always acts. | There is no centrifugal force in the frame of the ground.
 D System {car}, frame of the ground: $m\vec g$ and $\vec N=N\,\ur$ (away from the centre of the arc)
@@ -513,7 +513,7 @@ D $v_{max}=\sqrt{gR\cos\alpha}=\sqrt{10(5)\cos10°}=7.0\ \text{m/s}=25\ \text{km
 
 # 4.26 | 3 | Force on the nail of a pendulum
 S A pendulum is made of a point $M$ of mass $m$ and a light wire of length $\ell$ fixed at $O$. It is released from rest with the wire horizontal. $\theta$ is the angle between the wire and the downward vertical. Find the force of the pendulum on the fixed point $O$ as a function of $\theta$.
-F =h 90*(1.013*cos(6.2832*T)-.013*cos(18.85*T));Z -4;h 3 0 -3 0;p O 0 0;d 0 0 0 -5.6;T M;p M {5*sd(h)} {-5*cd(h)};l O M;d 0 0 5 0;t 3.6 -2.2 $\ell$;?e 0 0 270 360 $\theta$;@1+ vp {5*sd(h)} {-5*cd(h)} 0 -2 $m\vec g$;@3+ v {5*sd(h)} {-5*cd(h)} {-3.2*cd(h)*sd(h)-.001} {3.2*cd(h)*cd(h)+.001} ~$\vec T$
+F =h 90*(1.013*cos(6.2832*T)-.013*cos(18.85*T));Z -4;h 3 0 -3 0;p O 0 0;d 0 0 0 -5.6;T M;p M {5*sd(h)} {-5*cd(h)};l O M;c {5*sd(h)} {-5*cd(h)} .45 0 0 iron;d 0 0 5 0;t 3.6 -2.2 $\ell$;?e 0 0 270 360 $\theta$;@1+ vp {5*sd(h)} {-5*cd(h)} 0 -2 $m\vec g$;@3+ v {5*sd(h)} {-5*cd(h)} {-3.2*cd(h)*sd(h)-.001} {3.2*cd(h)*cd(h)+.001} ~$\vec T$
 Q Forces on $M$? ;; The weight $m\vec g$ and the tension $\vec T$ along the wire | The weight only | The weight, $\vec T$ and the force on the nail | $\vec T$ only ;; In the polar basis: $\vec T=-T\,\ur$, towards $O$.
 X The wire is tight. | The force on the nail acts on the nail. | The weight always acts.
 D System {$M$}, frame of the ground. $m\vec g=mg(\cos\theta\,\ur-\sin\theta\,\uth)$, $\vec T=-T\,\ur$
@@ -535,7 +535,7 @@ D $\vec F_{\text{wire/nail}}=+T\,\ur=3mg\cos\theta\,\ur$, maximum $3mg$ at $\the
 
 # 4.27 | 4 | Sliding off an igloo
 S An Inuit child plays on the roof of an igloo, a half-sphere of radius $a=2$ m and centre $O$. He slides without friction from the top $S$, with almost no initial velocity. His position $M$ is given by the angle $\theta$ between the upward vertical and $OM$. $m=30$ kg, $g=9.8$ m/s². Where does he leave the igloo, and with what speed does he reach the ground?
-F =h 48.19*(max(.16,min(T/.62,1)))**1.7;=q .315*max(0,(T-.62)/.38);=x 5*sd(h)+2.5*2.41*q;=y 5*cd(h)-2.5*(2.69*q+4.9*q*q);Z 5;Y -5 5 t , sqrt(max(0,25-t*t));h -8 0 9 0;p O 0 0;T stand;i stand {x} {y} {-h*.6};d 0 0 0 6.2;t .5 6.7 $S$;?d 0 0 {5*sd(h)} {5*cd(h)};@1+ vp {x} {y} 0 -1.9 $m\vec g$;@1..4 vg {x} {y} {1.9*sd(h)} {1.9*cd(h)} $\vec R$;@4+ d 0 0 3.73 3.33;@4+ e 0 0 41.8 90 48°
+F =h 48.19*(max(.16,min(T/.62,1)))**1.7;=q .315*max(0,(T-.62)/.38);=x 5*sd(h)+2.5*2.41*q;=y 5*cd(h)-2.5*(2.69*q+4.9*q*q);Z 5;P igloo 0 0 0 5;h -8 0 9 0 ice;p O 0 0;T stand;i stand {x} {y} {-h*.6};d 0 0 0 6.2;t .5 6.7 $S$;?d 0 0 {5*sd(h)} {5*cd(h)};@1+ vp {x} {y} 0 -1.9 $m\vec g$;@1..4 vg {x} {y} {1.9*sd(h)} {1.9*cd(h)} $\vec R$;@4+ d 0 0 3.73 3.33;@4+ e 0 0 41.8 90 48°
 Q While he slides, the forces on the child are… ;; The weight and the reaction $\vec R=R\,\ur$ | The weight, the reaction and the friction | The weight only | The weight, the reaction and a centrifugal force ;; No friction: the reaction is perpendicular to the surface, along $\ur$, outwards.
 X The statement excludes friction. | This is after he has left the igloo. | We work in the frame of the ground.
 D System {child}: $m\vec g=mg(-\cos\theta\,\ur+\sin\theta\,\uth)$, $\vec R=R\,\ur$
@@ -560,7 +560,7 @@ D $v_x=2.41,\ v_z=-\sqrt{2.69^2+2(9.8)(1.33)}=-5.78\ \Rightarrow\ v=\sqrt{2.41^2
 
 # 4.28 | 4 | Straight up, with air resistance
 S A body of mass $m$ is launched vertically upwards from $O$ with the speed $v_0$. The air exerts a force opposite to the velocity, of magnitude $kv^2$. We write $v_\ell=\sqrt{\dfrac{mg}k}$ and $\lambda=\dfrac m{2k}$. Find the maximum altitude, and the speed when the body falls back through $O$. Data: $\lambda=5$ m, $g=10$ m/s², $v_0=100$ m/s.
-F =h 4.469*T;=z 10*log(max(.0995,cos(max(0,1.471-h)))/.0995) if h<1.471 else 23.07-10*log((exp(h-1.471)+exp(1.471-h))/2);Z 5;O .08;h -5 0 5 0;vk -3 0 0 13 $z$;p O 0 0;p M 0 {z/2};vp 0 {z/2} 0 -1.6 $m\vec g$;?vb 0 {z/2} 0 -2.8 ~$k v^2$;?v .9 {z/2} 0 2.4 $\vec v$;@6+ d -3 11.54 3 11.54;@6+ t 3.6 11.5 23 m
+F =h 4.469*T;=z 10*log(max(.0995,cos(max(0,1.471-h)))/.0995) if h<1.471 else 23.07-10*log((exp(h-1.471)+exp(1.471-h))/2);Z 5;O .08;h -5 0 5 0;vk -3 0 0 13 $z$;p O 0 0;P stone 0 {z/2} 0 .5;p M 0 {z/2};vp 0 {z/2} 0 -1.6 $m\vec g$;?vb 0 {z/2} 0 -2.8 ~$k v^2$;?v .9 {z/2} 0 2.4 $\vec v$;@6+ d -3 11.54 3 11.54;@6+ t 3.6 11.5 23 m
 Q On the way up, on the upward axis, Newton's second law gives… ;; $m\dfrac{dv}{dt}=-mg-kv^2$ | $m\dfrac{dv}{dt}=-mg+kv^2$ | $m\dfrac{dv}{dt}=mg-kv^2$ | $m\dfrac{dv}{dt}=-kv^2$ ;; Going up, both forces point down.
 X This is the way down. | The weight is downwards. | The weight has been forgotten.
 D System {body}, on $\uz$, way up: $m\dfrac{dv}{dt}=-mg-kv^2$
@@ -585,7 +585,7 @@ D Way down: $m\dfrac{dv}{dt}=mg-kv^2$ (downward axis) $\Rightarrow\ v_1=\dfrac{1
 
 # 4.29 | 4 | Mass and spring on a slope
 S A point of mass $m$ is fixed to an ideal spring (stiffness $k$, natural length $L_0$) attached at $O$. It slides without friction on a plane inclined at $\alpha$. The axis $Ox$ goes down the slope from $O$. At $t=0$ the mass is at its equilibrium position $x_e$ and is launched towards $O$ with the speed $v_0$. We write $\omega_0=\sqrt{\dfrac km}$. Describe its motion. Does it hit $O$?
-F =c 5-3*sin(6.2832*T);Z -4;y -1.6 .75 0 0 11 -5.13 12.6 -5.88;p O 0 .5;u 0 1 .906*c*t+.21*.423*sin(50.27*t)+.21 , -.423*c*t+.21*.906*sin(50.27*t)+.45;r {.906*c+.0} {-.423*c+.02} .9 .9 crate;vk 1 1.6 9 -4.2 $x$;d 0 -5.13 11 -5.13;e 11 -5.13 155 180 $\alpha$;@2+ d {.906*5-.5} {-.423*5-1.6} {.906*5+.9} {-.423*5+1.9};@2+ t 5.7 .3 $x_e$;?v 4.6 -1.2 -1.8 .84 ~$\vec v_0$
+F =c 5-3*sin(6.2832*T);Z -4;y -1.6 .75 0 0 11 -5.13 12.6 -5.88;p O 0 .5;b .21 .4 {.906*c+.19} {-.423*c+.41} spring;r {.906*c+.0} {-.423*c+.02} .9 .9 crate;vk 1 1.6 9 -4.2 $x$;d 0 -5.13 11 -5.13;e 11 -5.13 155 180 $\alpha$;@2+ d {.906*5-.5} {-.423*5-1.6} {.906*5+.9} {-.423*5+1.9};@2+ t 5.7 .3 $x_e$;?v 4.6 -1.2 -1.8 .84 ~$\vec v_0$
 Q Force of the spring on the mass, on $Ox$? ;; $-k(x-L_0)$ | $-kx$ | $+k(x-L_0)$ | $-k(x+L_0)$ ;; The length of the spring is $x$. Stretched ($x>L_0$), it pulls towards $O$, so towards negative $x$.
 X The force is zero for $x=L_0$, not for $x=0$. | It would push a stretched spring even farther. | The stretching is the length minus the natural length.
 D System {mass}. On $Ox$: spring $-k(x-L_0)$, weight $mg\sin\alpha$, reaction perpendicular to $Ox$
@@ -635,7 +635,7 @@ D $\theta_2$: $\ddot u=-\omega^2u\ \Rightarrow\ u=u_0\cos\omega t$: stable, $\om
 
 # 4.31 | 5 | Thread winding on a cylinder
 S A vertical cylinder of radius $R=0.2$ m stands on a smooth horizontal plane. A light, inextensible thread is wound around its base. The free part $I_0M=\ell_0=0.5$ m is tight and carries a particle $M$ of mass $m=0.04$ kg. At $t=0$, $M$ gets the horizontal velocity $v_0=0.1$ m/s, perpendicular to the thread, so that the thread winds up. $\theta$ is the angle of thread wound on the cylinder at $t$, $I$ the contact point, $\ell=IM$. Find $\theta(t)$ and the tension of the thread.
-F =h 2.5*(1-sqrt(1-.94*T));=w 5-2*h;=x 2*cos(h)-w*sin(h);=y 2*sin(h)+w*cos(h);Z 6;O .35;c 0 0 2 0;p O 0 0;T M;p I {2*cos(h)} {2*sin(h)};p M {x} {y};l I M;d O I;vo {2*cos(h)} {2*sin(h)} {1.4*cos(h)} {1.4*sin(h)} $\vec u_r$;vo {2*cos(h)} {2*sin(h)} {-1.4*sin(h)} {1.4*cos(h)} ~$\vec u_\theta$;?d 0 0 2 0;?e 0 0 0 27.7 $\theta$;?p I₀ 2 0;@3+ v {x} {y} {-1.7*cos(h)} {-1.7*sin(h)} $\vec v$;@4+ vp {x} {y} {1.6*sin(h)} {-1.6*cos(h)} $\vec T$
+F =h 2.5*(1-sqrt(1-.94*T));=w 5-2*h;=x 2*cos(h)-w*sin(h);=y 2*sin(h)+w*cos(h);Z 6;O .35;c 0 0 2 0 0 spool;p O 0 0;T M;p I {2*cos(h)} {2*sin(h)};p M {x} {y};l I M;d O I;vo {2*cos(h)} {2*sin(h)} {1.4*cos(h)} {1.4*sin(h)} $\vec u_r$;vo {2*cos(h)} {2*sin(h)} {-1.4*sin(h)} {1.4*cos(h)} ~$\vec u_\theta$;?d 0 0 2 0;?e 0 0 0 27.7 $\theta$;?p I₀ 2 0;@3+ v {x} {y} {-1.7*cos(h)} {-1.7*sin(h)} $\vec v$;@4+ vp {x} {y} {1.6*sin(h)} {-1.6*cos(h)} $\vec T$
 Q Free length $\ell$ of the thread? ;; $\ell=\ell_0-R\theta$ | $\ell=\ell_0+R\theta$ | $\ell=\ell_0$ | $\ell=\ell_0-\theta$ ;; The wound part is an arc of length $R\theta$.
 X This is for a thread that unwinds. | The thread is inextensible, but a part of it is on the cylinder. | An arc is the radius times the angle.
 D $\ell=\ell_0-R\theta$
@@ -710,7 +710,7 @@ D $t\ll\tau$: $\vv{OM}\approx\vec V_0t+\left(\vec g-\dfrac{\vec V_0}\tau\right)\
 
 # 4.34 | 5 | The thread of the pendulum breaks
 S A pendulum (mass $m$, light thread of length $\ell$, fixed at $O$) is released from rest at $A$, with the thread horizontal and tight. When the thread has turned by the angle $\alpha$, with $\dfrac\pi2\le\alpha\le\pi$, it breaks at the point $B$. $h$ is the vertical distance between $O$ and the highest point $S$ reached after that. Find $h$.
-F =p min(T/.62,1);=a 135*(1-cos(3.1416*p))/2*1.0;=b max(0,T-.62)/.38;=x 5*cd(180+a) if T<.62 else 3.536+5.946*.7071*.0+4.5*b;=y 5*sd(180+a) if T<.62 else -3.536+4.5*b-2.86*b*b;Z 6;O .8;h 2 0 -2 0;p O 0 0;p A -5 0;p B 3.536 -3.536;C 0 0 5;p M {x} {y};d O A;l 0 0 {min(x,3.536)} {5*sd(180+a) if T<.62 else -3.536};e 0 0 180 315 $\alpha$;d 0 0 0 -6;@2+ v 3.536 -3.536 1.7 1.7 $\vec V_B$;@4+ p S 7.077 -1.768;@4+ d 0 -1.768 8.6 -1.768;@4+ m 8.4 0 8.4 -1.768 $h$;d 0 0 9 0
+F =p min(T/.62,1);=a 135*(1-cos(3.1416*p))/2*1.0;=b max(0,T-.62)/.38;=x 5*cd(180+a) if T<.62 else 3.536+5.946*.7071*.0+4.5*b;=y 5*sd(180+a) if T<.62 else -3.536+4.5*b-2.86*b*b;Z 6;O .8;h 2 0 -2 0;p O 0 0;p A -5 0;p B 3.536 -3.536;C 0 0 5;c {x} {y} .4 0 0 iron;p M {x} {y};d O A;l 0 0 {min(x,3.536)} {5*sd(180+a) if T<.62 else -3.536};e 0 0 180 315 $\alpha$;d 0 0 0 -6;@2+ v 3.536 -3.536 1.7 1.7 $\vec V_B$;@4+ p S 7.077 -1.768;@4+ d 0 -1.768 8.6 -1.768;@4+ m 8.4 0 8.4 -1.768 $h$;d 0 0 9 0
 Q Before the break, only two forces act: the weight and the tension. The equation of the motion along the circle gives, with $\dot\theta=0$ at the start: ;; $V_B^2=2g\ell\sin\alpha$ | $V_B^2=2g\ell$ | $V_B^2=2g\ell\cos\alpha$ | $V_B^2=2g\ell(1-\sin\alpha)$ ;; $\ell\ddot\alpha=g\cos\alpha$. Multiply by $\dot\alpha$ and integrate: $\frac12\ell\dot\alpha^2=g\sin\alpha$. The mass is $\ell\sin\alpha$ lower than $A$.
 X Only at the lowest point, $\alpha=90°$. | $\alpha$ is measured from the horizontal: at the start $\sin\alpha=0$. | At the start the speed must be zero.
 D On $\vec u_\alpha$: $\ell\ddot\alpha=g\cos\alpha\ \Rightarrow\ \tfrac12\ell\dot\alpha^2=g\sin\alpha\ \Rightarrow\ V_B^2=2g\ell\sin\alpha$

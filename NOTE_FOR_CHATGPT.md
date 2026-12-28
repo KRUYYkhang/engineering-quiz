@@ -23,6 +23,8 @@ The exercises are hard. We do not make them easier: we cut each one into a conti
 | `content/*.txt` | statements, figures and questions. **Change the quiz here.** |
 | `src/app.html` | page design and quiz logic |
 | `src/figure.js` | the figure engine: materials, vehicles, people, vectors, 3D, label placement |
+| `src/parts.js` | machine parts, objects, grounds and scenery of the flat figures |
+| `src/solid.js` | the solid 3D machines (crane, excavator, helicopter, robot...) |
 | `src/fun.js` | Quark, his lines and hats, confetti, ranks, result card |
 | `build.py` | checks the content and builds `index.html` |
 | `index.html` | the finished site. Never edit it by hand |

@@ -69,7 +69,7 @@ D $|\vec V_r|=\dfrac{12.0}{\sin30.0°}=24.0\ \text{m/s}$
 
 # 3.5 | 1 | Airplane in a crosswind
 S An airplane flies at 240 km/h relative to the air. The wind blows from west to east at 100 km/h. Fixed frame $\R$: ground. Moving frame $\Rp$: air. $\vec V_a$, $\vec V_r$: velocities of the airplane in $\R$ and in $\Rp$.
-F Z 4;vb 0 0 0 5 ~$\vec V_r$, 240;vg 0 5 2.08 0 $\vec V_e$, 100;@1+ v 0 0 2.08 5 ~$\vec V_a$;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
+F Z 4;P sky -4 -.8 0 8.4 7;vb 0 0 0 5 ~$\vec V_r$, 240;vg 0 5 2.08 0 $\vec V_e$, 100;@1+ v 0 0 2.08 5 ~$\vec V_a$;i plane {2.08*T} {5*T} 90;vk -3.2 1.6 0 1.6 N
 Q The nose points north. Speed relative to the ground? ;; 260 km/h | 340 km/h | 218 km/h | 140 km/h ;; $\vec V_a=\vec V_r+\vec V_e$. The two vectors are perpendicular: $\sqrt{240^2+100^2}=260$ km/h.
 X The two speeds have been added, but they are not parallel. | $\sqrt{240^2-100^2}$ is for a triangle where 240 is the hypotenuse. | This would be a flight straight against the wind.
 D $\vec V_a=\vec V_r+\vec V_e,\quad|\vec V_a|=\sqrt{240^2+100^2}=260\ \text{km/h}$
@@ -88,7 +88,7 @@ D $|\vec V_a|=\sqrt{240^2-100^2}=218\ \text{km/h}$
 
 # 3.6 | 1 | Batted baseball
 S A baseball is hit at $v_0=37.0$ m/s, at $\alpha=53.1°$ above the horizontal ($\sin\alpha=0.800$, $\cos\alpha=0.600$). It lands at its launch height. Air resistance is neglected, $g=9.80$ m/s².
-F Z 4;h -1 0 17 0;q 0 1 15*t , 20*t*(1-t);v 0 0 2.6 3.47 37.0 m/s;e 0 0 0 53 53.1°;@4 m 7.5 0 7.5 5 $h$;m 0 -1.4 15 -1.4 ~$R$
+F Z 4;h -1 0 17 0 grass;i stand -.6 0 0;q 0 1 15*t , 20*t*(1-t);v 0 0 2.6 3.47 37.0 m/s;e 0 0 0 53 53.1°;@4 m 7.5 0 7.5 5 $h$;m 0 -1.4 15 -1.4 ~$R$
 Q Components of $\vec v_0$ on $\ux$ (horizontal) and $\uy$ (up)? ;; $v_0\cos\alpha=22.2$ and $v_0\sin\alpha=29.6$ m/s | $v_0\sin\alpha=29.6$ and $v_0\cos\alpha=22.2$ m/s | $37.0$ and $37.0$ m/s | $18.5$ and $18.5$ m/s ;; The angle is measured from the horizontal, so the cosine gives the horizontal component.
 X Sine and cosine have been exchanged. | The components are shorter than the vector. | Half and half does not respect Pythagoras.
 D $\vec v_0=v_0\cos\alpha\,\ux+v_0\sin\alpha\,\uy=22.2\,\ux+29.6\,\uy\ \text{m/s}$
@@ -123,7 +123,7 @@ D $a=\dfrac{v^2}R=\dfrac{7.85^2}{5.0}=12\ \text{m/s}^2$, towards the centre
 
 # 3.8 | 1 | Ferris wheel
 S A Ferris wheel of radius 14.0 m turns so that a passenger on the rim has a constant speed of 7.00 m/s.
-F =a 360*T;Z -7;h -8 0 8 0;c 0 7 5.6 {a};b -3 0 0 7;b 3 0 0 7;*8 i gondola {5.6*cd(a+45*J)} {7+5.6*sd(a+45*J)};p • {5.6*cd(a)} {7+5.6*sd(a)};v {5.6*cd(a)} {7+5.6*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} $\vec v$;m 8 7 8 12.6 14 m
+F =a 360*T;Z -7;h -8 0 8 0;b -3 0 0 7 iron;b 3 0 0 7 iron;c 0 7 5.6 {a} 0 ferris;*8 i gondola {5.6*cd(a+45*J)} {7+5.6*sd(a+45*J)};p • {5.6*cd(a)} {7+5.6*sd(a)};v {5.6*cd(a)} {7+5.6*sd(a)} {-3.4*sd(a)} {3.4*cd(a)} $\vec v$;m 8 7 8 12.6 14 m
 Q Magnitude of the acceleration of a passenger? ;; $\dfrac{v^2}R=3.50$ m/s² | $\dfrac vR=0.50$ m/s² | $g=9.80$ m/s² | $0$ ;; Constant speed on a circle: only the normal acceleration, $49.0/14.0=3.50$ m/s².
 X This is the angular velocity, 0.50 rad/s. | The passenger is held by the seat: he is not in free fall. | The speed is constant, but not the direction.
 D $a=\dfrac{v^2}R=\dfrac{7.00^2}{14.0}=3.50\ \text{m/s}^2$
@@ -152,7 +152,7 @@ D $v_{0,min}=\dfrac{1.75}{1.355}=1.29\ \text{m/s}$
 
 # 3.10 | 2 | Firefighter's hose
 S A hose at ground level throws water at 25.0 m/s. The water hits a building 45.0 m away after 3.00 s. $g=9.80$ m/s².
-F Z 4;h -1 0 14 0;r 10 0 4 8 building;q 0 1 10*t , 13.3*t-9.8*t*t;v 0 0 2.4 3.2 25.0 m/s;@2 e 0 0 0 53 $\alpha$;m 0 -1.4 10 -1.4 ~45.0 m
+F Z 4;h -1 0 14 0 grass;i stand -.5 0 0;r 10 0 4 8 building;q 0 1 10*t , 13.3*t-9.8*t*t;v 0 0 2.4 3.2 25.0 m/s;@2 e 0 0 0 53 $\alpha$;m 0 -1.4 10 -1.4 ~45.0 m
 Q Horizontal component of the velocity? ;; $\dfrac{45.0}{3.00}=15.0$ m/s | $25.0$ m/s | $20.0$ m/s | $\dfrac{25.0}{3.00}=8.33$ m/s ;; $a_x=0$, so the horizontal velocity is constant: distance over time.
 X This is the magnitude of $\vec v_0$, larger than its component. | This is the vertical component. | A speed divided by a time is an acceleration.
 D $v_{0x}=\dfrac{45.0}{3.00}=15.0\ \text{m/s}$ (constant, $a_x=0$)
@@ -168,7 +168,7 @@ D $y=v_{0y}t-\tfrac12gt^2=60.0-44.1=15.9\ \text{m}$
 
 # 3.11 | 2 | Leaping the river
 S A ramp at 53.0° above the horizontal throws a motorcycle over a river 40.0 m wide. The far bank is 15.0 m lower than the top of the ramp, and the river is 100 m below it. $g=9.80$ m/s².
-F Z 4;r -8 -14 8 12 rock;b -5 -2 0 1.6;r 16 -14 7 9.6 rock;r 0 -14 16 2 water;T moto;i moto {16*T} {1.6+21.2*T-27.2*T*T} {at(21.2-54.4*T,16)};v 1.4 3 2.6 3.45 $\vec v_0$;e 0 1.6 0 53 53°;m 0 -10.6 16 -10.6 40.0 m;m 19.4 -4.4 19.4 1.6 ~15.0 m
+F Z 4;r -8 -14 8 12 rock;b -5 -2 0 1.6 wood;r 16 -14 7 9.6 rock;r 0 -14 16 2 water;T moto;i moto {16*T} {1.6+21.2*T-27.2*T*T} {at(21.2-54.4*T,16)};v 1.4 3 2.6 3.45 $\vec v_0$;e 0 1.6 0 53 53°;m 0 -10.6 16 -10.6 40.0 m;m 19.4 -4.4 19.4 1.6 ~15.0 m
 Q Origin at the top of the ramp, $Oy$ up. Time to cross 40.0 m? ;; $\dfrac{40}{v_0\cos53°}$ | $\dfrac{40}{v_0\sin53°}$ | $\dfrac{40}{v_0}$ | $\dfrac{40\cos53°}{v_0}$ ;; The horizontal velocity $v_0\cos53.0°$ is constant.
 X The sine gives the vertical component. | Only the horizontal component carries it across. | The cosine divides: a smaller horizontal velocity takes more time.
 D $x=v_0\cos\alpha\,t=40.0\ \Rightarrow\ t=\dfrac{40.0}{v_0\cos53.0°}$
@@ -352,7 +352,7 @@ D $t=\dfrac{800}{3.69}=217\ \text{s}$
 
 # 3.21 | 2 | Airplane blown off course
 S A pilot keeps the nose due west. The speed relative to the air is 220 km/h. After 0.500 h the plane is 120 km west and 20 km south of its start. Fixed frame $\R$: ground. Moving frame $\Rp$: air. $\vec V_a$, $\vec V_r$: velocities of the plane in $\R$ and in $\Rp$.
-F Z 5;p start 0 0;p town -12 -2;d 0 0 -12 -2;vb -2 0 -8 0 ~$\vec V_r$, 220 km/h;@2+ vg -10 0 -.7 -1.5 $\vec V_e$;m -12 -4 0 -4 ~120 km;m -13.4 -2 -13.4 0 20 km;i plane {-12*T} {-2*T} 180;vk 3 -2 0 2 N
+F Z 5;P sky -14.6 -3 0 18.6 4.4;p start 0 0;p town -12 -2;d 0 0 -12 -2;vb -2 0 -8 0 ~$\vec V_r$, 220 km/h;@2+ vg -10 0 -.7 -1.5 $\vec V_e$;m -12 -4 0 -4 ~120 km;m -13.4 -2 -13.4 0 20 km;i plane {-12*T} {-2*T} 180;vk 3 -2 0 2 N
 Q Velocity $\vec V_a$ relative to the ground? ;; 240 km/h west, 40 km/h south | 120 km/h west, 20 km/h south | 60 km/h west, 10 km/h south | 220 km/h west, 40 km/h south ;; Displacement over duration, component by component: $120/0.500$ and $20/0.500$.
 X These are the displacements in km. Divide by 0.500 h. | Divided by 2 h instead of 0.500 h. | 220 km/h is the speed relative to the air.
 D $\vec V_a=\dfrac{\Delta\vec r}{\Delta t}$: 240 km/h west and 40 km/h south.
@@ -432,7 +432,7 @@ D $v_{bottom}=\sqrt4\,v_{top}=2\,v_{top}$
 
 # 3.26 | 2 | Car on a hillside
 S A car climbs a hill with the profile $y=16-\dfrac{x^2}{625}$ (m). Its speed is $v=25-0.15s$ (m/s), where $s$ is the length of road from the foot $A$ of the hill. At $B$, $s=51.5$ m and $|x|=50$ m. Find its acceleration at $B$.
-F =x -10+9*(1.2*T-.2*T*T);Z 5;O .489;Y -10 10 t , 5-t*t/20;h -12 0 12 0;p A -10 0;i car {x} {5-x*x/20} {at(-x/10,1)};p B -5 3.75;t -9.4 2.6 $s$;m 1 0 1 5 16 m
+F =x -10+9*(1.2*T-.2*T*T);Z 5;O .489;Y -10 10 t , 5-t*t/20;h -12 0 12 0 grass;p A -10 0;i car {x} {5-x*x/20} {at(-x/10,1)};p B -5 3.75;t -9.4 2.6 $s$;m 1 0 1 5 16 m
 Q Speed at $B$? ;; $25-0.15\times51.5=17.3$ m/s | $25-0.15=24.9$ m/s | $0.15\times51.5=7.7$ m/s | $25.0$ m/s ;; $0.15\times51.5=7.7$ m/s have been lost since $A$.
 X The length $s$ has been forgotten. | This is the speed lost, not the speed left. | This is the speed at $A$.
 D $v_B=25-0.15\times51.5=17.3\ \text{m/s}$
@@ -476,7 +476,7 @@ D Full lap: $\Delta\vec r=\vec0$ and $\Delta\vec v=\vec0$, so both averages are 
 
 # 3.28 | 2 | Sling
 S A child turns a stone on a cord 1.2 m long, in a horizontal circle 1.8 m above the ground. The cord breaks, the stone leaves horizontally and lands 9.1 m away. $g=9.8$ m/s².
-F Z 3;h -5 0 14 0;q 0 1 9.1*t , 4*(1-t*t);C -1.4 4 1.4;l -1.4 4 0 4;@1+ v 0 4 3.4 0 $\vec v$;m -3.4 0 -3.4 4 1.8 m;m 0 -1.4 9.1 -1.4 ~9.1 m;n -1.4 4 0 4 1.2 m
+F Z 3;h -5 0 14 0 grass;i stand -1.4 0 0;q 0 1 9.1*t , 4*(1-t*t);C -1.4 4 1.4;l -1.4 4 0 4;@1+ v 0 4 3.4 0 $\vec v$;m -3.4 0 -3.4 4 1.8 m;m 0 -1.4 9.1 -1.4 ~9.1 m;n -1.4 4 0 4 1.2 m
 Q Velocity of the stone just after the cord breaks? ;; Horizontal, tangent to the circle | Radial, outwards | Vertical | Towards the centre ;; Without the cord there is no more force towards the centre. The stone keeps the velocity it had, and velocity is always tangent to the path.
 X Nothing pushes it outwards. | The weight needs time to give it a vertical velocity. | The cord pulled this way, but it is broken.
 D $\vec v_0$ tangent to the circle, horizontal, continuous when the cord breaks.
@@ -581,7 +581,7 @@ D In $\Rp$: straight line towards the bird, so it hits for any $v_0$ large enoug
 
 # 3.34 | 3 | Boy on a rotating platform
 S A platform turns at the constant angular velocity 0.2 rad/s. A boy starts from rest at its centre and runs along a radius with the acceleration 0.5 m/s² relative to the platform. Find his velocity and his acceleration in the frame of the ground at $t=3$ s.
-F =a 34*T;=s 4.4*T*T+.01;Z 4;O .6;c 0 0 5 {a};p O 0 0;l 0 0 {5*cd(a+20)} {5*sd(a+20)};d 0 0 5 0;T person;i person {s*cd(a+20)} {s*sd(a+20)};w 0 0 ccw 0.2 rad/s;@1+ vb {s*cd(a+20)} {s*sd(a+20)} {2.4*T*cd(a+20)+.01} {2.4*T*sd(a+20)} $\dot r\,\ur$;@2+ vg {s*cd(a+20)} {s*sd(a+20)} {-.42*s*sd(a+20)-.01} {.42*s*cd(a+20)+.01} ~$r\dot\theta\,\uth$
+F =a 34*T;=s 4.4*T*T+.01;Z 4;O .6;c 0 0 5 {a} 0 platform;p O 0 0;l 0 0 {5*cd(a+20)} {5*sd(a+20)};d 0 0 5 0;T person;i person {s*cd(a+20)} {s*sd(a+20)};w 0 0 ccw 0.2 rad/s;@1+ vb {s*cd(a+20)} {s*sd(a+20)} {2.4*T*cd(a+20)+.01} {2.4*T*sd(a+20)} $\dot r\,\ur$;@2+ vg {s*cd(a+20)} {s*sd(a+20)} {-.42*s*sd(a+20)-.01} {.42*s*cd(a+20)+.01} ~$r\dot\theta\,\uth$
 Q Relative motion first: along the radius, on the platform. $\dot r$ and $r$ at 3 s? ;; $0.5t=1.5$ m/s and $0.25t^2=2.25$ m | $1.5$ m/s and $0.5t^2=4.5$ m | $0.5$ m/s and $1.5$ m | $3.0$ m/s and $2.25$ m ;; Constant acceleration from rest: $\dot r=0.5t$ and $r=\frac12(0.5)t^2$.
 X The factor $\frac12$ is missing in $r$. | 0.5 is the acceleration, in m/s². | $0.5\times3=1.5$, not 3.0.
 D $\ddot r=0.5,\quad\dot r=0.5t=1.5\ \text{m/s},\quad r=0.25t^2=2.25\ \text{m}$
@@ -613,7 +613,7 @@ D $a_\theta=r\ddot\theta+2\dot r\dot\theta=0+2(32)(4)=256\ \text{ft/s}^2$
 
 # 3.36 | 3 | Child crossing a merry-go-round
 S A merry-go-round of radius $R$ turns at the constant angular velocity $\omega$. A child walks along a diameter from $A$ to $B$ at the constant speed $v_0$ relative to it. Fixed frame $\R$: ground. Moving frame $\Rp$: merry-go-round. $\vec V_a$, $\vec V_r$: velocities of the child in $\R$ and in $\Rp$.
-F =a 25+360*T;=s -5+10*T;Z 7;c 0 0 5 {a};p O 0 0;p A {-5*cd(a)} {-5*sd(a)};p B {5*cd(a)} {5*sd(a)};l A B;@2+ T person;i person {s*cd(a)} {s*sd(a)};w 0 0 ccw ;vk 6.4 -4 2.4 0 $X$;vk 6.4 -4 0 2.4 $Y$
+F =a 25+360*T;=s -5+10*T;Z 7;c 0 0 5 {a} 0 platform;p O 0 0;p A {-5*cd(a)} {-5*sd(a)};p B {5*cd(a)} {5*sd(a)};l A B;@2+ T person;i person {s*cd(a)} {s*sd(a)};w 0 0 ccw ;vk 6.4 -4 2.4 0 $X$;vk 6.4 -4 0 2.4 $Y$
 Q Path of the child in the frame $\Rp$ of the merry-go-round? ;; The diameter $AB$, a straight line | A spiral | A circle | A cycloid ;; In $\Rp$ the diameter is at rest and the child follows it with $\vec V_r$ constant.
 X This is what the ground sees. | He passes through the centre: it is not a circle around $O$. | Nothing rolls here.
 D In $\Rp$: straight line $AB$, $\vec V_r=v_0\,\ur$.
@@ -720,7 +720,7 @@ D $a_\theta=r\ddot\theta+2\dot r\dot\theta=18.3+48=66.3\ \text{ft/s}^2$
 
 # 3.41 | 3 | Lemniscate flight path
 S A radar at $O$ follows an airplane on the path $r^2=2500\cos2\theta$ (km²). At $\theta=30°$, $\dot\theta=5\times10^{-3}$ rad/s and $\ddot\theta=2\times10^{-3}$ rad/s².
-F =t .15+.55*T;=r 7*sqrt(cos(2*t));Z 5;O .679;u -.78 .78 7*cos(2*t)**.5*sin(t) , 7*cos(2*t)**.5*cos(t);p O 0 0;d 0 0 0 7.8;l 0 0 {r*sin(t)} {r*cos(t)};i plane {r*sin(t)} {r*cos(t)} {-75-100*T};t .5 2.6 $\theta$;t 0 -.9 radar;h -4 0 4 0
+F =t .15+.55*T;=r 7*sqrt(cos(2*t));Z 5;O .679;u -.78 .78 7*cos(2*t)**.5*sin(t) , 7*cos(2*t)**.5*cos(t);p O 0 0;P radar 0 0 0;d 0 0 0 7.8;l 0 0 {r*sin(t)} {r*cos(t)};i plane {r*sin(t)} {r*cos(t)} {-75-100*T};t .5 2.6 $\theta$;t 0 -.9 radar;h -4 0 4 0 grass
 Q Distance $r$ at this instant? ;; $\sqrt{2500\cos60°}=35.4$ km | $2500\cos60°=1250$ km | $\sqrt{2500}=50$ km | $\sqrt{2500\cos30°}=46.5$ km ;; $\cos2\theta=\cos60°=0.5$, so $r=\sqrt{1250}=35.4$ km.
 X This is $r^2$, in km². | The cosine has been forgotten. | The angle in the formula is $2\theta$, not $\theta$.
 D $r=\sqrt{2500\cos60°}=35.4\ \text{km}$
@@ -742,7 +742,7 @@ D $a_\theta=r\ddot\theta+2\dot r\dot\theta=70.7-3.1=67.6\ \text{m/s}^2$
 
 # 3.42 | 3 | Airplane ride
 S A gondola moves with $r=4$ m, $\theta=0.2t$ (rad) and $z=0.5\cos\theta$ (m). Find its velocity and its acceleration at $t=6$ s.
-F =a 360*T;Z -7;O .19;3x 5;3c 0 0 0 4.4 0 0 1 -1;3b 0 0 0 0 0 2.6;*6 3l 0 0 2.4 {4*cd(a+60*J)} {4*sd(a+60*J)} {1.6+.9*cd(a+60*J)};U 0 6.2832 4*cos(t) , 4*sin(t) , 1.6+.9*cos(t);*6 3i gondola {4*cd(a+60*J)} {4*sd(a+60*J)} {1.6+.9*cd(a+60*J)};3p • {4*cd(a)} {4*sd(a)} {1.6+.9*cd(a)}
+F =a 360*T;Z -7;O .19;3x 5;3M ride {a};U 0 6.2832 4*cos(t) , 4*sin(t) , 1.6+.9*cos(t);3p • {4*cd(a)} {4*sd(a)} {1.6+.9*cd(a)}
 Q $\theta$ at 6 s, and $\dot\theta$? ;; 1.2 rad and 0.2 rad/s | 1.2° and 0.2 rad/s | 1.2 rad and 1.2 rad/s | 30 rad and 0.2 rad/s ;; $\theta=0.2\times6=1.2$ rad and $\dot\theta=0.2$ rad/s, constant. Set the calculator to radians.
 X The formula gives radians. | $\dot\theta$ is the derivative of $0.2t$. | $6/0.2$ is a division.
 D $\theta=1.2\ \text{rad},\quad\dot\theta=0.2\ \text{rad/s},\quad\ddot\theta=0,\quad\dot r=\ddot r=0$
@@ -761,7 +761,7 @@ D $a_z=-0.5\,\dot\theta^2\cos\theta=-0.0072\ \text{m/s}^2$
 
 # 3.43 | 3 | Helical ramp
 S A box slides down a helical ramp: $r=0.5$ m, $\theta=0.5t^3$ (rad), $z=2-0.2t^2$ (m). Find its velocity and its acceleration when $\theta=2\pi$, that is at $t=2.32$ s.
-F Z 6;O .5464;3x 5.6;3c 0 0 0 2 0 0 1 -1;3b 0 0 0 0 0 5;Q 0 11.5 2*cos(t) , 2*sin(t) , 5-t*.42;3m 0 0 5 2 0 5 0.5 m
+F =u 11.5*T;Z 6;O .5464;3x 5.6;3M chute 1.6 2.4 5 .42 11.9 {u};3m 0 0 5 2 0 5 0.5 m
 Q Which formula gives $\vec v$ here? ;; $r\dot\theta\uth+\dot z\uz$ | $\dot r\ur+\dot z\uz$ | $r\dot\theta\ur+\dot z\uz$ | $\dot\theta\uth+\dot z\uz$ ;; In general $\vec v=\dot r\,\ur+r\dot\theta\,\uth+\dot z\,\uz$. Here $r$ is constant, so $\dot r=0$.
 X $\dot r=0$, but $r\dot\theta$ is not zero. | $\ur$ is the radial direction. The rotation gives a velocity along $\uth$. | The factor $r$ is missing.
 D $\vec v=r\dot\theta\,\uth+\dot z\,\uz\quad(\dot r=0)$
@@ -780,7 +780,7 @@ D $|\vec a|=\sqrt{32.9^2+3.49^2+0.4^2}=33.1\ \text{m/s}^2$
 
 # 3.44 | 3 | Washer on a cord
 S A washer slides along a straight cord from $A$ to the origin $O$. $A$ is 700 mm high, above the point (300, 400) mm of the floor. At the instant studied its speed is 200 mm/s and increases by 10 mm/s². Use the basis $(\ur,\uth,\uz)$.
-F =k .8*T*T;Z 3;O .7906;3x 5;3p O 0 0 0;3p A 3 4 7;3l 0 0 0 3 4 7;3d 3 4 7 3 4 0;3d 0 0 0 3 4 0;3p • {3*(1-k)} {4*(1-k)} {7*(1-k)};3v {3*(1-k)} {4*(1-k)} {7*(1-k)} -.6 -.8 -1.4 $\vec v$
+F =k .8*T*T;Z 3;O .7906;3x 5;3p O 0 0 0;3p A 3 4 7;3M washer {k};3d 3 4 7 3 4 0;3d 0 0 0 3 4 0;3v {3*(1-k)} {4*(1-k)} {7*(1-k)} -.6 -.8 -1.4 $\vec v$
 Q Horizontal distance from $O$ to the point below $A$? ;; $\sqrt{300^2+400^2}=500$ mm | $300+400=700$ mm | $\dfrac{300+400}2=350$ mm | $860$ mm ;; A 3–4–5 triangle: 500 mm.
 X The two sides are perpendicular: use Pythagoras. | This is a mean value. | This is the length of the cord.
 D $\sqrt{300^2+400^2}=500\ \text{mm}$
@@ -799,7 +799,7 @@ D $\vec a=\dfrac{10}{200}\,\vec v=-5.8\,\ur-8.1\,\uz\ \text{mm/s}^2$
 
 # 3.45 | 3 | Spiral ramp
 S A car goes down a spiral ramp of radius $r=10$ m at the constant speed 1.5 m/s. The ramp goes down at 10.81° below the horizontal.
-F Z 7;3c 0 0 0 3.2 0 0 1 -1;3b 0 0 0 0 0 6.6;Q 0 12.566 2.6*cos(t) , 2.6*sin(t) , 6.3-t*.497;3m 0 0 6.3 2.6 0 6.3 10 m;3m 0 3.6 .1 0 3.6 3.22 12 m
+F =u 12.2*T;Z 7;O .3;3M chute 2 3.2 6.3 .497 12.566 {u} 1;3m 0 0 6.8 2.6 0 6.8 10 m;3m 0 3.8 .1 0 3.8 3.22 12 m
 Q Component $v_\theta$? ;; $1.5\cos10.81°=1.47$ m/s | $1.5\sin10.81°=0.28$ m/s | $1.5$ m/s | $1.5\tan10.81°=0.29$ m/s ;; $\uth$ is horizontal, and the velocity makes 10.81° with the horizontal.
 X This is the vertical component, $|v_z|$. | This is the magnitude of the velocity. | The tangent is the ratio of the two components.
 D $v_\theta=1.5\cos10.81°=1.47\ \text{m/s},\quad v_z=-1.5\sin10.81°=-0.28\ \text{m/s}$
@@ -945,7 +945,7 @@ D $t=v_B^{3/4}-v_A^{3/4}=18.1-8.0=10.1\ \text{s}$
 
 # 3.53 | 4 | Bicycle wheel and cycloid
 S A wheel of radius $R$ and centre $C$ rolls without slipping towards $+x$, and $C$ has the constant velocity $v_0$. $M$ is a point of the rim, in contact with the ground at $O$ at $t=0$. $\alpha$ is the angle between the downward vertical and $\overrightarrow{CM}$, counted positive in the sense of the rolling. $\Rp$: frame in translation with $C$.
-F =a 6.283*T;Z 5;O .3;h -4 0 23 0;c {3*a} 3 3 {-57.3*a};p O 0 0;T M;p C {3*a} 3;p M {3*(a-sin(a))} {3*(1-cos(a))};l C M;vg {3*a} 3 4 0 $\vec v_0$
+F =a 6.283*T;Z 5;O .3;h -4 0 23 0;c {3*a} 3 3 {-57.3*a} 0 tyre;p O 0 0;T M;p C {3*a} 3;p M {3*(a-sin(a))} {3*(1-cos(a))};l C M;vg {3*a} 3 4 0 $\vec v_0$
 Q Velocity of $M$ relative to the ground? ;; $\vec v(C)$ + velocity of $M$ on the circle around $C$, of magnitude $R\dot\alpha$ | $\vec v(C)$ only | $R\alpha$ | $2\vec v(C)$ ;; Composition of velocities: in $\Rp$, $M$ turns on the circle of centre $C$. $\Rp$ itself moves at $\vec V_e=v_0\,\ux$.
 X This would be a wheel that slides without turning. | $R\alpha$ is a length of arc. | This is true only at the top of the wheel.
 D $\VA{M}=\vec V_e+\VR{M}$, with $\vec V_e=v_0\,\ux$ and $|\VR{M}|=R\dot\alpha$, tangent to the rim.
@@ -967,7 +967,7 @@ D $L=\left[-4R\cos\tfrac\alpha2\right]_0^{2\pi}=8R$
 
 # 3.54 | 4 | Trebuchet
 S The arm $OC=a$ of a trebuchet turns around $O$ with the angle $\theta(t)$. A rope $CM=b$ carries the stone $M$ and makes the angle $\varphi(t)$ with the arm, such that $\overrightarrow{CM}=b(\sin\varphi\,\ur-\cos\varphi\,\uth)$. $\R$: ground. $\Rp$: frame attached to the arm, with the basis $(\ur,\uth)$.
-F =a 158-68*T*T;=b 218-128*T*T;Z 4;h -4 -4 4 -4;b -1.8 -4 0 0;b 1.8 -4 0 0;p O 0 0;p C {5.4*cd(a)} {5.4*sd(a)};p B {-2.7*cd(a)} {-2.7*sd(a)};b C B;r {-2.7*cd(a)-.7} {-2.7*sd(a)-1.7} 1.4 1.4 crate;T M;p M {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)};d C M;t {2.7*cd(a)+.7} {2.7*sd(a)+.7} $a$
+F =a 158-68*T*T;=b 218-128*T*T;Z 4;h -4 -4 4 -4;P trestle 0 0 0 1.8 4;p O 0 0;p C {5.4*cd(a)} {5.4*sd(a)};p B {-2.7*cd(a)} {-2.7*sd(a)};b C B wood;P weight {-2.7*cd(a)} {-2.7*sd(a)} 0 1.5 1.3;P stone {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)} 0 .5;T M;p M {5.4*cd(a)+3.9*cd(b)} {5.4*sd(a)+3.9*sd(b)};d C M;t {2.7*cd(a)+.7} {2.7*sd(a)+.7} $a$
 Q Motion of $\Rp$ relative to $\R$? ;; Rotation about $O$, $\Om=\dot\theta\,\uz$ | Translation | Rotation about $M$ | Rotation about $O$, $\Om=\dot\varphi\,\uz$ ;; The basis $(\ur,\uth)$ turns with the arm around the fixed point $O$.
 X In a translation the basis would keep its direction. | $M$ moves relative to the arm. | $\varphi$ is the angle of the rope relative to the arm.
 D $\Om=\dot\theta\,\uz$, with $O$ fixed in both frames.
@@ -1033,7 +1033,7 @@ D $\vec a_B=1100\,\vec u_t+3571\,\vec u_n=3643\,\ux-833\,\uy,\quad3737\ \text{mi
 
 # 3.57 | 4 | Euler's dog
 S A walker $A$ goes along $Ox$ at the constant speed $v_0$. His dog $M$ starts at the distance $d$ from the path and always runs straight towards him at the constant speed $v$. $r=AM$, and $\theta$ is the angle at $A$ between $-\ux$ and $\overrightarrow{AM}$, with $\theta=\dfrac\pi2$ at the start. How long does the chase last?
-F =q dog(T);Z 5;O .35;h -2 0 10 0;i person {q[2]} 0;T dog;i dog {q[0]} {q[1]-.3};d {q[2]} 0 {q[0]} {q[1]};vg {q[2]+.4} 1.3 2.6 0 $\vec v_0$;p O 0 0;m -1 0 -1 -6 $d$;e {q[2]} 0 180 {360+at(q[1],q[0]-q[2])} $\theta$
+F =q dog(T);Z 5;O .35;P field -2 -6.4 0 12.6 8;h -2 0 10 0 plain;i person {q[2]} 0;T dog;i dog {q[0]} {q[1]-.3};d {q[2]} 0 {q[0]} {q[1]};vg {q[2]+.4} 1.3 2.6 0 $\vec v_0$;p O 0 0;m -1 0 -1 -6 $d$;e {q[2]} 0 180 {360+at(q[1],q[0]-q[2])} $\theta$
 Q How does the distance $r$ change? ;; $\dot r=-v+v_0\cos\theta$ | $\dot r=-v$ | $\dot r=-v-v_0\cos\theta$ | $\dot r=v_0\cos\theta$ ;; Take the components along $AM$. The dog comes at $v$. The walker goes away from it with $v_0\cos\theta$.
 X The walker also moves. | His component along $AM$ increases the distance. | The dog is missing.
 D Along $AM$: $\dot r=-v+v_0\cos\theta$
@@ -1130,7 +1130,7 @@ D $r=\dfrac d{\sqrt3}\,e^{\sqrt3\left(\theta-\pi/2\right)}$
 
 # 3.61 | 1 | Geostationary satellite
 S A geostationary satellite moves on a uniform circular orbit around the Earth, with the same period as the rotation of the Earth on itself. At the distance $r$ from the centre of the Earth its acceleration is $a=g_0\left(\dfrac Rr\right)^2$, with $R=6400$ km and $g_0=9.8$ m/s². Find the altitude of its orbit.
-F =h 40+360*T;Z -9;O 0;c 0 0 1 {h};t 0 -1.6 Earth;C 0 0 6.6;p S {6.6*cd(h)} {6.6*sd(h)};d 0 0 {6.6*cd(h)} {6.6*sd(h)};@1..3 t {3.4*cd(h)+.5} {3.4*sd(h)-.5} $r$;@4+ t {3.4*cd(h)+.9} {3.4*sd(h)-.7} 42 300 km;w 0 0 ccw $\Omega$;@3+ va {6.6*cd(h)} {6.6*sd(h)} {-2.4*cd(h)} {-2.4*sd(h)} $\vec a$
+F =h 40+360*T;Z -9;O 0;c 0 0 1 {h} 0 earth;t 0 -1.6 Earth;C 0 0 6.6;P satellite {6.6*cd(h)} {6.6*sd(h)} {h};p S {6.6*cd(h)} {6.6*sd(h)};d 0 0 {6.6*cd(h)} {6.6*sd(h)};@1..3 t {3.4*cd(h)+.5} {3.4*sd(h)-.5} $r$;@4+ t {3.4*cd(h)+.9} {3.4*sd(h)-.7} 42 300 km;w 0 0 ccw $\Omega$;@3+ va {6.6*cd(h)} {6.6*sd(h)} {-2.4*cd(h)} {-2.4*sd(h)} $\vec a$
 Q Angular velocity of the Earth, with a period of 24 h? ;; $\Omega=\dfrac{2\pi}{86400}=7.27\times10^{-5}$ rad/s | $\Omega=\dfrac{2\pi}{24}=0.262$ rad/s | $\Omega=\dfrac1{86400}=1.16\times10^{-5}$ rad/s | $\Omega=2\pi\times86400=5.43\times10^5$ rad/s ;; One turn is $2\pi$ rad, and 24 h $=86400$ s.
 X This is in rad per hour. | This is the frequency, in turns per second. | Divide by the period.
 D $T=24\times3600=86400\ \text{s},\quad\Omega=\dfrac{2\pi}T=7.27\times10^{-5}\ \text{rad/s}$
@@ -1165,7 +1165,7 @@ D Limits: $u=0\Rightarrow t_r=t_e$. $u\to v\Rightarrow t_r\to\infty$
 
 # 3.63 | 2 | Lap of a velodrome
 S A velodrome has two straight parts of length $L=62$ m and two half circles of radius $R=20$ m. A cyclist starts from rest at $D$, the beginning of a straight part. His tangential acceleration $a_1$ is constant during the whole lap. He finishes the lap in 18.155 s. Find $a_1$ and his final speed.
-F =s 24.97*T*T;O .4;=x s if s<6.2 else (6.2+2*sin((s-6.2)/2) if s<12.483 else (18.683-s if s<18.683 else -2*sin((s-18.683)/2)));=y 0 if s<6.2 else (2-2*cos((s-6.2)/2) if s<12.483 else (4 if s<18.683 else 2+2*cos((s-18.683)/2)));Z 7;l 0 0 6.2 0;l 0 4 6.2 4;u -1.5708 1.5708 6.2+2*cos(t) , 2+2*sin(t);u 1.5708 4.7124 2*cos(t) , 2+2*sin(t);p D 0 0;p E 6.2 0;p M {x} {y};m 0 -1.2 6.2 -1.2 62 m;m 6.2 2 8.2 2 20 m
+F =s 24.97*T*T;O .4;=x s if s<6.2 else (6.2+2*sin((s-6.2)/2) if s<12.483 else (18.683-s if s<18.683 else -2*sin((s-18.683)/2)));=y 0 if s<6.2 else (2-2*cos((s-6.2)/2) if s<12.483 else (4 if s<18.683 else 2+2*cos((s-18.683)/2)));Z 7;=g 0 if s<6.2 else (28.648*(s-6.2) if s<12.483 else (180 if s<18.683 else 180+28.648*(s-18.683)));R 0 0 6.2 0;R 0 4 6.2 4;A 6.2 2 2 -90 90;A 0 2 2 90 270;i biketop {x} {y} {g};p D 0 0;p E 6.2 0;p M {x} {y};m 0 -1.2 6.2 -1.2 62 m;m 6.2 2 8.2 2 20 m
 Q During the first straight part, from rest. Speed at $E$, the end of it? ;; $\sqrt{2a_1L}$ | $a_1L$ | $\sqrt{a_1L}$ | $2a_1L$ ;; $v^2-0=2a_1L$.
 X Check the units: m²/s². | The factor 2 is missing. | The square root is missing.
 D On the straight part: $v_E^2=2a_1L\ \Rightarrow\ v_E=\sqrt{2a_1L}$
@@ -1225,7 +1225,7 @@ D $\theta\to0$: $\vec v\to v\,\ur$. $\theta\to\infty$: $\vec v\to v\,\uth$
 
 # 3.66 | 3 | Circle on a sphere
 S On a sphere of centre $O$ and radius $R$, a point $M$ follows the curve $\theta=\theta_0$ of the spherical coordinates, at the constant speed $v$, starting at $\varphi=0$. $\theta$ is the angle between $Oz$ and $\vv{OM}$, and $\varphi$ turns around $Oz$. Find the position, the velocity and the acceleration of $M$.
-F =h 40+360*T;Z -8;3x 5;U 0 6.2832 4*cos(t) , 4*sin(t) , 0;U 0 6.2832 4*cos(t) , 0 , 4*sin(t);U 0 6.2832 0 , 4*cos(t) , 4*sin(t);3c 0 0 2.571 3.064 0 0 1 0 0;3p O 0 0 0;T M;3p M {3.064*cd(h)} {3.064*sd(h)} 2.571;3l O M;3d M 0 0 2.571;3e 0 0 0 1.3 0 0 1 {.766*cd(h)} {.766*sd(h)} .643 $\theta_0$;@4+ 3v {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*sd(h)} {1.8*cd(h)} 0 $\vec v$;@5+ 3va {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*cd(h)} {-1.8*sd(h)} 0 $\vec a$
+F =h 40+360*T;Z -8;3x 5;3M globe 4;U 0 6.2832 4*cos(t) , 4*sin(t) , 0;U 0 6.2832 4*cos(t) , 0 , 4*sin(t);U 0 6.2832 0 , 4*cos(t) , 4*sin(t);3c 0 0 2.571 3.064 0 0 1 0 0;3p O 0 0 0;T M;3p M {3.064*cd(h)} {3.064*sd(h)} 2.571;3l O M;3d M 0 0 2.571;3e 0 0 0 1.3 0 0 1 {.766*cd(h)} {.766*sd(h)} .643 $\theta_0$;@4+ 3v {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*sd(h)} {1.8*cd(h)} 0 $\vec v$;@5+ 3va {3.064*cd(h)} {3.064*sd(h)} 2.571 {-1.8*cd(h)} {-1.8*sd(h)} 0 $\vec a$
 Q What is the curve $\theta=\theta_0$ on the sphere? ;; A horizontal circle of radius $R\sin\theta_0$ | A horizontal circle of radius $R\cos\theta_0$ | A vertical circle of radius $R$ | A horizontal circle of radius $R$ ;; $z=R\cos\theta_0$ is constant, and the distance to $Oz$ is $R\sin\theta_0$. On the Earth it is a parallel.
 X This is its height $z$. | This is $\varphi$ constant: a meridian. | Only at the equator, $\theta_0=90°$.
 D $z=R\cos\theta_0$ and $HM=R\sin\theta_0$ are constant: circle of axis $Oz$
@@ -1282,7 +1282,7 @@ D Base: the diameter of the Earth's orbit, two measurements six months apart
 
 # 3.69 | 4 | The quick detour
 S A walker on a straight road sees a scarecrow $B$ in a field, at the distance $d$ from the road. He leaves the road at $P$ and goes to $B$. His speed is $v_1$ on the road and $v_2<v_1$ in the field, both constant. He starts at $O$, with $OH=\ell_0$, where $H$ is the point of the road closest to $B$. Where must $P$ be to arrive as fast as possible?
-F =t 18.66*T;Z 6;t 3 4 field;l -1.2 0 11.8 0;p O 0 0;p H 10 0;p B 10 5;p P 7.113 0;d H B;l P B;n H B $d$;p M {min(t,7.113)+max(0,t-7.113)*.25} {max(0,t-7.113)*.433};m 0 -1.4 10 -1.4 $\ell_0$;m 7.113 -.7 10 -.7 $x$;v 0 0 2 0 $\vec v_1$;?v 7.113 0 .5 .866 $\vec v_2$
+F =t 18.66*T;Z 6;P field -1.2 0 0 13 5.8;t 3 4 field;h -1.2 0 11.8 0 road;p O 0 0;p H 10 0;p B 10 5;p P 7.113 0;d H B;l P B;n H B $d$;p M {min(t,7.113)+max(0,t-7.113)*.25} {max(0,t-7.113)*.433};m 0 -1.4 10 -1.4 $\ell_0$;m 7.113 -.7 10 -.7 $x$;v 0 0 2 0 $\vec v_1$;?v 7.113 0 .5 .866 $\vec v_2$
 Q For a given $P$, the fastest path is made of… ;; Two straight segments, $OP$ and $PB$ | An arc from $O$ to $B$ | One straight segment $OB$ | A segment and an arc ;; At constant speed, the shortest time between two points is on a straight line.
 X A curve is longer. | This does not use the road. | In the field too, the straight line is the shortest.
 D Constant speeds: $OP$ and $PB$ are straight, $t=\dfrac{OP}{v_1}+\dfrac{PB}{v_2}$
@@ -1304,7 +1304,7 @@ D $v_2\to0\Rightarrow x\to0$. $x\ge\ell_0$: he goes straight from $O$ to $B$.
 
 # 3.70 | 4 | Lifeguard in a hurry
 S A lifeguard at $A$ on the beach must help a swimmer at $B$ in the sea. He runs at $v_1=2$ m/s on the sand and swims at $v_2=1$ m/s. He enters the water at $M$. $i_1$ and $i_2$ are the angles of $AM$ and $MB$ with the normal to the edge of the water. Which condition on $i_1$ and $i_2$ gives the shortest time?
-F =t 9.375*T;=a min(1,t/4.688);=b max(0,t-4.688)/4.687;Z 6;r -1 0 12.4 4 water;y -1 0 11.4 0 11.4 -5;t 1.4 3.2 sea;p A 0 -4;p B 10 3;p M 8.479 0;l A M;l M B;d 8.479 -3 8.479 3.4;e 8.479 0 205.3 270 $i_1$;e 8.479 0 63.1 90 $i_2$;i person {8.479*a+1.521*b} {-4+4*a+3*b}
+F =t 9.375*T;=a min(1,t/4.688);=b max(0,t-4.688)/4.687;Z 6;r -1 0 12.4 4 water;y -1 0 11.4 0 11.4 -5 sand;t 1.4 3.2 sea;p A 0 -4;p B 10 3;p M 8.479 0;l A M;l M B;d 8.479 -3 8.479 3.4;e 8.479 0 205.3 270 $i_1$;e 8.479 0 63.1 90 $i_2$;i person {8.479*a+1.521*b} {-4+4*a+3*b}
 Q $AM$ is on the sand, $MB$ in the water. Total time? ;; $\dfrac{AM}{v_1}+\dfrac{MB}{v_2}$ | $\dfrac{AM+MB}{v_1+v_2}$ | $\dfrac{AM}{v_2}+\dfrac{MB}{v_1}$ | $\dfrac{AB}{v_1}$ ;; Two uniform motions, one after the other.
 X Times add, not speeds. | He runs on the sand, so with $v_1$. | He cannot run on the water.
 D $T=\dfrac{AM}{v_1}+\dfrac{MB}{v_2}$

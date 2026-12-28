@@ -72,6 +72,11 @@ Every exercise has an `F` line: drawing commands separated by `;`.
 | `m x1 y1 x2 y2 label` / `n P Q label` / `t x y text` | dimension / length beside a segment / text |
 | `w x y cw/ccw label` | rotation arrow |
 | `i NAME x y angle mirror` | drawing; the names are the keys of `ICON` in `src/figure.js` (`mirror` = -1: facing left) |
+| `P NAME x y angle numbers` | object with a size (truck, rocket, trebuchet frame, igloo...): the keys of `PROP` in `src/parts.js` |
+| `M NAME numbers` (after `3`) | solid 3D machine (crane, excavator, helicopter, robot...): the keys of `MODEL` in `src/solid.js` |
+| `c x y r angle 0 NAME` | round part: earth, sun, sphere, iron, clock, platform, spool, tyre, ferris, star... (`PART` in `src/parts.js`) |
+| `b x y x y NAME` | bar of steel, bronze, green, wood, iron..., or lattice, ram, arm, boom, spring |
+| `h x y x NAME`, `y points NAME` | kind of ground: road, rail, grass, ice, floor or plain for `h`; earth, road, table, roof, sand for `y`. Without a name, `h` takes it from what stands on it |
 | `X x0 x1 x`, `k x label` | x axis with its scale, a mark on it |
 | `u t0 t1 x(t) , y(t)` / `q ...` / `q:bird ...` | curve / path with a ball / with a drawing running along it |
 | `T NAME` | path of a moving point or drawing |

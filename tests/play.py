@@ -75,7 +75,7 @@ with sync_playwright() as p:
         for n in range(6): pg.click(".again"); drawn.add(pg.evaluate("run.ex.id"))
         if len(drawn) < 3: bad.append("random exercise")
         pg.get_by_role("button", name="Exercises").click(); pg.fill("dialog input", "slotted bar"); pg.locator("dialog .row").first.click()
-        if pg.evaluate("run.ex.id") != "R23" or pg.locator("dialog").count(): bad.append("chooser")
+        if pg.evaluate("run.ex.id") != "R23" or pg.locator("dialog[open]").count(): bad.append("chooser")
         pg.evaluate("()=>{store.done.R23=3;start(BY.R23)}"); pts = pg.evaluate("store.pts"); pg.locator(".tile").nth(pg.evaluate("run.ord[0].indexOf(0)")).click()
         if pg.evaluate("store.pts") != pts: bad.append("points twice for the same exercise")
         # filter, end of a selection, play again, reset
@@ -100,7 +100,7 @@ with sync_playwright() as p:
         pg.click(".pick"); pg.screenshot(path=f"/tmp/filter{w}.png")
         if pg.evaluate("document.documentElement.scrollWidth>innerWidth"): bad.append("filter overflow")
         pg.get_by_role("button", name="Reset progress").click(); pg.screenshot(path=f"/tmp/reset{w}.png"); pg.get_by_role("button", name="Yes, erase").click(); pg.wait_for_selector("dialog", state="detached")
-        if pg.evaluate("store.pts||Object.keys(store.done).length") or pg.locator("dialog").count() or pg.locator(".tile").count() != 4: bad.append("reset")
+        if pg.evaluate("store.pts||Object.keys(store.done).length") or pg.locator("dialog[open]").count() or pg.locator(".tile").count() != 4: bad.append("reset")
         pg.click(".pick"); [pg.locator(".chipb", has_text="All").nth(k).click() for k in (0, 1)]; pg.keyboard.press("Escape")
         # skipping every exercise but one still brings all of them back
         pg.evaluate("()=>{ALL.forEach(e=>store.done[e.id]=1);delete store.done['2.1'];delete store.done['R44'];load()}")
