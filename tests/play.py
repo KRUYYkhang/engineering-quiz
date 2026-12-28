@@ -13,6 +13,7 @@ with sync_playwright() as p:
         assert pg.locator(".tile").count() == 4, "the first question must be on the page at once"
         bad = pg.evaluate("""()=>{
           const out=[],$=s=>[...document.querySelectorAll(s)];let slow=0;
+          const wrongMath=()=>$('.katex-error,[style*="204, 0, 0"],[style*="cc0000"]').length; // an unknown command is only shown in red
           store.paused=true;
           const lv=store.order.map(id=>ALL.find(e=>e.id===id).stars);
           if(lv.some((s,i)=>i&&s<lv[i-1]))out.push('order is not easy to hard');
@@ -27,14 +28,14 @@ with sync_playwright() as p:
             for(let i=0;i<e.q.length;i++){
               const tiles=$('.tile'),at=e.id+' step '+(i+1),fig=()=>{const f=run.fig.el.innerHTML;if(/NaN|undefined|Infinity/.test(f))out.push(at+' figure stage');return f};
               seen.add(fig());
-              if($('.katex-error').length)out.push(at+' math');
+              if(wrongMath())out.push(at+' math');
               if(document.documentElement.scrollWidth>innerWidth)out.push(at+' page overflow');
               tiles.forEach(t=>{const s=t.lastChild;if(s.scrollWidth>s.clientWidth+2)out.push(at+' wide option '+(s.scrollWidth-s.clientWidth))});
               if(new Set(tiles.map(t=>t.lastChild.textContent)).size<4)out.push(at+' same options');
               const wrong=run.ord[i].indexOf(1+i%3);tiles[i%2?wrong:run.ord[i].indexOf(0)].click();seen.add(fig());
               if(i%2&&e.q[i].x&&!$('.mine').length)out.push(at+' no remark on the wrong choice');
               if(e.q[i].d&&!$('.box .lines').length)out.push(at+' no written lines');
-              if($('.tile.right').length!==1||$('.box .katex-error').length)out.push(at+' answer');
+              if($('.tile.right').length!==1||wrongMath())out.push(at+' answer');
               if(i+1<e.q.length)$('.next')[0].click();
             }
             if(run.res.length!==e.q.length)out.push(e.id+' did not finish');
