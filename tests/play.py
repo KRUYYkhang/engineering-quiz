@@ -13,7 +13,7 @@ with sync_playwright() as p:
         assert pg.locator(".tile").count() == 4, "the first question must be on the page at once"
         bad = pg.evaluate("""()=>{
           const out=[],$=s=>[...document.querySelectorAll(s)];let slow=0;
-          const wrongMath=()=>$('.katex-error,[style*="204, 0, 0"],[style*="cc0000"]').length; // an unknown command is only shown in red
+          const wrongMath=()=>$('.katex-error,[style*="204, 0, 0"],[style*="cc0000"]').length||$('.katex svg').some(v=>v.getBoundingClientRect().width<v.parentNode.getBoundingClientRect().width-1); // an unknown command is only shown in red; roots and long arrows fill their place
           store.paused=true;
           const lv=store.order.map(id=>ALL.find(e=>e.id===id).stars);
           if(lv.some((s,i)=>i&&s<lv[i-1]))out.push('order is not easy to hard');
