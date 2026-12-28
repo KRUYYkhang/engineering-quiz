@@ -149,7 +149,7 @@ function drawing(list,{T,still,b,H,view,id,fade}){
   const arcPts=(x,y,r,a,e,N=30)=>Array.from({length:N+1},(_,i)=>{const u=(a+(e-a)*i/N)*RAD;return [x+r*Math.cos(u),y-r*Math.sin(u)]});
   const along=(pts,w)=>{for(let i=3;i<pts.length;i+=3)wall(pts[i-3],pts[i],w)};
   const pins=new Set(list.filter(c=>c.k==='b'||c.k==='B').flatMap(c=>c.P.map(String))),pivots=new Set(list.filter(c=>c.k==='o').map(c=>c.t));
-  const road=(d,w=38)=>{put(.5,0,path(d,'#d7d2c5',w,'none','stroke-linecap="butt"'));put(.6,0,path(d,'#faf6ed',1.8,'none','stroke-dasharray="11 9"'))};
+  const road=(d,w=38)=>{put(.5,0,path(d,'#d7d2c5',w,'none','stroke-linecap="butt"'));put(.6,0,path(d,'#fcefe1',1.8,'none','stroke-dasharray="11 9"'))};
   for(const c of list){
     if(c.hide)continue;
     dim=c.fresh?r1(fade):1;
@@ -163,7 +163,7 @@ function drawing(list,{T,still,b,H,view,id,fade}){
     else if(k==='b'||k==='B'){
       const w=k==='B'?21:z3?12:13,cap=k==='B'?'square':'round';wall(p,q,1.2);
       if(z3&&k==='B')put(1.9,0,line(p,q,'#6b4b30',10,'stroke-linecap="butt"')+line(p,q,'#a5815c',5.5,'stroke-linecap="butt"'));
-      else put(solid(4),near+.01,line(p,q,k==='B'?EDGE:'#56657d',w,`stroke-linecap="${cap}"`)+line(p,q,k==='B'?STEEL:'#a9b7ca',w-3.4,`stroke-linecap="${cap}"`)+(k==='B'?(()=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=[(q[0]-p[0])/l,(q[1]-p[1])/l],a=[p[0]+u[0]*18,p[1]+u[1]*18],e=[q[0]-u[0]*4,q[1]-u[1]*4];return line(a,e,EDGE,8.5)+line(a,e,'#faf6ed',6)})():line([p[0],p[1]-1.6],[q[0],q[1]-1.6],'#d3dce8',2.2)))}
+      else put(solid(4),near+.01,line(p,q,k==='B'?EDGE:'#56657d',w,`stroke-linecap="${cap}"`)+line(p,q,k==='B'?STEEL:'#a9b7ca',w-3.4,`stroke-linecap="${cap}"`)+(k==='B'?(()=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=[(q[0]-p[0])/l,(q[1]-p[1])/l],a=[p[0]+u[0]*18,p[1]+u[1]*18],e=[q[0]-u[0]*4,q[1]-u[1]*4];return line(a,e,EDGE,8.5)+line(a,e,'#fcefe1',6)})():line([p[0],p[1]-1.6],[q[0],q[1]-1.6],'#d3dce8',2.2)))}
     else if(k==='h'){const g=Math.sign(q[0]-p[0]),x0=Math.min(p[0],q[0]),w=Math.abs(q[0]-p[0]),y=p[1],N=w/15|0;let d='';for(let i=0;i<N;i++)d+=`M${r1(x0+i*15+11)} ${r1(y)}l${-8*g} ${9*g}`;
       put(1,0,`<rect x="${r1(x0)}" y="${r1(g>0?y:y-9)}" width="${r1(w)}" height="9" fill="#e6dcc6"/>`+path(d,GREY,1.5)+path(`M${r1(x0)} ${r1(y)}h${r1(w)}`,LINE,2.6));wall(p,q,.6)}
     else if(k==='c'&&z3){

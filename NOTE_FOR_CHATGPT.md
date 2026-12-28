@@ -47,7 +47,7 @@ After any change: `python3 build.py`, `python3 tests/equalities.py`, then `pytho
 
 **Design**
 - Clear, simple English: many students are not comfortable in French.
-- Gentle light colours. No pure white. Difficulty is written with asterisks (*).
+- Gentle light colours: warm skin colour (`#f6e2cf`), chosen on 28 December 2026. No pure white. Difficulty is written with asterisks (*).
 - No chapter or exercise numbers on the page. No notation button.
 - Quark is an original character: cute, funny, an innocent idiot, no scarf. No copyrighted characters.
 - Wrong answers get a funny insult. Right answers get praise, half-hearted praise, or a refusal to admit it ("tsk tsk").
