@@ -4,7 +4,7 @@ An interactive web-based learning platform featuring engineering quizzes, concep
 
 The first quiz is **STJ Physics Quiz**, for first-year engineering students: https://kruyykhang.github.io/engineering-quiz/
 
-228 exercises, 1225 steps: Chapter 1 units and vectors (26), Chapter 2 straight-line motion (37), Chapter 3 motion in space and relative motion (117),
+228 exercises, 1226 steps: Chapter 1 units and vectors (26), Chapter 2 straight-line motion (37), Chapter 3 motion in space and relative motion (117),
 Chapter 4 Newton's laws (34), Midterm preparation (14). The source of each one is in [SOURCES.md](SOURCES.md).
 
 Each exercise is a chain of small multiple-choice steps, from the first idea to the final answer:
@@ -59,6 +59,7 @@ Every exercise has an `F` line: drawing commands separated by `;`.
 | Command | Draws |
 |---|---|
 | `p NAME x y` | point (`p • x y` for a moving point without a name) |
+| `z NAME x y` | place on the ground: a ring painted under whatever passes over it. A point that belongs to a moving object is a `p` with moving numbers |
 | `l`, `d`, `b`, `B` + `x1 y1 x2 y2` or two point names | line, dashed line, link of a mechanism, slotted link |
 | `L x y angle` / `o NAME` | sliding collar / fixed pivot under a point |
 | `h x1 y x2` | hatched ground (a ceiling when `x2 < x1`) |
@@ -92,7 +93,7 @@ is drawn only in the original figure, and a label `A||B` shows A there and B whi
 **Stages.** `@2 command` draws from the question 2 on, `@2+ command` only once the question 2 is answered, `@2..4 command` from 2 to 4, `@2..4+` until 4 is answered.
 The stage comes first: `@2+ ?v ...`, `@2+ *3 v ...`. Whatever answers a question must have a stage.
 
-To make a figure move, add `Z seconds` (negative for an endless loop) and write moving numbers in braces, where `T` goes from 0 to 1:
+To make a figure move, add `Z seconds` (negative for an endless loop; `Z 6 192` stores 192 moments instead of 48, for a fast motion) and write moving numbers in braces, where `T` goes from 0 to 1:
 `F Z 4;h 0 0 10;i car {10*T*T} 0`. Braces need a `Z`. `O 0.4` says that the original figure is the one at T = 0.4 (otherwise T = 0); `O 0 near` also draws it larger; A shared value is defined first with `=name formula`; `cd` and `sd` are cosine and sine in degrees.
 
 ## Quark

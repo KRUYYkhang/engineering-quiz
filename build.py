@@ -33,14 +33,15 @@ def animate(src):
     src = re.sub(rf"(?<![^;])({STAGE})\*(\d+) ([^;]*)", lambda m: ";".join(m[1] + re.sub(r"\bJ\b", str(j), m[3]) for j in range(int(m[2]))), src)
     parts = src.split(";")
     defs = [c[1:].split(" ", 1) for c in parts if c[0] == "="]
-    dur = next((float(c[2:]) for c in parts if c.startswith("Z ")), 0)
+    dur, *more = next((c[2:].split() for c in parts if c.startswith("Z ")), ["0"])  # "Z 6" or "Z 6 192": 192 stored moments for a fast motion
+    dur, count = float(dur), int(more[0]) if more else FRAMES
     still = next((c[2:] for c in parts if c.startswith("O ")), "0")
     body = ";".join(c for c in parts if c[0] != "=" and c[:2] not in ("Z ", "O "))
     if not dur:
         return figure(body, dict(ENV, T=0)), [], 0, still
     frames = []
-    for i in range(FRAMES + 1):
-        env = dict(ENV, T=i / FRAMES)
+    for i in range(count + 1):
+        env = dict(ENV, T=i / count)
         for name, e in defs:
             env[name] = eval(e, {"__builtins__": {}}, env)
         now = re.sub(r"(?<= )\{([^{}]*)\}(?= |;|$)", lambda m: f"{eval(m[1], {'__builtins__': {}}, env):.4f}", body)

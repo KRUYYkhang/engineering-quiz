@@ -31,7 +31,7 @@ D System {Earth}: $a=\dfrac F M=\dfrac{441}{6.0\times10^{24}}=7.4\times10^{-23}\
 
 # 4.3 | 2 | Vertical jump
 S A basketball player of weight 890 N reaches a standing vertical jump of 1.2 m, measured from the instant when his feet leave the floor. The push-off lasts 0.300 s. $g=9.80$ m/s². Find his take-off speed, his average acceleration during the push-off, and the average force he exerts on the floor.
-F =y 13.2*T*(1-T);Z 2;h -5 0 5 0 floor;i person 0 {y};m 2.4 0 2.4 3.3 1.2 m;d -3 3.3 3 3.3;@3+ vg 0 0 0 4.6 ~$\vec N$;@3+ vp 0 1.4 0 -2 $m\vec g$
+F =y 13.2*T*(1-T);Z 2;h -5 0 5 0 floor;i person 0 {y};m 2.4 0 2.4 3.3 1.2 m;d -3 3.3 3 3.3;@3+ ?vg 0 0 0 4.6 ~$\vec N$;@3+ vp 0 {1.4+y} 0 -2 $m\vec g$
 Q After the take-off he is in free fall. His take-off speed is… ;; $\sqrt{2gh}=4.85$ m/s | $\sqrt{gh}=3.43$ m/s | $2gh=23.5$ m/s | $\dfrac{1.2}{0.300}=4.0$ m/s ;; At the top the velocity is zero: $0-v^2=-2gh$, so $v=\sqrt{23.5}=4.85$ m/s.
 X The factor 2 is missing. | The square root is missing. | The 0.300 s are the push-off, before the 1.2 m.
 D Free flight: $0-v^2=-2gh\ \Rightarrow\ v=\sqrt{2(9.80)(1.2)}=4.85\ \text{m/s}$
@@ -50,7 +50,7 @@ D $N=90.8(9.80+16.2)=2360\ \text{N}$, and $\vec F_{\text{player/floor}}=-\vec N$
 
 # 4.4 | 1 | Wrecking ball at rest
 S A wrecking ball of mass 4090 kg is held at rest by two light steel cables. Cable $A$ is horizontal. Cable $B$ makes 40° with the vertical. $g=9.80$ m/s². Find the tensions $T_A$ and $T_B$.
-F b -5 -.3 3.86 4.6 lattice;l 0 0 3.86 4.6;l 0 0 -5 0;c 0 0 .8 0 0 iron;t -3.4 .5 $A$;t 1.2 2.7 $B$;d 3.86 4.6 3.86 1.4;e 3.86 4.6 230 270 40°;@1+ vp 0 0 0 -3 $m\vec g$;@1+ v 0 0 2.1 2.5 ~$\vec T_B$;@1+ v 0 0 -2 0 ~$\vec T_A$
+F b -5 -.3 3.86 4.6 lattice;l 0 0 3.86 4.6;l 0 0 -5 0;c 0 0 .8 0 0 iron;t -4.2 -.7 $A$;t 2.2 1.4 $B$;d 3.86 4.6 3.86 1.4;e 3.86 4.6 230 270 40°;@1+ vp 0 0 0 -3 $m\vec g$;@1+ v 0 0 2.1 2.5 ~$\vec T_B$;@1+ v 0 0 -2 0 ~$\vec T_A$
 Q System: the ball. Which forces act on it? ;; Its weight and the two tensions | Its weight and one tension | The two tensions only | Its weight, the two tensions and $m\vec a$ ;; One force for each contact, plus the weight.
 X Two cables are attached to the ball. | The weight always acts. | $m\vec a$ is not a force. It is the result of the forces.
 D System {ball}, frame of the ground. Forces: $m\vec g$, $\vec T_A$, $\vec T_B$.
@@ -85,7 +85,7 @@ D System {30.0 kg}: $T_B=30.0(2.083)=62.5\ \text{N}$
 
 # 4.6 | 2 | Atwood machine
 S A 15.0 kg load of bricks and a 28.0 kg counterweight hang from the two ends of a light rope that passes over a small frictionless pulley. The system is released from rest. $g=9.80$ m/s². Find the upward acceleration of the bricks and the tension in the rope.
-F =s 1.9*T*T;Z 3;h 3 9.6 -3 9.6;l 0 9.6 0 8;c 0 8 1 {-s*57};l -1 8 -1 {3.4+s};l 1 8 1 {5.6-s};r -2 {1.6+s} 2 1.8 crate;r .1 {3.4-s} 1.8 2.2 wall;t -3.4 {2.4+s} 15.0 kg;t 3.3 {4.4-s} 28.0 kg;@2+ v -1 {3.4+s} 0 2 ~$\vec T$;@2+ vp -1 {1.6+s} 0 -1.6 ~$m_1\vec g$;@2+ v 1 {5.6-s} 0 2 $\vec T$;@2+ vp 1 {3.4-s} 0 -2.6 $m_2\vec g$
+F =s 1.9*T*T;Z 3;h 3 9.6 -3 9.6;l 0 9.6 0 8;c 0 8 1 {-s*57};l -1 8 -1 {3.4+s};l 1 8 1 {5.6-s};r -2 {1.6+s} 2 1.8 wall;c 1 {4.6-s} 1 0 0 iron;t -3.4 {2.4+s} 15.0 kg;t 3.3 {4.4-s} 28.0 kg;@2+ v -1 {3.4+s} 0 2 ~$\vec T$;@2+ vp -1 {1.6+s} 0 -1.6 ~$m_1\vec g$;@2+ v 1 {5.6-s} 0 2 $\vec T$;@2+ vp 1 {3.6-s} 0 -2.8 $m_2\vec g$
 Q What links the two motions? ;; The accelerations have the same size $a$: bricks up, counterweight down | The bricks accelerate more, because they are lighter | Both go down | The accelerations have nothing in common ;; The rope does not stretch: when one side goes up by $x$, the other goes down by $x$.
 X The rope imposes the same size. | One goes up and the other down. | The rope links them.
 D Inextensible rope: $a_{\text{bricks}}=+a$, $a_{\text{counterweight}}=-a$ on $\uy$ (upwards)
@@ -107,7 +107,7 @@ D $T=m_1(g+a)=191\ \text{N}$, with $147\ \text{N}<T<274\ \text{N}$
 
 # 4.7 | 2 | Reading a friction graph
 S A block of weight 135 N rests on a rough horizontal table. It is pulled with a horizontal force $P$ that increases slowly. The graph gives the friction force $f$ as a function of $P$. Find the coefficients of static and kinetic friction.
-F g 0,0;75,75;75.2,50;150,50 | P (N) | f (N)
+F g 0,0;75,75;75,50;150,50 | $P$ (N) | $f$ (N)
 Q For $P<75$ N the graph is the line $f=P$. What does the block do? ;; It stays at rest | It moves at constant velocity | It accelerates | It slides back ;; At rest, the horizontal forces are balanced: the static friction adapts and is always equal to $P$.
 X It has not started to move yet. | Then $P$ would be larger than $f$. | Friction only resists. It never pulls more than $P$.
 D At rest, on $\ux$: $P-f=0\ \Rightarrow\ f=P$ (static friction)
@@ -182,7 +182,7 @@ D $T_2=mR\omega^2-T_1\sin40.0°=9280-906=8370\ \text{N}$
 
 # 4.10 | 2 | Lifting with two pulleys
 S A worker lifts a load of weight $w$ at constant velocity. The rope is fixed to the ceiling, passes under the lower pulley, then over the upper pulley, and the worker pulls it down with a force $F$. A chain holds the upper pulley to the ceiling, another one ties the load to the lower pulley. The rope, the pulleys and the chains have negligible weight. Find $F$ and the tension in each chain.
-F =s 1.6*T;Z 4;h 4 10 -3 10;l 1 10 1 7;c 1 7 .8 {-s*110};c -.6 {3.6+s} .8 {s*60};l -1.4 10 -1.4 {3.6+s};l .2 {3.6+s} .2 7;l 1.8 7 1.8 {5.2-2*s};v 1.8 {5.2-2*s} 0 -1.8 $\vec F$;l -.6 {3.6+s} -.6 {1.7+s};r -1.5 {.1+s} 1.8 1.6 crate;t -2.4 {.9+s} $w$;@2+ v -1.4 {4.4+s} 0 1.9 ~$\vec F$;@2+ v .2 {4.4+s} 0 1.9 $\vec F$;@1+ vp -.6 {1.7+s} 0 -1.9 $\vec T_1$
+F =s 1.6*T;Z 4;h 4 10 -3 10;l 1 10 1 7;c 1 7 .8 {-s*110};c -.6 {3.6+s} .8 {s*60};l -1.4 10 -1.4 {3.6+s};l .2 {3.6+s} .2 7;l 1.8 7 1.8 {5.2-2*s};v 1.8 {5.2-2*s} 0 -1.8 $\vec F$;l -.6 {3.6+s} -.6 {1.7+s};r -1.5 {.1+s} 1.8 1.6 crate;t -2.4 {.9+s} $w$;@2+ v -1.4 {4.4+s} 0 1.9 ~$\vec F$;@2+ v .2 {4.4+s} 0 1.9 $\vec F$;@1+ v -.6 {1.7+s} 0 -1.9 $\vec T_1$
 Q The load moves at constant velocity. The tension $T_1$ of the lower chain is… ;; $w$ | $2w$ | $\dfrac w2$ | Larger than $w$, because the load goes up ;; No acceleration: the two forces on the load, $T_1$ and $w$, are balanced.
 X Only the weight has to be balanced. | The chain carries the whole load. | Going up at constant velocity needs no extra force.
 D System {load}: $T_1-w=0\ \Rightarrow\ T_1=w$
@@ -239,7 +239,7 @@ D $a=\dfrac{3.2^2}{2(0.0012)}=4270\ \text{m/s}^2\ \Rightarrow\ N=0.50(4267)+19.9
 
 # 4.13 | 2 | Hot-air balloon throws cargo
 S A hot-air balloon with its basket, a passenger and some cargo has the total mass $M$. It accelerates downwards at $\dfrac g3$. Then the passenger drops some cargo, so that the balloon accelerates upwards at $\dfrac g2$. The upward lifting force $L$ stays the same. Which fraction of the initial weight must be dropped?
-F =s 2.6*T*T;Z 4;P hotair 0 {4-s} 0 1.6;h -5 -3.4 5 -3.4 grass;@1+ v 0 {6.4-s} 0 2.6 $\vec L$;@1+ vp 0 {4-s} 0 -3 $M\vec g$;?vk 3 {5-s} 0 -1.6 $\vec a$
+F =s 1.8*T*T;=u 2.7*T*T;Z 4;h -5 -3.4 5 -3.4 grass;@1..3+ P hotair 0 {4-s} 0 1.6;@1+..3+ v 0 {6.4-s} 0 2.2 $\vec L$;@1+..3+ vp 0 {4-s} 0 -3.3 $M\vec g$;@1..3+ vk 3 {5-s} 0 -1.6 $\vec a=\frac{\vec g}3$;@4 P hotair 0 {2.6+u} 0 1.6;@4 r -.35 {.6-min(4,5.4*T*T)} .7 .5 crate;@4+ v 0 {5+u} 0 2.2 $\vec L$;@4+ vp 0 {2.6+u} 0 -1.47 $m'\vec g$;@4 vk 3 {3.6+u} 0 2.4 $\vec a=-\frac{\vec g}2$
 Q External forces on the balloon while it goes down? ;; The lift $\vec L$ upwards and the weight $M\vec g$ downwards | The weight only | $\vec L$, $M\vec g$ and $M\vec a$ | $\vec L$ and $M\vec g$, both downwards ;; The statement neglects nothing else. The lift comes from the air around the balloon.
 X Then it would fall at $g$. | $M\vec a$ is the result, not a force. | The lift is upwards.
 D System {balloon + basket + passenger + cargo}: $\vec L$ and $M\vec g$
@@ -293,9 +293,9 @@ D On $\uy$: $T\cos\varphi-mg=0$
 Q So the tension is… ;; $\dfrac{441}{\cos20.4°}=470$ N | $441$ N | $441\cos20.4°=413$ N | $\dfrac{441}{\sin20.4°}=1270$ N ;; $mg=45.0\times9.80=441$ N.
 X This is the weight. | The cosine divides. | Sine and cosine have been exchanged.
 D $T=\dfrac{441}{\cos20.4°}=470\ \text{N}$
-Q Force of the ball on the wall? ;; $T\sin\varphi=163$ N, towards the wall | $163$ N, away from the wall | $T\cos\varphi=441$ N, towards the wall | $0$, there is no friction ;; Horizontal projection: $N=T\sin\varphi$. This is the force of the wall on the ball. The ball pushes the wall the opposite way.
+Q Force of the ball on the wall? ;; $T\sin\varphi=164$ N, towards the wall | $164$ N, away from the wall | $T\cos\varphi=441$ N, towards the wall | $0$, there is no friction ;; Horizontal projection: $N=T\sin\varphi$. This is the force of the wall on the ball. The ball pushes the wall the opposite way.
 X This is the force of the wall on the ball. | This is the vertical component. | Friction is along the wall. The normal force remains.
-D On $\ux$: $T\sin\varphi-N=0\ \Rightarrow\ N=470\sin20.4°=163\ \text{N}$, and $\vec F_{\text{ball/wall}}=-\vec N$
+D On $\ux$: $T\sin\varphi-N=0\ \Rightarrow\ N=mg\tan\varphi=441\tan20.4°=164\ \text{N}$, and $\vec F_{\text{ball/wall}}=-\vec N$
 
 # 4.16 | 3 | Box under a growing tension
 S A 3.00 kg box hangs from a vertical rope, very high above the ground. From $t=0$, when the box is at rest, the tension of the rope is $T(t)=(36.0\ \text{N/s})\,t$. The axis $Oy$ points up, with $y=0$ at the start. $g=9.80$ m/s². Study the motion of the box.
@@ -346,7 +346,7 @@ D (b) System {$B$}, on $\ux$: $F=1.80+0.72=2.52\ \text{N}$
 
 # 4.18 | 3 | Motorcycle braking downhill
 S A motorcycle goes down a wet road inclined at 20°. At the top of a 40 m long slope its speed is 20 m/s, and the rider locks the wheels. The coefficients of friction are $\mu_s=0.90$ and $\mu_k=0.70$. There is a dangerous hole at the bottom. $g=9.80$ m/s². Does the motorcycle stop in time?
-F =k (2*1.9*T-.27*1.9*1.9*T*T)/2.83;Z 4;y -3 6.56 0 5.47 15 0 19 0 road;i moto {15*k} {5.47*(1-k)} -20;d 7 0 15 0;e 15 0 160 180 20°;m .7 7.4 15.7 1.93 40 m;p • 15 0;t 17 -1.2 hole;@2+ vp {15*k} {5.47*(1-k)+1} 0 -2.8 $m\vec g$;@2+ vg {15*k} {5.47*(1-k)} .9 2.47 $\vec N$;@2+ vb {15*k} {5.47*(1-k)} -2.1 .77 ~$\vec f$
+F =k (2*1.9*T-.27*1.9*1.9*T*T)/2.83;Z 4;y -3 6.56 0 5.47 15 0 15.3 -.9 16.6 -.9 16.9 0 19 0 road;i moto {15*k} {5.47*(1-k)} -20;d 7 0 15 0;e 15 0 160 180 20°;m .7 7.4 15.7 1.93 40 m;t 16 .8 hole;@2+ vp {15*k} {5.47*(1-k)+1} 0 -2.8 $m\vec g$;@2+ vg {15*k} {5.47*(1-k)} .9 2.47 $\vec N$;@2+ vb {15*k} {5.47*(1-k)} -2.1 .77 ~$\vec f$
 Q The wheels are locked. Which coefficient is needed? ;; $\mu_k=0.70$ | $\mu_s=0.90$ | $\mu_s-\mu_k=0.20$ | Both ;; Locked wheels slide on the road: kinetic friction.
 X Static friction needs no sliding, as for wheels that roll. | The two coefficients do not subtract. | Only one kind of friction acts at a time.
 D The tyres slide: $f=\mu_kN$ with $\mu_k=0.70$
@@ -479,7 +479,7 @@ D Add: $m_2g-m_1g\sin\alpha=(m_1+m_2)a$, and $0.200-0.400(0.5)=0\ \Rightarrow\ a
 Q And the tension? ;; $m_2g=1.96$ N | $0$ | $m_1g=3.92$ N | $(m_1+m_2)g=5.88$ N ;; $S_2$ is in equilibrium. In general $T=\dfrac{m_1m_2}{m_1+m_2}\,g(1+\sin\alpha)$, which gives the same value.
 X The wire holds $S_2$. | Only the component along the plane pulls the wire. | The two weights do not add.
 D $T=m_2(g-a)=0.200(9.8)=1.96\ \text{N}$
-Q Part 2. $S_2$ goes down by $x$, so $P_1$ goes up the plane by $x$. Then $S_1$ goes up by… ;; $2x$, so $\ddot z_1=2\ddot z_2$ | $x$, so $\ddot z_1=\ddot z_2$ | $\dfrac x2$, so $\ddot z_1=\dfrac{\ddot z_2}2$ | $0$ ;; The two strands round $P_1$ both become longer by $x$ on the side of $A$: this length is taken from the strand of $S_1$.
+Q Part 2. $S_2$ goes down by $x$, so $P_1$ goes up the plane by $x$. Then $S_1$ goes up by… ;; $2x$, so $\ddot z_1=2\ddot z_2$ | $x$, so $\ddot z_1=\ddot z_2$ | $\dfrac x2$, so $\ddot z_1=\dfrac{\ddot z_2}2$ | $0$ ;; The strand from $A$ to $P_1$ becomes longer by $x$, so the strand from $P_1$ to $S_1$ becomes shorter by $x$. $P_1$ itself has moved by $x$: in total $x+x$.
 X This is part 1. | $S_1$ is the fast one. | The wire of $S_1$ is pulled by $P_1$.
 D Constant length of the wire of $S_1$: $\ddot z_1=2\ddot z_2$
 Q $P_1$ has no mass. The tension $T_2$ of the wire of $S_2$ and the tension $T_1$ of the wire of $S_1$ satisfy… ;; $T_2=2T_1$ | $T_2=T_1$ | $T_1=2T_2$ | $T_2=\dfrac{T_1}2$ ;; Two strands with $T_1$ pull $P_1$ down the plane, and one with $T_2$ pulls it up.
@@ -507,8 +507,8 @@ D Contact $\Leftrightarrow N\ge0\ \Leftrightarrow\ v^2\le gR\cos\theta$
 Q This must be true all along the arc. The most demanding point is… ;; The ends of the arc, $\theta=\alpha$ | The top, $\theta=0$ | The middle of the straight parts | Every point is equivalent ;; $\cos\theta$ is smallest for the largest angle.
 X At the top the weight is best used: $\cos0=1$. | There the road is straight: no centripetal acceleration. | $\cos\theta$ changes.
 D For all $|\theta|\le\alpha$: $v^2\le gR\cos\alpha$
-Q So the largest speed is… ;; $\sqrt{gR\cos\alpha}=7.0$ m/s, or 25 km/h | $\sqrt{gR}\times3.6=7.1$ km/h | $gR\cos\alpha=49$ m/s | $\sqrt{\dfrac{gR}{\cos10°}}=7.1$ m/s ;; $\sqrt{10\times5\times0.985}=7.0$ m/s.
-X $\sqrt{gR}=7.1$ is already in m/s. | The square root is missing. | The cosine multiplies.
+Q So the largest speed is… ;; $\sqrt{gR\cos\alpha}=7.0$ m/s, or 25 km/h | $\sqrt{gR\cos\alpha}=7.0$ km/h | $gR\cos\alpha=49$ m/s | $\sqrt{\dfrac{gR}{\cos10°}}=7.1$ m/s ;; $\sqrt{10\times5\times0.985}=7.0$ m/s.
+X The root is in m/s: 7.0 m/s is 25 km/h. | The square root is missing. | The cosine multiplies.
 D $v_{max}=\sqrt{gR\cos\alpha}=\sqrt{10(5)\cos10°}=7.0\ \text{m/s}=25\ \text{km/h}$
 
 # 4.26 | 3 | Force on the nail of a pendulum
@@ -579,7 +579,7 @@ D $v_\ell=\sqrt{2\lambda g}=\sqrt{2(5)(10)}=10\ \text{m/s}$
 Q So $z_{max}$ is… ;; $5\ln101=23$ m | $\dfrac{100^2}{20}=500$ m | $5\ln10=12$ m | $5\times101=505$ m ;; Without air it would be 500 m. At 100 m/s the air force is 100 times the weight!
 X This is without air. | $1+\dfrac{v_0^2}{v_\ell^2}=101$. | The logarithm has been forgotten.
 D $z_{max}=5\ln\left(1+\dfrac{100^2}{10^2}\right)=5\ln101=23\ \text{m}$, against 500 m without air
-Q On the way down the air force points up. The same method gives, at $O$, $v_1=\dfrac{v_0}{\sqrt{1+v_0^2/v_\ell^2}}$. So $v_1$ is… ;; $\dfrac{100}{\sqrt{101}}=9.95$ m/s | $100$ m/s | $\dfrac{100}{101}=0.99$ m/s | $10\times\sqrt{101}=100$ m/s ;; It is almost the limit velocity. Check: without air, $v_\ell\to\infty$ and $v_1=v_0$.
+Q On the way down the air force points up. The same method gives, at $O$, $v_1=\dfrac{v_0}{\sqrt{1+v_0^2/v_\ell^2}}$. So $v_1$ is… ;; $\dfrac{100}{\sqrt{101}}=9.95$ m/s | $100$ m/s | $\dfrac{100}{101}=0.99$ m/s | $\sqrt{101}\times100=1005$ m/s ;; It is almost the limit velocity. Check: without air, $v_\ell\to\infty$ and $v_1=v_0$.
 X Without air only. | The square root has been forgotten. | Divide, do not multiply.
 D Way down: $m\dfrac{dv}{dt}=mg-kv^2$ (downward axis) $\Rightarrow\ v_1=\dfrac{100}{\sqrt{101}}=9.95\ \text{m/s}$
 
@@ -635,7 +635,7 @@ D $\theta_2$: $\ddot u=-\omega^2u\ \Rightarrow\ u=u_0\cos\omega t$: stable, $\om
 
 # 4.31 | 5 | Thread winding on a cylinder
 S A vertical cylinder of radius $R=0.2$ m stands on a smooth horizontal plane. A light, inextensible thread is wound around its base. The free part $I_0M=\ell_0=0.5$ m is tight and carries a particle $M$ of mass $m=0.04$ kg. At $t=0$, $M$ gets the horizontal velocity $v_0=0.1$ m/s, perpendicular to the thread, so that the thread winds up. $\theta$ is the angle of thread wound on the cylinder at $t$, $I$ the contact point, $\ell=IM$. Find $\theta(t)$ and the tension of the thread.
-F =h 2.5*(1-sqrt(1-.94*T));=w 5-2*h;=x 2*cos(h)-w*sin(h);=y 2*sin(h)+w*cos(h);Z 6;O .35;c 0 0 2 0 0 spool;p O 0 0;T M;p I {2*cos(h)} {2*sin(h)};p M {x} {y};l I M;d O I;vo {2*cos(h)} {2*sin(h)} {1.4*cos(h)} {1.4*sin(h)} $\vec u_r$;vo {2*cos(h)} {2*sin(h)} {-1.4*sin(h)} {1.4*cos(h)} ~$\vec u_\theta$;?d 0 0 2 0;?e 0 0 0 27.7 $\theta$;?p I₀ 2 0;@3+ v {x} {y} {-1.7*cos(h)} {-1.7*sin(h)} $\vec v$;@4+ vp {x} {y} {1.6*sin(h)} {-1.6*cos(h)} $\vec T$
+F =h 2.5*(1-sqrt(1-.94*T));=w 5-2*h;=x 2*cos(h)-w*sin(h);=y 2*sin(h)+w*cos(h);Z 6;O .35;c 0 0 2 0 0 spool;p O 0 0;T M;p I {2*cos(h)} {2*sin(h)};p M {x} {y};l I M;d O I;vo {2*cos(h)} {2*sin(h)} {1.4*cos(h)} {1.4*sin(h)} $\vec u_r$;vo {2*cos(h)} {2*sin(h)} {-1.4*sin(h)} {1.4*cos(h)} ~$\vec u_\theta$;?d 0 0 2 0;?e 0 0 0 27.7 $\theta$;?p I₀ 2 0;@3+ v {x} {y} {-1.7*cos(h)} {-1.7*sin(h)} $\vec v$;@4+ v {x} {y} {1.6*sin(h)} {-1.6*cos(h)} $\vec T$
 Q Free length $\ell$ of the thread? ;; $\ell=\ell_0-R\theta$ | $\ell=\ell_0+R\theta$ | $\ell=\ell_0$ | $\ell=\ell_0-\theta$ ;; The wound part is an arc of length $R\theta$.
 X This is for a thread that unwinds. | The thread is inextensible, but a part of it is on the cylinder. | An arc is the radius times the angle.
 D $\ell=\ell_0-R\theta$
@@ -710,7 +710,7 @@ D $t\ll\tau$: $\vv{OM}\approx\vec V_0t+\left(\vec g-\dfrac{\vec V_0}\tau\right)\
 
 # 4.34 | 5 | The thread of the pendulum breaks
 S A pendulum (mass $m$, light thread of length $\ell$, fixed at $O$) is released from rest at $A$, with the thread horizontal and tight. When the thread has turned by the angle $\alpha$, with $\dfrac\pi2\le\alpha\le\pi$, it breaks at the point $B$. $h$ is the vertical distance between $O$ and the highest point $S$ reached after that. Find $h$.
-F =p min(T/.62,1);=a 135*(1-cos(3.1416*p))/2*1.0;=b max(0,T-.62)/.38;=x 5*cd(180+a) if T<.62 else 3.536+5.946*.7071*.0+4.5*b;=y 5*sd(180+a) if T<.62 else -3.536+4.5*b-2.86*b*b;Z 6;O .8;h 2 0 -2 0;p O 0 0;p A -5 0;p B 3.536 -3.536;C 0 0 5;c {x} {y} .4 0 0 iron;p M {x} {y};d O A;l 0 0 {min(x,3.536)} {5*sd(180+a) if T<.62 else -3.536};e 0 0 180 315 $\alpha$;d 0 0 0 -6;@2+ v 3.536 -3.536 1.7 1.7 $\vec V_B$;@4+ p S 7.077 -1.768;@4+ d 0 -1.768 8.6 -1.768;@4+ m 8.4 0 8.4 -1.768 $h$;d 0 0 9 0
+F =p min(T/.62,1);=a 135*(1-cos(3.1416*p))/2*1.0;=b max(0,T-.62)/.38;=x 5*cd(180+a) if T<.62 else 3.536+5.946*.7071*.0+4.5*b;=y 5*sd(180+a) if T<.62 else -3.536+4.5*b-2.86*b*b;Z 6;O .8;h 2 0 -2 0;p O 0 0;z A -5 0;z B 3.536 -3.536;C 0 0 5;c {x} {y} .4 0 0 iron;p M {x} {y};d O A;l 0 0 {min(x,3.536)} {5*sd(180+a) if T<.62 else -3.536};e 0 0 180 315 $\alpha$;d 0 0 0 -6;@2+ v 3.536 -3.536 1.7 1.7 $\vec V_B$;@4+ p S 7.077 -1.768;@4+ d 0 -1.768 8.6 -1.768;@4+ m 8.4 0 8.4 -1.768 $h$;d 0 0 9 0
 Q Before the break, only two forces act: the weight and the tension. The equation of the motion along the circle gives, with $\dot\theta=0$ at the start: ;; $V_B^2=2g\ell\sin\alpha$ | $V_B^2=2g\ell$ | $V_B^2=2g\ell\cos\alpha$ | $V_B^2=2g\ell(1-\sin\alpha)$ ;; $\ell\ddot\alpha=g\cos\alpha$. Multiply by $\dot\alpha$ and integrate: $\frac12\ell\dot\alpha^2=g\sin\alpha$. The mass is $\ell\sin\alpha$ lower than $A$.
 X Only at the lowest point, $\alpha=90°$. | $\alpha$ is measured from the horizontal: at the start $\sin\alpha=0$. | At the start the speed must be zero.
 D On $\vec u_\alpha$: $\ell\ddot\alpha=g\cos\alpha\ \Rightarrow\ \tfrac12\ell\dot\alpha^2=g\sin\alpha\ \Rightarrow\ V_B^2=2g\ell\sin\alpha$

@@ -91,7 +91,7 @@ function read(src,still,stage=0){
     const c={k,D,P:[],n:[],hide,fresh:from>0&&from===stage};list.push(c);
     const nums=n=>a.splice(0,n).map(Number),point=()=>pts[a[0]]?pts[a.shift()]:nums(D);
     const rest=()=>{const t=a.join(' ').split('||');c.t=t[still?0:1]??t[0]};
-    if(k==='p'){c.t=a.shift();c.P=[pts[c.t]=nums(D)]}
+    if(k==='p'||k==='z'){c.t=a.shift();c.P=[pts[c.t]=nums(D)]}
     else if(k==='o')c.P=[pts[c.t=a[0]]];
     else if(k==='i'){c.t=a.shift();c.P=[nums(D)];c.n=nums(2)}
     else if('sSjy'.includes(k)){if(isNaN(a.at(-1)))c.t=a.pop();while(a.length)c.P.push(nums(D))}
@@ -145,6 +145,9 @@ function drawing(list,{T,still,b,H,view,id,fade}){
   count.view=0;
   // roads seen from above lie in a meadow
   if(has('i','cartop','biketop'))items.push([-2,0,`<rect x="10" y="10" width="${W-20}" height="${H-20}" rx="14" fill="#ecebc9"/>`+path(each(H/34-1|0,j=>each(15,i=>`M${i*41+(j&1?44:26)} ${j*34+40}q-1-6-4-8m4 8q0-7 1-10m-1 10q2-5 5-7`)),'#d3d5a3',1.4)]);
+  // arrows that start together carry their names at their tips, unless the tip belongs to a triangle of vectors
+  const shafts=list.filter(c=>VEC[c.k]&&!c.hide).map(c=>c.P.map(px)).filter(([p,q])=>Math.hypot(q[0]-p[0],q[1]-p[1])>6),close=(a,b,d)=>Math.hypot(a[0]-b[0],a[1]-b[1])<d;
+  const atTip=(p,q)=>{let same=0,used=0;for(const [a,b] of shafts){if(close(a,p,1)&&close(b,q,1))continue;same||=close(a,p,8);used||=close(a,q,9)||close(b,q,9)}return same&&!used};
   let links=list.some(c=>c.k==='B')?1:0; // links take the next colour; the slotted one is steel
   let dim=1; // opacity of what has just appeared
   const put=(z,near,svg)=>items.push([z,near,dim<1?`<g opacity="${dim}">${svg}</g>`:svg]);
@@ -227,8 +230,9 @@ function drawing(list,{T,still,b,H,view,id,fade}){
     else if(k==='p'){const pin=pins.has(String(c.P[0]))||pivots.has(t);
       put(9,near,pin?circle(p[0],p[1],6,LINE,2,'#fdfaf3')+(pivots.has(t)?circle(p[0],p[1],1.8,'none',0,LINE):''):t==='•'?circle(p[0],p[1],6.4,'#7d1c15',1.2,'url(#b-red2)'):circle(p[0],p[1],5.6,'none',0,INK));
       blocks.push([p[0]-6,p[1]-6,p[0]+6,p[1]+6]);if(t!=='•')tag(p[0]-(t.length>2?0:17),p[1]+18,t.length<3?`$${t}$`:t)}
+    else if(k==='z'){put(2.9,near,circle(p[0],p[1],7,LINE,2,'#fdf3e4')+circle(p[0],p[1],2.6,'none',0,LINE));blocks.push([p[0]-7,p[1]-7,p[0]+7,p[1]+7]);tag(p[0]-(t.length>2?0:18),p[1]+19,t.length<3?`$${t}$`:t)}
     else if(VEC[k]&&Math.hypot(q[0]-p[0],q[1]-p[1])>6){const col=VEC[k],a=Math.atan2(q[1]-p[1],q[0]-p[0]);put(8,near,arrow(p,q,col,k==='vo'||k==='vk'?2.8:4));wall(p,q,1.4);
-      if(k==='vo'||k==='vk'||z3)tag(q[0]+(13+guess(t.replace('~',''))/3*Math.abs(Math.cos(a)))*Math.cos(a),q[1]+17*Math.sin(a),t.replace('~',''),col);else beside(p,q,t,col)}
+      if(k==='vo'||k==='vk'||z3||atTip(p,q))tag(q[0]+(13+guess(t.replace('~',''))/3*Math.abs(Math.cos(a)))*Math.cos(a),q[1]+17*Math.sin(a),t.replace('~',''),col);else beside(p,q,t,col)}
   }
   for(const z in solids)items.push([+z,0,solid(solids[z],px,view,s)]);
   return {svg:items.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(i=>i[2]),tags,walls,blocks,H};
@@ -244,12 +248,12 @@ function graph(src,T,still,id){
   const sx=nearStep((b[2]-b[0])/8),sy=nearStep((b[3]-b[1])/7);
   for(let v=0;v<=b[2]+1e-9;v+=sx){grid+=`M${r1(X(v))} 34V${H-30}`;if(v)tag(X(v),y0+15,String(+v.toFixed(6)),GREY)}
   for(let v=Math.ceil(b[1]/sy)*sy;v<=b[3]+1e-9;v+=sy){grid+=`M${x0} ${r1(Y(v))}H${W-60}`;tag(x0-20,Y(v),String(+v.toFixed(6)),GREY)}
-  items.push(path(grid,'#e4dcc9',1.2),`<clipPath id="${id}u"><path d="M0 0H${W}V${y0}H0Z"/></clipPath><clipPath id="${id}d"><path d="M0 ${y0}H${W}V${H}H0Z"/></clipPath>`+path(area,'none',0,BLUE,`fill-opacity=".13" clip-path="url(#${id}u)"`)+path(area,'none',0,RED,`fill-opacity=".13" clip-path="url(#${id}d)"`),
+  items.push(path(grid,'#e4dcc9',1.2),`<clipPath id="${id}u"><path d="M0 0H${W}V${y0}H0Z"/></clipPath><clipPath id="${id}d"><path d="M0 ${y0}H${W}V${H}H0Z"/></clipPath>`+(!/^\$[va]/.test(yl)?'':path(area,'none',0,BLUE,`fill-opacity=".13" clip-path="url(#${id}u)"`)+path(area,'none',0,RED,`fill-opacity=".13" clip-path="url(#${id}d)"`)),  // the area means something under v(t) and a(t) only
     path(`M${x0-10} ${r1(y0)}H${W-48}M${x0} ${H-24}V26`,INK,2.2)+arrowHead(W-38,y0,0,INK,14)+arrowHead(x0,16,-Math.PI/2,INK,14),path(poly(Q),'#2f5f9e',3.8));
   for(let i=1;i<Q.length;i++)walls.push([...Q[i-1],...Q[i],1]);
   if(src[0]==='g')P.forEach((q,i)=>{items.push(circle(Q[i][0],Q[i][1],5.5,'#fdfaf3',1.5,'#2f5f9e'));tag(Q[i][0]+(i?0:44),Q[i][1]+(q[1]>=0?-20:20),`(${q[0]}, ${q[1]})`)});
   if(!still){const u=b[0]+(b[2]-b[0])*T,i=Math.max(1,P.findIndex(q=>q[0]>=u)),[a,c]=[P[i-1],P[i]],v=a[1]+(c[1]-a[1])*(u-a[0])/(c[0]-a[0]||1);items.push(path(`M${r1(X(u))} ${r1(y0)}V${r1(Y(v))}H${x0}`,RED,1.8,'none',DASH)+circle(X(u),Y(v),7,'#fdfaf3',2,RED))}
-  tag(W-44,y0-20,xl,INK);tag(x0+44,18,yl,INK);
+  tag(W-44,y0-20,xl,INK);tag(x0+(yl.length>13?66:44),18,yl,INK);
   return {svg:items,tags,walls,blocks:[],H};
 }
 
@@ -286,7 +290,7 @@ let figures=0;
 // draw(T, still): still = the original figure of the statement, with its given lengths and angles.
 function figure(ex){
   const id='f'+figures++,f=h('div.fig',{role:'img','aria-label':'Sketch of the situation in the statement'}),isGraph=/^g /i.test(ex.f),is3=/(^|;)\??3/.test(ex.f);
-  const at=T=>{const u=T*48,i=Math.min(u|0,47),w=u-i;return ex.f.replace(/#(\d+)/g,(_,k)=>{const a=ex.k[k],d=a[i+1]-a[i];return a[i]+d*(w<1&&Math.abs(d)>170?0:w)})};
+  const at=T=>{const N=(ex.k[0]?.length??2)-1,u=T*N,i=Math.min(u|0,N-1),w=u-i;return ex.f.replace(/#(\d+)/g,(_,k)=>{const a=ex.k[k],d=a[i+1]-a[i];return a[i]+d*(w<1&&Math.abs(d)>170?0:w)})};
   const [from,mode]=ex.o.split(' '),view={...VIEW,o:[0,0,0]},home={...view};
   const empty=()=>[1/0,1/0,-1/0,-1/0],wide=empty();let near=wide,H=430,now=[+from,true],els=[],gs=[],stage=0,fade=1;
   if(!isGraph){

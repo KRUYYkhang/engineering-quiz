@@ -172,7 +172,7 @@ D $w=d\tan\theta=100\tan35.0°=70.0\ \text{m}$
 
 # 1.12 | 2 | Newspaper route
 S A girl who delivers newspapers goes 3.00 blocks west, 4.00 blocks north, then 6.00 blocks east. Find her resultant displacement and the total distance.
-F =s 13*T;Z 6;O 0;P town -4 -1 0 9 7;vk -4 0 9 0 $x$ (east);vk 0 -1 0 6.6 $y$ (north);l 0 0 -3 0;l -3 0 -3 4;l -3 4 3 4;p start 0 0;p • {-min(s,3)+max(0,s-7)} {min(max(0,s-3),4)};t -1.5 -.7 3.00;t -3.8 2 4.00;t .8 4.6 6.00;@1+ v 0 0 3 4 $\vec R$;@3+ e 0 0 0 53.1 53.1°
+F =s 13*T;Z 6;O 0;P town -4 -1 0 9 7;vk -4 0 9 0 $x$ (east);vk 0 -1 0 6.6 $y$ (north);l 0 0 -3 0;l -3 0 -3 4;l -3 4 3 4;z start 0 0;p • {-min(s,3)+max(0,s-7)} {min(max(0,s-3),4)};t -1.5 -.7 3.00;t -3.8 2 4.00;t .8 4.6 6.00;@1+ v 0 0 3 4 $\vec R$;@3+ e 0 0 0 53.1 53.1°
 Q With $\ux$ east and $\uy$ north, the resultant is… ;; $\vec R=3.00\,\ux+4.00\,\uy$ | $\vec R=9.00\,\ux+4.00\,\uy$ | $\vec R=-3.00\,\ux+4.00\,\uy$ | $\vec R=3.00\,\ux-4.00\,\uy$ ;; $-3.00+6.00=+3.00$ along $\ux$, and $+4.00$ along $\uy$.
 X West is $-\ux$. | She goes 6.00 blocks back to the east. | North is $+\uy$.
 D $\vec R=-3.00\,\ux+4.00\,\uy+6.00\,\ux=3.00\,\ux+4.00\,\uy$
@@ -188,7 +188,7 @@ D $s=3.00+4.00+6.00=13.00$ blocks, larger than $R$
 
 # 1.13 | 3 | Metal rectangle, two instruments
 S A metal rectangle is 12 mm long (measured with a wooden ruler) and 5.98 mm wide (measured with a micrometer caliper). Give its area, the ratio width/length, its perimeter, the difference length − width, and its diagonal, with the correct significant figures.
-F P gap 14.4 3 0;P plate 0 0 0 12 5.98;m 0 -1.2 12 -1.2 12 mm;m 13.2 0 13.2 5.98 5.98 mm;@5 d 0 0 12 5.98
+F P gap 14.4 3 0;P plate 0 0 0 12 5.98;m 0 -1.2 12 -1.2 12 mm;m 13.2 0 13.2 5.98 5.98 mm;@6 d 0 0 12 5.98
 Q Why do the two values have different precisions? ;; The ruler is read to about 1 mm, the micrometer to 0.01 mm | The length is larger than the width | The metal is not uniform | One value is wrong ;; 12 mm has 2 significant figures, 5.98 mm has 3.
 X The size does not matter. The instrument does. | Nothing says that. | Both are correct, with different precisions.
 D $12$ mm: 2 significant figures, known to 1 mm. $5.98$ mm: 3 significant figures, known to 0.01 mm.
@@ -200,14 +200,17 @@ X This has only one significant figure. | This has three. | This has four.
 D $\dfrac{5.98}{12}=0.4983\to0.50$. In the same way $\dfrac{12}{5.98}=2.007\to2.0$
 Q Perimeter: $2(12+5.98)=35.96$, reported as… ;; $36$ mm | $35.96$ mm | $36.0$ mm | $40$ mm ;; Sum: the fewest decimal places. 12 is known to 1 mm.
 X The decimals of 12 are unknown. | The first decimal is not known. | The unit is known.
-D $35.96\to36\ \text{mm}$. In the same way $12-5.98=6.02\to6\ \text{mm}$
+D $35.96\to36\ \text{mm}$
+Q Length − width: $12-5.98=6.02$, reported as… ;; $6$ mm | $6.02$ mm | $6.0$ mm | $18$ mm ;; Difference: the same rule as for a sum. 12 is known to 1 mm, so the result too.
+X The decimals of 12 are unknown. | The first decimal is not known. | This is the sum, not the difference.
+D $12-5.98=6.02\to6\ \text{mm}$: only one significant figure is left
 Q Diagonal? ;; $\sqrt{12^2+5.98^2}=13.41$, reported as $13$ mm | $13.41$ mm | $12+5.98=18$ mm | $\sqrt{12^2-5.98^2}=10$ mm ;; $144+35.8=180$. The length limits the precision, with 2 significant figures.
 X The 12 mm do not allow four figures. | A diagonal is not a sum of sides. | Pythagoras: add the squares.
 D $\sqrt{12^2+5.98^2}=13.41\to13\ \text{mm}$, limited by the ruler
 
 # 1.14 | 3 | Walking professor
 S A professor walks 3.25 km north, then 2.90 km west, then 1.50 km south. Find the magnitude and the direction of the resultant displacement with components.
-F =s 7.65*T;Z 6;P field -4 -.9 0 9.6 5.3;vk -4 0 6 0 $x$ (east);vk 0 -.6 0 4.6 $y$ (north);l 0 0 0 3.25;l 0 3.25 -2.9 3.25;l -2.9 3.25 -2.9 1.75;p start 0 0;p • {-min(max(0,s-3.25),2.9)} {min(s,3.25)-max(0,s-6.15)};t .7 1.6 3.25;t -1.5 3.6 2.90;t -3.5 2.5 1.50;@2+ v 0 0 -2.9 1.75 $\vec R$;@4+ e 0 0 148.9 180 31.1°
+F =s 7.65*T;Z 6;P field -4 -.9 0 9.6 5.3;vk -4 0 6 0 $x$ (east);vk 0 -.6 0 4.6 $y$ (north);l 0 0 0 3.25;l 0 3.25 -2.9 3.25;l -2.9 3.25 -2.9 1.75;z start 0 0;p • {-min(max(0,s-3.25),2.9)} {min(s,3.25)-max(0,s-6.15)};t .7 1.6 3.25;t -1.5 3.6 2.90;t -3.5 2.5 1.50;@2+ v 0 0 -2.9 1.75 $\vec R$;@4+ e 0 0 148.9 180 31.1°
 Q With $\ux$ east and $\uy$ north, $R_x$ is… ;; $-2.90$ km | $+2.90$ km | $3.25-1.50=1.75$ km | $0$ ;; Only the second part is along $\ux$, to the west.
 X West is the negative direction. | This is $R_y$. | He goes 2.90 km to the west.
 D $R_x=0-2.90+0=-2.90\ \text{km}$
@@ -239,7 +242,7 @@ D $F=\dfrac{372}{2\cos43.0°}=254\ \text{N}$
 
 # 1.16 | 3 | Airliner in a crosswind
 S A jet airliner flies at 300 mi/h to the east relative to the air. It enters a region where the wind blows at 100 mi/h, 30.0° north of east. Find its new velocity relative to the ground.
-F =s 9*T;Z 5;O .3;P sky -1.6 -4.4 0 14.4 6.6;i plane {s-1} {.129*s} 0;vk 0 -3.6 11 0 east;?vk 0 -3.6 0 3 north;vb 0 -3.2 6 0 $\vec V_r$;vg 6 -3.2 1.73 1 $\vec V_e$;@1+ v 0 -3.2 7.73 1 ~$\vec V_a$
+F =s 9*T;Z 5;O .3;P sky -1.6 -4.4 0 14.4 6.6;i plane {s-1} {.129*s} 0;vk 0 -3.6 11 0 east;?vk 0 -3.6 0 3 north;vb 0 -3.2 6 0 ~$\vec V_r$;vg 6 -3.2 1.73 1 ~$\vec V_e$;@1+ v 0 -3.2 7.73 1 $\vec V_a$
 Q Fixed frame: the ground. Moving frame: the air. The velocity relative to the ground is… ;; $\vec V_a=\vec V_r+\vec V_e$: airliner relative to the air, plus wind | $\vec V_a=\vec V_r-\vec V_e$ | $V_a=300+100=400$ mi/h | $\vec V_a=\vec V_r$, the engines do not change ;; The air carries the airliner with it.
 X The wind carries it in the direction of the wind. | The two velocities are not parallel: add vectors. | The engines give the velocity relative to the air.
 D $\Rp$: air, in translation at $\vec V_e$ (wind). $\vec V_a=\vec V_r+\vec V_e$
@@ -405,7 +408,7 @@ D $\Delta\rho=0.103(1608)=166\ \text{kg/m}^3\ \Rightarrow\ \rho=(1.6\pm0.2)\time
 
 # 1.26 | 5 | Concrete around a pool
 S A rectangular pool is $L=(10.0\pm0.1)$ m long and $W=(17.0\pm0.1)$ m wide. A sidewalk of width $w=(1.00\pm0.01)$ m and thickness $e=(9.0\pm0.1)$ cm goes all around it. Find the volume of concrete and its uncertainty (worst case).
-F r -1 -1 12 19 rock;r 0 0 10 17 water;m 0 -3.4 10 -3.4 10.0 m;m 12 0 12 17 17.0 m;m -1 18.8 0 18.8 ~1.00 m
+F r -1 -1 12 19 rock;r 0 0 10 17 water;m 0 -3.4 10 -3.4 10.0 m;m 12 0 12 17 17.0 m;m -1 18.8 0 18.8 1.00 m
 Q The outside rectangle measures… ;; $(L+2w)$ by $(W+2w)$ | $(L+w)$ by $(W+w)$ | $L$ by $W$ | $(L-2w)$ by $(W-2w)$ ;; The sidewalk is on both sides.
 X There is a sidewalk on each side. | This is the pool. | The sidewalk is outside.
 D Outside: $(L+2w)(W+2w)$. Inside: $LW$.

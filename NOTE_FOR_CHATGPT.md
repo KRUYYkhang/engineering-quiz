@@ -10,7 +10,7 @@ The exercises are hard. We do not make them easier: we cut each one into a conti
 
 ## What is done (28 December 2026)
 
-- 228 exercises, 1225 steps: Chapter 1 (26), Chapter 2 (37), Chapter 3 with relative motion (117), Chapter 4 (34), Midterm preparation (14).
+- 228 exercises, 1226 steps: Chapter 1 (26), Chapter 2 (37), Chapter 3 with relative motion (117), Chapter 4 (34), Midterm preparation (14).
 - Every question has four answers, the reason, a remark on each wrong answer, and at least one line to write on paper.
 - Every exercise has a figure; most figures move, and grow with the solution.
 - Quark the duck: 23 faces, 13 hats, jokes that follow the subject of the exercise.

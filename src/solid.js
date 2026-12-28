@@ -112,9 +112,10 @@ const MODEL={
     const d=[-Math.sin(g*RAD),Math.cos(g*RAD),0],e=[Math.cos(g*RAD),Math.sin(g*RAD),0],at=place([0,0,0],d,e.map(v=>-v),UP),A=d.map(v=>5*v);
     shade(0,0,-2.02,1.9,1.9);block(facing([1,0,0]),[-1.1,1.1],[-1.1,1.1],[-2,-1.78],GREENMETAL);for(const x of [-.85,.85])for(const y of [-.85,.85])tube([x,y,-1.78],[x,y,-1.68],.1,DARK,{N:8});tube([0,0,-1.78],[0,0,-.75],.34,GREENMETAL,{r2:.26});tube([0,0,-.75],[0,0,-.58],.36,DARK);
     block(at,[-.28,.28],[-.42,.42],[-.58,-.42],GREENMETAL);for(const b of [-.42,.3])block(at,[-.24,.24],[b,b+.12],[-.42,.3],GREENMETAL);pinAt(at,0,0,.5,.13);
-    tube(at(-.7,0,0),at(4.55,0,0),.13,PALE);tube(at(-.75,0,0),at(-.35,0,0),.24,DARK);tube(at(4.2,0,0),at(4.86,0,0),.26,GREENMETAL);
-    tube(V3.add(A,d,-.12),V3.add(A,d,.12),1.4,'#a8c4b4',{N:36});
-    for(const k of [-1,1]){const o=V3.add(A,d,.125*k),out=d.map(v=>v*k),r=(R,b,R2=R)=>V3.add(V3.add(o,e,R*Math.cos(b)),UP,R2*Math.sin(b));for(let i=0;i<5;i++){const b=(-a+90+72*i+36)*RAD,c=r(.86,b);face(ring(c,out,.25,0,2*Math.PI,12).slice(0,-1),'#7d9c8b',out,{over:.01})}tube(o,V3.add(o,out,.1),.28,DARK)}},
+    // shaft along d, fork, then the disc: its axle is along e, across the shaft
+    tube(at(-.7,0,0),at(3.6,0,0),.13,PALE);tube(at(-.75,0,0),at(-.35,0,0),.24,DARK);block(at,[3.55,3.82],[-.46,.46],[-.18,.18],GREENMETAL);for(const b of [-.46,.3])block(at,[3.82,5.24],[b,b+.16],[-.16,.16],GREENMETAL,{over:b>0?.02:0});tube(at(5,-.58,0),at(5,.58,0),.11,DARK);
+    tube(V3.add(A,e,-.14),V3.add(A,e,.14),1,'#a8c4b4',{N:36});
+    for(const k of [-1,1]){const o=V3.add(A,e,.145*k),out=e.map(v=>v*k);for(let i=0;i<5;i++){const b=(a+72*i+36)*RAD,c=V3.add(V3.add(o,d,-.62*Math.sin(b)),UP,.62*Math.cos(b));face(ring(c,out,.18,0,2*Math.PI,12).slice(0,-1),'#7d9c8b',out,{over:.01})}}},
 
   // motor on a turntable, shaft OA = 3 along y, rod AB turned by a, collar C at the distance s from A
   motor(a,s){

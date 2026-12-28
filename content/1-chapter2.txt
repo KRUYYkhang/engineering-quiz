@@ -2,7 +2,7 @@
 
 # 2.1 | 1 | Runner on a straight track
 S A runner goes from $x=-40$ m ($t=0$) to $x=120$ m ($t=20$ s), then back to $x=30$ m ($t=35$ s).
-F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -30 38 145 0 0 → 20 s;@2 vb 115 62 -85 0 ~20 → 35 s
+F =s 160*T*7/4 if T<4/7 else 160-90*(T-4/7)*7/3;Z 7;X -60 170 x;k -40 −40 m;k 30 30 m;k 120 120 m;i person {-40+s} 0 0 {1 if T<4/7 else -1};v -40 38 160 0 0 → 20 s;@2 vb 120 62 -90 0 ~20 → 35 s
 Q Take $Ox$ along the track. What is the total displacement $\Delta x$? ;; $x_{final}-x_{initial}=+70$ m | $160+90=+250$ m | $30-120=-90$ m | $x_{final}=+30$ m ;; Displacement compares only the last position with the first one. What happens in between does not count: $30-(-40)=+70$ m.
 X This adds the lengths of the two legs. It is the distance, not the displacement. | This is the displacement of the second leg only. | This is the final position. It equals the displacement only if the runner starts at $x=0$.
 D $\Delta x=x(35)-x(0)=30-(-40)=+70\ \text{m}$
@@ -21,7 +21,7 @@ D $|\Delta x|=d$ only if the runner never turns back. Here $70<250$.
 
 # 2.2 | 1 | Velocity and acceleration: concepts
 S Four short situations about the signs of $v_x$ and $a_x$. No calculation needed.
-F =s -3*(2*T-T*T);Z 4;h -7 0 7 0;i car {0+s} 0 0 -1;vb {-1.6+s} 1.4 {-3*(1-T)-.01} 0 $\vec v$;vp {1.6+s} 1.4 3 0 $\vec a$;t -5.4 3 West;t 5.4 3 East
+F =s -3*(2*T-T*T);Z 4;h -7 0 7 0;i car {0+s} 0 0 -1;v {-1.6+s} 1.4 {-3*(1-T)-.01} 0 $\vec v$;vp {1.6+s} 1.4 3 0 $\vec a$;t -5.4 3 West;t 5.4 3 East
 Q The axis $Ox$ points east. A car travels west and its acceleration points east. What is it doing? ;; Slowing down while moving west | Speeding up while moving west | Moving east | This is impossible ;; Here $v_x<0$ and $a_x>0$. The derivative of $v_x$ is positive, so $v_x$ rises towards zero: the speed $|v_x|$ decreases.
 X This needs $v_x$ and $a_x$ of the same sign: here an acceleration to the west. | $\vec a$ gives the change of the velocity, not the direction of the motion. | It is the ordinary case of braking.
 D $v_xa_x<0$: the speed decreases. $v_xa_x>0$: the speed increases.
@@ -53,7 +53,7 @@ D $a_x(1)=1.0\ \text{m/s}^2\ \text{(tangent)},\quad a_{av}=2.0\ \text{m/s}^2\ \t
 
 # 2.4 | 1 | Entering the freeway
 S A car starts from rest and reaches $v=20$ m/s at the end of a ramp of length $L=120$ m, with constant acceleration. The freeway traffic moves at a constant 20 m/s.
-F =s 13*T*T;Z 5;y -2 .08 0 .54 22 5.62 28 5.62 road;i car {2+s} {1+s*.231} 13;v {5.6+s} {4.4+s*.231} 7 1.62 $\vec v$;m 0 -2.4 20 2.3 ~120 m;t 1 7 at rest;t 23 10.5 20 m/s
+F =s 13*T*T;Z 5;y -2 .08 0 .54 22 5.62 28 5.62 road;i car {2+s} {1+s*.231} 13;v {5.6+s} {4.4+s*.231} {7*T+.001} {1.62*T} $\vec v$;m 0 -2.4 20 2.3 ~120 m;t 1 7 at rest;t 23 10.5 20 m/s
 Q Take $Ox$ along the ramp. The time is unknown. Which relation gives $a$ directly? ;; $v^2=v_0^2+2a\,\Delta x$ | $v=v_0+at$ | $\Delta x=v_0t+\frac12at^2$ | $\Delta x=vt$ ;; It comes from $v=v_0+at$ and $\Delta x=v_0t+\frac12at^2$ after eliminating $t$. It holds only for a constant acceleration, which the statement gives.
 X Correct, but it contains two unknowns: $a$ and $t$. | Correct too, but again $a$ and $t$ are both unknown. | This is true only at constant velocity.
 D $a_x=a$ constant and $v_0=0$, so $v^2-0=2aL$.
@@ -107,7 +107,7 @@ D $T-t_1=\dfrac{20}{16}-1.25=0$: impossible. The average stays below $2v_1=16$ m
 
 # 2.7 | 2 | Cart: areas under a $v$–$t$ graph
 S $v_x=4.0$ m/s for 0–5 s, then falls linearly to $-2.0$ m/s at 11 s, then stays $-2.0$ m/s until 15 s. $x_0=-3.0$ m.
-F g 0,4;5,4;11,-2;15,-2 | t (s) | v (m/s)
+F g 0,4;5,4;11,-2;15,-2 | $t$ (s) | $v_x$ (m/s)
 Q On a $v$–$t$ graph, the slope is the acceleration. Its value between 5 s and 11 s? ;; $-1.0$ m/s² | $-0.33$ m/s² | $-2.0$ m/s² | $+1.0$ m/s² ;; Slope: change of $v_x$ over change of $t$. $(-2.0-4.0)/(11-5)=-1.0$ m/s².
 X The change of velocity goes from $+4$ to $-2$: it is $-6$ m/s, not $-2$. | The duration is 6 s, not 3 s. | The line goes down: the slope is negative.
 D $a_x=\dfrac{-2.0-4.0}{11-5}=-1.0\ \text{m/s}^2$
@@ -129,7 +129,7 @@ D $x(15)=x_0+\Delta x=15\ \text{m},\quad v_{av}=\tfrac{18}{15}=1.2\ \text{m/s},\
 
 # 2.8 | 2 | Slopes and signed areas
 S $v_x=8.0-2.0t$ (m/s) for $0\le t\le7.0$ s, and $x(0)=5.0$ m.
-F g 0,8;7,-6 | t (s) | v (m/s)
+F g 0,8;7,-6 | $t$ (s) | $v_x$ (m/s)
 Q When does the particle change direction? ;; 4.0 s | 8.0 s | 3.5 s | 2.0 s ;; The direction of motion is the sign of $v_x$. It changes when $8.0-2.0t=0$, so at $t=4.0$ s.
 X $8.0$ is the value of $v_x$ at $t=0$. Divide it by 2.0. | This is the middle of the time interval. Nothing special happens there. | At 2.0 s, $v_x=+4.0$ m/s: still forward.
 D $v_x=8.0-2.0t=0\ \Rightarrow\ t_1=4.0\ \text{s}$
@@ -151,7 +151,7 @@ D $x=5.0+8.0t-1.0t^2$: a parabola open downwards, maximum $x(4)=21$ m.
 
 # 2.9 | 2 | Train journey in stages
 S East at 18.0 m/s for 45 s, brakes uniformly to rest in 12 s, stops for 18 s, then west at 12.0 m/s for 30 s.
-F =s 14*min(T/.55,1) if T<.75 else 14-7*(T-.75)/.25;Z 7;h -4 0 30 0;i train {4+s} 0 0 {1 if T<.75 else -1};v 9 7 7 0 18 m/s, then stops;vb 24 7 -7 0 ~12 m/s;t -2 10 West;t 28 10 East
+F =s 14*min(T/.55,1) if T<.75 else 14-7*(T-.75)/.25;Z 7;h -4 0 30 0;i train {4+s} 0 0 {1 if T<.75 else -1};v 9 7 7 0 18 m/s, then stops;v 24 7 -7 0 ~12 m/s;t -2 10 West;t 28 10 East
 Q The axis points east. Distance in the first stage? ;; 810 m | 405 m | 900 m | 720 m ;; Constant velocity: $18.0\times45=810$ m.
 X This has a factor $\frac12$, as for a train that starts from rest. | The duration is 45 s, not 50 s. | $18.0\times40$: the duration is 45 s.
 D $d_1=18.0\times45=810\ \text{m}$
@@ -170,7 +170,7 @@ D $v_{av}=\dfrac{558}{105}=+5.3\ \text{m/s},\quad \text{speed}=\dfrac{1278}{105}
 
 # 2.10 | 2 | Subway train in three phases
 S From rest: 1.60 m/s² for 14.0 s, constant speed for 70.0 s, then slows at 3.50 m/s² to a stop.
-F =t 90.4*T;=s (.8*t*t if t<14 else 156.8+22.4*(t-14) if t<84 else 1796.5-1.75*(90.4-t)**2)*21/1796.5;Z 7;h -2 0 32 0;i train {4+s} 0;p A 0 0;p B 30 0;v {8+s} 5 6 0 $\vec v$;m 0 -4 6 -4 ~speeds up;m 6 -4 24 -4 ~constant speed;m 24 -4 30 -4 ~slows down
+F =t 90.4*T;=s (.8*t*t if t<14 else 156.8+22.4*(t-14) if t<84 else 1796.5-1.75*(90.4-t)**2)*21/1796.5;=v min(1.6*t,22.4,3.5*(90.4-t));Z 7;h -2 0 32 0;i train {4+s} 0;z A 0 0;z B 30 0;v {8+s} 5 {6*v/22.4+.001} 0 $\vec v$;m 0 -4 6 -4 ~speeds up;m 6 -4 24 -4 ~constant speed;m 24 -4 30 -4 ~slows down
 Q The top speed is reached at the end of the first phase. Its value? ;; 22.4 m/s | 11.2 m/s | 44.8 m/s | 16.0 m/s ;; Constant acceleration from rest: $V=a_1t_1=1.60\times14.0=22.4$ m/s.
 X This is the average velocity of the first phase, half of the top speed. | A factor 2 too much: $V=a_1t_1$. | $1.60\times10$: the phase lasts 14.0 s.
 D $V=a_1t_1=1.60\times14.0=22.4\ \text{m/s}$
@@ -208,7 +208,7 @@ D $|a|_{min}=\dfrac{v_0^2}{2d_{max}}=\dfrac{625}{152.5}=4.10\ \text{m/s}^2$
 
 # 2.12 | 2 | Ball thrown up from a roof
 S A ball is thrown vertically upwards at 18.0 m/s from a roof 32.0 m above the ground. It just misses the roof on its way down. Air resistance is neglected, $g=9.80$ m/s².
-F =t 4.98*T;=s (18*t-4.9*t*t)*9/32;Z 5;r 0 0 5.2 9 building;h -4 0 14 0;p • 6 {9+s};v 6 {9+s} 0 {(18-9.8*t)/5+.01} 18 m/s||$\vec v$;@1+ vp 11 9 0 -3 $\vec a=\vec g$;m -1.5 0 -1.5 9 ~32 m;@2 vk 8.4 0 0 15.4 $y$;@4+ d 6 13.64 11 13.64;@5+ m 11.6 0 11.6 13.64 $y_{max}$;@6 d 0 9 8 9
+F =t 4.98*T;=s (18*t-4.9*t*t)*9/32;Z 5;r 0 0 5.2 9 building;h -4 0 15 0;p • 6 {9+s};v 6 {9+s} 0 {(18-9.8*t)/5+.01} 18 m/s||$\vec v$;@1+ vp 12.2 9 0 -3 $\vec a=\vec g$;m -1.5 0 -1.5 9 ~32 m;@2 vk 9.8 0 0 15.4 $y$;@4+ d 6 13.64 13.4 13.64;@5+ m 14 0 14 13.64 $y_{max}$;@6 d 0 9 8 9
 Q Take $Oy$ upwards. What is $a_y$ during the flight? ;; $-g$ from the throw to the impact | $-g$ going up, $+g$ going down | $-g$, except at the top where it is 0 | $+g$, because $g$ is positive ;; Once the ball has left the hand, its weight is the only force. The acceleration is therefore $\vec g$: vertical, downwards, the same going up, at the top and going down.
 X The sign of $a_y$ depends on the axis, not on the sense of the motion. The axis does not change on the way down. | If $\vec a$ were zero at the top, the velocity would stay zero and the ball would stay there. | $g$ is a magnitude, so it is positive. But $\vec g$ points down and the axis points up.
 D System: the ball, a point, in the frame of the ground. Axis $Oy$ upwards, origin at the ground, $t=0$ at the throw.
@@ -259,7 +259,7 @@ D $\dfrac{d}{dt}(x_c-x_m)=12-2t=0$ at $t=6$ s: largest gap, $30+72-36=66$ m.
 
 # 2.14 | 2 | Variable acceleration
 S $a_x=4.00-1.50t$ (m/s²). At $t=0$: $v_x=-2.00$ m/s, $x=6.00$ m.
-F =t 4*T;=s -2*t+2*t*t-.25*t**3;Z 5;X -4 16 x;p • {6+(s)} 0;k 6 6 m;vb {6+(s)} 0 {(-2+4*t-.75*t*t)*1.6+.01} 0 ~2 m/s||~$\vec v$;t 6 5 $a_x=4.00-1.50\,t$
+F =t 4*T;=s -2*t+2*t*t-.25*t**3;Z 5;X -4 16 x;p • {6+(s)} 0;k 6 6 m;v {6+(s)} 0 {(-2+4*t-.75*t*t)*1.6+.01} 0 ~2 m/s||~$\vec v$;t 6 5 $a_x=4.00-1.50\,t$
 Q $a_x$ depends on time. Which method is allowed? ;; Integrate $a_x(t)$ | $v=v_0+at$ with $a=4$ | $v^2=v_0^2+2a\Delta x$ | Multiply $a_x(t)$ by $t$ ;; $a_x=\dfrac{dv_x}{dt}$ is always true, so $v_x$ is a primitive of $a_x(t)$. The usual formulas are the special case $a_x$ constant.
 X 4.00 is only the value at $t=0$. | This formula also needs a constant acceleration. | $v=at$ is an integral with $a$ constant. A product cannot replace the integral.
 D $dv_x=a_x(t)\,dt$ and $dx=v_x(t)\,dt$: integrate twice, one constant each time.
@@ -284,7 +284,7 @@ D $a_x=0$: $v_x$ is extremal, $v_{x,max}=v_x(2.67)=3.3$ m/s.
 
 # 2.15 | 2 | Superman and the train
 S (a) A train at 60 km/h is stopped in 1.0 ms. (b) Superman at 100 km/h reaches the rear of a 500 m train going the same way at 50 km/h, then accelerates at 10 m/s² to its front.
-F =t 5*T;Z 5;h -4 0 44 0;i train {13+13.9*t*.036} 0;i person {2+(27.8*t+5*t*t)*.036} 0;v {5+(27.8*t+5*t*t)*.036} 8.5 9 0 100 km/h||$\vec v_S$;vb {19+13.9*t*.036} 8.5 7 0 50 km/h;m 3 -4 21 -4 ~500 m
+F =t 5*T;Z 5;h -4 0 44 0;i train {13+13.9*t*.036} 0;i person {2+(27.8*t+5*t*t)*.036} 0;v {5+(27.8*t+5*t*t)*.036} 8.5 9 0 100 km/h||$\vec v_S$;v {19+13.9*t*.036} 8.5 7 0 50 km/h;m 3 -4 21 -4 ~500 m
 Q Everything in SI units first. 60 km/h is… ;; $\dfrac{60}{3.6}=16.7$ m/s | $60\times3.6=216$ m/s | $\dfrac{60}{10}=6.0$ m/s | $60\,000$ m/s ;; 60 km/h is 60 000 m in 3600 s: $60\,000/3600=16.7$ m/s.
 X Multiplied instead of divided. 1 km/h is slower than 1 m/s. | The factor is 3.6, not 10. | The 60 000 m are covered in one hour, not in one second.
 D $60\ \text{km/h}=\dfrac{60\,000\ \text{m}}{3600\ \text{s}}=16.7\ \text{m/s}$
@@ -306,7 +306,7 @@ D $d=v_et=13.9\times8.7=121\ \text{m}$, and Superman covers $500+121=621$ m on t
 
 # 2.16 | 2 | Acceleration growing linearly
 S At $t=0$ a cart has $x_0=-3.00$ m and $v_0=4.00$ m/s. Its acceleration is $a_x=1.50t-2.00$ (m/s², $t$ in s).
-F =t 4*T;=s 4*t-t*t+.25*t**3;Z 5;X -8 14 x;p • {-3+(s)} 0;k -3 −3 m;vb {-3+(s)} 0 {(4-2*t+.75*t*t)*.8} 0 4 m/s||$\vec v$;t 3 4.4 $a_x=1.50\,t-2.00$
+F =t 4*T;=s 4*t-t*t+.25*t**3;Z 5;X -8 14 x;p • {-3+(s)} 0;k -3 −3 m;v {-3+(s)} 0 {(4-2*t+.75*t*t)*.8} 0 4 m/s||$\vec v$;t 3 4.4 $a_x=1.50\,t-2.00$
 Q $a_x$ is not constant, so integrate. $v_x(t)$? ;; $4.00-2.00t+0.75t^2$ | $4.00-2.00t+1.50t^2$ | $-2.00t+0.75t^2$ | $4.00+1.50t$ ;; $\int(1.50t-2.00)\,dt=0.75t^2-2.00t+C$, and $v_x(0)=4.00$ gives $C$.
 X The factor $\frac12$ of $\int t\,dt$ is missing. | The initial velocity has been forgotten. | This is not a primitive: differentiate it, you get 1.50 and not $a_x$.
 D $v_x=4.00-2.00t+0.75t^2$
@@ -325,7 +325,7 @@ D $v_{x,min}=+2.67\ \text{m/s}>0$: the cart always moves towards $+x$. Distance 
 
 # 2.17 | 3 | Position function and turning points
 S $x=2.0+12.0t-3.0t^2+0.20t^3$ (m), for $0\le t\le10$ s.
-F =t 10*T;=s 12*t-3*t*t+.2*t**3;Z 7;X -4 24 x;p • {2+(s)} 0;k 2 2 m;vb {2+(s)} 0 {(12-6*t+.6*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2.0+12.0\,t-3.0\,t^2+0.20\,t^3$
+F =t 10*T;=s 12*t-3*t*t+.2*t**3;Z 7;X -4 24 x;p • {2+(s)} 0;k 2 2 m;v {2+(s)} 0 {(12-6*t+.6*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2.0+12.0\,t-3.0\,t^2+0.20\,t^3$
 Q $v_x$ is the derivative of $x(t)$. Its expression? ;; $12.0-6.0t+0.60t^2$ | $12.0-3.0t+0.20t^2$ | $12.0-6.0t+0.20t^2$ | $-6.0+1.2t$ ;; $\dfrac{d}{dt}t^n=nt^{n-1}$, term by term. The constant 2.0 disappears.
 X The powers have been lowered, but the factors 2 and 3 are missing. | The last term lacks its factor 3. | This is the second derivative, the acceleration.
 D $v_x=\dot x=12.0-6.0t+0.60t^2$
@@ -367,7 +367,7 @@ D $t_{r,max}=\dfrac{d_{r,max}}{v_0}=\dfrac{36.2}{27.0}=1.34\ \text{s}$
 # 2.19 | 3 | Stone launched from a cliff
 S A stone is thrown vertically upwards at $v_0=19.0$ m/s from the edge of a cliff, $h=62.0$ m above the sea. The axis $Oy$ points up with $y=0$ at sea level. $g=9.80$ m/s².
 F =t 5.99*T;=s (19*t-4.9*t*t)*9/62;Z 5;r -9 -2 9 11 rock;r 0 -2 14 2 water;i stand -1.4 9;p • {.3+1.6*T} {9+s};v {.3+1.6*T} {9+s} 0 {(19-9.8*t)/5+.01} 19 m/s||$\vec v$;vp 10 9 0 -3 $\vec g$;m 5.6 0 5.6 9 62 m;t 11 -1 sea
-Q Height gained above the cliff? ;; $\dfrac{v_0^2}{2g}=18.4$ m | $\dfrac{v_0^2}{g}=36.8$ m | $\dfrac{v_0}{2}=9.7$ m | $19.0$ m ;; At the top $v_y=0$: $0-v_0^2=-2g\,\Delta y$. So $\Delta y=361/19.6=18.4$ m, and the top is 80.4 m above the sea.
+Q Height gained above the cliff? ;; $\dfrac{v_0^2}{2g}=18.4$ m | $\dfrac{v_0^2}{g}=36.8$ m | $\dfrac{v_0}{2}=9.5$ m | $19.0$ m ;; At the top $v_y=0$: $0-v_0^2=-2g\,\Delta y$. So $\Delta y=361/19.6=18.4$ m, and the top is 80.4 m above the sea.
 X The factor 2 is missing. | Check the units: half of a velocity is still in m/s. | 19.0 is the initial velocity, in m/s.
 D $0-v_0^2=-2g\,\Delta y\ \Rightarrow\ \Delta y=\dfrac{v_0^2}{2g}=18.4\ \text{m}$
 Q When the stone passes the cliff again, the time and the velocity $v_y$ are… ;; 3.88 s and $-19.0$ m/s | 1.94 s and 0 | 3.88 s and $+19.0$ m/s | 1.94 s and $-19.0$ m/s ;; $y=h$ gives $v_0t-\frac12gt^2=0$, so $t=2v_0/g=3.88$ s. Then $v_y=v_0-gt=-v_0$: same speed, opposite direction.
@@ -420,7 +420,7 @@ D Without the sound: $\tfrac12gT^2=490$ m, that is 28 % too much.
 
 # 2.22 | 3 | Reversals of a cubic motion
 S The position of a particle is $x=2+12t-4.5t^2+0.5t^3$ (m, $t$ in s), for $0\le t\le8$ s.
-F =t 5*T;=s 12*t-4.5*t*t+.5*t**3;Z 6;X -4 16 x;p • {2+(s)} 0;k 2 2 m;vb {2+(s)} 0 {(12-9*t+1.5*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2+12\,t-4.5\,t^2+0.5\,t^3$
+F =t 5*T;=s 12*t-4.5*t*t+.5*t**3;Z 6;X -4 16 x;p • {2+(s)} 0;k 2 2 m;v {2+(s)} 0 {(12-9*t+1.5*t*t)*.5+.01} 0 $\vec v_0$||$\vec v$;t 6 4.4 $x=2+12\,t-4.5\,t^2+0.5\,t^3$
 Q $v_x(t)$? ;; $12-9t+1.5t^2$ | $12-4.5t+0.5t^2$ | $12-9t+0.5t^2$ | $-9+3t$ ;; $v_x=\dot x$: each $t^n$ becomes $nt^{n-1}$, and the constant 2 disappears.
 X The factors 2 and 3 of the derivative are missing. | The last term lacks its factor 3. | This is $a_x$, the second derivative.
 D $v_x=12-9t+1.5t^2$
@@ -439,7 +439,7 @@ D $d=10+2+56=68\ \text{m}$
 
 # 2.23 | 3 | Piecewise acceleration
 S A particle has $x_0=0$ and $v_0=3$ m/s. Its acceleration is $a_x=+2$ m/s² from 0 to 4 s, 0 from 4 to 7 s, and $-3$ m/s² from 7 to 12 s.
-F g 0,3;4,11;7,11;12,-4 | t (s) | v (m/s)
+F g 0,3;4,11;7,11;12,-4 | $t$ (s) | $v_x$ (m/s)
 Q Three phases, three sets of equations. What links them at 4 s and at 7 s? ;; $v_x$ and $x$ are continuous | $a_x$ is continuous | $v_x$ restarts from 3 m/s | $x$ restarts from 0 ;; $v_x$ and $x$ cannot jump, because their derivatives stay finite. So the final values of a phase are the initial values of the next one.
 X The statement makes $a_x$ jump from 2 to 0, then from 0 to $-3$. | 3 m/s is the initial value of the first phase only. | The origin does not move during the motion.
 D At 4 s and 7 s: $v_x$ and $x$ are continuous, $a_x$ is not.
@@ -461,7 +461,7 @@ D $\Delta x=81.2-2.7=78.5\ \text{m},\quad d=81.2+2.7=83.8\ \text{m}$ (exact valu
 
 # 2.24 | 3 | Speeding up or slowing down?
 S $a_x=0.60t^2-3.60t+3.00$ (m/s²), $0\le t\le6$ s, $v_0=2.00$ m/s, $x_0=0$.
-F G 0 6 0.6*t*t-3.6*t+3 | $t$ | $a_x$
+F G 0 6 0.6*t*t-3.6*t+3 | $t$ (s) | $a_x$ (m/s²)
 Q Integrate $a_x$ with $v_x(0)=2.00$ m/s. $v_x(t)$? ;; $2.00+3.00t-1.80t^2+0.20t^3$ | $2.00+3.00t-3.60t^2+0.60t^3$ | $3.00t-1.80t^2+0.20t^3$ | $2.00+3.00t-1.80t^2+0.60t^3$ ;; $3.60/2=1.80$ and $0.60/3=0.20$. The constant is $v_x(0)$.
 X The powers have been raised without dividing by 2 and 3. | The initial velocity is missing. | The last coefficient has not been divided by 3.
 D $v_x=2.00+3.00t-1.80t^2+0.20t^3$
@@ -546,7 +546,7 @@ D $v_A=-9.80(3.34)=-32.7\ \text{m/s},\quad v_B=22.0-9.80(1.84)=+4.0\ \text{m/s}$
 
 # 2.28 | 3 | A double root
 S $v_x=12-6t+0.75t^2$ (m/s), $x(0)=5$ m, $0\le t\le8$ s.
-F =t 8*T;=s .25*((t-4)**3+64);Z 6;X -3 40 x;p • {5+(s)} 0;k 5 5 m;vb {5+(s)} 0 {.75*(t-4)**2*.6+.01} 0 $\vec v$;t 8 4.4 $v_x=12.0-6.00\,t+0.750\,t^2$
+F =t 8*T;=s .25*((t-4)**3+64);Z 6;X -3 40 x;p • {5+(s)} 0;k 5 5 m;v {5+(s)} 0 {.75*(t-4)**2*.6+.01} 0 $\vec v$;t 8 4.4 $v_x=12.0-6.00\,t+0.750\,t^2$
 Q To find the sign of $v_x$, factor it. ;; $0.75(t-4)^2$ | $0.75(t-2)(t-8)$ | $0.75(t+4)^2$ | $(t-4)(0.75t+3)$ ;; Take out $0.75$: $0.75(t^2-8t+16)=0.75(t-4)^2$. The discriminant is zero: a double root.
 X This gives $0.75t^2-7.5t+12$. | The sign is wrong: $(t+4)^2$ gives $+8t$. | At $t=0$ this gives $-12$, not $+12$.
 D $v_x=0.75(t^2-8t+16)=0.75(t-4)^2$
@@ -584,7 +584,7 @@ D $[\alpha]=\text{m}^2/\text{s},\quad\left[\dfrac{\alpha}{v_0^2}\right]=\dfrac{\
 
 # 2.30 | 3 | Passenger train and freight train
 S A passenger train at 25.0 m/s is 200 m behind a freight train moving at a constant 15.0 m/s. It brakes at 0.100 m/s².
-F =t 3*T;Z 5;h -5 0 48 0;i train {5+25*t*.11} 0;i train {36+15*t*.11} 0;v {6+25*t*.11} 8 7 0 25 m/s;vb {37+15*t*.11} 8 5 0 15 m/s;m 9.5 -4 31.5 -4 ~200 m
+F =t 3*T;Z 5;h -5 0 48 0;i train {5+25*t*.11} 0;i train {36+15*t*.11} 0;v {6+25*t*.11} 8 7 0 25 m/s;v {37+15*t*.11} 8 5 0 15 m/s;m 9.5 -4 31.5 -4 ~200 m
 Q The freight train has a constant velocity, so its frame is as good as the ground. In that frame, the passenger train starts at… ;; 10 m/s | 25 m/s | 40 m/s | 15 m/s ;; Relative velocity: $25.0-15.0=10.0$ m/s. The acceleration is $-0.100$ m/s² in both frames, because the freight train does not accelerate.
 X This is its velocity on the ground. | They go the same way: subtract, do not add. | This is the velocity of the freight train.
 D Frame of the freight train: $v_r(0)=25.0-15.0=10.0\ \text{m/s},\quad a_r=-0.100\ \text{m/s}^2$
@@ -628,7 +628,7 @@ D $t=\dfrac{v_{min}}a=21.7\ \text{s},\quad x=v_{min}t=2d=80\ \text{m}$
 
 # 2.32 | 4 | Stopping before a signal
 S A cart moves at 16.0 m/s when it is 110 m before a stop line. From $t=0$ to 2.00 s its acceleration is $a=-kt$. After that, $a$ keeps the value it had at 2.00 s until the cart stops. Which values of $k$ stop the cart before the line?
-F =t 3*T;=s (16*t-t**3/8)*.19;Z 5;h -3 0 26 0;i car {1+s} 0;v {3.6+s} 2 5 0 16 m/s||$\vec v$;i signal 23 0;d 22 0 22 6;t 20 7 stop line;m 1 -2.6 22 -2.6 ~110 m
+F =t 3*T;=s (16*t-t**3/8 if t<2 else 31+14.5*(t-2)-.75*(t-2)**2)*.19;=v 16-.375*t*t if t<2 else 14.5-1.5*(t-2);Z 5;h -3 0 26 0;i car {1+s} 0;v {3.6+s} 2 {5*v/16} 0 16 m/s||$\vec v$;i signal 23 0;d 22 0 22 6;t 20 7 stop line;m 1 -2.6 22 -2.6 ~110 m
 Q Phase 1: $a=-kt$ is not constant. Integrate. $v(t)$? ;; $16.0-\frac12kt^2$ | $16.0-kt$ | $16.0-kt^2$ | $16.0-\frac16kt^3$ ;; $\int-kt\,dt=-\frac12kt^2+C$, with $C=v(0)=16.0$ m/s.
 X This would be a constant acceleration $-k$. | The factor $\frac12$ is missing. | This is one integration too many.
 D $\dfrac{dv}{dt}=-kt\ \Rightarrow\ v=16.0-\tfrac12kt^2$
@@ -653,7 +653,7 @@ D $v_1=14.6\ \text{m/s}>0,\quad t_{stop}=2.00+\dfrac{v_1}{2k}=12.8\ \text{s}$
 
 # 2.33 | 4 | Coasting car, drag in $v^2$
 S A car coasts on a straight road. The air gives it the acceleration $a_x=-\kappa v^2$. At $t=0$ its speed is $V_0=40.0$ m/s, and it falls to half in $\tau=32.0$ s.
-F =s 5*log(1+2*T);Z 5;h -5 0 11 0;i car {0+s} 0;vb {2+s} 1.6 {4.5/(1+2*T)} 0 $\vec v$;va {-2+s} 1.6 {-2.8/(1+2*T)**2-.2} 0 ~$\vec a$
+F =s 5*log(1+2*T);Z 5;h -5 0 11 0;i car {0+s} 0;v {2+s} 1.6 {4.5/(1+2*T)} 0 $\vec v$;va {-2+s} 1.6 {-2.8/(1+2*T)**2-.2} 0 ~$\vec a$
 Q $a_x=\dfrac{dv}{dt}$ depends on $v$. Separate the variables: ;; $\dfrac{dv}{v^2}=-\kappa\,dt$ | $\dfrac{dv}{v}=-\kappa\,dt$ | $v^2dv=-\kappa\,dt$ | $dv=-\kappa v^2t$ ;; Divide by $v^2$ and multiply by $dt$: all the $v$ on one side, all the $t$ on the other.
 X The drag is in $v^2$, not in $v$. | Divide by $v^2$, do not multiply. | $v$ changes during the motion: it cannot be treated as a constant.
 D $\dfrac{dv}{dt}=-\kappa v^2\ \Rightarrow\ \dfrac{dv}{v^2}=-\kappa\,dt$
@@ -678,7 +678,7 @@ D $x\to\infty$ when $t\to\infty$: the model $-\kappa v^2$ is not valid at low sp
 
 # 2.34 | 4 | Following distance
 S Cars A and B drive at the same speed $V_0$. B follows at a distance $d$ behind A. At $t=0$, A brakes with deceleration $a$. B brakes with deceleration $b$, but only from $t=\varepsilon=0.60$ s (reaction time).
-F =t T;=a (30*t-3.75*t*t)*.3;=b (30*t-3*max(0,t-.6)**2)*.3;Z 4;h -5 0 27 0;i car {0+b} 0;i car {17+a} 0;vb {1+b} 4 4.5 0 $\vec V_0$;vb {18+a} 4 4.5 0 $\vec V_0$;t {-1.6+b} 4.4 B;t {15.4+a} 4.4 A;m 4 -2.6 13 -2.6 ~$d$
+F =t T;=a (30*t-3.75*t*t)*.3;=b (30*t-3*max(0,t-.6)**2)*.3;Z 4;h -5 0 27 0;i car {0+b} 0;i car {17+a} 0;v {1+b} 4 4.5 0 $\vec V_0$;v {18+a} 4 4.5 0 $\vec V_0$;t {-1.6+b} 4.4 B;t {15.4+a} 4.4 A;m 4 -2.6 13 -2.6 ~$d$
 Q Total distance covered by B from $t=0$ until it stops? ;; $V_0\varepsilon+\dfrac{V_0^2}{2b}$ | $\dfrac{V_0^2}{2b}$ | $V_0\varepsilon+\dfrac{V_0^2}{b}$ | $V_0\left(\varepsilon+\dfrac1b\right)$ ;; During $\varepsilon$ B keeps $V_0$. Then it brakes: $V_0^2/(2b)$.
 X The reaction time is missing. | The factor 2 is missing in the braking distance. | $V_0/b$ is a time. $V_0\times V_0/b$ would be the distance without slowing down.
 D $D_B=V_0\varepsilon+\dfrac{V_0^2}{2b}$
@@ -722,7 +722,7 @@ D $V_0=V_\ell$: $y_s=(1-\ln2)\tau V_0=0.31\,\tau V_0<0.50\,\tau V_0$
 
 # 2.36 | 1 | Acceleration test of a car
 S A car starts from rest and is timed: it covers $D=180$ m in 26.6 s with a constant acceleration. Then it brakes at 7 m/s². Find its acceleration, its speed at the distance $D$ and its stopping distance.
-F =s 18*T*T;Z 5;h -2 0 24 0;i car {s} 0;m 0 -2.4 18 -2.4 ~180 m;?vk 3 1.2 3 0 $\vec a$;d 18 0 18 3;@3+ m 18 -2.4 19.4 -2.4 ;@3+ t 19 3.6 braking
+F =s 18*T*T;Z 5;h -2 0 24 0;i car {s} 0;m 0 -2.4 18 -2.4 ~180 m;?va 3 1.2 3 0 $\vec a$;d 18 0 18 3;@3+ m 18 -2.4 19.4 -2.4 ;@3+ t 19 3.6 braking
 Q First phase, from rest with a constant acceleration $a$. Which equation holds? ;; $D=\frac12at^2$ | $D=at^2$ | $D=vt$ | $D=\frac12at$ ;; Integrate $a$ twice with $v(0)=0$ and $x(0)=0$.
 X The factor $\frac12$ comes from the second integration. | The speed is not constant. | Check the units: m/s² × s is a speed.
 D From rest: $v=at,\quad x=\tfrac12at^2$

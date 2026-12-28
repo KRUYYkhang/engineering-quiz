@@ -12,8 +12,8 @@ D Constant acceleration, from rest: $v^2-0=2a\,\Delta x$
 Q So $a$ is… ;; $\dfrac{v^2}{2\Delta x}=1.74$ m/s² | $\dfrac{v^2}{\Delta x}=3.47$ m/s² | $\dfrac{v}{\Delta x}=0.42$ m/s² | $\dfrac{30^2}{2\Delta x}=22.5$ m/s² ;; $8.33^2/40=1.74$ m/s².
 X The factor 2 is missing. | Check the units: 1/s. | The velocity must be in m/s.
 D $a=\dfrac{8.33^2}{2\times20}=1.74\ \text{m/s}^2$
-Q Time needed? ;; $\dfrac va=4.8$ s | $\dfrac{\Delta x}v=2.4$ s | $\dfrac{2v}a=9.6$ s | $\dfrac{8.33}{1.74}\times3=14.5$ s ;; Two methods: $v=at$, or average velocity $\frac v2=4.17$ m/s and $\dfrac{20}{4.17}=4.8$ s.
-X This is at 8.33 m/s all along. | $v=at$ has no factor 2. | Nothing justifies the factor 3.
+Q Time needed? ;; $\dfrac va=4.8$ s | $\dfrac{\Delta x}v=2.4$ s | $\dfrac{2v}a=9.6$ s | $\dfrac{20}{1.74}=11.5$ s ;; Two methods: $v=at$, or average velocity $\frac v2=4.17$ m/s and $\dfrac{20}{4.17}=4.8$ s.
+X This is at 8.33 m/s all along. | $v=at$ has no factor 2. | A distance divided by an acceleration is not a time: check the units.
 D $t=\dfrac va=\dfrac{8.33}{1.74}=4.8\ \text{s}$
 
 # M1.2 | 3 | Box on a helical ramp
@@ -40,7 +40,7 @@ D $|\vec a|=\sqrt{32.9^2+3.49^2+0.4^2}=33.1\ \text{m/s}^2$
 
 # M1.3 | 3 | Throw, run and catch
 S $A$ throws a ball at 20 m/s, 60° above the horizontal. $B$, 15 m in front, starts at the same moment, runs away from $A$ at a constant velocity and catches the ball at its launch height. $g=9.81$ m/s². Find the velocity of $B$, then the velocity and the acceleration of the ball relative to $B$.
-F =s 15+20.3*T;Z 4;h -3 0 40 0;i stand 0 0;i person {s} 0;q 0 1 35.3*t , 2+61.2*t*(1-t);v 0 2 4 6.9 20 m/s;@4+ vg {s+1.6} 4 6 0 $\vec v_B$;e 0 2 0 60 60°;m 0 -2.4 15 -2.4 ~15 m
+F =s 15+20.3*T;Z 4;h -3 0 40 0;i stand 0 0;i person {s} 0;q 0 1 35.3*t , 2+61.2*t*(1-t);v 0 2 4 6.9 20 m/s;@4+ vg {s+1.6} 4 6 0 $\vec V_B$;e 0 2 0 60 60°;m 0 -2.4 15 -2.4 ~15 m
 Q Horizontal and vertical components at the launch? ;; $20\cos60°=10.0$ and $20\sin60°=17.3$ m/s | $17.3$ and $10.0$ m/s | $20$ and $20$ m/s | $10.0$ and $20$ m/s ;; The angle is measured from the horizontal: cosine for the horizontal component.
 X Sine and cosine have been exchanged. | Components are shorter than the vector. | Same: the vertical one is $20\sin60°$.
 D $v_{0x}=10.0\ \text{m/s},\quad v_{0y}=17.3\ \text{m/s}$
@@ -52,17 +52,17 @@ X This uses the vertical component. | This stops at the top. | The 15 m are not 
 D $x=v_{0x}t=35.3\ \text{m}$
 Q So B runs at… ;; $\dfrac{35.3-15}{3.53}=5.75$ m/s | $\dfrac{35.3}{3.53}=10.0$ m/s | $\dfrac{15}{3.53}=4.25$ m/s | $\dfrac{35.3+15}{3.53}=14.2$ m/s ;; $B$ starts 15 m ahead, so he covers only $35.3-15=20.3$ m.
 X This forgets his lead of 15 m. | This is the relative velocity of the ball. | His lead is subtracted, not added.
-D $15+v_Bt=35.3\ \Rightarrow\ v_B=5.75\ \text{m/s}$
-Q Velocity of the ball relative to $B$ at the catch? ;; $4.25\,\ux-17.3\,\uy$ m/s | $15.75\,\ux-17.3\,\uy$ m/s | $4.25\,\ux+17.3\,\uy$ m/s | $10\,\ux-17.3\,\uy$ m/s ;; $\vec v_{\text{ball}/B}=\vec v_{\text{ball}}-\vec v_B$. Magnitude 17.8 m/s, 76° below the horizontal.
+D $15+V_Bt=35.3\ \Rightarrow\ V_B=5.75\ \text{m/s}$
+Q Velocity of the ball relative to $B$ at the catch? ;; $4.25\,\ux-17.3\,\uy$ m/s | $15.75\,\ux-17.3\,\uy$ m/s | $4.25\,\ux+17.3\,\uy$ m/s | $10\,\ux-17.3\,\uy$ m/s ;; $\vec V_{\text{ball}/B}=\vec V_{\text{ball}}-\vec V_B$. Magnitude 17.8 m/s, 76° below the horizontal.
 X The velocities have been added. | The ball comes down. | This is the velocity relative to the ground.
-D $\vec v_{\text{ball}/B}=(10-5.75)\,\ux-17.3\,\uy=4.25\,\ux-17.3\,\uy\ \text{m/s}$
+D $\vec V_{\text{ball}/B}=(10-5.75)\,\ux-17.3\,\uy=4.25\,\ux-17.3\,\uy\ \text{m/s}$
 Q Acceleration of the ball relative to $B$? ;; $-9.81\,\uy$ m/s² | $\vec0$ | $4.25\,\ux$ m/s² | $9.81$ m/s², along the velocity ;; The frame of $B$ is in uniform translation: $\vec a_e=\vec0$ and $\vec a_c=\vec0$. So the acceleration is still $\vec g$.
 X The weight acts for every observer. | 4.25 is a velocity. | $\vec g$ is vertical.
 D $\vec a_r=\vec a_a-\vec a_e-\vec a_c=\vec g$
 
 # M1.4 | 3 | Crate pulled with friction
 S A 50 kg crate starts from rest and reaches 4 m/s after 5 m, pulled by a constant force $P$ at 30° above the horizontal. The coefficient of kinetic friction is $\mu_k=0.3$. $g=9.81$ m/s². Find $P$.
-F =s 6*T*T;Z 4;h -5 0 12 0;r {s} 0 4 3 crate;v {4+s} 1.5 3.5 2 $\vec P$;d {4+s} 1.5 {7+s} 1.5;e {4+s} 1.5 0 30 30°;vb {-.2+s} .3 -2.4 0 ~friction;m 0 -1.2 7 -1.2 ~5 m;@2+ v {2+s} 3 0 2.4 $\vec N$;@2+ vp {2+s} 1.5 0 -2.7 $m\vec g$
+F =s 6*T*T;Z 4;h -5 0 12 0;r {s} 0 4 3 crate;v {4+s} 1.5 3.5 2 $\vec P$;d {4+s} 1.5 {7+s} 1.5;e {4+s} 1.5 0 30 30°;vb {-.2+s} .3 -2.4 0 ~friction;m 0 -1.2 7 -1.2 ~5 m;@2+ vg {2+s} 3 0 2.4 $\vec N$;@2+ vp {2+s} 1.5 0 -2.7 $m\vec g$
 Q Kinematics first. The acceleration is… ;; $\dfrac{v^2}{2d}=1.6$ m/s² | $\dfrac vd=0.8$ m/s² | $\dfrac{v^2}d=3.2$ m/s² | $0.4$ m/s² ;; Constant forces give a constant acceleration: $4^2/(2\times5)=1.6$ m/s².
 X Check the units: 1/s. | The factor 2 is missing. | One factor 2 too many below.
 D $v^2=2ad\ \Rightarrow\ a=\dfrac{16}{10}=1.6\ \text{m/s}^2$
@@ -81,7 +81,7 @@ D $P=\dfrac{227.2}{1.016}=224\ \text{N}$
 
 # M2.1 | 4 | Suitcase on a parabolic ramp
 S A 10 lb suitcase slides down a ramp of equation $y=\dfrac{x^2}8$ (ft). At $A$, $x=-6$ ft, its speed is 5 ft/s. The coefficient of kinetic friction is $\mu_k=0.2$. $g=32.2$ ft/s². Find the normal force on the suitcase and the rate of increase of its speed at $A$.
-F =x -7.6+6.6*T;Z 4;O .2424;Y -8 3 t , t*t/8;p A -6 4.5;i suitcase {x} {x*x/8} {at(x/4,1)};v -4.6 4.4 1.9 -2.4 5 ft/s;vk -9 0 13.4 0 $x$;vk 0 -.6 0 7.4 $y$;m -6 -1.2 0 -1.2 ~6 ft;t 2 5 $y=\frac18x^2$;=h at(x/4,1);@4+ v {x} {x*x/8} {-2.8*sd(h)} {2.8*cd(h)} $\vec N$;@4+ vp {x} {x*x/8} 0 -2.8 $\vec W$;@6+ vb {x} {x*x/8} {-1.5*cd(h)} {-1.5*sd(h)} ~friction
+F =x -7.6+6.6*T;Z 4;O .2424;Y -8 3 t , t*t/8;z A -6 4.5;i suitcase {x} {x*x/8} {at(x/4,1)};?v -4.6 4.4 1.9 -2.4 5 ft/s;vk -9 0 13.4 0 $x$;vk 0 -.6 0 7.4 $y$;m -6 -1.2 0 -1.2 ~6 ft;t 2 5 $y=\frac18x^2$;=h at(x/4,1);@4+ vg {x} {x*x/8} {-2.8*sd(h)} {2.8*cd(h)} $\vec N$;@4+ vp {x} {x*x/8} 0 -2.8 $\vec W$;@6+ vb {x} {x*x/8} {-1.5*cd(h)} {-1.5*sd(h)} ~friction
 Q Slope of the ramp at $A$? ;; $-1.5$ | $-0.75$ | $-4.5$ | $+1.5$ ;; $\dfrac{dy}{dx}=\dfrac{2x}8=\dfrac x4=-1.5$: the ramp goes down towards $+x$.
 X The derivative of $x^2$ is $2x$. | This is $-y$, not the slope. | $x$ is negative at $A$.
 D $\dfrac{dy}{dx}=\dfrac x4=-1.5$
@@ -143,8 +143,8 @@ X The components have been added as numbers. | The other two components count a 
 D $|\vec a|=\sqrt{0.75^2+1.5^2+8^2}=8.17\ \text{ft/s}^2$
 
 # M2.4 | 2 | Car on a circular track
-S A car drives on a circular track of radius 250 ft. It starts from rest and its speed is $v=3(t+t^2)$ ft/s for $0\le t\le4$ s. Find its acceleration at $t=3$ s and the distance covered.
-F =a 60*T+240*T**3;=v 1+2*T;Z 6;O .4306;K 0 0 4.5;p • 0 0;d 0 0 3.2 3.2;i cartop {4.5*cd(a)} {4.5*sd(a)} {90+a};v {4.5*cd(a)} {4.5*sd(a)} {-v*sd(a)} {v*cd(a)} ~$\vec v$;t 1 2 250 ft;@3+ va {4.5*cd(a)} {4.5*sd(a)} {-1.7*cd(a)} {-1.7*sd(a)} $\vec a_n$
+S A car drives on a circular track of radius 250 ft. It starts from rest and its speed is $v=3(t+t^2)$ ft/s for $0\le t\le4$ s. Find its acceleration at $t=3$ s and the distance covered from 0 to 3 s.
+F =a 60*T+240*T**3;=v 1+2*T;Z 6;O .4306;K 0 0 4.5;p C 0 0;d 0 0 3.2 3.2;i cartop {4.5*cd(a)} {4.5*sd(a)} {90+a};v {4.5*cd(a)} {4.5*sd(a)} {-v*sd(a)} {v*cd(a)} ~$\vec v$;t 1 2 250 ft;@3+ va {4.5*cd(a)} {4.5*sd(a)} {-1.7*cd(a)} {-1.7*sd(a)} $\vec a_n$
 Q Speed at 3 s? ;; $3(3+3^2)=36$ ft/s | $3+3^2=12$ ft/s | $3\times3^2=27$ ft/s | $3(3+3)^2=108$ ft/s ;; First the bracket, $3+9=12$, then multiply by 3.
 X The factor 3 is missing. | The term $t$ has been forgotten. | Only $t$ is squared.
 D $v(3)=3(3+9)=36\ \text{ft/s}$
@@ -163,7 +163,7 @@ D $d=\int_0^3v\,dt=3(4.5+9)=40.5\ \text{ft}$
 
 # M3.1 | 2 | Motion from a position equation
 S A point $A$ moves on $Ox$ with $x(t)=-5t+3t^2-\frac13t^3$ (m, $t$ in s).
-F =t 6*T;=s -5*t+3*t*t-t**3/3;Z 6;X -5 12 x;p A {s} 0;vb {s} 0 {(-5+6*t-t*t)*.7+.01} 0 $\vec v$;t 2.6 3.6 $x=-5t+3t^2-\frac13t^3$
+F =t 6*T;=s -5*t+3*t*t-t**3/3;Z 6;X -5 12 x;p A {s} 0;v {s} 0 {(-5+6*t-t*t)*.7+.01} 0 $\vec v$;t 2.6 3.6 $x=-5t+3t^2-\frac13t^3$
 Q $v_x(t)$? ;; $-5+6t-t^2$ | $-5+3t-t^2$ | $-5+6t-\frac13t^2$ | $6-2t$ ;; Differentiate each power: $\frac d{dt}\left(\frac13t^3\right)=t^2$.
 X The derivative of $3t^2$ is $6t$. | $\frac13\times3=1$. | This is the acceleration.
 D $v_x=\dot x=-5+6t-t^2$
@@ -207,7 +207,7 @@ D $\dfrac{y^3}3=2qp^2t\ \Rightarrow\ y=\left(6qp^2t\right)^{1/3}$
 
 # M3.3 | 3 | A painter lifting himself
 S A painter ($M=90$ kg) sits on a chair ($m=15$ kg) hung from a rope that passes over an ideal pulley. He pulls the other end of the rope with 680 N. $g=9.81$ m/s². Find his acceleration, the force he exerts on the chair, and the mass of paint he could lift.
-F =s 1.8*T*T;Z 4;h 4 11 -4 11;c 0 9 1.5 {s*38} 1;l 0 11 0 9;l -1.5 9 -1.5 {4.8+s};l 1.5 9 1.5 {1-s};b -3.2 {1.6+s} .2 {1.6+s} wood;l -1.5 {4.8+s} -3.2 {1.6+s};l -1.5 {4.8+s} .2 {1.6+s};i stand -1.5 {1.8+s};@1+ v -1.5 {5+s} 0 2.2 ~$\vec T$;@1+ v 1.5 4 0 2.4 $\vec T$
+F =s 1.8*T*T;Z 4;h 3.4 11 -3.4 11;c 0 9.4 .8 {s*72} 1;l 0 11 0 9.4;l -.8 9.4 -.8 {5.4+s};l .8 9.4 .8 {1-s};b -2.2 {1.6+s} .6 {1.6+s} wood;l -.8 {5.4+s} -2.2 {1.6+s};l -.8 {5.4+s} .6 {1.6+s};i stand .05 {1.8+s};@1+ v -.8 {5.4+s} 0 2.2 ~$\vec T$;@1+ v .8 {3.4+s} 0 2.2 $\vec T$
 Q Choose the system {painter + chair}. How many times does the rope pull it upwards? ;; Twice | Once | Half | Three times ;; The rope pulls the chair with $T$, and pulls his hands with $T$ too (reaction to his pull). An ideal pulley keeps the same tension on both sides.
 X The other end is in his hands, and they belong to the system. | The pulley doubles the effect here, it does not halve it. | Two strands reach the system.
 D System {painter + chair}: forces $2\vec T$ and $(M+m)\vec g$
@@ -229,7 +229,7 @@ D $a=0$: $m_{tot}=\dfrac{2T}g=138.6\ \text{kg}\ \Rightarrow\ 138.6-105=34\ \text
 
 # M4.1 | 3 | Point moving along a radius of a disc
 S A disc turns about $Oz$ at the constant angular velocity $\omega$. A point $P$ leaves $O$ at $t=0$ and moves along a radius of the disc with the constant relative velocity $v_0\,\ur$. $\R$: ground, $\Rp$: disc, and $\theta(0)=0$. Find the motion of $P$ in $\R$.
-F =a 300*T;=r 4*T;Z 6;O .35;3x 5.4;3M plate 4 {a};3l 0 0 0 {4*cd(a)} {4*sd(a)} 0;3p O 0 0 0;T P;3p P {r*cd(a)} {r*sd(a)} 0;3e 0 0 0 1 1 0 0 {cd(a)} {sd(a)} 0 $\theta$||;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;@6+ 3vb {r*cd(a)} {r*sd(a)} 0 {1.3*cd(a)} {1.3*sd(a)} 0 $\VR{P}$;@6+ 3vg {r*cd(a)} {r*sd(a)} 0 {-.5*r*sd(a)-.001} {.5*r*cd(a)+.001} 0 $\vec V_e$
+F =a 150*T;=r 4*T;Z 6;O .35;3x 5.4;3M plate 4 {a};3l 0 0 0 {4*cd(a)} {4*sd(a)} 0;3p O 0 0 0;T P;3p P {r*cd(a)} {r*sd(a)} 0;3e 0 0 0 1 1 0 0 {cd(a)} {sd(a)} 0 $\theta$||;3w 0 0 3.4 .6 0 0 1 ccw $\omega$;@6+ 3vb {r*cd(a)} {r*sd(a)} 0 {cd(a)} {sd(a)} 0 $\VR{P}$;@6+ 3vg {r*cd(a)} {r*sd(a)} 0 {-.654*r*sd(a)-.001} {.654*r*cd(a)+.001} 0 $\vec V_e$
 Q Motion of $\Rp$ relative to $\R$? ;; Uniform rotation about $Oz$ | Uniform translation | Circular translation | Accelerated rotation ;; $O$ is fixed and $\Om=\omega\,\uz$ is constant.
 X In a translation the axes keep their directions. | In a circular translation the axes also keep their directions. | $\omega$ is constant.
 D $\Om=\omega\,\uz$ (constant), $O$ fixed, $\Ep=\vec0$
@@ -279,7 +279,7 @@ D $v_0=\sqrt{16.7^2+13.9^2}=21.7\ \text{m/s},\quad v=\dfrac{16.7}{\cos60°}=33.3
 
 # M4.3 | 4 | Motion in a resisting medium
 S A particle enters a medium at $t=0$ and $x=0$ with the velocity $v_0\,\ux$. The medium slows it down with an acceleration of magnitude $kv^2$, where $k$ is a positive constant.
-F =y -4*log(1+5*T);Z 5;O .2;r -6 -9 12 9 water;p O 0 0;v 0 3.6 0 -3.2 $\vec v_0$;p P 0 {y};vb 0 {y} 0 {-3.4/(1+5*T)} $\vec v$;vk -4 -1 0 -3 $\vec u_x$;t 4 -8 medium
+F =y -4*log(1+5*T);Z 5;O .2;r -6 -9 12 9 water;p O 0 0;v 0 3.6 0 -3.2 $\vec v_0$;p P 0 {y};v 0 {y} 0 {-3.4/(1+5*T)} $\vec v$;vk -4 -1 0 -3 $\vec u_x$;t 4 -8 medium
 Q Projection on $\ux$, with $v>0$? ;; $\dfrac{dv}{dt}=-kv^2$ | $\dfrac{dv}{dt}=+kv^2$ | $\dfrac{dv}{dt}=g-kv$ | $\dfrac{dv}{dx}=-kv^2$ ;; The acceleration is opposite to the velocity: minus sign.
 X This particle would speed up. | There is no other acceleration, and it is in $v^2$. | $\frac{dv}{dt}=v\frac{dv}{dx}$, not $\frac{dv}{dx}$.
 D $\vec a=-kv^2\,\ux\ \Rightarrow\ \dfrac{dv}{dt}=-kv^2$

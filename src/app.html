@@ -140,7 +140,7 @@ main.end{display:block;max-width:720px;margin:6vh auto 0}.end .box{padding:18px 
 <script>
 const MACROS={'\\ux':'\\vec u_x','\\uy':'\\vec u_y','\\uz':'\\vec u_z','\\ur':'\\vec u_r','\\uth':'\\vec u_\\theta','\\up':'\\vec u_\\varphi','\\R':'\\mathcal R','\\Rp':"\\mathcal R'",'\\Om':"\\vec\\Omega(\\mathcal R'/\\mathcal R)",'\\Ep':"\\vec\\varepsilon(\\mathcal R'/\\mathcal R)",
 '\\VA':'\\vec V_{#1/\\mathcal R}','\\VR':"\\vec V_{#1/\\mathcal R'}",'\\aA':'\\vec a_{#1/\\mathcal R}','\\aR':"\\vec a_{#1/\\mathcal R'}",'\\vv':'\\overrightarrow{#1}','\\dd':'\\left(\\dfrac{d#1}{dt}\\right)_{\\!#2}','\\col':'\\begin{pmatrix}#1\\\\#2\\\\#3\\end{pmatrix}',
-'\\er':'\\vec e_r','\\eth':'\\vec e_\\theta','\\ez':'\\vec e_z','\\OM':'\\overrightarrow{OM}'};
+'\\OM':'\\overrightarrow{OM}'};
 const app=document.getElementById('app'),ALL=DATA.flatMap((c,i)=>c.ex.map(e=>({...e,ch:i}))),BY=Object.fromEntries(ALL.map(e=>[e.id,e]));
 let store={};try{store=JSON.parse(localStorage.stjQuiz2||'{}')}catch{}
 const save=()=>{try{localStorage.stjQuiz2=JSON.stringify(store)}catch{}};
